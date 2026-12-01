@@ -1,0 +1,33 @@
+{
+  "errors": 0,
+  "exp": "EXP-065f",
+  "n_cells": 12,
+  "per_body": {
+    "dspy_compile_target": {
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_check": {
+        "bootstrap_returns_module": [
+          3,
+          3
+        ],
+        "dspy_available": [
+          3,
+          3
+        ],
+        "mipro_v2_forward_runs": [
+          3,
+          3
+        ],
+        "mipro_v2_returns_module": [
+          3,
+          3
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# Hyper-SD 4-step SDXL distillation LoRA — the second fast-tier 4-step distill.
+# Grounding: acceleration.md — "Hyper-SD / Hyper-SDXL | SD/SDXL/Flux | 1-8 |
+# Trajectory-segmented consistency + human-feedback; beats Lightning by +0.68
+# CLIP at 1-step | Open (per-model)" and plan §3 "SDXL 4-step distill LoRAs
+# (DMD2 + Hyper)" (adopt-now, image core).
+#
+# License verification (2026-07-15, direct HF check — another case where
+# "Open (per-model)" from the acceleration note does not hold up): the
+# ByteDance/Hyper-SD repo has NO top-level cardData license field at all
+# (license: None). It does ship a LICENSE.md, but reading it shows it is
+# SCOPED per-base-model: section 1 is the BFL FLUX.1-dev Non-Commercial
+# License ("For Flux.1-DEV-related models, please agree...") and a second
+# section further down is the Stability AI Community License ("For SD3-related
+# models, please agree..."). There is NO section covering the SDXL/SD1.5
+# checkpoints in this same repo (which is what sdxl-hyper-lora references) —
+# ByteDance has published these without any stated grant of rights. Per
+# ADR-074 ("unknown license can never be commercial"), this is a genuinely
+# unverifiable license for the SDXL LoRA specifically: license_id is set to
+# the schema's own "unverified" sentinel and commercial_ok is forced False.
+# base_model still links to sdxl-base so effective_license() reflects the true
+# (non-commercial, since unverified) composite regardless of any assumption
+# that "it's an SDXL LoRA, so it must inherit the OpenRAIL++ commercial grant."
+id: sdxl-hyper-lora
+family: sdxl
+modality: image
+params: 3.5B (SDXL base; LoRA adapter itself is a small delta on this)
+quant: fp16
+path: ByteDance/Hyper-SD
+vram_class: 12gb-native
+license_id: unverified
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: unverified
+derivative_inherits: true
+base_model: sdxl-base
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

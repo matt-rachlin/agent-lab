@@ -1,0 +1,57 @@
+{
+  "errors": 6,
+  "exp": "EXP-065d",
+  "n_cells": 15,
+  "per_body": {
+    "agentless": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 0,
+      "n_seeds": 3,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "bdi": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 2,
+      "n_seeds": 3,
+      "pass_at_1": 0.6667,
+      "pass_at_1_ci95": [
+        0.0,
+        1.0
+      ]
+    },
+    "coder": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 0,
+      "n_seeds": 3,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "pddl_planner": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 0,
+      "n_seeds": 3,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "stats_consultant": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 0,
+      "n_seeds": 3,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

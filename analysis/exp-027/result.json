@@ -1,0 +1,16 @@
+{
+  "axis_pass_at_1": 0.6875,
+  "axis_pass_at_1_ci95": [
+    0.6094,
+    0.7656
+  ],
+  "body": "lab.bodies.diff_reviewer",
+  "errors": 0,
+  "exp": "EXP-027",
+  "h3_trivial_blocker_fails": 8,
+  "h4_bug_recall": 0.5,
+  "h4_recall_target": 0.75,
+  "h5_latency_max_s": 30.7,
+  "n_cells": 128,
+  "note": "H2 per-cell citation ratios in trace; H1 by construction (toolless body)"
+}

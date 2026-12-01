@@ -1,0 +1,9 @@
+# Merge this job into `scrape_configs` in /data/lab/services/prometheus.yml.
+# The user unit binds only the host's tailnet address, matching the existing
+# lab-gpu-exporter container-to-host scrape path.
+scrape_configs:
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["100.64.0.10:9100"]
+    metrics_path: /metrics
+    scrape_interval: 30s

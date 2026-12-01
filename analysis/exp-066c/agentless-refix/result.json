@@ -1,0 +1,28 @@
+{
+  "body_versions": {
+    "agentless": "default@9dcb830"
+  },
+  "errors": 0,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "agentless": {
+      "n_cells": 8,
+      "n_tasks": 1,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_caret_1": 1.0,
+      "pass_caret_4": 1.0,
+      "pass_caret_8": 1.0,
+      "per_task": {
+        "agentless_fix": [
+          8,
+          8
+        ]
+      }
+    }
+  }
+}

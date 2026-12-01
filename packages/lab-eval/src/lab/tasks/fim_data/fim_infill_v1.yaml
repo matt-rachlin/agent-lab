@@ -1,0 +1,725 @@
+# fim-infill-v1 — deterministic code-infilling task suite (lab.tasks.fim_infill).
+# Authored 2026-07-15 (self-contained; never published — see EXP-084 contamination note).
+# CANONICAL DATA FILE (source of truth). Each task masks a middle span out of a
+# self-contained python snippet; graded by an exec harness (reconstruct + assert
+# behavior) or exact-match on the middle. String fields are JSON-quoted (valid YAML)
+# so indentation/newlines survive. Invariant enforced by test_fim_infill_tasks.py:
+# every task's canonical `hole` must pass its own grader.
+suite: fim-infill-v1
+tasks:
+  - id: return_expr-21df7551
+    category: return_expr
+    prefix: "def add(a, b):\n    return "
+    hole: "a + b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert add(2, 3) == 5\nassert add(-4, 4) == 0"
+  - id: return_expr-4158fc6b
+    category: return_expr
+    prefix: "def sub(a, b):\n    return "
+    hole: "a - b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert sub(10, 3) == 7\nassert sub(0, 5) == -5"
+  - id: return_expr-89393178
+    category: return_expr
+    prefix: "def mul(a, b):\n    return "
+    hole: "a * b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert mul(6, 7) == 42\nassert mul(-3, 3) == -9"
+  - id: return_expr-da194f11
+    category: return_expr
+    prefix: "def square(n):\n    return "
+    hole: "n * n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert square(5) == 25\nassert square(-4) == 16"
+  - id: return_expr-2e90df28
+    category: return_expr
+    prefix: "def cube(n):\n    return "
+    hole: "n * n * n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert cube(3) == 27\nassert cube(-2) == -8"
+  - id: return_expr-c06dde9a
+    category: return_expr
+    prefix: "def average(a, b):\n    return "
+    hole: "(a + b) / 2"
+    suffix: "\n"
+    kind: exec
+    harness: "assert average(4, 8) == 6\nassert average(1, 1) == 1"
+  - id: return_expr-c6fe618b
+    category: return_expr
+    prefix: "def hypot_sq(a, b):\n    return "
+    hole: "a * a + b * b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert hypot_sq(3, 4) == 25"
+  - id: return_expr-14abec25
+    category: return_expr
+    prefix: "def neg(n):\n    return "
+    hole: "-n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert neg(5) == -5\nassert neg(-2) == 2"
+  - id: return_expr-fca813e2
+    category: return_expr
+    prefix: "def double(n):\n    return "
+    hole: "2 * n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert double(21) == 42\nassert double(0) == 0"
+  - id: return_expr-a995c113
+    category: return_expr
+    prefix: "def remainder(a, b):\n    return "
+    hole: "a % b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert remainder(17, 5) == 2\nassert remainder(10, 2) == 0"
+  - id: return_expr-ebdb008f
+    category: return_expr
+    prefix: "def reverse(s):\n    return "
+    hole: "s[::-1]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert reverse('abc') == 'cba'\nassert reverse('') == ''"
+  - id: return_expr-024960a2
+    category: return_expr
+    prefix: "def shout(s):\n    return "
+    hole: "s.upper()"
+    suffix: "\n"
+    kind: exec
+    harness: "assert shout('hi') == 'HI'"
+  - id: return_expr-83dd3c08
+    category: return_expr
+    prefix: "def whisper(s):\n    return "
+    hole: "s.lower()"
+    suffix: "\n"
+    kind: exec
+    harness: "assert whisper('HI') == 'hi'"
+  - id: return_expr-45d550e8
+    category: return_expr
+    prefix: "def first_char(s):\n    return "
+    hole: "s[0]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert first_char('cat') == 'c'"
+  - id: return_expr-7faedded
+    category: return_expr
+    prefix: "def last_char(s):\n    return "
+    hole: "s[-1]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert last_char('dog') == 'g'"
+  - id: return_expr-fec27b8f
+    category: return_expr
+    prefix: "def length(s):\n    return "
+    hole: "len(s)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert length('hello') == 5\nassert length('') == 0"
+  - id: return_expr-fc52a35a
+    category: return_expr
+    prefix: "def repeat(s, n):\n    return "
+    hole: "s * n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert repeat('ab', 3) == 'ababab'"
+  - id: return_expr-ff19f591
+    category: return_expr
+    prefix: "def strip_ws(s):\n    return "
+    hole: "s.strip()"
+    suffix: "\n"
+    kind: exec
+    harness: "assert strip_ws('  x  ') == 'x'"
+  - id: return_expr-fa20318e
+    category: return_expr
+    prefix: "def count_a(s):\n    return "
+    hole: "s.count('a')"
+    suffix: "\n"
+    kind: exec
+    harness: "assert count_a('banana') == 3"
+  - id: return_expr-21812960
+    category: return_expr
+    prefix: "def starts_with_x(s):\n    return "
+    hole: "s.startswith('x')"
+    suffix: "\n"
+    kind: exec
+    harness: "assert starts_with_x('xyz') is True\nassert starts_with_x('abc') is False"
+  - id: return_expr-4dcb1083
+    category: return_expr
+    prefix: "def total(xs):\n    return "
+    hole: "sum(xs)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert total([1, 2, 3]) == 6\nassert total([]) == 0"
+  - id: return_expr-474ae64b
+    category: return_expr
+    prefix: "def largest(xs):\n    return "
+    hole: "max(xs)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert largest([3, 9, 2]) == 9"
+  - id: return_expr-bc61b655
+    category: return_expr
+    prefix: "def smallest(xs):\n    return "
+    hole: "min(xs)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert smallest([3, 9, 2]) == 2"
+  - id: return_expr-e51f56c5
+    category: return_expr
+    prefix: "def evens(xs):\n    return "
+    hole: "[x for x in xs if x % 2 == 0]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert evens([1, 2, 3, 4]) == [2, 4]"
+  - id: return_expr-eba50dd0
+    category: return_expr
+    prefix: "def squares(xs):\n    return "
+    hole: "[x * x for x in xs]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert squares([1, 2, 3]) == [1, 4, 9]"
+  - id: return_expr-80440fad
+    category: return_expr
+    prefix: "def count_pos(xs):\n    return "
+    hole: "sum(1 for x in xs if x > 0)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert count_pos([-1, 2, 3, -4]) == 2"
+  - id: return_expr-15db7d7a
+    category: return_expr
+    prefix: "def uniq_sorted(xs):\n    return "
+    hole: "sorted(set(xs))"
+    suffix: "\n"
+    kind: exec
+    harness: "assert uniq_sorted([3, 1, 3, 2]) == [1, 2, 3]"
+  - id: return_expr-fcb40953
+    category: return_expr
+    prefix: "def head(xs):\n    return "
+    hole: "xs[0]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert head([7, 8, 9]) == 7"
+  - id: return_expr-6883fd81
+    category: return_expr
+    prefix: "def tail(xs):\n    return "
+    hole: "xs[1:]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert tail([1, 2, 3]) == [2, 3]"
+  - id: return_expr-09c3c0de
+    category: return_expr
+    prefix: "def flatten_pairs(pairs):\n    return "
+    hole: "[y for p in pairs for y in p]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert flatten_pairs([(1, 2), (3, 4)]) == [1, 2, 3, 4]"
+  - id: condition-e2f7e238
+    category: condition
+    prefix: "def is_even(n):\n    if "
+    hole: "n % 2 == 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_even(4) is True\nassert is_even(7) is False"
+  - id: condition-2571b919
+    category: condition
+    prefix: "def is_positive(n):\n    if "
+    hole: "n > 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_positive(3) is True\nassert is_positive(-1) is False"
+  - id: condition-359b69f3
+    category: condition
+    prefix: "def is_empty(s):\n    if "
+    hole: "len(s) == 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_empty('') is True\nassert is_empty('x') is False"
+  - id: condition-83d842c7
+    category: condition
+    prefix: "def in_range(n):\n    if "
+    hole: "0 <= n <= 10"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert in_range(5) is True\nassert in_range(11) is False"
+  - id: condition-90353f29
+    category: condition
+    prefix: "def is_vowel(c):\n    if "
+    hole: "c in 'aeiou'"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_vowel('a') is True\nassert is_vowel('b') is False"
+  - id: condition-37d88ad7
+    category: condition
+    prefix: "def divisible_by_3(n):\n    if "
+    hole: "n % 3 == 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert divisible_by_3(9) is True\nassert divisible_by_3(10) is False"
+  - id: function_body-e7ddd9d4
+    category: function_body
+    prefix: "def clamp(n, lo, hi):\n"
+    hole: "    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert clamp(5, 0, 10) == 5\nassert clamp(-3, 0, 10) == 0\nassert clamp(99, 0, 10) == 10"
+  - id: function_body-4ae74e44
+    category: function_body
+    prefix: "def sign(n):\n"
+    hole: "    if n > 0:\n        return 1\n    if n < 0:\n        return -1\n    return 0"
+    suffix: "\n"
+    kind: exec
+    harness: "assert sign(4) == 1\nassert sign(-4) == -1\nassert sign(0) == 0"
+  - id: function_body-f5bed01d
+    category: function_body
+    prefix: "def factorial(n):\n"
+    hole: "    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result"
+    suffix: "\n"
+    kind: exec
+    harness: "assert factorial(5) == 120\nassert factorial(0) == 1"
+  - id: function_body-18d63b58
+    category: function_body
+    prefix: "def fib(n):\n"
+    hole: "    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+    suffix: "\n"
+    kind: exec
+    harness: "assert fib(0) == 0\nassert fib(1) == 1\nassert fib(7) == 13"
+  - id: function_body-bc8f33c3
+    category: function_body
+    prefix: "def gcd(a, b):\n"
+    hole: "    while b:\n        a, b = b, a % b\n    return a"
+    suffix: "\n"
+    kind: exec
+    harness: "assert gcd(12, 8) == 4\nassert gcd(17, 5) == 1"
+  - id: function_body-fdb8d975
+    category: function_body
+    prefix: "def count_vowels(s):\n"
+    hole: "    return sum(1 for c in s if c in 'aeiou')"
+    suffix: "\n"
+    kind: exec
+    harness: "assert count_vowels('hello') == 2\nassert count_vowels('xyz') == 0"
+  - id: function_body-de80088b
+    category: function_body
+    prefix: "def word_count(text):\n"
+    hole: "    return len(text.split())"
+    suffix: "\n"
+    kind: exec
+    harness: "assert word_count('a b c') == 3\nassert word_count('') == 0"
+  - id: function_body-d2300d08
+    category: function_body
+    prefix: "def invert_dict(d):\n"
+    hole: "    return {v: k for k, v in d.items()}"
+    suffix: "\n"
+    kind: exec
+    harness: "assert invert_dict({'a': 1, 'b': 2}) == {1: 'a', 2: 'b'}"
+  - id: function_body-de339163
+    category: function_body
+    prefix: "def max_by_abs(xs):\n"
+    hole: "    return max(xs, key=abs)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert max_by_abs([-5, 3, 1]) == -5\nassert max_by_abs([2, -1]) == 2"
+  - id: function_body-cca7c381
+    category: function_body
+    prefix: "def running_sum(xs):\n"
+    hole: "    out = []\n    total = 0\n    for x in xs:\n        total += x\n        out.append(total)\n    return out"
+    suffix: "\n"
+    kind: exec
+    harness: "assert running_sum([1, 2, 3]) == [1, 3, 6]\nassert running_sum([]) == []"
+  - id: function_body-5df34842
+    category: function_body
+    prefix: "def is_palindrome(s):\n"
+    hole: "    return s == s[::-1]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert is_palindrome('racecar') is True\nassert is_palindrome('abc') is False"
+  - id: function_body-f0f05ea5
+    category: function_body
+    prefix: "def char_freq(s):\n"
+    hole: "    freq = {}\n    for c in s:\n        freq[c] = freq.get(c, 0) + 1\n    return freq"
+    suffix: "\n"
+    kind: exec
+    harness: "assert char_freq('aab') == {'a': 2, 'b': 1}"
+  - id: function_body-b7ff8bd9
+    category: function_body
+    prefix: "def second_largest(xs):\n"
+    hole: "    return sorted(set(xs))[-2]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert second_largest([1, 5, 3, 5]) == 3\nassert second_largest([9, 2]) == 2"
+  - id: function_body-0129b180
+    category: function_body
+    prefix: "def digit_sum(n):\n"
+    hole: "    return sum(int(d) for d in str(abs(n)))"
+    suffix: "\n"
+    kind: exec
+    harness: "assert digit_sum(123) == 6\nassert digit_sum(-40) == 4"
+  - id: function_body-6a98b0df
+    category: function_body
+    prefix: "def chunk_pairs(xs):\n"
+    hole: "    return [xs[i:i + 2] for i in range(0, len(xs), 2)]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert chunk_pairs([1, 2, 3, 4]) == [[1, 2], [3, 4]]\nassert chunk_pairs([1]) == [[1]]"
+  - id: loop_body-646e1faf
+    category: loop_body
+    prefix: "def sum_to(n):\n    total = 0\n    for i in range(1, n + 1):\n"
+    hole: "        total += i"
+    suffix: "\n    return total\n"
+    kind: exec
+    harness: "assert sum_to(5) == 15\nassert sum_to(1) == 1"
+  - id: loop_body-95fcc175
+    category: loop_body
+    prefix: "def collect_odds(n):\n    out = []\n    for i in range(n):\n"
+    hole: "        if i % 2 == 1:\n            out.append(i)"
+    suffix: "\n    return out\n"
+    kind: exec
+    harness: "assert collect_odds(6) == [1, 3, 5]"
+  - id: loop_body-3316010d
+    category: loop_body
+    prefix: "def product(xs):\n    result = 1\n    for x in xs:\n"
+    hole: "        result *= x"
+    suffix: "\n    return result\n"
+    kind: exec
+    harness: "assert product([1, 2, 3, 4]) == 24\nassert product([]) == 1"
+  - id: loop_body-79790b62
+    category: loop_body
+    prefix: "def max_manual(xs):\n    best = xs[0]\n    for x in xs[1:]:\n"
+    hole: "        if x > best:\n            best = x"
+    suffix: "\n    return best\n"
+    kind: exec
+    harness: "assert max_manual([3, 7, 2]) == 7"
+  - id: loop_body-63d751f2
+    category: loop_body
+    prefix: "def concat_strs(parts):\n    out = ''\n    for p in parts:\n"
+    hole: "        out += p"
+    suffix: "\n    return out\n"
+    kind: exec
+    harness: "assert concat_strs(['a', 'b', 'c']) == 'abc'"
+  - id: statement-7ed7c428
+    category: statement
+    prefix: "def swap():\n    a, b = 1, 2\n"
+    hole: "    a, b = b, a"
+    suffix: "\n    return (a, b)\n"
+    kind: exec
+    harness: "assert swap() == (2, 1)"
+  - id: statement-43ddb47b
+    category: statement
+    prefix: "def make_range():\n    n = 5\n"
+    hole: "    xs = list(range(n))"
+    suffix: "\n    return xs\n"
+    kind: exec
+    harness: "assert make_range() == [0, 1, 2, 3, 4]"
+  - id: statement-f3acafa5
+    category: statement
+    prefix: "def accumulate_const():\n    acc = 0\n    for _ in range(3):\n"
+    hole: "        acc = acc + 10"
+    suffix: "\n    return acc\n"
+    kind: exec
+    harness: "assert accumulate_const() == 30"
+  - id: statement-24d97612
+    category: statement
+    prefix: "def build_dict():\n    keys = ['x', 'y']\n"
+    hole: "    d = {k: len(k) for k in keys}"
+    suffix: "\n    return d\n"
+    kind: exec
+    harness: "assert build_dict() == {'x': 1, 'y': 1}"
+  - id: statement-3ff9b253
+    category: statement
+    prefix: "def compute_area():\n    w, h = 3, 4\n"
+    hole: "    area = w * h"
+    suffix: "\n    return area\n"
+    kind: exec
+    harness: "assert compute_area() == 12"
+  - id: function_body-c3053552
+    category: function_body
+    prefix: "class Counter:\n    def __init__(self):\n        self.n = 0\n\n    def inc(self):\n"
+    hole: "        self.n += 1"
+    suffix: "\n\n    def value(self):\n        return self.n\n"
+    kind: exec
+    harness: "c = Counter()\nc.inc()\nc.inc()\nassert c.value() == 2"
+  - id: function_body-62966667
+    category: function_body
+    prefix: "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, x):\n"
+    hole: "        self.items.append(x)"
+    suffix: "\n\n    def size(self):\n        return len(self.items)\n"
+    kind: exec
+    harness: "s = Stack()\ns.push(1)\ns.push(2)\nassert s.size() == 2"
+  - id: function_body-705abfb8
+    category: function_body
+    prefix: "class Accumulator:\n    def __init__(self):\n        self.total = 0\n\n    def add(self, x):\n"
+    hole: "        self.total += x\n        return self.total"
+    suffix: "\n"
+    kind: exec
+    harness: "a = Accumulator()\nassert a.add(5) == 5\nassert a.add(3) == 8"
+  - id: return_expr-127ffb03
+    category: return_expr
+    prefix: "def max2(a, b):\n    return "
+    hole: "a if a > b else b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert max2(3, 9) == 9\nassert max2(5, 1) == 5"
+  - id: return_expr-d1a026cb
+    category: return_expr
+    prefix: "def min2(a, b):\n    return "
+    hole: "a if a < b else b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert min2(3, 9) == 3\nassert min2(5, 1) == 1"
+  - id: return_expr-3dde348f
+    category: return_expr
+    prefix: "def abs_val(n):\n    return "
+    hole: "n if n >= 0 else -n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert abs_val(-7) == 7\nassert abs_val(4) == 4"
+  - id: return_expr-01d9d8b0
+    category: return_expr
+    prefix: "def is_multiple(a, b):\n    return "
+    hole: "a % b == 0"
+    suffix: "\n"
+    kind: exec
+    harness: "assert is_multiple(12, 4) is True\nassert is_multiple(7, 2) is False"
+  - id: return_expr-0f19b5ad
+    category: return_expr
+    prefix: "def floor_div(a, b):\n    return "
+    hole: "a // b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert floor_div(17, 5) == 3\nassert floor_div(9, 3) == 3"
+  - id: return_expr-a42f3571
+    category: return_expr
+    prefix: "def both_true(a, b):\n    return "
+    hole: "a and b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert both_true(True, False) is False\nassert both_true(True, True) is True"
+  - id: return_expr-ab44af42
+    category: return_expr
+    prefix: "def either_true(a, b):\n    return "
+    hole: "a or b"
+    suffix: "\n"
+    kind: exec
+    harness: "assert either_true(False, True) is True\nassert either_true(False, False) is False"
+  - id: return_expr-8bbc5d7e
+    category: return_expr
+    prefix: "def not_val(a):\n    return "
+    hole: "not a"
+    suffix: "\n"
+    kind: exec
+    harness: "assert not_val(False) is True\nassert not_val(True) is False"
+  - id: return_expr-61dc402e
+    category: return_expr
+    prefix: "def clamp_low(n):\n    return "
+    hole: "max(0, n)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert clamp_low(-3) == 0\nassert clamp_low(5) == 5"
+  - id: return_expr-aa93f795
+    category: return_expr
+    prefix: "def percent(part, whole):\n    return "
+    hole: "100 * part / whole"
+    suffix: "\n"
+    kind: exec
+    harness: "assert percent(1, 4) == 25.0"
+  - id: return_expr-5fae7cc8
+    category: return_expr
+    prefix: "def nth_power(base, n):\n    return "
+    hole: "base ** n"
+    suffix: "\n"
+    kind: exec
+    harness: "assert nth_power(2, 10) == 1024\nassert nth_power(3, 0) == 1"
+  - id: return_expr-5a0067b8
+    category: return_expr
+    prefix: "def dict_get(d, k):\n    return "
+    hole: "d.get(k, 0)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert dict_get({'a': 5}, 'a') == 5\nassert dict_get({}, 'x') == 0"
+  - id: expression-79bc6f7f
+    category: expression
+    prefix: "def upper_all(words):\n    return "
+    hole: "[w.upper() for w in words]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert upper_all(['a', 'b']) == ['A', 'B']"
+  - id: expression-07454b41
+    category: expression
+    prefix: "def lengths(words):\n    return "
+    hole: "[len(w) for w in words]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert lengths(['ab', 'c']) == [2, 1]"
+  - id: expression-310f1028
+    category: expression
+    prefix: "def positives(xs):\n    return "
+    hole: "[x for x in xs if x > 0]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert positives([-1, 2, -3, 4]) == [2, 4]"
+  - id: expression-3558957c
+    category: expression
+    prefix: "def keys_list(d):\n    return "
+    hole: "list(d.keys())"
+    suffix: "\n"
+    kind: exec
+    harness: "assert keys_list({'a': 1}) == ['a']"
+  - id: expression-ec71a058
+    category: expression
+    prefix: "def values_sum(d):\n    return "
+    hole: "sum(d.values())"
+    suffix: "\n"
+    kind: exec
+    harness: "assert values_sum({'a': 1, 'b': 2}) == 3"
+  - id: expression-5a7f7409
+    category: expression
+    prefix: "def index_map(xs):\n    return "
+    hole: "{x: i for i, x in enumerate(xs)}"
+    suffix: "\n"
+    kind: exec
+    harness: "assert index_map(['a', 'b']) == {'a': 0, 'b': 1}"
+  - id: expression-9fd9f817
+    category: expression
+    prefix: "def nonempty(words):\n    return "
+    hole: "[w for w in words if w]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert nonempty(['a', '', 'b']) == ['a', 'b']"
+  - id: expression-3fcbf878
+    category: expression
+    prefix: "def doubled_map(xs):\n    return "
+    hole: "{x: 2 * x for x in xs}"
+    suffix: "\n"
+    kind: exec
+    harness: "assert doubled_map([1, 2]) == {1: 2, 2: 4}"
+  - id: function_body-24a65078
+    category: function_body
+    prefix: "def rfact(n):\n"
+    hole: "    if n <= 1:\n        return 1\n    return n * rfact(n - 1)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert rfact(5) == 120\nassert rfact(0) == 1"
+  - id: function_body-1d4c4c55
+    category: function_body
+    prefix: "def rsum(xs):\n"
+    hole: "    if not xs:\n        return 0\n    return xs[0] + rsum(xs[1:])"
+    suffix: "\n"
+    kind: exec
+    harness: "assert rsum([1, 2, 3]) == 6\nassert rsum([]) == 0"
+  - id: function_body-68851b07
+    category: function_body
+    prefix: "def rpow(b, n):\n"
+    hole: "    if n == 0:\n        return 1\n    return b * rpow(b, n - 1)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert rpow(2, 5) == 32\nassert rpow(3, 0) == 1"
+  - id: function_body-034d265c
+    category: function_body
+    prefix: "def rlen(xs):\n"
+    hole: "    if not xs:\n        return 0\n    return 1 + rlen(xs[1:])"
+    suffix: "\n"
+    kind: exec
+    harness: "assert rlen([1, 2, 3, 4]) == 4"
+  - id: condition-903c2808
+    category: condition
+    prefix: "def is_negative(n):\n    if "
+    hole: "n < 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_negative(-2) is True\nassert is_negative(3) is False"
+  - id: condition-36a01073
+    category: condition
+    prefix: "def is_long(s):\n    if "
+    hole: "len(s) > 5"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_long('abcdef') is True\nassert is_long('ab') is False"
+  - id: condition-1c1f2718
+    category: condition
+    prefix: "def is_zero(n):\n    if "
+    hole: "n == 0"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert is_zero(0) is True\nassert is_zero(1) is False"
+  - id: condition-19bebfac
+    category: condition
+    prefix: "def contains_x(s):\n    if "
+    hole: "'x' in s"
+    suffix: ":\n        return True\n    return False\n"
+    kind: exec
+    harness: "assert contains_x('fox') is True\nassert contains_x('cat') is False"
+  - id: function_body-5ea08529
+    category: function_body
+    prefix: "def dedupe(xs):\n"
+    hole: "    seen = []\n    for x in xs:\n        if x not in seen:\n            seen.append(x)\n    return seen"
+    suffix: "\n"
+    kind: exec
+    harness: "assert dedupe([1, 1, 2, 3, 3]) == [1, 2, 3]"
+  - id: function_body-3d715be6
+    category: function_body
+    prefix: "def title_case(s):\n"
+    hole: "    return ' '.join(w.capitalize() for w in s.split())"
+    suffix: "\n"
+    kind: exec
+    harness: "assert title_case('hello world') == 'Hello World'"
+  - id: function_body-bf93a4c1
+    category: function_body
+    prefix: "def count_words_len(words, n):\n"
+    hole: "    return sum(1 for w in words if len(w) == n)"
+    suffix: "\n"
+    kind: exec
+    harness: "assert count_words_len(['a', 'bb', 'cc'], 2) == 2"
+  - id: function_body-8354fc85
+    category: function_body
+    prefix: "def rotate_left(xs):\n"
+    hole: "    if not xs:\n        return xs\n    return xs[1:] + xs[:1]"
+    suffix: "\n"
+    kind: exec
+    harness: "assert rotate_left([1, 2, 3]) == [2, 3, 1]\nassert rotate_left([]) == []"
+  - id: function_body-d91d86b7
+    category: function_body
+    prefix: "def merge_dicts(a, b):\n"
+    hole: "    out = dict(a)\n    out.update(b)\n    return out"
+    suffix: "\n"
+    kind: exec
+    harness: "assert merge_dicts({'x': 1}, {'y': 2}) == {'x': 1, 'y': 2}"
+  - id: function_body-db0b3879
+    category: function_body
+    prefix: "def range_sum(lo, hi):\n"
+    hole: "    return sum(range(lo, hi + 1))"
+    suffix: "\n"
+    kind: exec
+    harness: "assert range_sum(1, 5) == 15\nassert range_sum(3, 3) == 3"
+  - id: expression-82893b7b
+    category: expression
+    prefix: "def greeting():\n    return "
+    hole: "'hello world'"
+    suffix: "\n"
+    kind: exact
+  - id: expression-5352dbdb
+    category: expression
+    prefix: "def pi_const():\n    return "
+    hole: "3.14159"
+    suffix: "\n"
+    kind: exact
+  - id: expression-9fd3b42d
+    category: expression
+    prefix: "def empty_list():\n    return "
+    hole: "[]"
+    suffix: "\n"
+    kind: exact
+  - id: expression-b4983499
+    category: expression
+    prefix: "def truthy():\n    return "
+    hole: "True"
+    suffix: "\n"
+    kind: exact
+  - id: expression-7a0503dd
+    category: expression
+    prefix: "def answer():\n    return "
+    hole: "42"
+    suffix: "\n"
+    kind: exact

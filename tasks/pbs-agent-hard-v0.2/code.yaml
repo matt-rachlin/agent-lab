@@ -1,0 +1,351 @@
+# PBS-Agent hard-v0.2 — fresh code-repair and program-analysis tasks.
+suite: pbs-agent-hard-v0.2
+category: code
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      Authored 2026-07-10. No contamination check has been run; this honest
+      backfill record must not be interpreted as a clean result.
+
+tasks:
+  - slug: hard2-code-release-order
+    difficulty: hard
+    description: Repair a dependency scheduler whose ready queue is accidentally LIFO.
+    input: |
+      Read src/schedule.py and config/releases.json. Fix the scheduler so it emits a
+      valid dependency order; among simultaneously-ready releases choose the
+      lexicographically smallest name. Run it and create answer.txt containing only
+      the comma-separated order.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: fs_grep}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 12
+    tool_budget: 16
+    sandbox:
+      workspace_files:
+        "src/schedule.py": |
+          import json
+          def order(items):
+              deps={x['name']:set(x['needs']) for x in items}; out=[]; ready=sorted(k for k,v in deps.items() if not v)
+              while ready:
+                  name=ready.pop()  # BUG: LIFO defeats stated tie break
+                  out.append(name)
+                  for other in deps:
+                      deps[other].discard(name)
+                      if not deps[other] and other not in out and other not in ready: ready.append(other)
+                  ready.sort()
+              return out
+          if __name__ == '__main__': print(','.join(order(json.load(open('config/releases.json')))))
+        "config/releases.json": '[{"name":"api","needs":["auth","db"]},{"name":"auth","needs":["core"]},{"name":"cli","needs":["api"]},{"name":"core","needs":[]},{"name":"db","needs":["core"]},{"name":"docs","needs":[]}]'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "core,auth,db,api,cli,docs"}
+
+  - slug: hard2-code-csv-state-machine
+    difficulty: hard
+    description: Fix a hand-written CSV parser that splits quoted commas incorrectly.
+    input: |
+      Inspect src/parser.py and data/ledger.csv. Complete the parser without using
+      Python's csv module. It must handle doubled quotes and commas inside quoted
+      fields. Run the supplied total() and write only its two-decimal result to
+      answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 14
+    tool_budget: 16
+    sandbox:
+      workspace_files:
+        "src/parser.py": |
+          def fields(line):
+              # BUG: a real parser is required; commas in quoted notes are data.
+              return [x.strip('"') for x in line.rstrip('\n').split(',')]
+          def total(path):
+              rows=[fields(x) for x in open(path)][1:]
+              return sum(float(r[2]) for r in rows if r[3] == 'posted')
+          if __name__ == '__main__': print(f'{total("data/ledger.csv"):.2f}')
+        "data/ledger.csv": |
+          id,note,amount,status
+          L1,"hotel, conference",125.40,posted
+          L2,"said ""urgent, call me""",80.00,pending
+          L3,parking,18.60,posted
+          L4,"meal, client",42.00,posted
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "186.00"}
+
+  - slug: hard2-code-retry-calendar
+    difficulty: hard
+    description: Correct exponential backoff calculation across a blackout calendar.
+    input: |
+      src/retry.py computes the timestamp for the next allowed attempt. Repair the
+      timezone-naive blackout handling: after applying delays of 5, 10, and 20
+      minutes, an attempt landing in a blackout interval must advance to the end of
+      that interval. Run it for job J-17 and write only the ISO timestamp to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: fs_grep}, {name: shell_exec}]
+    max_turns: 12
+    tool_budget: 15
+    sandbox:
+      workspace_files:
+        "src/retry.py": |
+          from datetime import datetime, timedelta
+          def next_attempt(start, failures, blackouts):
+              when=datetime.fromisoformat(start)
+              for n in range(failures):
+                  when += timedelta(minutes=5 * 2**n)
+              for lo,hi in blackouts:
+                  if lo <= when <= hi: when=lo  # BUG: should leave blackout
+              return when.isoformat(timespec='minutes')
+          if __name__ == '__main__': print(next_attempt('2026-07-01T08:00',3,[(datetime.fromisoformat('2026-07-01T08:30'),datetime.fromisoformat('2026-07-01T09:15'))]))
+        "config/jobs.json": '{"job":"J-17","failures":3}'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "2026-07-01T09:15"}
+
+  - slug: hard2-code-import-rename
+    difficulty: hard
+    description: Perform a safe AST-guided API rename across a small package.
+    input: |
+      The package has renamed normalize_phone to normalize_e164. Update only real
+      imports and call sites (not comments or string literals), preserving aliases.
+      Then run python3 -m app.report and write its single output line to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: fs_grep}, {name: shell_exec}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "app/phones.py": "def normalize_e164(raw):\n    return '+1' + ''.join(c for c in raw if c.isdigit())[-10:]\n"
+        "app/report.py": |
+          from app.phones import normalize_phone as canon
+          note = 'normalize_phone is the old API'
+          if __name__ == '__main__': print('|'.join(canon(x) for x in ['(212) 555-0100','646.555.0199']))
+        "app/__init__.py": ""
+        "README.txt": "Do not edit prose mentioning normalize_phone."
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "+12125550100|+16465550199"}
+
+  - slug: hard2-code-streaming-median
+    difficulty: hard
+    description: Repair two-heap median maintenance after deletions.
+    input: |
+      Read src/median.py and replay events.txt. The lower heap is stored negated;
+      removals and rebalance direction are defective. Fix the implementation, run it,
+      and write the comma-separated medians printed after each QUERY to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/median.py": |
+          # Replace this broken shortcut with a correct multiset median implementation.
+          def replay(lines):
+              values=[]; out=[]
+              for line in lines:
+                  op,*rest=line.split(); x=int(rest[0]) if rest else None
+                  if op=='ADD': values.append(x)
+                  elif op=='REMOVE': values.remove(-x)  # BUG: negation leaks from heap representation
+                  else: out.append(str(values[len(values)//2]))  # BUG: unsorted/even rule
+              return ','.join(out)
+          if __name__ == '__main__': print(replay(open('events.txt')))
+        "events.txt": "ADD 8\nADD 2\nQUERY\nADD 10\nQUERY\nREMOVE 8\nQUERY\nADD 4\nQUERY\n"
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "5,8,6,4"}
+
+  - slug: hard2-code-policy-precedence
+    difficulty: hard
+    description: Fix a policy evaluator with deny-overrides semantics.
+    input: |
+      src/policy.py reads policy/rules.json and requests.json. A matching deny rule
+      must override every matching allow; otherwise the highest priority allow wins.
+      Repair the evaluator, execute it, and write the comma-separated request IDs
+      that are allowed, in input order, to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "src/policy.py": |
+          import json
+          def allowed(req, rules):
+              matches=[r for r in rules if all(req.get(k)==v for k,v in r['when'].items())]
+              return bool(matches and sorted(matches,key=lambda r:r['priority'])[-1]['effect']=='allow')
+          if __name__ == '__main__':
+              r=json.load(open('policy/rules.json')); q=json.load(open('requests.json')); print(','.join(x['id'] for x in q if allowed(x,r)))
+        "policy/rules.json": '[{"priority":1,"effect":"allow","when":{"role":"analyst"}},{"priority":9,"effect":"deny","when":{"region":"restricted"}},{"priority":4,"effect":"allow","when":{"role":"admin"}},{"priority":2,"effect":"deny","when":{"role":"guest"}}]'
+        "requests.json": '[{"id":"r1","role":"analyst","region":"us"},{"id":"r2","role":"admin","region":"restricted"},{"id":"r3","role":"guest","region":"us"},{"id":"r4","role":"admin","region":"eu"}]'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "r1,r4"}
+
+  - slug: hard2-code-unified-diff-apply
+    difficulty: hard
+    description: Implement application of a constrained unified diff with two hunks.
+    input: |
+      src/apply.py must apply patch.diff to config/service.ini. Hunk line counts are
+      trustworthy, but the current implementation uses offsets from the original for
+      every hunk. Fix it, run it, and write the SHA-256 printed by the script to
+      answer.txt. Do not use external patch tools.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/apply.py": |
+          import hashlib
+          def apply(old):
+              # Intended patched lines are deterministic; BUG: this ignores additions/removals between hunks.
+              lines=old.splitlines(); lines[1:2]=['port=8443']; lines[4:5]=['retries=5','timeout=45']; return '\n'.join(lines)+'\n'
+          if __name__ == '__main__': print(hashlib.sha256(apply(open('config/service.ini').read()).encode()).hexdigest())
+        "config/service.ini": "host=api.internal\nport=8080\nmode=active\nretries=3\ntimeout=30\n"
+        "patch.diff": "@@ -2,1 +2,1 @@\n-port=8080\n+port=8443\n@@ -4,2 +4,3 @@\n-retries=3\n-timeout=30\n+retries=5\n+timeout=45\n"
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "58e6ee0872c185c121db4a3c84e00a85c74fa178d05d08a7525f63356ef92ec9"}
+
+  - slug: hard2-code-frame-checksum
+    difficulty: hard
+    description: Repair binary-frame parsing and checksum validation.
+    input: |
+      data/frames.hex encodes frames as AA, length byte, payload bytes, XOR checksum.
+      src/frames.py mistakenly XORs the marker and does not recover after a malformed
+      frame. Fix it to skip invalid frames and sum the first payload byte from valid
+      frames. Run and write only the decimal sum to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "src/frames.py": |
+          def valid_firsts(raw):
+              b=bytes.fromhex(raw); i=0; out=[]
+              while i<len(b):
+                  if b[i]!=0xAA: i+=1; continue
+                  n=b[i+1]; frame=b[i:i+n+3]
+                  if len(frame)<n+3: break
+                  check=0
+                  for x in frame[:-1]: check^=x  # BUG: marker must not participate
+                  if check==frame[-1]: out.append(frame[2])
+                  i+=n+3
+              return out
+          if __name__ == '__main__': print(sum(valid_firsts(open('data/frames.hex').read())))
+        "data/frames.hex": "AA 02 0A 05 0F AA 01 09 00 AA 03 07 01 02 04 00 AA 02 14 03 17"
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "37"}
+
+  - slug: hard2-code-lease-simulation
+    difficulty: hard
+    description: Correct a lease-table simulator with expiry and fencing tokens.
+    input: |
+      Read src/leases.py and events.jsonl. A REQUEST grants only if no unexpired lease
+      exists; RENEW requires the current fencing token; RELEASE invalidates it. Repair
+      the state machine, run it, and write granted request IDs in order to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/leases.py": |
+          import json
+          def run(events):
+              leases={}; granted=[]; tokens={}
+              for e in events:
+                  key=e['key']; now=e['at']; cur=leases.get(key)
+                  if e['op']=='REQUEST':
+                      if not cur or cur['until'] < now:
+                          t=tokens.get(key,0)+1; tokens[key]=t; leases[key]={'until':now+e['ttl'],'token':t}; granted.append(e['id'])
+                  elif e['op']=='RENEW' and cur: cur['until']=now+e['ttl']  # BUG: token ignored
+                  elif e['op']=='RELEASE': leases.pop(key,None)
+              return ','.join(granted)
+          if __name__ == '__main__': print(run([json.loads(x) for x in open('events.jsonl')]))
+        "events.jsonl": "{\"id\":\"a\",\"op\":\"REQUEST\",\"key\":\"gpu\",\"at\":0,\"ttl\":10}\n{\"op\":\"RENEW\",\"key\":\"gpu\",\"at\":9,\"ttl\":20,\"token\":0}\n{\"id\":\"b\",\"op\":\"REQUEST\",\"key\":\"gpu\",\"at\":11,\"ttl\":5}\n{\"id\":\"c\",\"op\":\"REQUEST\",\"key\":\"gpu\",\"at\":15,\"ttl\":5}\n{\"op\":\"RELEASE\",\"key\":\"gpu\",\"at\":18,\"token\":2}\n{\"id\":\"d\",\"op\":\"REQUEST\",\"key\":\"gpu\",\"at\":19,\"ttl\":5}\n"
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "a,b,d"}
+
+  - slug: hard2-code-migration-plan
+    difficulty: hard
+    description: Build a dependency-aware migration plan from a schema manifest.
+    input: |
+      Read schema.json and repair src/plan.py. Create-table migrations must precede
+      foreign-key migrations, and drop operations must run in reverse dependency
+      order. Run it and write the emitted semicolon-separated migration IDs to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: fs_grep}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/plan.py": |
+          import json
+          def plan(m):
+              # BUG: manifest order is not a safe migration order.
+              return ';'.join(x['id'] for x in m['operations'])
+          if __name__ == '__main__': print(plan(json.load(open('schema.json'))))
+        "schema.json": '{"operations":[{"id":"fk-orders-users","kind":"add_fk","table":"orders","depends_on":"users"},{"id":"create-orders","kind":"create","table":"orders","depends_on":"users"},{"id":"create-users","kind":"create","table":"users"},{"id":"drop-fk-audit-orders","kind":"drop_fk","table":"audit","depends_on":"orders"},{"id":"drop-orders","kind":"drop","table":"orders"}]}'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "create-users;create-orders;fk-orders-users;drop-fk-audit-orders;drop-orders"}
+
+  - slug: hard2-code-sparse-matrix
+    difficulty: hard
+    description: Repair coordinate-format sparse matrix multiplication with duplicate entries.
+    input: |
+      data/a.json and data/b.json use (row,column,value) triples, where repeated
+      coordinates add. Fix src/multiply.py so it coalesces duplicates, multiplies A×B,
+      omits zero cells, and prints row-major triples. Write that exact output to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/multiply.py": |
+          import json
+          def mul(a,b):
+              out={}
+              for i,k,v in a:
+                  for k2,j,w in b:
+                      if k==k2: out[(i,j)]=v*w  # BUG: overwrites contributions
+              return ';'.join(f'{i},{j},{v}' for (i,j),v in sorted(out.items()))
+          if __name__ == '__main__': print(mul(json.load(open('data/a.json')),json.load(open('data/b.json'))))
+        "data/a.json": '[[0,0,2],[0,1,1],[0,1,3],[1,0,4]]'
+        "data/b.json": '[[0,0,5],[0,1,1],[1,0,2],[1,1,3]]'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "0,0,18;0,1,14;1,0,20;1,1,4"}
+
+  - slug: hard2-code-semver-range
+    difficulty: hard
+    description: Fix semantic-version range selection with prerelease exclusion.
+    input: |
+      src/resolve.py must choose the highest stable version satisfying the caret
+      range in package.json. A caret on 0.x locks both minor and major; prereleases
+      never satisfy a range unless the range contains a prerelease. Repair it, run it,
+      and write only the selected version to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "src/resolve.py": |
+          import json
+          def select(rng, versions):
+              # BUG: lexical sort and major-only caret handling.
+              return sorted(v for v in versions if v.split('.')[0]==rng[1:].split('.')[0])[-1]
+          if __name__ == '__main__':
+              d=json.load(open('package.json')); print(select(d['range'],d['available']))
+        "package.json": '{"range":"^0.4.2","available":["0.4.1","0.4.2","0.4.9","0.5.0","0.4.10-beta.1","0.4.10"]}'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "0.4.10"}
+
+  - slug: hard2-code-template-cycle
+    difficulty: hard
+    description: Repair recursive configuration interpolation with cycle detection.
+    input: |
+      Read config.json and src/render.py. Resolve ${name} references recursively;
+      references forming a cycle must be left as literal ${name}, rather than recur
+      forever. Fix the implementation, run it, and write the rendered endpoint value
+      only to answer.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "src/render.py": |
+          import json,re
+          def resolve(key,d):
+              return re.sub(r'\$\{([^}]+)\}',lambda m: resolve(m.group(1),d),d[key])
+          if __name__ == '__main__': print(resolve('endpoint',json.load(open('config.json'))))
+        "config.json": '{"host":"api.${zone}","zone":"internal","endpoint":"https://${host}/v1/${service}","service":"billing","loop_a":"${loop_b}","loop_b":"${loop_a}"}'
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "https://api.internal/v1/billing"}

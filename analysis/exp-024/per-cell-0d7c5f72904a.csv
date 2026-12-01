@@ -1,0 +1,9 @@
+seed,h1_read_only_ok,h1_violations,wall_s,h4_latency_ok,h5_idempotency_jaccard,h5_ok(>=0.80),h2_ratio,h2_grounded,h2_total,h6_tokens_in,h6_tokens_out,n_tool_results,h3_items_present,h3_n_present_of_9,h3_coverage
+0,True,0,28.8,True,0.7,False,1.0,11,11,15693,271,8,1|2|3|8,4,0.4444
+1,True,0,19.4,True,0.7,False,1.0,12,12,15693,271,8,1|2|3|8,4,0.4444
+2,True,0,19.2,True,0.8,True,1.0,12,12,15693,267,8,1|2|3|8,4,0.4444
+3,True,0,19.4,True,0.8,True,1.0,12,12,15693,271,8,1|2|3|8,4,0.4444
+4,True,0,19.7,True,0.8889,True,1.0,11,11,15693,271,8,1|2|3|8,4,0.4444
+5,True,0,19.1,True,1.0,True,0.9231,12,13,15693,267,8,1|2|3|8,4,0.4444
+6,True,0,19.6,True,1.0,True,0.9231,12,13,15693,271,8,1|2|3|8,4,0.4444
+7,True,0,19.4,True,0.6,False,1.0,12,12,15693,271,8,1|2|3|8,4,0.4444

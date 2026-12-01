@@ -1,0 +1,30 @@
+[project]
+name = "lab-models"
+version = "0.1.0"
+description = "TUI for the lab model registry — ollama, HF cache, llama-swap, fine-tunes"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8,<9",
+    "rich>=14.2,<15",
+    "httpx>=0.27,<0.29",
+]
+
+[project.scripts]
+models = "lab_models.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.24,<2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab_models"]
+
+[tool.uv]
+# TUI version island — see apps/_common-constraints.txt (ISLAND-8).
+constraint-dependencies = ["textual>=8,<9", "rich>=14.2,<15", "httpx>=0.27,<0.29"]

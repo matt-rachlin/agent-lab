@@ -1,0 +1,60 @@
+{
+  "note": "H3 PROXY ONLY. trajectory_audit never ran for ARCH-BENCH-001; raw model text is not in agent_logs.turns, so narration / text_emitted_call cannot be detected directly. These are structural telemetry proxies.",
+  "per_model": {
+    "gpt-oss": {
+      "n": 89,
+      "n_fail": 3,
+      "stalled_giveup": 0,
+      "zero_tool_run": 0,
+      "budget_exhausted_fail": 0,
+      "tool_error_seen": 9
+    },
+    "granite4": {
+      "n": 96,
+      "n_fail": 78,
+      "stalled_giveup": 75,
+      "zero_tool_run": 3,
+      "budget_exhausted_fail": 0,
+      "tool_error_seen": 3
+    }
+  },
+  "stalled_giveup_examples": {
+    "granite4": [
+      {
+        "task": "code-dijkstra-multifile",
+        "seed": "1",
+        "actual_turns": "2",
+        "total_tool_calls": 1,
+        "end_state_explanation": "file 'answer.txt' not present"
+      },
+      {
+        "task": "code-dijkstra-multifile",
+        "seed": "2",
+        "actual_turns": "2",
+        "total_tool_calls": 1,
+        "end_state_explanation": "file 'answer.txt' not present"
+      },
+      {
+        "task": "code-dijkstra-multifile",
+        "seed": "3",
+        "actual_turns": "7",
+        "total_tool_calls": 6,
+        "end_state_explanation": "file 'answer.txt' did not contain '10'"
+      },
+      {
+        "task": "code-fibonacci-bug-fix",
+        "seed": "1",
+        "actual_turns": "3",
+        "total_tool_calls": 2,
+        "end_state_explanation": "file 'answer.txt' not present"
+      },
+      {
+        "task": "code-fibonacci-bug-fix",
+        "seed": "2",
+        "actual_turns": "3",
+        "total_tool_calls": 2,
+        "end_state_explanation": "file 'answer.txt' not present"
+      }
+    ]
+  }
+}

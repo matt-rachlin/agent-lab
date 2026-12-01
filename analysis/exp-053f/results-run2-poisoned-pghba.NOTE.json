@@ -1,0 +1,6 @@
+{
+ "run": "trace-028110ec346c / pueue 197 / 2026-07-11",
+ "verdict": "INVALID \u2014 same pg auth failure from cell 0; fast-bail (ca7e496) halted at 50 cells as designed",
+ "mechanism": "pg_hba scram requirement (12:41 reload) + passwordless container DSN -> fe_sendauth -> PoolTimeout from first cell",
+ "fix": "PGPASSWORD added to /data/lab/code/.env (forwarded by lab-dispatch --env-from-file); verified in-container pool checkout 0.02s"
+}

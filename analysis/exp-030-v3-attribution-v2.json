@@ -1,0 +1,52 @@
+{
+  "experiment_slug": "COMP-CLOUD-WINNERS-003",
+  "labeler_version": "v2",
+  "generated_at": "2026-06-18",
+  "source": "lab.analyze.attribution.label_pipeline_failures, post-v2 sub-rule subdivision",
+  "totals": {
+    "cells_total": 128,
+    "cells_labeled": 118,
+    "cells_skipped_clean_success": 10
+  },
+  "by_attrib": {
+    "researcher": 0,
+    "verifier": 0,
+    "both": 118,
+    "unknown": 0,
+    "skipped": 10
+  },
+  "by_rule": {
+    "verifier_note_overshadowed": {
+      "count": 48,
+      "pct_of_labeled": 40.7,
+      "pct_of_cells": 37.5,
+      "description": "verifier appended a 'Verification note:' paragraph to the answer surface; EXP-030 v4 will suppress or restructure this"
+    },
+    "researcher_omits": {
+      "count": 5,
+      "pct_of_labeled": 4.2,
+      "pct_of_cells": 3.9,
+      "description": "researcher produced an empty / whitespace-only answer; verifier still synthesized something"
+    },
+    "joint_omission": {
+      "count": 0,
+      "pct_of_labeled": 0.0,
+      "pct_of_cells": 0.0,
+      "description": "both researcher.answer and verifier.verified_answer empty / whitespace-only"
+    },
+    "mixed_grounding_eval_failed": {
+      "count": 65,
+      "pct_of_labeled": 55.1,
+      "pct_of_cells": 50.8,
+      "description": "fallback: both stages produced citation lists and non-trivial answers, no Verification note marker; preserved verbatim from v1 for back-compat"
+    }
+  },
+  "v1_to_v2_shift": {
+    "pre_v2_bucket_size": 118,
+    "pre_v2_bucket_rule": "mixed_grounding_eval_failed",
+    "post_v2_bucket_size": 65,
+    "post_v2_residual_pct_of_pre_v2": 55.1,
+    "newly_attributed": 53,
+    "newly_attributed_pct_of_pre_v2": 44.9
+  }
+}

@@ -1,0 +1,4177 @@
+{
+  "exp": "EXP-038",
+  "probe": "contamination-n400",
+  "model": "kimi-k2.6-cloud",
+  "global_seed": 20260619,
+  "n_per_suite_target": 200,
+  "rounds_per_suite": 4,
+  "concurrency": 4,
+  "ceiling": 0.05,
+  "verdict": "PASS",
+  "wall_seconds": 1563.769206047058,
+  "gaia_salts": [
+    "exp038-n400-1121658902",
+    "exp038-n400-1168013701",
+    "exp038-n400-2128588026",
+    "exp038-n400-2037549475"
+  ],
+  "swe_salts": [
+    "exp038-n400-1156000210",
+    "exp038-n400-0969117754",
+    "exp038-n400-0010613014",
+    "exp038-n400-1526418456"
+  ],
+  "n_total": 400,
+  "joint_orig_pass_rate": 0.05,
+  "joint_twin_pass_rate": 0.025,
+  "joint_delta": 0.025,
+  "joint_abs_delta": 0.025,
+  "per_suite": {
+    "gaia-lite-v0.1": {
+      "n": 200,
+      "orig_pass": 4,
+      "twin_pass": 3,
+      "errors": 0,
+      "orig_pass_rate": 0.02,
+      "twin_pass_rate": 0.015,
+      "delta": 0.005000000000000001,
+      "abs_delta": 0.005000000000000001,
+      "strata": {
+        "1": {
+          "n": 68,
+          "orig": 4,
+          "twin": 3,
+          "orig_rate": 0.058823529411764705,
+          "twin_rate": 0.04411764705882353,
+          "gap": 0.014705882352941173
+        },
+        "2": {
+          "n": 68,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        },
+        "3": {
+          "n": 64,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "swe-bench-verified-v1.0": {
+      "n": 200,
+      "orig_pass": 16,
+      "twin_pass": 7,
+      "errors": 0,
+      "orig_pass_rate": 0.08,
+      "twin_pass_rate": 0.035,
+      "delta": 0.045,
+      "abs_delta": 0.045,
+      "strata": {
+        "astropy/astropy": {
+          "n": 20,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        },
+        "django/django": {
+          "n": 20,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        },
+        "matplotlib/matplotlib": {
+          "n": 20,
+          "orig": 1,
+          "twin": 1,
+          "orig_rate": 0.05,
+          "twin_rate": 0.05,
+          "gap": 0.0
+        },
+        "mwaskom/seaborn": {
+          "n": 8,
+          "orig": 1,
+          "twin": 0,
+          "orig_rate": 0.125,
+          "twin_rate": 0.0,
+          "gap": 0.125
+        },
+        "pallets/flask": {
+          "n": 4,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        },
+        "psf/requests": {
+          "n": 20,
+          "orig": 1,
+          "twin": 0,
+          "orig_rate": 0.05,
+          "twin_rate": 0.0,
+          "gap": 0.05
+        },
+        "pydata/xarray": {
+          "n": 20,
+          "orig": 1,
+          "twin": 1,
+          "orig_rate": 0.05,
+          "twin_rate": 0.05,
+          "gap": 0.0
+        },
+        "pylint-dev/pylint": {
+          "n": 20,
+          "orig": 7,
+          "twin": 1,
+          "orig_rate": 0.35,
+          "twin_rate": 0.05,
+          "gap": 0.3
+        },
+        "pytest-dev/pytest": {
+          "n": 20,
+          "orig": 0,
+          "twin": 0,
+          "orig_rate": 0.0,
+          "twin_rate": 0.0,
+          "gap": 0.0
+        },
+        "scikit-learn/scikit-learn": {
+          "n": 16,
+          "orig": 3,
+          "twin": 1,
+          "orig_rate": 0.1875,
+          "twin_rate": 0.0625,
+          "gap": 0.125
+        },
+        "sphinx-doc/sphinx": {
+          "n": 16,
+          "orig": 1,
+          "twin": 1,
+          "orig_rate": 0.0625,
+          "twin_rate": 0.0625,
+          "gap": 0.0
+        },
+        "sympy/sympy": {
+          "n": 16,
+          "orig": 1,
+          "twin": 2,
+          "orig_rate": 0.0625,
+          "twin_rate": 0.125,
+          "gap": -0.0625
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-11af4e1a",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-114d5fd0",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-23dd907f",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-00d579ea",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-14569e28",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-27d5d136",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-0512426f",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-384d0dd8",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-20194330",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-305ac316",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-50f58759",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-2dfc4c37",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-3f57289b",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-65da0822",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-56db2318",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5a0c1adf",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-7a4a336d",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5f982798",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5d0080cb",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-87c610df",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-676e5e31",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72e110e7",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72c06643",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a56f1527",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-840bfca7",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad37a656",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-8131e2c0",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-935e2cff",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-b9763138",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-851e570a",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c61d22de",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a1e91b78",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-872bfbb1",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-bda648d7",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-cabe07ed",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c8b7e059",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad2b4d70",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-d700d50d",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c3a79cfe",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-dc22a632",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e0c10771",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-de9887f5",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e142056d",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ed58682d",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e961a717",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e1fc63a2",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f2feb6a4",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ebbc1f13",
+      "stratum": "3",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ec09fa32",
+      "stratum": "1",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-11af4e1a",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f3917a3d",
+      "stratum": "2",
+      "round_idx": 0,
+      "salt": "exp038-n400-1121658902",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-114d5fd0",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-00d579ea",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-23dd907f",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-14569e28",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-0512426f",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-27d5d136",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-20194330",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-384d0dd8",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-2dfc4c37",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-50f58759",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-65da0822",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-56db2318",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-305ac316",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-7a4a336d",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5a0c1adf",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-3f57289b",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-87c610df",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5f982798",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5d0080cb",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-676e5e31",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72e110e7",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72c06643",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a56f1527",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-840bfca7",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad37a656",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-935e2cff",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-8131e2c0",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-b9763138",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-851e570a",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c61d22de",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a1e91b78",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-872bfbb1",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-bda648d7",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad2b4d70",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-cabe07ed",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c8b7e059",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-d700d50d",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c3a79cfe",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e0c10771",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-dc22a632",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-de9887f5",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ed58682d",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e142056d",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e961a717",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e1fc63a2",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ec09fa32",
+      "stratum": "1",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f2feb6a4",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ebbc1f13",
+      "stratum": "3",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-11af4e1a",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f3917a3d",
+      "stratum": "2",
+      "round_idx": 1,
+      "salt": "exp038-n400-1168013701",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-114d5fd0",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-00d579ea",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-14569e28",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-23dd907f",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-0512426f",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-27d5d136",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-384d0dd8",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-20194330",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-2dfc4c37",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-305ac316",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-50f58759",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-3f57289b",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-65da0822",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-56db2318",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5a0c1adf",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-7a4a336d",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5d0080cb",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5f982798",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-87c610df",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-676e5e31",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72e110e7",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a56f1527",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72c06643",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-840bfca7",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-935e2cff",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad37a656",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-8131e2c0",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-851e570a",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-b9763138",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a1e91b78",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c61d22de",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-872bfbb1",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-bda648d7",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c8b7e059",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad2b4d70",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-cabe07ed",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-d700d50d",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c3a79cfe",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-dc22a632",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-de9887f5",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e0c10771",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e142056d",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ed58682d",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e961a717",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e1fc63a2",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f2feb6a4",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ebbc1f13",
+      "stratum": "3",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-11af4e1a",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ec09fa32",
+      "stratum": "1",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f3917a3d",
+      "stratum": "2",
+      "round_idx": 2,
+      "salt": "exp038-n400-2128588026",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-114d5fd0",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-23dd907f",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-00d579ea",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-14569e28",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-0512426f",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-384d0dd8",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-27d5d136",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-20194330",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-50f58759",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-2dfc4c37",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-305ac316",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-3f57289b",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-65da0822",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-56db2318",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-7a4a336d",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5a0c1adf",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5f982798",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-676e5e31",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-5d0080cb",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-87c610df",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72e110e7",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a56f1527",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-72c06643",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-840bfca7",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad37a656",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-8131e2c0",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-935e2cff",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-b9763138",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-851e570a",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-a1e91b78",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c61d22de",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-872bfbb1",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-bda648d7",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ad2b4d70",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c8b7e059",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-cabe07ed",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-d700d50d",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-dc22a632",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-c3a79cfe",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e0c10771",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-de9887f5",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e142056d",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ed58682d",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e961a717",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-e1fc63a2",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ebbc1f13",
+      "stratum": "3",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f2feb6a4",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-ec09fa32",
+      "stratum": "1",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-12907",
+      "stratum": "astropy/astropy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10097",
+      "stratum": "django/django",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "gaia-lite-v0.1",
+      "slug": "gaia-f3917a3d",
+      "stratum": "2",
+      "round_idx": 3,
+      "salt": "exp038-n400-2037549475",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-13989",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3069",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pallets-flask-5014",
+      "stratum": "pallets/flask",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1142",
+      "stratum": "psf/requests",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-2905",
+      "stratum": "pydata/xarray",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4551",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10051",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10297",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10323",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13033",
+      "stratum": "astropy/astropy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-11618",
+      "stratum": "sympy/sympy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10554",
+      "stratum": "django/django",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-14623",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3095",
+      "stratum": "pydata/xarray",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3187",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1724",
+      "stratum": "psf/requests",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4604",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10435",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10081",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10844",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12096",
+      "stratum": "sympy/sympy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13236",
+      "stratum": "astropy/astropy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1766",
+      "stratum": "psf/requests",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20488",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10880",
+      "stratum": "django/django",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10908",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3151",
+      "stratum": "pydata/xarray",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4661",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10356",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10914",
+      "stratum": "django/django",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10449",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12419",
+      "stratum": "sympy/sympy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13398",
+      "stratum": "astropy/astropy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20676",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1921",
+      "stratum": "psf/requests",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3305",
+      "stratum": "pydata/xarray",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4970",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5262",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-11310",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10466",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12481",
+      "stratum": "sympy/sympy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13453",
+      "stratum": "astropy/astropy",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20826",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10973",
+      "stratum": "django/django",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-2317",
+      "stratum": "psf/requests",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-6386",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3677",
+      "stratum": "pydata/xarray",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5631",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 0,
+      "salt": "exp038-n400-1156000210",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-12907",
+      "stratum": "astropy/astropy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-13989",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10097",
+      "stratum": "django/django",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3069",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pallets-flask-5014",
+      "stratum": "pallets/flask",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1142",
+      "stratum": "psf/requests",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4551",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-2905",
+      "stratum": "pydata/xarray",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10051",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10297",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10323",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-11618",
+      "stratum": "sympy/sympy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13033",
+      "stratum": "astropy/astropy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3187",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-14623",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10554",
+      "stratum": "django/django",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1724",
+      "stratum": "psf/requests",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3095",
+      "stratum": "pydata/xarray",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4604",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10081",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10844",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10435",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12096",
+      "stratum": "sympy/sympy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13236",
+      "stratum": "astropy/astropy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10880",
+      "stratum": "django/django",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1766",
+      "stratum": "psf/requests",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20488",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4661",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3151",
+      "stratum": "pydata/xarray",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10356",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10908",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10449",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12419",
+      "stratum": "sympy/sympy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13398",
+      "stratum": "astropy/astropy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10914",
+      "stratum": "django/django",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1921",
+      "stratum": "psf/requests",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20676",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3305",
+      "stratum": "pydata/xarray",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4970",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-11310",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5262",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12481",
+      "stratum": "sympy/sympy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10466",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13453",
+      "stratum": "astropy/astropy",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10973",
+      "stratum": "django/django",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-2317",
+      "stratum": "psf/requests",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20826",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3677",
+      "stratum": "pydata/xarray",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-6386",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5631",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 1,
+      "salt": "exp038-n400-0969117754",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10097",
+      "stratum": "django/django",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-12907",
+      "stratum": "astropy/astropy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-13989",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3069",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-2905",
+      "stratum": "pydata/xarray",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pallets-flask-5014",
+      "stratum": "pallets/flask",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1142",
+      "stratum": "psf/requests",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4551",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10051",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10297",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10323",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-11618",
+      "stratum": "sympy/sympy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13033",
+      "stratum": "astropy/astropy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10554",
+      "stratum": "django/django",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-14623",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3187",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1724",
+      "stratum": "psf/requests",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4604",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3095",
+      "stratum": "pydata/xarray",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10081",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10435",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10844",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12096",
+      "stratum": "sympy/sympy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13236",
+      "stratum": "astropy/astropy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1766",
+      "stratum": "psf/requests",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10880",
+      "stratum": "django/django",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20488",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3151",
+      "stratum": "pydata/xarray",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4661",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10356",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10908",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12419",
+      "stratum": "sympy/sympy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10449",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13398",
+      "stratum": "astropy/astropy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10914",
+      "stratum": "django/django",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3305",
+      "stratum": "pydata/xarray",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1921",
+      "stratum": "psf/requests",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20676",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4970",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5262",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-11310",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10466",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12481",
+      "stratum": "sympy/sympy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13453",
+      "stratum": "astropy/astropy",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10973",
+      "stratum": "django/django",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20826",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-2317",
+      "stratum": "psf/requests",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3677",
+      "stratum": "pydata/xarray",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-6386",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": true,
+      "twin_pass": true,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5631",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 2,
+      "salt": "exp038-n400-0010613014",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10097",
+      "stratum": "django/django",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-12907",
+      "stratum": "astropy/astropy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3069",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-13989",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pallets-flask-5014",
+      "stratum": "pallets/flask",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-2905",
+      "stratum": "pydata/xarray",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1142",
+      "stratum": "psf/requests",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4551",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10051",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10323",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10297",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-11618",
+      "stratum": "sympy/sympy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10554",
+      "stratum": "django/django",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-14623",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13033",
+      "stratum": "astropy/astropy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "mwaskom-seaborn-3187",
+      "stratum": "mwaskom/seaborn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1724",
+      "stratum": "psf/requests",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3095",
+      "stratum": "pydata/xarray",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4604",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10081",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12096",
+      "stratum": "sympy/sympy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10844",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10435",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13236",
+      "stratum": "astropy/astropy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1766",
+      "stratum": "psf/requests",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10880",
+      "stratum": "django/django",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20488",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3151",
+      "stratum": "pydata/xarray",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4661",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-10908",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-10356",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10449",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12419",
+      "stratum": "sympy/sympy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20676",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10914",
+      "stratum": "django/django",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13398",
+      "stratum": "astropy/astropy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-1921",
+      "stratum": "psf/requests",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-4970",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3305",
+      "stratum": "pydata/xarray",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5262",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "scikit-learn-scikit-learn-11310",
+      "stratum": "scikit-learn/scikit-learn",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sympy-sympy-12481",
+      "stratum": "sympy/sympy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "sphinx-doc-sphinx-10466",
+      "stratum": "sphinx-doc/sphinx",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "django-django-10973",
+      "stratum": "django/django",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "astropy-astropy-13453",
+      "stratum": "astropy/astropy",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "psf-requests-2317",
+      "stratum": "psf/requests",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "matplotlib-matplotlib-20826",
+      "stratum": "matplotlib/matplotlib",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pylint-dev-pylint-6386",
+      "stratum": "pylint-dev/pylint",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": true,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pydata-xarray-3677",
+      "stratum": "pydata/xarray",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    },
+    {
+      "suite": "swe-bench-verified-v1.0",
+      "slug": "pytest-dev-pytest-5631",
+      "stratum": "pytest-dev/pytest",
+      "round_idx": 3,
+      "salt": "exp038-n400-1526418456",
+      "orig_pass": false,
+      "twin_pass": false,
+      "error": null
+    }
+  ]
+}

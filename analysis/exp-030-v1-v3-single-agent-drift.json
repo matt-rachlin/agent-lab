@@ -1,0 +1,113 @@
+{
+  "experiment_v1": "COMP-CLOUD-WINNERS-001",
+  "experiment_v3": "COMP-CLOUD-WINNERS-003",
+  "arm": "arm-single-agent",
+  "n_paired_cells": 128,
+  "bootstrap": {
+    "b": 10000,
+    "seed": 20260618,
+    "ci_alpha": 0.05
+  },
+  "evaluators": {
+    "not_empty": 5,
+    "llm_judge_quality": 12,
+    "llm_judge_research_grounded": 32042,
+    "citation_url_check": 32092
+  },
+  "per_metric": {
+    "not_empty": {
+      "evaluator_id": 5,
+      "n": 128,
+      "v1_score_mean": 0.859375,
+      "v3_score_mean": 0.8046875,
+      "v1_pass_rate": 0.859375,
+      "v3_pass_rate": 0.8046875,
+      "paired_delta_score": {
+        "observed_delta_mean": -0.0546875,
+        "ci_lo": -0.125,
+        "ci_hi": 0.015625,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      },
+      "paired_delta_pass": {
+        "observed_delta_mean": -0.0546875,
+        "ci_lo": -0.125,
+        "ci_hi": 0.015625,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      }
+    },
+    "llm_judge_quality": {
+      "evaluator_id": 12,
+      "n": 128,
+      "v1_score_mean": 0.27890625,
+      "v3_score_mean": 0.238671875,
+      "v1_pass_rate": 0.28125,
+      "v3_pass_rate": 0.2421875,
+      "paired_delta_score": {
+        "observed_delta_mean": -0.040234375,
+        "ci_lo": -0.12156640624999998,
+        "ci_hi": 0.03671875,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      },
+      "paired_delta_pass": {
+        "observed_delta_mean": -0.0390625,
+        "ci_lo": -0.125,
+        "ci_hi": 0.0390625,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      }
+    },
+    "llm_judge_research_grounded": {
+      "evaluator_id": 32042,
+      "n": 128,
+      "v1_score_mean": 0.0625,
+      "v3_score_mean": 0.044270833333333336,
+      "v1_pass_rate": 0.0546875,
+      "v3_pass_rate": 0.03125,
+      "paired_delta_score": {
+        "observed_delta_mean": -0.018229166666666664,
+        "ci_lo": -0.0703125,
+        "ci_hi": 0.03255208333333334,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      },
+      "paired_delta_pass": {
+        "observed_delta_mean": -0.0234375,
+        "ci_lo": -0.078125,
+        "ci_hi": 0.0234375,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      }
+    },
+    "citation_url_check": {
+      "evaluator_id": 32092,
+      "n": 128,
+      "v1_score_mean": 0.05208333333333332,
+      "v3_score_mean": 0.03645833333333333,
+      "v1_pass_rate": 0.03125,
+      "v3_pass_rate": 0.0234375,
+      "paired_delta_score": {
+        "observed_delta_mean": -0.015624999999999993,
+        "ci_lo": -0.06119791666666666,
+        "ci_hi": 0.028645833333333343,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      },
+      "paired_delta_pass": {
+        "observed_delta_mean": -0.0078125,
+        "ci_lo": -0.046875,
+        "ci_hi": 0.03125,
+        "ci_excludes_zero": false,
+        "interpretation": "noise (CI includes 0)"
+      }
+    }
+  },
+  "verdict": "noise",
+  "notes": [
+    "Same evaluator version (1.0) used for v1 and v3 \u2014 judge code path identical.",
+    "Judge-model checkpoint (Ollama Cloud) is not recorded in eval_results.raw; evaluator row has judge_model_id NULL on all four evaluators. So we CANNOT directly distinguish judge drift from upstream-researcher drift; the drift signal here combines both sources.",
+    "v1 had 254/256 cells done (2 errors); v3 had 256/256 done. The 2 v1 error cells are not in the inner join, so the matched set is at most 128 single-agent cells (out of 128 in each sweep)."
+  ]
+}

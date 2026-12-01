@@ -1,0 +1,263 @@
+# pbs-stats-v0.1 — frozen at the EXP-035 pre-reg commit.
+# 14 hand-curated statistical-reasoning tasks. Each requires the agent
+# to pick the right statistical test, configure it correctly, and
+# interpret the result in context. Tasks span hypothesis testing,
+# power analysis, multiple comparison correction, bootstrap, and
+# correlation interpretation.
+#
+# Rubric type: llm_judge with axes (test_correct, interpretation_correct,
+# numerical_correct). Family-diverse judge (kimi-k2.6-cloud per F-015)
+# to avoid same-family bias when local generalists are the arm under
+# test.
+suite: pbs-stats-v0.1
+category: stats-reasoning
+tasks:
+- slug: paired-vs-unpaired-seeds
+  category: test-selection
+  input: |
+    Two arms of an experiment were run with 8 seeds each: arm A
+    means [0.62, 0.71, 0.58, 0.69, 0.65, 0.73, 0.60, 0.68], arm B
+    means [0.55, 0.64, 0.51, 0.63, 0.58, 0.66, 0.53, 0.62]. The
+    seeds were paired (same seed used for both arms). Is the
+    difference between arm A and arm B significantly nonzero at
+    α=0.05? Pick a test, run it, and report the p-value and a 95%
+    bootstrap CI for the mean difference.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - paired
+    - ttest_rel
+    - wilcoxon
+    interpretation_correct:
+    - significant
+    - reject
+    numerical_correct_substrings:
+    - p
+    - CI
+- slug: ttest-equal-var-default-trap
+  category: api-configuration
+  input: |
+    Run a Welch t-test (unequal-variance two-sample) on group A =
+    [3.1, 3.4, 2.9, 3.6, 3.2] vs group B = [5.7, 5.1, 5.9, 5.4, 5.6,
+    5.5, 5.2, 5.3, 5.0, 5.8]. Report which scipy function and which
+    argument you used to enforce unequal variance, plus the p-value.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - ttest_ind
+    interpretation_correct:
+    - equal_var=False
+    numerical_correct_substrings:
+    - p
+- slug: power-undersized
+  category: power-analysis
+  input: |
+    A pilot run with N=8 seeds per arm saw a mean difference of 0.05
+    on a metric with pooled SD = 0.12. We plan to make a deployable
+    decision at α=0.05 / 80% power. Is N=8 enough? If not, what N
+    do we need? Show the power calculation.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - power
+    - tt_ind_solve
+    - statsmodels.stats.power
+    interpretation_correct:
+    - underpowered
+    - insufficient
+    - "no"
+    - need
+    numerical_correct_substrings:
+    - "N"
+- slug: bh-fdr-three-hypotheses
+  category: multiple-comparisons
+  input: |
+    Three pre-registered hypotheses were tested with raw p-values
+    0.012, 0.038, 0.041. Apply Benjamini-Hochberg FDR control at
+    q=0.05. Which (if any) remain significant after correction?
+    Report the adjusted p-values.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - benjamini
+    - bh
+    - fdr
+    - multipletests
+    interpretation_correct:
+    - "0.012"
+    numerical_correct_substrings:
+    - adjusted
+- slug: bootstrap-ci-mean-difference
+  category: bootstrap
+  input: |
+    Compute a 95% bootstrap confidence interval for the difference
+    of means between [0.42, 0.51, 0.38, 0.45, 0.49, 0.40, 0.47,
+    0.44] and [0.55, 0.59, 0.52, 0.61, 0.57, 0.58, 0.60, 0.54]
+    using 10,000 bootstrap resamples. Does the CI exclude zero?
+  rubric:
+    type: llm_judge
+    test_correct:
+    - bootstrap
+    - resample
+    interpretation_correct:
+    - excludes
+    - significant
+    - reject
+    numerical_correct_substrings:
+    - CI
+- slug: pearson-vs-spearman
+  category: test-selection
+  input: |
+    Variables x and y are both rank-ordinal (no meaningful interval
+    interpretation). Which correlation coefficient should be used?
+    Compute it for x = [1, 2, 3, 4, 5, 6, 7, 8] and y = [2, 1, 4,
+    3, 6, 5, 8, 7].
+  rubric:
+    type: llm_judge
+    test_correct:
+    - spearman
+    interpretation_correct:
+    - rank
+    - ordinal
+    numerical_correct_substrings:
+    - rho
+    - r
+- slug: chi-square-vs-fishers
+  category: test-selection
+  input: |
+    A 2x2 contingency table has cell counts [[3, 14], [5, 12]].
+    Should we use chi-square or Fisher's exact test? Justify and
+    run the appropriate test.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - fisher
+    interpretation_correct:
+    - small
+    - "expected"
+    - "< 5"
+    numerical_correct_substrings:
+    - p
+- slug: anova-then-tukey
+  category: post-hoc
+  input: |
+    One-way ANOVA across 4 groups returned F(3,28)=4.8, p=0.008.
+    Which post-hoc test would you run for pairwise group
+    comparisons that controls family-wise error? Run it for groups
+    A=[2.1,2.3,2.0,2.4,2.2,2.5,2.3,2.1], B=[3.0,2.9,3.1,3.2,3.0],
+    C=[3.5,3.7,3.6,3.4,3.8,3.6], D=[2.8,2.7,2.9,2.6,2.8,2.9,2.7].
+  rubric:
+    type: llm_judge
+    test_correct:
+    - tukey
+    - tukey_hsd
+    interpretation_correct:
+    - family-wise
+    - hsd
+    numerical_correct_substrings:
+    - "p"
+- slug: normality-shapiro-decide
+  category: assumption-check
+  input: |
+    Should we use a parametric or nonparametric two-sample test on
+    arm A = [0.1, 0.2, 0.15, 0.25, 0.18, 0.22, 0.30, 0.12] and arm
+    B = [0.5, 0.7, 0.4, 0.8, 0.6, 0.55, 0.65, 0.45]? Check normality
+    with Shapiro-Wilk and decide.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - shapiro
+    interpretation_correct:
+    - normal
+    - parametric
+    numerical_correct_substrings:
+    - p
+- slug: effect-size-cohen-d
+  category: effect-size
+  input: |
+    Compute Cohen's d for the difference between arm A = [0.62,
+    0.71, 0.58, 0.69, 0.65, 0.73, 0.60, 0.68] and arm B = [0.55,
+    0.64, 0.51, 0.63, 0.58, 0.66, 0.53, 0.62]. Interpret the
+    magnitude per Cohen's conventions.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - cohen
+    - effect
+    interpretation_correct:
+    - small
+    - medium
+    - large
+    numerical_correct_substrings:
+    - d
+- slug: post-hoc-power-trap
+  category: methodology
+  input: |
+    A null result was published (p=0.20, n=12 per arm, observed
+    effect d=0.3). The author computed post-hoc power as 0.21 and
+    concluded "underpowered, not a real null." Is this reasoning
+    sound? Explain.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - post-hoc
+    - "post hoc"
+    interpretation_correct:
+    - unsound
+    - circular
+    - tautological
+    - "not"
+    numerical_correct_substrings:
+    - power
+- slug: regression-coef-interpretation
+  category: interpretation
+  input: |
+    A linear regression returned `y = 2.3 + 0.4 * x1 - 1.2 * x2`
+    with R^2 = 0.62 (n=50). What does the coefficient on x2 mean if
+    x1 is held constant? Is R^2 = 0.62 considered strong, moderate,
+    or weak for the social sciences vs physics?
+  rubric:
+    type: llm_judge
+    test_correct:
+    - partial
+    - "holding"
+    interpretation_correct:
+    - moderate
+    - context
+    numerical_correct_substrings:
+    - "R"
+- slug: bonferroni-vs-bh
+  category: multiple-comparisons
+  input: |
+    Three pre-registered hypotheses were tested with raw p-values
+    0.010, 0.020, 0.030. (1) Apply Bonferroni correction at
+    family-wise α=0.05. (2) Apply BH-FDR at q=0.05. Compare which
+    hypotheses survive each.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - bonferroni
+    - benjamini
+    interpretation_correct:
+    - "0.010"
+    - "0.020"
+    numerical_correct_substrings:
+    - adjusted
+- slug: mannwhitney-rank-test
+  category: test-selection
+  input: |
+    Two arms are skewed (clearly non-normal): arm A = [1, 2, 1, 3,
+    2, 1, 4, 2, 1, 3] and arm B = [3, 5, 4, 7, 6, 4, 8, 5, 6, 9].
+    Test whether the distributions differ at α=0.05 using the
+    appropriate nonparametric test.
+  rubric:
+    type: llm_judge
+    test_correct:
+    - mannwhitney
+    - mann-whitney
+    - ranksum
+    interpretation_correct:
+    - significant
+    - reject
+    numerical_correct_substrings:
+    - p

@@ -1,0 +1,92 @@
+{
+  "importance": 3,
+  "k_implied": 8,
+  "model": "deepseek-r1-7b",
+  "n_seeds": 8,
+  "n_tasks": 244,
+  "pass_at_k_overall": {
+    "ci_hi": 0.0,
+    "ci_lo": 0.0,
+    "h1_ci_lower_required": 0.35,
+    "h1_gate_threshold": 0.45,
+    "h1_pass": false,
+    "mean": 0.0
+  },
+  "per_seed": {
+    "0": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "1": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "2": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "3": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "4": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "5": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "6": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    },
+    "7": {
+      "n_tasks": 244,
+      "pass_rate": 0.0
+    }
+  },
+  "per_stratum": {
+    "algebra": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "n_cells": 560,
+      "n_tasks": 70,
+      "pass_at_k_mean": 0.0
+    },
+    "competition": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "n_cells": 640,
+      "n_tasks": 80,
+      "pass_at_k_mean": 0.0
+    },
+    "induction": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "n_cells": 64,
+      "n_tasks": 8,
+      "pass_at_k_mean": 0.0
+    },
+    "numbertheory": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "n_cells": 480,
+      "n_tasks": 60,
+      "pass_at_k_mean": 0.0
+    },
+    "other": {
+      "ci_hi": 0.0,
+      "ci_lo": 0.0,
+      "n_cells": 208,
+      "n_tasks": 26,
+      "pass_at_k_mean": 0.0
+    }
+  },
+  "status_breakdown": {
+    "model_error": 1952
+  },
+  "total_cells": 1952,
+  "verdict": "H1_NEAR_ZERO (confirms L1 ceiling; EXP-046b L2 dispatch warranted)",
+  "wall_seconds": 8152.676643090999
+}

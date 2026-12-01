@@ -1,0 +1,30 @@
+[project]
+name = "lab-docs"
+version = "0.1.0"
+description = "TUI for the doc graph (~/db/m/docs.db)"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8,<9",
+    "rich>=14.2,<15",
+]
+
+[project.scripts]
+docs = "lab_docs.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab_docs"]
+
+[tool.uv]
+# TUI version island — see apps/_common-constraints.txt (ISLAND-8). Cap the
+# shared TUI stack to Textual 8.x so future locks cannot jump another major.
+constraint-dependencies = ["textual>=8,<9", "rich>=14.2,<15", "httpx>=0.27,<0.29"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.24.0",
+]

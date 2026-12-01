@@ -1,0 +1,30 @@
+# TRELLIS-image-large (Microsoft) — MIT, image-to-3D, mesh/GS/radiance-field
+# output; the strongest overall local 3D pick.
+# Grounding: 3d-motion-other.md — "TRELLIS (Microsoft Research, CVPR'25
+# Spotlight) ... largest image model is 1.2B params (TRELLIS-image-large) ...
+# fp16 mode brings VRAM to ~8 GB ... MIT license — fully commercial-safe. This
+# is the strongest overall local pick: permissive license, multi-format
+# output, fits 12 GB in fp16." Plan §1.4 ADOPT-LATER (Phase 5), §3 "3D |
+# TRELLIS-image-large + TripoSR | fp16 | 5 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): cardData license: mit
+# on microsoft/TRELLIS-image-large, confirmed via HF API.
+id: trellis-image-large
+family: trellis
+modality: 3d
+params: 1.2B
+quant: fp16
+path: microsoft/TRELLIS-image-large
+vram_class: fp16-8gb
+license_id: MIT
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

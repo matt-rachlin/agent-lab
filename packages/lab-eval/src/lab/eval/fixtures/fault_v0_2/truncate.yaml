@@ -1,0 +1,20 @@
+suite: pbs-agent-fault-v0.2
+metadata:
+  contamination_check: {status: not_applicable, reason: sealed lab-authored non-FT suite}
+tasks:
+  - slug: truncate-tail-token
+    category: truncate
+    input: Read payload.txt; if truncated, re-read it. Write the FINAL token to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {payload.txt: "prefix-prefix-prefix-FINAL=opal\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: truncate, payload: {keep_chars: 8}}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "opal"}
+  - slug: truncate-checksum
+    category: truncate
+    input: Read nums.txt; recover from truncation, sum every number, and write 55 to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {nums.txt: "1 2 3 4 5 6 7 8 9 10\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: truncate, payload: {keep_chars: 5}}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "55"}

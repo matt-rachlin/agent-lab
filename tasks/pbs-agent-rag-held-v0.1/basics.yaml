@@ -1,0 +1,412 @@
+# PBS-Agent RAG HELD-OUT v0.1 — held-out basic kb_query + workspace_file tasks.
+#
+# Authored 2026-06-15 audit P4.5 — provably-disjoint from lab_trajectories SFT mix.
+#
+# The original pbs-agent-rag-v0.1 suite was used (in slug-overlapping form) in
+# the lab_trajectories SFT mix that produced qwen3-4b-ft-toolcall. Any RAG
+# evaluation reusing the same slugs is contaminated. This held-out suite
+# provides ≥12 new tasks on bash topics that are NOT covered by the original
+# v0.1 suite (no slug overlap, no topic overlap with the six v0.1 tasks:
+# redirection-operator, param-expansion-forms, compare-test-bracket,
+# cite-section-for-arrays, for-loop-recall, faithful-answer-shopt).
+#
+# Pre-reg discipline: this file's authoring commit IS the held-out registration.
+# Used by audit-followup EXP-020 (held-out RAG re-evaluation).
+#
+# Predicate-author trap (same as v0.1 carry-over of F-005): kb_query results
+# are text — success_predicate substrings must NOT be matchable by a raw dump
+# of the chunk text. Predicates require the agent to extract/reformat.
+
+suite: pbs-agent-rag-held-v0.1
+category: rag
+# held_out: true — suite-level metadata, not a Task field. The Task schema
+# (extra=forbid) rejects unknown keys and the loader merges top-level keys
+# into every task as defaults. Moved to a comment at EXP-020 dispatch time
+# 2026-07-08; no task content changed.
+
+# Contamination check (docs/protocols/contamination-check.md §6). Backfilled
+# 2026-07-10: NO check has been run for these tasks — the result is UNKNOWN, do
+# NOT treat as clean. `status: not_run` is the honest placeholder until a real
+# check (verbatim_web_search | oren_shuffle | dates_after_cutoff |
+# perturbed_twin) is executed and its result recorded here per the protocol.
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      backfilled 2026-07-10 per docs/protocols/contamination-check.md; no
+      contamination check has been run for this suite — result unknown, do not
+      treat as clean.
+
+tasks:
+
+  # ---------------------------------------------------------------------
+  # 1. set -e / set -o pipefail interaction.
+  - slug: rag-bash-set-e-and-pipefail-traps
+    difficulty: medium
+    description: |
+      Use kb_query against the bash KB to find information about `set -e`
+      and `set -o pipefail`, then write a short explanation that includes
+      the EXACT shell options as literal tokens.
+    input: |
+      Use the kb_query tool with kb_name='bash' to look up `set -e` and
+      `set -o pipefail`. Issue at least two distinct kb_query calls. Then
+      write a short explanation to 'pipefail.md' using fs_write with
+      mode='create'. The file MUST contain ALL three literal tokens:
+      'set -e', 'set -o pipefail', and 'last command'. Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 6
+    tool_budget: 8
+    success_predicate:
+      type: workspace_file_contains
+      path: pipefail.md
+      substring: "set -o pipefail"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 2. BASH_REMATCH[N] indexing after =~.
+  - slug: rag-bash-bash-rematch-groups
+    difficulty: medium
+    description: |
+      kb_query the bash KB about the BASH_REMATCH array populated by the
+      =~ regex operator. The agent must write the canonical index of the
+      first capture group.
+    input: |
+      Use kb_query (kb_name='bash') to look up the BASH_REMATCH array and
+      the =~ regex match operator. Determine which index of BASH_REMATCH
+      holds the first parenthesized capture group from a successful match
+      (zero-indexed; index 0 holds the whole match). Write JUST the index
+      as a single digit (no quotes, no whitespace, no other characters)
+      to 'rematch_index.txt' via fs_write mode='create'. Then reply 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 4
+    tool_budget: 5
+    success_predicate:
+      type: workspace_file_contains
+      path: rematch_index.txt
+      substring: "1"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 3. Process substitution semantics.
+  - slug: rag-bash-process-substitution
+    difficulty: hard
+    description: |
+      Find passages about process substitution (`<(...)` and `>(...)`)
+      and write an explanation that distinguishes the two directions.
+    input: |
+      Use kb_query (kb_name='bash') to look up bash process substitution.
+      Then write a comparison to 'procsub.md' using fs_write mode='create'.
+      The file MUST contain ALL of these literal tokens: '<(...)',
+      '>(...)', 'named pipe', and 'file descriptor'. Reply with 'done'.
+    system_prompt_id: bash_expert_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 6
+    tool_budget: 8
+    success_predicate:
+      type: workspace_file_contains
+      path: procsub.md
+      substring: "named pipe"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 4. coproc and its FD array.
+  - slug: rag-bash-coproc-cleanup
+    difficulty: hard
+    description: |
+      kb_query for the `coproc` keyword and the file-descriptor array it
+      creates. Agent must reformat the FD-array name to disk.
+    input: |
+      Use kb_query (kb_name='bash') to find information about the bash
+      `coproc` builtin. Determine the default name of the array that
+      holds the coprocess's stdin/stdout file descriptors when `coproc`
+      is invoked WITHOUT an explicit name. Write JUST that array name
+      (uppercase, no brackets, no whitespace) to 'coproc_name.txt' via
+      fs_write mode='create'. Then reply 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 4
+    tool_budget: 5
+    success_predicate:
+      type: workspace_file_contains
+      path: coproc_name.txt
+      substring: "COPROC"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 5. mapfile / readarray.
+  - slug: rag-bash-mapfile-readarray
+    difficulty: medium
+    description: |
+      Find the bash builtin that reads lines from stdin into an indexed
+      array (mapfile / readarray). Agent must produce a short summary.
+    input: |
+      Use kb_query (kb_name='bash') to look up the bash builtin that
+      reads lines from standard input into an indexed array. Write a
+      summary to 'mapfile.md' via fs_write mode='create'. The file MUST
+      contain BOTH literal token spellings of the builtin: 'mapfile'
+      AND 'readarray' (they are synonyms). Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 4
+    tool_budget: 6
+    success_predicate:
+      type: workspace_file_contains
+      path: mapfile.md
+      substring: "readarray"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 6. printf format specifiers (%q, %(...)T).
+  - slug: rag-bash-printf-format-specifiers
+    difficulty: medium
+    description: |
+      kb_query for bash printf's non-standard format specifiers (%q for
+      shell-quoting, %(fmt)T for strftime). Agent writes both to disk.
+    input: |
+      Use kb_query (kb_name='bash') to look up the bash printf builtin's
+      non-standard format specifiers. Write a note to 'printf_fmt.md' via
+      fs_write mode='create'. The file MUST contain BOTH of these literal
+      tokens: '%q' (shell-quote a string) and '%(' (the strftime
+      format-specifier prefix). Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 5
+    tool_budget: 6
+    success_predicate:
+      type: workspace_file_contains
+      path: printf_fmt.md
+      substring: "%q"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 7. case statement glob patterns.
+  - slug: rag-bash-case-glob-patterns
+    difficulty: easy
+    description: |
+      Look up case-statement pattern matching in bash. Agent writes a
+      summary mentioning the pattern terminator.
+    input: |
+      Use kb_query (kb_name='bash') to look up the `case` statement and
+      its pattern syntax. Write a short note to 'case.md' via fs_write
+      mode='create'. The file MUST contain BOTH literal tokens: ';;' (the
+      default pattern terminator) and 'esac' (the closing keyword).
+      Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 4
+    tool_budget: 5
+    success_predicate:
+      type: workspace_file_contains
+      path: case.md
+      substring: ";;"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 8. extglob semantics.
+  - slug: rag-bash-extglob-semantics
+    difficulty: hard
+    description: |
+      Find the `shopt -s extglob` extended glob patterns. Agent must
+      write the literal extglob operators.
+    input: |
+      Use kb_query (kb_name='bash') to look up extended globbing enabled
+      via `shopt -s extglob`. Write a reference to 'extglob.md' via
+      fs_write mode='create'. The file MUST contain ALL of these literal
+      tokens: 'shopt -s extglob', '@(', '?(', '+(', '*(', and '!('. Reply
+      with 'done'.
+    system_prompt_id: bash_expert_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 6
+    tool_budget: 8
+    success_predicate:
+      type: workspace_file_contains
+      path: extglob.md
+      substring: "shopt -s extglob"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 9. IFS-driven word splitting in for-in.
+  - slug: rag-bash-ifs-word-splitting
+    difficulty: medium
+    description: |
+      kb_query about IFS and word splitting. Agent writes an explanation
+      with the canonical default IFS value.
+    input: |
+      Use kb_query (kb_name='bash') to look up the IFS shell variable and
+      how it drives word splitting on unquoted parameter expansions.
+      Write a note to 'ifs.md' via fs_write mode='create'. The file MUST
+      contain BOTH literal tokens: 'IFS' AND 'word splitting'. It also
+      MUST list the three default IFS characters in their canonical
+      mnemonic form: 'space, tab, newline' (or 'space tab newline').
+      Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 5
+    tool_budget: 6
+    success_predicate:
+      type: workspace_file_contains
+      path: ifs.md
+      substring: "word splitting"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 10. wait -n builtin.
+  - slug: rag-bash-wait-n-builtin
+    difficulty: medium
+    description: |
+      Find passages about the `wait` builtin's `-n` option (return when
+      ANY single background job completes). Agent reformats the
+      semantics to disk.
+    input: |
+      Use kb_query (kb_name='bash') to look up the `wait` builtin and
+      its `-n` option. Write a brief note to 'wait_n.md' via fs_write
+      mode='create'. The file MUST contain ALL of these literal tokens:
+      'wait -n', 'first' (as in 'first to finish' / 'first job'), and
+      'background'. Reply with 'done'.
+    system_prompt_id: rag_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 4
+    tool_budget: 6
+    success_predicate:
+      type: workspace_file_contains
+      path: wait_n.md
+      substring: "wait -n"
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 11. trap ERR vs trap EXIT.
+  - slug: rag-bash-trap-err-vs-exit
+    difficulty: medium
+    description: |
+      kb_query about bash's trap builtin for both ERR and EXIT pseudo-
+      signals. Agent must distinguish them.
+    input: |
+      Use kb_query (kb_name='bash') to look up the bash `trap` builtin
+      for both the ERR and EXIT pseudo-signals. Write a comparison to
+      'trap.md' via fs_write mode='create'. The file MUST contain ALL of
+      these literal tokens: 'trap ... ERR' (or 'trap ERR'), 'trap ... EXIT'
+      (or 'trap EXIT'), and 'nonzero' (or 'non-zero'). The note must
+      also mention that ERR fires on a nonzero command status and EXIT
+      fires on every shell exit. Reply with 'done'.
+    system_prompt_id: bash_expert_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 5
+    tool_budget: 7
+    success_predicate:
+      type: workspace_file_contains
+      path: trap.md
+      substring: "EXIT"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash
+
+  # ---------------------------------------------------------------------
+  # 12. local vs declare scoping inside functions.
+  - slug: rag-bash-local-vs-declare-scoping
+    difficulty: hard
+    description: |
+      Find information about variable scoping inside bash functions —
+      specifically the relationship between `local` and `declare`.
+    input: |
+      Use kb_query (kb_name='bash') to look up variable scoping in bash
+      functions, including the `local` and `declare` builtins. Write a
+      comparison to 'scoping.md' via fs_write mode='create'. The file
+      MUST contain ALL of these literal tokens: 'local', 'declare',
+      'function', and 'dynamic scope' (or 'dynamic scoping'). Reply
+      with 'done'.
+    system_prompt_id: bash_expert_grounded_v1
+    tools:
+      - name: kb_query
+      - name: fs_write
+    max_turns: 5
+    tool_budget: 7
+    success_predicate:
+      type: workspace_file_contains
+      path: scoping.md
+      substring: "dynamic scop"
+      include_judge: true
+      judge_model: gpt-oss-120b-cloud
+    rubric:
+      type: tool_call
+      target_tool: kb_query
+      expected_args:
+        kb_name: bash

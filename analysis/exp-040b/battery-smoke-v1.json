@@ -1,0 +1,45 @@
+{
+  "cells": [
+    {
+      "error": "ReadTimeout: timed out",
+      "model": "gpt-oss-20b-cloud",
+      "seed": 0,
+      "temperature": 0.0
+    },
+    {
+      "error": "ReadTimeout: timed out",
+      "model": "kimi-k2.6-cloud",
+      "seed": 0,
+      "temperature": 0.0
+    },
+    {
+      "model": "minimax-m3-cloud",
+      "n_pairs": 200,
+      "precision_delta_v4_minus_v3": null,
+      "recall_delta_v4_minus_v3": null,
+      "seed": 0,
+      "temperature": 0.0,
+      "v3_precision": null,
+      "v3_recall": null,
+      "v4_precision": null,
+      "v4_recall": null
+    }
+  ],
+  "n_cells": 3,
+  "n_models": 3,
+  "n_pairs": 200,
+  "n_seeds": 1,
+  "n_temperatures": 1,
+  "pre_reg_followup": "docs/findings/F-033-exp-040-v4-critic-gap.md",
+  "promotion_path": {
+    "reliability_confirmed": false,
+    "validity_passed": false
+  },
+  "v4_precision": {
+    "ci_hi": NaN,
+    "ci_lo": NaN,
+    "mean": NaN
+  },
+  "verdict": "NOT_STRUCTURAL (v4_precision elevated on some cell)",
+  "wall_seconds": 4587.113971964998
+}

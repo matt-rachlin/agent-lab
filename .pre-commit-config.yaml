@@ -1,0 +1,281 @@
+# Phase 13.1: pre-commit hooks
+# Install: `pre-commit install --hook-type pre-commit --hook-type pre-push`
+#   (or `just pre-commit-install` which does this automatically)
+# Run all: `pre-commit run --all-files`
+# Skip specific hook for one commit: SKIP=mypy git commit ...
+# Skip pre-push hook for one push: SKIP=pre-push-check git push
+#
+# A few pre-existing files are excluded from specific whitespace/lint
+# hooks (see .pre-commit-config-ignore for the residual list +
+# rationale). The Phase 13.1 ruff-format exclusion (49 legacy files)
+# was retired in the Phase 13.8 cleanup. New files must pass everything.
+
+# G2: install both pre-commit and pre-push hook types by default.
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: ban-in-tree-backups
+        name: ban in-tree backup files
+        entry: >-
+          bash -c
+          'matches=$(printf "%s\n" "$@" | grep -E "\.bak(-|$)" | grep -E "^(packages|scripts|conf|tools|tests)/");
+          if [ -n "$matches" ]; then
+          printf "ERROR in-tree backups disallowed (use git stash / branches):\n%s\n" "$matches";
+          exit 1; fi' --
+        language: system
+        types: [file]
+        pass_filenames: true
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+        # CSV exports in analysis/ are produced by pandas with CRLF; not a code
+        # smell, just an export quirk. Exclude rather than churn the data.
+        # Model-emitted draft artifacts keep their exact bytes (evidence).
+        exclude: ^analysis/(.*\.csv$|drafts/|exp-025/drafts-)
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^analysis/.*\.csv$
+      - id: check-yaml
+        # mkdocs.yml uses !!python tags PyYAML safe-load rejects.
+        exclude: ^mkdocs\.yml$
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        # Same reason as above — CRLF CSVs are an artifact, not a defect.
+        exclude: ^analysis/.*\.csv$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.14
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+        # Phase 13.8 cleanup: the 49-file legacy exclusion has been
+        # retired. All files in the repo are now ruff-format clean
+        # against the v0.7.4 hook. New files MUST format clean.
+
+  # mypy --strict against src/lab/ and packages/lab-*/src/lab/. Uses repo-local
+  # install so the plugin (pydantic.mypy) and our mypy.ini settings are picked
+  # up. Phase 15.1: lab is now a PEP 420 namespace split across both trees.
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy --strict (lab namespace)
+        entry: scripts/mypy-precommit.sh
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+        require_serial: true
+
+      - id: pyright
+        name: pyright 2nd-opinion (packages/lab-*/src/lab)
+        entry: uv run pyright packages
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+        require_serial: true
+        # DevEx 2026-07: pyright is a 2nd-opinion gate (mypy stays at commit)
+        # and its ~9s warm run dominated commit latency, so it moved to
+        # pre-push. It still runs in `just check` and CI. mypy above remains
+        # the commit-time type gate; pyright backstops it before the push.
+        stages: [pre-push]
+
+  # Use the system-installed gitleaks binary (Homebrew on this host).
+  # The upstream pre-commit hook tries to `go install` gitleaks during
+  # env setup, which fails on machines without a TTY for cgo. Calling
+  # the binary directly sidesteps that.
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (system binary)
+        entry: gitleaks protect --staged --redact --verbose
+        language: system
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: gitleaks-push
+        name: gitleaks (push range)
+        entry: gitleaks detect --redact --no-banner --log-opts=--all
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+  # Phase 14.6: lint markdown doc frontmatter via `m docs lint`.
+  # Tolerant during the Phase 14.5 backfill — files with no frontmatter
+  # pass cleanly. Only blocks on missing required fields or invalid
+  # frontmatter. See ~/docs/specs/2026-05-26-doc-meta-spec.md.
+  #
+  # Manual run: `pre-commit run --hook-stage manual docs-lint --all-files`
+  - repo: local
+    hooks:
+      - id: docs-lint
+        name: m docs lint (markdown frontmatter)
+        entry: scripts/docs-lint-precommit.sh
+        language: system
+        types: [markdown]
+        # Slash-command definitions under .claude/commands/ and subagent
+        # definitions under .claude/agents/ aren't lab docs and don't fit
+        # the doc-meta schema (they use Claude Code's frontmatter — name,
+        # description, tools). _archive/ trees are historical and excluded
+        # from current-state validation.
+        # Model-emitted draft artifacts under analysis/ (EXP-025 H3 review
+        # packages, `lab finding draft` outputs) are EVIDENCE, not lab docs —
+        # their frontmatter is the thing under test and must not be linted.
+        # Heddle demo skills use the SKILL.md frontmatter contract
+        # (name/description — the model-facing skills format), not doc-meta.
+        exclude: '^(\.claude/commands/|\.claude/agents/|.*/_archive/|.*\.tmp\.md$|analysis/drafts/|analysis/exp-025/drafts-|packages/lab-heddle/skills/)'
+        stages: [pre-commit, manual]
+
+  # Doc-contracts birth gate (2026-07-15): G1 — new in-scope docs must
+  # register with valid DocMeta frontmatter; G2 — depends_on targets must
+  # resolve. See ~/docs/specs/2026-07-15-doc-contracts-spec.md.
+  # Excludes: docs-lint's list, plus daily logs (outside the doc graph by
+  # design), ALL of analysis/ (model-emitted evidence, often new + bare),
+  # and SKILL.md files (skills frontmatter contract, not doc-meta).
+  - repo: local
+    hooks:
+      - id: docs-gate
+        name: m docs gate (doc contracts G1+G2)
+        entry: scripts/docs-gate-precommit.sh
+        language: system
+        types: [markdown]
+        exclude: '^(\.claude/commands/|\.claude/agents/|.*/_archive/|.*\.tmp\.md$|analysis/|packages/lab-heddle/skills/|docs/log/)|(^|/)SKILL\.md$'
+        stages: [pre-commit, manual]
+
+  # Post-audit (2026-06-15, R-A7-01b): keep the README counters block
+  # in sync with the real state of the repo. Stdlib + git CLI only;
+  # `--write` to fix locally.
+  - repo: local
+    hooks:
+      - id: readme-counters
+        name: README counters in sync with repo state
+        entry: python scripts/readme-counters.py --check
+        language: system
+        pass_filenames: false
+        files: ^(README\.md|docs/(adr|exp|findings)/|packages/|tests/unit/)
+
+  # 2026-07-15: agent containers (ADR-039) read the repo as uid 10001, so a
+  # mode-640 file under packages/*/src is invisible to every containerized EXP
+  # that imports it — while ruff/mypy/pytest, all running as uid 1000, stay
+  # green. Editor and agent writes land at 0640 by default and git does not
+  # track the read bit, so this drifts back silently and repeatedly.
+  - repo: local
+    hooks:
+      - id: container-readable-perms
+        name: source under packages/*/src is container-readable (ADR-039)
+        entry: python scripts/container-readable-perms.py --check
+        language: system
+        pass_filenames: false
+        files: ^packages/.*/src/.*\.pyi?$
+
+  # 2026-06-15 audit P3.1: forbid new hardcoded /data/lab path literals in
+  # packages/. Mark intentional exceptions with `# noqa: P3.1 — reason`.
+  - repo: local
+    hooks:
+      - id: no-hardcoded-data-lab-paths
+        name: no hardcoded /data/lab Path literals in packages/
+        # settings.py is the one place these defaults are canonical;
+        # everything else routes through Settings (audit P3.1).
+        entry: >-
+          bash -c 'hits=$(rg -n "Path\(\"/data/lab" packages/ --type py
+          | grep -v "audit-P3.1-fallback"
+          | grep -v "packages/lab-core/src/lab/core/settings.py"
+          || true);
+          if [ -n "$hits" ]; then printf "%s\n" "$hits"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        types_or: [python]
+
+  # G2: pre-push gate — blocks push if strategic docs or sweep configs are
+  # untracked, if any EXP doc still has a placeholder SHA, or if .bak* files
+  # are tracked. Quick bash-only check; no LLM calls, no large scans.
+  - repo: local
+    hooks:
+      - id: pre-push-check
+        name: pre-push integrity gate
+        entry: scripts/pre-push-check.sh
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+  # DevEx 2026-07: the four gate linters (labjobs / exp-persistence /
+  # lab-completion / adr039-containerization) were merged into ONE unified
+  # linter (scripts/lint_lab_gates.py) with a single AST pass, one report,
+  # and one exemption syntax. It runs each file through exactly the gates
+  # whose path pattern governs it (auto mode):
+  #   * labjobs + persistence  -> scripts/{exp*,build_*,*_perturbed_twin}.py
+  #   * completion             -> scripts/{exp,build_}* + packages/lab-*/src
+  #   * containerization       -> scripts/*.py
+  #   * contamination          -> tasks/**/*.{yaml,yml}
+  # `uv run` so the containerization gate can import lab.platform.dispatch.
+  # Exempt a genuinely-inapplicable gate per file with:
+  #   # LAB_GATES: exempt=<gate>[,<gate>] reason=<why>
+  # The four legacy markers (# LABJOBS_EXEMPT etc.) are still honored, so no
+  # migration of existing scripts is required. The four old scripts remain as
+  # thin wrappers because ~/scripts/lab-dispatch invokes them by name.
+  - repo: local
+    hooks:
+      - id: lab-gates
+        name: lab dispatch gates (labjobs / persistence / completion / containerization / contamination)
+        entry: uv run python scripts/lint_lab_gates.py
+        language: system
+        files: ^((scripts/.*|packages/lab-.*/src/.*)\.py|tasks/.*\.ya?ml)$
+
+      - id: stub-monitoring
+        name: experiment monitoring functions are not stubs
+        entry: uv run python scripts/lint_stub_monitoring.py
+        language: system
+        files: ^scripts/(exp.*|build_.*)\.py$
+
+      # TS-11: numeric pre-registration gate at the commit boundary. The
+      # lab-gates linter (above) does not cover docs/exp; this hook runs the
+      # registrar's own validate_plan over every staged EXP plan so a
+      # noncompliant N<8 / missing-contamination / unmultiplicity-controlled /
+      # bare-exemption plan is refused before it lands.
+      - id: exp-prereg-numeric
+        name: EXP pre-registration numeric checks (ADR-004 / TS-11)
+        entry: uv run python scripts/lint_exp_prereg.py
+        language: system
+        files: ^docs/exp/.*\.md$
+
+  # ARCH-2: import-linter contract encoding the ADR-017 package DAG. Fails a
+  # commit that reintroduces a lower->higher (upward) package import — the exact
+  # violation the 2026-07-11 hand audit missed (ARCH-1, bodies->eval). Runs in
+  # an isolated hook venv (import-linter only); the wrapper puts packages/*/src
+  # on sys.path so grimp can parse the `lab` namespace package without the full
+  # environment. Config: .importlinter.
+  - repo: local
+    hooks:
+      - id: import-dag
+        name: ADR-017 package DAG (import-linter)
+        entry: python scripts/lint_import_dag.py
+        language: python
+        additional_dependencies: ["import-linter>=2.1"]
+        pass_filenames: false
+        files: ^packages/lab-.*/src/.*\.py$
+      - id: model-revision-pin
+        name: model weights pinned to a revision (reproducibility)
+        entry: python scripts/lint_model_revision.py
+        language: system
+        pass_filenames: false
+        files: ^packages/lab-.*/src/.*\.py$
+      - id: container-digest-pin
+        name: container FROM pinned by @sha256 (reproducibility)
+        entry: python scripts/lint_container_digest.py
+        language: system
+        pass_filenames: false
+        files: '(Containerfile|Dockerfile)'
+      - id: dataset-provenance-sha
+        name: eval-suite provenance pins a source sha (reproducibility)
+        entry: python scripts/lint_dataset_provenance.py
+        language: system
+        pass_filenames: false
+        files: ^docs/exp/_data/.*\.yaml$

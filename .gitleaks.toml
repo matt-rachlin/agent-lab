@@ -1,0 +1,17 @@
+# Extend gitleaks' default rules but allowlist the benchmark task fixtures —
+# tasks under tasks/ intentionally embed fake credentials/config (e.g. the
+# "find sensitive config keys" agent task) as test data, not real secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Benchmark task fixtures contain intentional fake credentials"
+paths = [
+  '''tasks/.*''',
+]
+
+# A made-up access key id in the PII channel test. Added for the public export, 2026-12-01.
+[[allowlists]]
+description = "Synthetic access key id in the PII channel test"
+targetRules = ["aws-access-token"]
+paths = ['''^packages/lab-heddle/tests/test_channel_pii\.py$''']

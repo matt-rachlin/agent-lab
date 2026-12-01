@@ -1,0 +1,79 @@
+# Blackbox-probe alert rules — plan-lab-hardening-2026-07-15 item 1.7.
+#
+# CANONICAL STAGING HOME (install target):
+#   /data/lab/code/services/blackbox-probes/alerts-blackbox.yml
+#   (sibling to the existing blackbox-probes/alerts.yml, which carries the single
+#    LlamaSwapHealthFailing rule these are modelled on).
+#
+# HOW PROMETHEUS ACTUALLY LOADS THESE (important):
+#   prometheus.yml has exactly one rule_files entry -> /etc/prometheus/alerts.yml,
+#   which is the HOST file /data/lab/services/alerts.yml mounted read-only.
+#   Dropping a file into blackbox-probes/ does NOT load it. Adding a second
+#   rule_files entry (or a new mount) would require RECREATING lab-prometheus,
+#   which is forbidden while sweeps are in flight. So the live-safe activation is:
+#   MERGE the group below into /data/lab/services/alerts.yml, then SIGHUP.
+#   apply-hardening.sh does exactly this (idempotent append + reload).
+#
+# RELOAD (no restart / no recreate — picks up the merged rules):
+#   podman kill --signal HUP lab-prometheus
+#
+# ROUTING: severity/label shape matches the existing lab-alerts + blackbox rules,
+# and alertmanager.yml has a single catch-all route (receiver: ntfy) grouped by
+# alertname, so every alert here relays to ntfy (topic lab-alerts) unchanged.
+#
+# EXPR PATTERN (from LlamaSwapHealthFailing): `up == 1` proves the blackbox
+# EXPORTER is scrapeable (an unreachable exporter is TargetDown's job), while
+# `probe_success == 0` proves the PROBED service is the thing that is down.
+groups:
+  - name: blackbox-probes-services
+    rules:
+      # --- HTTP probes (job blackbox-http) ---------------------------------
+      # LiteLLM host path. The probe targets http://100.64.0.10:4000/health/
+      # liveliness (service=litellm). NOTE: :4000 is what the blackbox module
+      # scrapes today; the user-facing socat hostfwd on :14000 forwards into the
+      # same litellm, so a :4000 probe failure is the host path failing too.
+      - alert: LiteLLMHealthFailing
+        expr: up{job="blackbox-http",service="litellm"} == 1 and on(job, instance) probe_success{job="blackbox-http",service="litellm"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "LiteLLM is reachable but its health check is failing"
+          description: "The blackbox exporter is up, but {{ $labels.instance }} has failed its HTTP health probe for 5m — in-flight sweeps route through this proxy."
+
+      - alert: MLflowHealthFailing
+        expr: up{job="blackbox-http",service="mlflow"} == 1 and on(job, instance) probe_success{job="blackbox-http",service="mlflow"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MLflow is reachable but its health check is failing"
+          description: "The blackbox exporter is up, but {{ $labels.instance }} has failed its HTTP health probe for 5m — ExpRun tracking writes will fail."
+
+      # --- TCP probes (job blackbox-tcp) -----------------------------------
+      - alert: PostgresProbeFailing
+        expr: up{job="blackbox-tcp",service="postgres"} == 1 and on(job, instance) probe_success{job="blackbox-tcp",service="postgres"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Postgres TCP probe is failing"
+          description: "The blackbox exporter is up, but the TCP connect to Postgres at {{ $labels.instance }} has failed for 5m — db lab / mlflow / litellm are down."
+
+      - alert: ValkeyProbeFailing
+        expr: up{job="blackbox-tcp",service="valkey-host"} == 1 and on(job, instance) probe_success{job="blackbox-tcp",service="valkey-host"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Host Valkey TCP probe is failing"
+          description: "The blackbox exporter is up, but the TCP connect to host Valkey at {{ $labels.instance }} has failed for 5m — labjobs / crew live events are down."
+
+      - alert: OllamaProbeFailing
+        expr: up{job="blackbox-tcp",service="ollama"} == 1 and on(job, instance) probe_success{job="blackbox-tcp",service="ollama"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Ollama TCP probe is failing"
+          description: "The blackbox exporter is up, but the TCP connect to Ollama at {{ $labels.instance }} has failed for 5m — embeddings + litellm ollama routing are down (the exact silent-outage class REL-8 closed)."

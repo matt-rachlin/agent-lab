@@ -1,0 +1,94 @@
+{
+  "importance": 7,
+  "k_implied": 8,
+  "model": "deepseek-r1-7b",
+  "n_seeds": 8,
+  "n_tasks": 244,
+  "pass_at_k_overall": {
+    "ci_hi": 0.6134453781512605,
+    "ci_lo": 0.48739495798319327,
+    "h1_ci_lower_required": 0.35,
+    "h1_gate_threshold": 0.45,
+    "h1_pass": true,
+    "mean": 0.5504201680672269
+  },
+  "per_seed": {
+    "0": {
+      "n_tasks": 238,
+      "pass_rate": 0.35714285714285715
+    },
+    "1": {
+      "n_tasks": 238,
+      "pass_rate": 0.33613445378151263
+    },
+    "2": {
+      "n_tasks": 237,
+      "pass_rate": 0.350210970464135
+    },
+    "3": {
+      "n_tasks": 237,
+      "pass_rate": 0.350210970464135
+    },
+    "4": {
+      "n_tasks": 237,
+      "pass_rate": 0.3333333333333333
+    },
+    "5": {
+      "n_tasks": 237,
+      "pass_rate": 0.3670886075949367
+    },
+    "6": {
+      "n_tasks": 237,
+      "pass_rate": 0.3459915611814346
+    },
+    "7": {
+      "n_tasks": 237,
+      "pass_rate": 0.35443037974683544
+    }
+  },
+  "per_stratum": {
+    "algebra": {
+      "ci_hi": 0.8823529411764706,
+      "ci_lo": 0.6911764705882353,
+      "n_cells": 544,
+      "n_tasks": 68,
+      "pass_at_k_mean": 0.7941176470588235
+    },
+    "competition": {
+      "ci_hi": 0.38461538461538464,
+      "ci_lo": 0.1794871794871795,
+      "n_cells": 618,
+      "n_tasks": 78,
+      "pass_at_k_mean": 0.28205128205128205
+    },
+    "induction": {
+      "ci_hi": 0.75,
+      "ci_lo": 0.125,
+      "n_cells": 64,
+      "n_tasks": 8,
+      "pass_at_k_mean": 0.375
+    },
+    "numbertheory": {
+      "ci_hi": 0.6949152542372882,
+      "ci_lo": 0.4576271186440678,
+      "n_cells": 472,
+      "n_tasks": 59,
+      "pass_at_k_mean": 0.576271186440678
+    },
+    "other": {
+      "ci_hi": 0.88,
+      "ci_lo": 0.52,
+      "n_cells": 200,
+      "n_tasks": 25,
+      "pass_at_k_mean": 0.72
+    }
+  },
+  "status_breakdown": {
+    "accepted": 663,
+    "rejected": 1232,
+    "timed_out": 3
+  },
+  "total_cells": 1898,
+  "verdict": "H1_PASS (deployable via Lean alt-path)",
+  "wall_seconds": -1
+}

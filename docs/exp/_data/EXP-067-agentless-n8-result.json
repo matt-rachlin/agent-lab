@@ -1,0 +1,75 @@
+{
+  "arm_models": {
+    "agentless": "devstral-24b"
+  },
+  "body_versions": {
+    "agentless": "default@04d3c49"
+  },
+  "exp": "EXP-067",
+  "grader": "official-swebench-4.1.0",
+  "n_seeds": 8,
+  "per_arm": {
+    "agentless": {
+      "n_cells": 96,
+      "n_instances": 12,
+      "pass_caret_1": 0.0,
+      "pass_caret_4": 0.0,
+      "pass_caret_8": 0.0,
+      "per_instance": {
+        "astropy__astropy-13453": [
+          0,
+          8
+        ],
+        "django__django-10914": [
+          0,
+          8
+        ],
+        "matplotlib__matplotlib-13989": [
+          0,
+          8
+        ],
+        "mwaskom__seaborn-3069": [
+          0,
+          8
+        ],
+        "pallets__flask-5014": [
+          0,
+          8
+        ],
+        "psf__requests-1142": [
+          0,
+          8
+        ],
+        "pydata__xarray-3095": [
+          0,
+          8
+        ],
+        "pylint-dev__pylint-4970": [
+          0,
+          8
+        ],
+        "pytest-dev__pytest-5262": [
+          0,
+          8
+        ],
+        "scikit-learn__scikit-learn-11310": [
+          0,
+          8
+        ],
+        "sphinx-doc__sphinx-10435": [
+          0,
+          8
+        ],
+        "sympy__sympy-12096": [
+          0,
+          8
+        ]
+      },
+      "resolve_rate": 0.0,
+      "resolve_rate_ci95_over_instances": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

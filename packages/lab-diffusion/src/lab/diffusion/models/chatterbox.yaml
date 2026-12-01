@@ -1,0 +1,35 @@
+# Chatterbox (Resemble AI) — MIT TTS with emotion control; the license-clean
+# alternative where F5-TTS's CC-BY-NC weights are a problem.
+# Grounding: audio-generation.md — "Chatterbox (Resemble AI) | Llama-arch
+# backbone (0.5 B) | 0.5 B | ~2-3 GB | few sec clone ref | MIT | Emotion-
+# exaggeration control; 23-lang multilingual ... built-in PerTh watermark ...
+# Very permissive license — good default." Plan §1.3 "F5-TTS ... Chatterbox
+# (MIT) / CosyVoice 3 (Apache) — ADOPT-LATER where license cleanliness
+# matters," §3 "Audio | ... + Chatterbox | fp16 | 12 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): cardData license: mit
+# on ResembleAI/chatterbox, confirmed via HF API.
+id: chatterbox
+family: chatterbox
+modality: audio
+params: 0.5B
+quant: fp16
+path: ResembleAI/chatterbox
+# Pinned (audit X-6 "no unpinned HF loads"). The vendor's own
+# ChatterboxTTS.from_pretrained() floats on `main`, so pipelines/tts.py reproduces
+# its download+from_local steps with this SHA threaded in instead.
+# Cross-checked against scripts/diffusion_download.py PINNED_REVISIONS.
+revision: 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18
+vram_class: fp16-3gb
+license_id: MIT
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

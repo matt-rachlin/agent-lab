@@ -1,0 +1,44 @@
+# EXP-084 / plan EXP-D4: dLLM as a draft/infill sub-engine.
+# Pre-registered in docs/exp/EXP-084-dllm-draft-infill.md.
+#
+# NOTE ON SHAPE: EXP-084 is driven by a bespoke driver (scripts/exp084_dllm_infill.py),
+# NOT `lab sweep run` — the subjects are GGUF/ollama endpoints with a code-execution
+# grader, not lab.models rows with a text rubric. This file is the *pre-registration
+# manifest*: the required `experiment:` header plus the frozen matrix the driver reads
+# via its CLI flags (echoed into the trace at dispatch). It is the single place the
+# frozen config is pinned; `--steps` / `--resamples` on the driver must match it.
+
+experiment:
+  slug: EXP-084
+  title: "dLLM as draft/infill sub-engine: Dream-Coder-7B Q4 vs same-size AR coder on code FIM (Bitter-Lesson boundary)"
+  hypothesis: "Dream-Coder-7B Q4 beats qwen2.5-coder-7b on FIM pass^1 with CI separation at <=2x latency; a sub-256 step knee is CI-equivalent to 256 steps at <0.7x latency; tool-calling loss is the un-scored pointer."
+  plan_path: docs/exp/EXP-084-dllm-draft-infill.md
+
+# --- subjects (informational; instantiated by the driver, not `lab sweep run`) ---
+lanes:
+  dllm:
+    - model_id: dream-coder-7b-q4        # subject — Dream-Coder-7B GGUF Q4 (Apache-2.0)
+      infill: llama-diffusion-cli
+      fim_template: dream                 # lab.diffusion.dllm.DREAM_FIM (confirm sentinels on smoke)
+    - model_id: llada-8b-instruct-q4      # secondary dLLM — LLaDA-8B-Instruct GGUF Q4 (MIT)
+      infill: llama-diffusion-cli
+      fim_template: llada                 # lab.diffusion.dllm.LLADA_FIM
+  ar:
+    - model_id: qwen2.5-coder:7b-instruct-q8_0   # AR baseline (pinned, already on box, ollama)
+      infill: ollama-suffix-fim
+
+# --- frozen decode matrix (must match the driver CLI defaults) ---
+tasks:
+  suite: fim-infill-v1                    # lab.tasks.fim_infill (~103 tasks, objective grader)
+diffusion:
+  steps_sweep: [32, 64, 128, 256]         # the Pareto x-axis (dLLM lanes only)
+  block_length: 32                        # LLaDA semi-autoregressive block
+  algorithm: low_confidence               # RemaskAlg.LOW_CONFIDENCE (CLI + LLaDA default)
+resample:
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7]         # N=8 per (model, config, task) — ADR-004 floor
+  temperature: 0.2                        # >0 so the 8 resamples are not identical
+scoring:
+  metric: pass_k                          # pass^k (k=1,4,8), task-level bootstrap CI
+  bootstrap_resamples: 1000
+max_concurrency: 1                        # yielding tenant; single-model-resident
+request_timeout_sec: 600

@@ -1,0 +1,118 @@
+# EXP-020 / RAG-HELD-OUT-001 — held-out RAG re-evaluation on pbs-agent-rag-held-v0.1.
+# Pre-reg: docs/exp/EXP-020-rag-held-out.md (this config is authored BEFORE dispatch;
+#          its experiment.slug + plan_path bind it to that pre-registration).
+#
+# ============================ INTERPRETATION NOTE ============================
+# The pre-reg Method says: "Configs: same retriever sweep as EXP-003b (dense /
+# sparse / hybrid alpha={0.0, 0.25, 0.5, 0.75, 1.0})". That instruction cannot
+# be honored as written on this (agent) suite without a code change. Why:
+#
+#   1. The alpha matrix does NOT live in EXP-003b. conf/sweep/EXP-003b.yaml is a
+#      with-kb / without-kb AGENT ablation (kb_query present vs stripped); it
+#      holds retrieval fixed at the kb_query default and never varies alpha.
+#      The alpha={0.0..1.0} matrix lives in conf/sweep/EXP-003a.yaml — a pure
+#      RETRIEVAL-QUALITY sweep (recall@5 / MRR@10 over 50 synthetic queries),
+#      run by scripts/retrieval_sweep.py, NOT the agent SweepRunner. F-006's
+#      "hybrid beats dense/sparse" claim (EXP-003a H1) is a recall@5 result,
+#      not an agent pass@1 result.
+#
+#   2. On the agent path, alpha/fusion are ARGUMENTS the model chooses per
+#      kb_query call (packages/lab-agent/src/lab/agent/tools/kb_query.py:
+#      `alpha: float | None = None, fusion: str = "rrf"`). The held-out tasks
+#      declare `- name: kb_query` with no pinned args, and there is NO harness
+#      or env override that forces a fixed alpha/fusion into the tool
+#      (agent_cell.py only injects LAB_KB_ROOT / LAB_RAG_RERANKER / OLLAMA_HOST;
+#      grep of packages/lab-rag + lab-agent finds LAB_RAG_RERANKER and
+#      LAB_RAG_QUERY_REWRITE knobs but no LAB_RAG_ALPHA / LAB_RAG_FUSION). So a
+#      sweep cell cannot pin the retriever to dense-only / sparse-only / hybrid;
+#      the model decides, and it defaults to fusion="rrf" (alpha unused).
+#
+# Consequence for the three hypotheses:
+#   * H1 (hybrid pass@1 vs dense-only vs sparse-only, ≥0.10) — NOT computable
+#     from this config. Forcing three retriever modes on the agent path needs a
+#     code change: either (a) a per-cell tool-arg injection hook in the sweep
+#     runner that pins kb_query(alpha=..., fusion="alpha") for the model, or
+#     (b) LAB_RAG_ALPHA / LAB_RAG_FUSION env overrides read by kb_query.py, or
+#     (c) alpha-parameterized task variants. None exist today. Absent that, the
+#     faithful replication of EXP-003a's alpha comparison would be a
+#     retrieval-quality sweep (EXP-003a shape) on the SAME frozen bash KB —
+#     which reproduces EXP-003a exactly (the KB is unchanged; only the agent
+#     tasks are held-out), so it adds no held-out signal.
+#   * H2 (held-out hybrid pass@1 within CI of the v0.1 hybrid pass@1) — COMPUTABLE.
+#     The `with-kb` arm below IS the hybrid-default condition; its pass@1 is the
+#     held-out hybrid number to compare against EXP-003b's v0.1 with-kb pass@1.
+#   * H3 (locals depend on kb_query more than cloud — F-006 §3 kb_query call-rate
+#     pattern) — COMPUTABLE. The `with-kb` arm records per-model kb_query
+#     invocation counts (call-rate) and the with-kb/without-kb end_state delta
+#     (local jump vs cloud jump). This is the load-bearing contamination probe:
+#     qwen3-4b-ft-toolcall's v0.1→held-out delta.
+#
+# Decision: this config uses the EXP-003b two-config shape (with-kb hybrid
+# default vs without-kb) at N=8, so H2 and H3 (and the F-006 local-vs-cloud
+# KB-dependence headline) are measured on the held-out split. H1's three-way
+# alpha comparison is deferred pending the code change above; see the run's
+# report / any resulting finding for the explicit skip. Do NOT dispatch as a
+# CONFIRMED-of-H1 run without that plumbing.
+# ============================================================================
+
+experiment:
+  slug: RAG-HELD-OUT-001
+  title: "EXP-020 held-out RAG re-eval — kb_query ablation on pbs-agent-rag-held-v0.1"
+  hypothesis: "Held-out replication of F-006: H2 (held-out hybrid pass@1 within CI of v0.1) and H3 (locals depend on kb_query more than cloud). H1 alpha-matrix deferred — see header NOTE."
+  plan_path: docs/exp/EXP-020-rag-held-out.md
+
+tasks:
+  suite: pbs-agent-rag-held-v0.1
+  # No slug filter — all 12 held-out tasks (tasks/pbs-agent-rag-held-v0.1/).
+
+# F-006 cohort (5) + gemma4-12b + the SFT-contaminated ft model (its v0.1→held-out
+# delta is the contamination probe). Aliases verified in conf/serving/litellm-config.yaml.
+models:
+  - qwen3-14b-q4
+  - llama3.1-8b-q4
+  - gpt-oss-20b-cloud
+  - glm-5.1-cloud
+  - gpt-oss-120b-cloud
+  - gemma4-12b
+  - qwen3-4b-ft-toolcall-q4-latest
+
+configs:
+  - name: with-kb
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    # Default tools — kb_query stays in the list (each task declares it).
+    # Retriever uses the kb_query default (fusion="rrf") = the "hybrid" arm.
+  - name: without-kb
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      # agent_cell.py strips kb_query from lab_task.tools when this is set;
+      # tool_filter is popped from merged-extras before LiteLLM, so it never
+      # becomes a backend knob.
+      tool_filter: exclude_kb_query
+
+# Reasoning off for the thinking-capable models (matches EXP-003b for qwen3-14b
+# and the D5 sweeps for gemma4 / the ft model). Cloud models keep their default.
+model_defaults:
+  qwen3-14b-q4:
+    extra:
+      think: false
+  gemma4-12b:
+    extra:
+      think: false
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false
+
+# N=8 per cell (ADR-004 reliability discipline; pre-reg Method "N≥8").
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+# 12 tasks × 7 models × 2 configs × 8 seeds = 1344 cells.
+# Judge: gpt-oss-120b-cloud (declared per-task via include_judge/judge_model in
+# tasks/pbs-agent-rag-held-v0.1/basics.yaml) — matches pre-reg "Judge: gpt-oss-120b-cloud".
+max_concurrency: 1
+request_timeout_sec: 600

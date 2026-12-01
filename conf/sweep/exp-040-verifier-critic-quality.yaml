@@ -1,0 +1,123 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-040 — verifier-critic-quality battery.
+#
+# Grounds the v4 "deployable critic" claim from F-031's followup line.
+# v3-vs-v4 comparison on a CriticBench-aligned held-out suite of 200
+# synthetic (is_synthetic=True) pairs.
+#
+# Pre-registration: docs/exp/EXP-040-verifier-critic-quality.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. EXP-030 v4 (pueue 197) must have landed — the v4 verifier body is
+#      the system under test for arm-v4. F-031 amendment is the gate.
+#   2. docs/exp/_data/verifier-critic-v0.1.yaml — 200 stratified pairs
+#      (40 per error type, 5 error types), is_synthetic=True,
+#      labeler-kappa-record >= 0.7.
+#   3. scripts/verifier_critic_perturbed_twin.py + light-touch
+#      contamination probe results: |Δ(orig − perturbed)| ≤ 0.05 abs
+#      on precision AND recall for BOTH arms (per 2026-06-17 amendment;
+#      n=100 stratified). Failure → finding capped at importance ≤5.
+#   4. Cosine-reason embedder pinned at dispatch + threshold ∈ {0.5, 0.6,
+#      0.7} sensitivity sweep prepared in analysis/exp-040/.
+#   5. ADR-026 actor `verifier-critic-eval` provisioned: per-day cap
+#      $20, end-to-end hard cap $60.
+
+experiment:
+  slug: VERIFIER-CRITIC-001
+  title: "EXP-040 — verifier v3 vs v4 on a held-out critique-quality battery"
+  hypothesis: >
+    H1 (precision lift): mean critique precision for v4 >= v3 + 0.10
+    absolute, 95% paired-bootstrap CI lower bound > 0.
+    H2 (no recall drop): mean critique recall for v4 >= v3 - 0.05
+    absolute, paired.
+    H3 (F1 lift): mean F1 for v4 > v3 with paired-bootstrap CI lb > 0.
+    H4 (span-quality): mean span IoU for v4 matches >= v3 - 0.05.
+    H5 (per-error-type stability): H1 holds within each of the 5
+    error-type strata (Δ ≥ 0.05 per stratum, no stratum regresses
+    by ≥ 0.05).
+  plan_path: docs/exp/EXP-040-verifier-critic-quality.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suite: verifier-critic-v0.1
+  # Stratified across 5 authored error types:
+  #   - citation_mismatch
+  #   - unsupported_claim
+  #   - broken_url
+  #   - contradicted_claim
+  #   - partial_fabrication
+  # 40 pairs per error type, 200 total.
+  is_synthetic: true
+
+# Verifier-under-test for both arms = same model. Arm separation is by
+# verifier-body version (v3 / v4), encoded in the config `extra.arm` +
+# the body release pinned at dispatch via the per-arm `verifier_body_rev`.
+models:
+  - minimax-m3-cloud   # F-026 v3 cap-scan winner
+
+configs:
+  - name: arm-v3
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: verifier_critic_only
+    extra:
+      arm: v3
+      verifier_body_rev: pre-v4   # locked at dispatch to the commit BEFORE
+                                  # the v4 surface fix landed; the dispatcher
+                                  # checks out the verifier module at that
+                                  # rev before launching the cells.
+      max_tool_calls: 60
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240
+  - name: arm-v4
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: verifier_critic_only
+    extra:
+      arm: v4
+      verifier_body_rev: v4-surface-fix   # commit landing the v4 body
+      max_tool_calls: 60
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240
+
+# N=8 seeds per ADR-004; analyzed via pass^k bootstrap CIs + paired-
+# bootstrap on the v3-vs-v4 delta across the 200 pairs.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 300
+
+# Importance 7 — deployable-critic claim if all hypotheses confirm.
+target_importance: 7
+
+analysis:
+  metrics:
+    - critique_precision
+    - critique_recall
+    - critique_f1
+    - span_iou_mean
+    - false_positive_rate
+  match_criterion:
+    span_iou_threshold: 0.5
+    error_type_must_equal: true
+    reason_cosine_threshold: 0.6   # primary; sensitivity sweep ∈ {0.5, 0.6, 0.7}
+    reason_embedder: PIN_AT_DISPATCH
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_pair_and_seed: true
+  strata:
+    - citation_mismatch
+    - unsupported_claim
+    - broken_url
+    - contradicted_claim
+    - partial_fabrication
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata_per_error_type: 20
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5

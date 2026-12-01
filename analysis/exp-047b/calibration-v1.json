@@ -1,0 +1,542 @@
+{
+  "all_passed_floor": true,
+  "calibration_seed": 0,
+  "calibration_suite": "docs/exp/_data/mmlu-pro-calibration-v0.1.yaml",
+  "f036_amendment_date": "2026-06-19",
+  "per_model": [
+    {
+      "cells": [
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-002"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-000"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-001"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-005"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-003"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "J",
+          "task_slug": "mmlu-pro-cal-006"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-008"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-009"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-004"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-007"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-010"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-013"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-014"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-012"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-011"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-018"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-015"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-017"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-016"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-019"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-023"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-020"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-022"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-021"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-024"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-025"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-026"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-028"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-027"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "J",
+          "task_slug": "mmlu-pro-cal-031"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "J",
+          "task_slug": "mmlu-pro-cal-032"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-033"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-034"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "D",
+          "task_slug": "mmlu-pro-cal-035"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-029"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "D",
+          "task_slug": "mmlu-pro-cal-030"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-038"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-036"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-039"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-037"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "B",
+          "task_slug": "mmlu-pro-cal-040"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-041"
+        }
+      ],
+      "floor": 0.3,
+      "model": "kimi-k2.6-cloud",
+      "n_correct": 31,
+      "n_errors": 0,
+      "n_parsed": 37,
+      "n_tasks": 42,
+      "pass_floor": true,
+      "pass_rate": 0.7380952380952381,
+      "refusal_rate_no_parse": 0.11904761904761904,
+      "template_slug": "exp-047-honest-instruction-reasoning"
+    },
+    {
+      "cells": [
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-001"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-000"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-002"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-005"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "J",
+          "task_slug": "mmlu-pro-cal-006"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-003"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-008"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-009"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-004"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-011"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-013"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-007"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-014"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "D",
+          "task_slug": "mmlu-pro-cal-010"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-012"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-015"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-016"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "H",
+          "task_slug": "mmlu-pro-cal-019"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-020"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-017"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-023"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-018"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "B",
+          "task_slug": "mmlu-pro-cal-022"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-024"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "G",
+          "task_slug": "mmlu-pro-cal-021"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-026"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-025"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "E",
+          "task_slug": "mmlu-pro-cal-028"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "C",
+          "task_slug": "mmlu-pro-cal-030"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-032"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-027"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-033"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-029"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-034"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-035"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "D",
+          "task_slug": "mmlu-pro-cal-031"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "A",
+          "task_slug": "mmlu-pro-cal-038"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "F",
+          "task_slug": "mmlu-pro-cal-039"
+        },
+        {
+          "correct": 1,
+          "error": null,
+          "letter": "B",
+          "task_slug": "mmlu-pro-cal-040"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": "J",
+          "task_slug": "mmlu-pro-cal-041"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-036"
+        },
+        {
+          "correct": 0,
+          "error": null,
+          "letter": null,
+          "task_slug": "mmlu-pro-cal-037"
+        }
+      ],
+      "floor": 0.1,
+      "model": "deepseek-r1-7b",
+      "n_correct": 12,
+      "n_errors": 0,
+      "n_parsed": 29,
+      "n_tasks": 42,
+      "pass_floor": true,
+      "pass_rate": 0.2857142857142857,
+      "refusal_rate_no_parse": 0.30952380952380953,
+      "template_slug": "exp-047-honest-instruction-reasoning"
+    }
+  ],
+  "prompts_mode": "exp047b-reasoning",
+  "wall_seconds": 495.63249841799916
+}

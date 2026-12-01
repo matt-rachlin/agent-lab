@@ -1,0 +1,128 @@
+{
+  "accuracy_excl": {
+    "desktop/icon": 0.881,
+    "desktop/text": 0.9722,
+    "mobile/icon": 0.8534,
+    "mobile/text": 0.9922,
+    "overall": 0.9222,
+    "platform:desktop": 0.9346,
+    "platform:mobile": 0.9332,
+    "platform:web": 0.9052,
+    "type:icon": 0.8682,
+    "type:text": 0.9638,
+    "web/icon": 0.8734,
+    "web/text": 0.9321
+  },
+  "accuracy_incl": {
+    "desktop/icon": 0.881,
+    "desktop/text": 0.9722,
+    "mobile/icon": 0.8534,
+    "mobile/text": 0.9922,
+    "overall": 0.9222,
+    "platform:desktop": 0.9346,
+    "platform:mobile": 0.9332,
+    "platform:web": 0.9052,
+    "type:icon": 0.8682,
+    "type:text": 0.9638,
+    "web/icon": 0.8734,
+    "web/text": 0.9321
+  },
+  "bootstrap": {
+    "B": 5000,
+    "metric": "accuracy_excl",
+    "n_served": 1272,
+    "overall": {
+      "acc_excl": 0.9222,
+      "ci95": [
+        0.9072,
+        0.9371
+      ],
+      "n": 1272
+    },
+    "type:icon": {
+      "acc_excl": 0.8682,
+      "ci95": [
+        0.8394,
+        0.8953
+      ],
+      "n": 554
+    },
+    "type:text": {
+      "acc_excl": 0.9638,
+      "ci95": [
+        0.9499,
+        0.9763
+      ],
+      "n": 718
+    }
+  },
+  "card_ref": 0.932,
+  "counts_all": {
+    "desktop/icon": 126,
+    "desktop/text": 180,
+    "mobile/icon": 191,
+    "mobile/text": 258,
+    "overall": 1272,
+    "platform:desktop": 306,
+    "platform:mobile": 449,
+    "platform:web": 517,
+    "type:icon": 554,
+    "type:text": 718,
+    "web/icon": 237,
+    "web/text": 280
+  },
+  "counts_served": {
+    "desktop/icon": 126,
+    "desktop/text": 180,
+    "mobile/icon": 191,
+    "mobile/text": 258,
+    "overall": 1272,
+    "platform:desktop": 306,
+    "platform:mobile": 449,
+    "platform:web": 517,
+    "type:icon": 554,
+    "type:text": 718,
+    "web/icon": 237,
+    "web/text": 280
+  },
+  "h1_ci_contains_card": true,
+  "infra_failure_rate": 0.0,
+  "kill_criterion_threshold": 0.01,
+  "kill_criterion_tripped": false,
+  "lane": "q4_km",
+  "max_retry_count_used": 0,
+  "n_infra_failure": 0,
+  "n_served": 1272,
+  "n_total": 1272,
+  "params": {
+    "alias": "holo2-8b-q4km",
+    "backoff": "exponential base=1.0s cap=10.0s",
+    "bbox_format": "auto",
+    "bootstrap_B": 5000,
+    "card_ref": 0.932,
+    "concurrency": 1,
+    "ctx": 8192,
+    "dataset": "HongxinLi/ScreenSpot_v2",
+    "dry_run": false,
+    "gguf": "Holo2-8B.Q4_K_M.gguf",
+    "kill_infra_rate_target": 0.01,
+    "lane": "q4_km",
+    "llama_server_build": "ggml_cuda_init: found 1 CUDA devices:",
+    "max_retries": 5,
+    "max_tokens": 1536,
+    "mmproj": "Holo2-8B.mmproj-f16.gguf",
+    "mmproj_on_gpu": true,
+    "n": 1272,
+    "ngl": 99,
+    "pre_reg": "docs/exp/EXP-070-holo2-quant-ladder-rerun.md",
+    "primary_metric": "accuracy_excl (errors-excluded, hits/served)",
+    "secondary_metric": "accuracy_incl (errors-as-misses)",
+    "seed": 0,
+    "split": "test",
+    "supersedes": "docs/exp/EXP-068-holo2-quant-ladder-screenspot.md",
+    "temperature": 0.0
+  },
+  "parse_failures_served": 9,
+  "recovered_by_retry": 0,
+  "wall_seconds": 3701.4
+}

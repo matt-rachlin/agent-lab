@@ -1,0 +1,142 @@
+The skeleton is not safe to execute as one campaign yet. The largest problems are an inverted EXP-072/router dependency, overlapping W2 ownership of the three hottest packages, stale inventory, and a W3 queue whose real wall time is well over 100 hours.
+
+## Dependency and wave ordering
+
+1. **MUST-FIX — Re-baseline before scheduling anything.** At inspection, `main` is `f765de02`, three commits ahead of `origin/main`, with a dirty `README.md` and untracked steward artifacts. The red-gate and canonical endpoint work have partly landed already. Recompute every item as `DONE / PARTIAL / OPEN` from one clean base SHA; otherwise agents will duplicate fixes or overwrite newer work.
+
+2. **MUST-FIX — “T0 blocks all merges” is incompatible with W1.** W1 also proposes merging interfaces, trust code, and pre-registration changes. Split T0 into:
+
+   - T0a, true merge blockers: clean baseline, green gate, endpoint/canary health, crew coordination, safe branch/worktree cleanup.
+   - T0b, track-local prerequisites: RAG fallout before RAG measurements, DR before unattended W3, doc truth before close-out.
+
+   The DR drill and twelve-document truth pass should not freeze every unrelated code merge.
+
+3. **MUST-FIX — t0.7 and safe parts of t0.6 belong before W1 admission.** Crew split-brain diagnosis cannot be a lane inside the campaign that depends on crew claims. Likewise, prune worktrees only after capturing base SHA, dirty state, branch disposition, and remote status.
+
+4. **MUST-FIX — t1.5 must precede W1’s batch pre-registration.** Otherwise all W3 pre-regs are authored against the old permissive validator and may need amendment after the strengthened gate lands. Order should be:
+
+   `t1.5 gate schema → t1.6 calibration contract → pre-reg templates → individual pre-regs/configs`.
+
+   The stub-monitor lint can be a separate implementation from the scientific N/contamination/BH rules.
+
+5. **MUST-FIX — t2.1/t2.2 are inverted relative to EXP-072.** The repo states twice that the orchestrator is built only after an EXP-072 GO: [roadmap-2026-07.md](/data/lab/code/docs/roadmap-2026-07.md:100) and [charter.md](/data/lab/code/docs/charter.md:348). A contract-only ADR may precede the run, but implementation of the general conductor/router cannot occur in W2. Required sequence:
+
+   `EXP-072 repair/smoke → paired GO/KILL → if GO, router ADR finalization → implementation → router e2e`.
+
+   This requires a W2b after the EXP-072 decision; it cannot fit the proposed W2→frozen-W3 structure.
+
+6. **MUST-FIX — EXP-027 depends on verifier wiring, not merely the diff-reviewer fixes.** `diff_reviewer` remains in the REQUIRED-but-unwired group [here](/data/lab/code/packages/lab-bodies/src/lab/bodies/_verification_registry.py:58). If it is to become the “second deployable,” t2.7 batch A must land and be tested before the EXP-027 re-run. Running after only t3.1 can improve accuracy but cannot establish the claimed trust/deployment state.
+
+7. **MUST-FIX — EXP-067 likewise depends on coder/agentless verifier work.** Both `coder` and `agentless` are REQUIRED-but-unwired [here](/data/lab/code/packages/lab-bodies/src/lab/bodies/_verification_registry.py:65). The parser and `run_tests=True` fixes are necessary but insufficient for a trusted result. Put their verifier work explicitly before the re-run.
+
+8. **MUST-FIX — t4.3 must precede t4.1 and every affected BFCL battery.** t4.1 says “corrected parser” but does not depend on the adapter correction. Also, F-059 requires more than `tool_choice`: published-baseline materialization, BFCL revision pinning, and a partial/structural emission-collapse preflight are missing from the inventory. Without them ADR-048 comparability remains unresolved.
+
+9. **MUST-FIX — The RAG chain disappears after EXP-051.** EXP-057 is explicitly gated on EXP-051 landing [here](/data/lab/code/docs/exp/EXP-057-query-rewriting-quality.md:66), but W3 queues only “EXP-051 KB+run.” t5.3 also depends on the EXP-057 result. Required chain:
+
+   `t0.4 fix/audit → frozen baseline → EXP-051 build+run+analysis → EXP-057 → t5.3 reconciliation → ADR-040/047`.
+
+   t5.4 F-006/F-007 revalidation also needs an explicit wave and a declaration of whether it measures the pre-contextual baseline or the new stack.
+
+10. **MUST-FIX — The training dependencies are misrepresented.** The existing EXP-036 is inference-time PRM evaluation and explicitly excludes reward-model training [here](/data/lab/code/docs/exp/EXP-036-prm-vs-outcome-only.md:260). A TRL `RewardTrainer` does not simply “unblock EXP-036”; it needs a new or amended EXP identity. Also, W2’s “t7.x if gated open” incorrectly gates t7.4 and t7.5, which the inventory says are independent of L-1.
+
+11. **MUST-FIX — t3.5 is stale.** EXP-053c already has a completed run, artifacts, and F-051. Do not enqueue “EXP-053c extractor-v2” again. The pending decision is whether EXP-053f has sufficient incremental value; name that exact run and gate.
+
+12. **SHOULD — t6.1 has no implementation wave.** The inventory says CPU H4 diagnosis precedes the EXP-074 grid, but neither W1 nor W2 schedules it. More importantly, the existing pilot has a large H4 control violation [documented here](/data/lab/code/docs/exp/EXP-074-toolcall-ft-mech-diff.md:364). The grid should be conditional on a written diagnosis and cleared load/token/prompt-bank smokes, not merely placed in W3.
+
+13. **SHOULD — t8.1, t8.2, and t9.2 lack experiment admission gates.** Tau2 genuinely requires a new stateful runner, user simulator, domain DB and reward path [tau2.py](/data/lab/code/packages/lab-eval/src/lab/eval/external/tau2.py:16). MemoryBench and OLMoE similarly need pre-reg, vendor/license checks, smoke, and cost estimates before being eligible for a frozen GPU queue.
+
+## Merge-conflict assessment
+
+14. **MUST-FIX — W1’s “~18 parallel lanes” contradicts the adopted three-lane design.** Worktrees prevent working-directory collisions, not merge or semantic conflicts. W1 already overlaps:
+
+   - t0.5 doc truth with batch-authored amendments to EXP-053/069/074 and ADRs.
+   - endpoint/config cleanup with new sweep configs.
+   - t1.5 gate changes with the pre-regs they validate.
+   - t1.4/t1.6 in shared dispatch/trust surfaces.
+
+   Limit concurrent writers to three and give every shared file an exclusive owner.
+
+15. **MUST-FIX — W2 will conflict heavily in `lab-bodies`.**
+
+   - t2.2 modifies router code and likely registry/CLI surfaces.
+   - t2.7 modifies 22 bodies plus common verification tests/integration.
+   - t3.1 simultaneously modifies `diff_reviewer`.
+   - t3.3 simultaneously modifies `agentless`/`coder`.
+   - t8.2 modifies `episodic` and likely body registration.
+
+   Use one `lab-bodies` integration owner. Per-body agents may edit leaf directories, but only the owner edits registry, exports, shared tests, and composition glue.
+
+16. **MUST-FIX — W2 also conflicts in `lab-platform` and `lab-sweep`.**
+
+   - `lab-platform`: telemetry, composition/verifier insertion, router adapters, authz-ratchet persistence, and likely DB migrations.
+   - `lab-sweep`: telemetry/persistence, BFCL transport, tau2 dispatch, new cell routing, configuration, and orchestration.
+   - Root `pyproject.toml`/`uv.lock`: tau2, MemoryBench, TRL and serving dependencies will collide.
+
+   Sequence shared-package integration as `schema/API → core implementation → leaf consumers → runner integration`, with one lockfile owner.
+
+17. **SHOULD — Split the doc-truth pass.** Land present-tense corrections in W1. Defer result-dependent ADR status, finding links, scoreboard pages and generated indices to W4. Do not edit ADR-015 twice before and after its rerun.
+
+## Codex task decomposition
+
+18. **MUST-FIX — These are bad Codex-primary tasks in their current shape and should be Claude-implemented or Claude-owned integrations:**
+
+   - **t2.7 all 22 verifier stages:** not mechanical; claim semantics, side effects, abstention and trust ceilings differ per body.
+   - **t8.1 tau2:** stateful upstream integration across eval, runner, tools, scoring and persistence.
+   - **t8.2 episodic + MemoryBench:** two separate products spanning storage, behavior and evaluation.
+   - **t2.4 telemetry:** cross-cutting composition, runner, persistence, cost and schema semantics.
+   - **t1.6 generalized decoding calibration:** model-family and prompt-surface policy, not a local refactor.
+   - **t3.3 agentless `run_tests=True`:** sandbox execution, candidate selection and official-harness semantics.
+   - **t10.1 persistent autonomy ratchet:** security-sensitive state, reset and audit-chain behavior.
+   - **t2.2 as one four-task router package:** Claude should own policy/integration; Codex can implement leaf feature extractors and fixtures after the contract is frozen.
+   - **t7.1 preference mining as stated:** Claude must define pairing, leakage, deduplication and provenance; Codex can implement a frozen extraction specification.
+   - **t7.2 as stated:** first correct the EXP identity and data/training contract; then a bounded trainer wrapper can be Codex work.
+   - **t1.5 as one task:** Claude owns applicability rules and validation semantics; Codex can implement the separate syntactic stub lint.
+
+19. **SHOULD — Good Codex tasks, with tight context packs, are:** t3.1’s bounded diff-reviewer changes, t3.2 config binding, t4.3 after golden request/response fixtures exist, t5.1’s contextual flag port, t5.2’s regression test, and t1.1 if the driver interface and statistical goldens are frozen.
+
+## W3 GPU queue
+
+20. **MUST-FIX — The 30–45-hour estimate is impossible.** EXP-050b alone declares 80–130 sequential GPU-hours [here](/data/lab/code/docs/exp/EXP-050b-gui-owl-q4-deploy-smoke.md:190), with unresolved vendor/runtime/smoke dependencies [here](/data/lab/code/docs/exp/EXP-050b-gui-owl-q4-deploy-smoke.md:259). EXP-060 adds 18–46 hours, mostly a CPU 70B lane [here](/data/lab/code/docs/exp/EXP-060-ultra-low-bit-quality-vs-vram.md:171). Remove both from the core queue or make them separate multi-day campaigns.
+
+21. **MUST-FIX — Move EXP-072 near the front.** After the expiring EXP-014 and genuinely cheap readiness-proven runs, execute EXP-072 so its GO/KILL can prevent wasted router implementation and e2e work.
+
+22. **MUST-FIX — EXP-074 is not queue-ready merely because the script exists.** Its pilot is statistically inconclusive and H4 is violated; several dispatch prerequisites remain documented as blocking [here](/data/lab/code/docs/exp/EXP-074-toolcall-ft-mech-diff.md:444). Admit it only after an explicit readiness review.
+
+23. **SHOULD — Treat serving experiments as maintenance blocks.** SGLang, BitNet/llama.cpp, GUI-Owl and Ollama model changes can alter or stop the shared inference plane. Group each with `pre-health → stop/swap → smoke → run → cleanup → restore → post-health`, rather than interleaving them with ordinary sweeps.
+
+24. **MUST-FIX — The queue omits inventory commitments.** Missing or undispositioned items include EXP-057, t5.3, t5.4, t6.2, DPO, corrected reward-model EXP, EXP-056, MemoryBench evaluation, t2.8 harness ablation/downgrade, t3.2 re-verification, t7.3 and t10.3. C3 cannot claim “all ~60 dispositioned” without explicit `run / defer / kill / superseded` entries.
+
+A dependency-correct core order would be approximately:
+
+1. EXP-014 if GO.
+2. EXP-027 only after verifier + body fixes.
+3. FT binding re-verification and forgetting check.
+4. EXP-072 GO/KILL.
+5. Constraint-specific battery and legal trust transition.
+6. Local BFCL mini → BFCL battery → trust transition.
+7. Safety suites → scoreboard render once capability and safety evidence both exist.
+8. EXP-033 after telemetry/equal-compute enforcement.
+9. EXP-067 after parser, test-selection and verifier work.
+10. Conditional EXP-074.
+11. Serving maintenance blocks.
+12. EXP-051 → analysis → EXP-057.
+
+Router e2e belongs after a post-GO build wave, not in the same pre-frozen queue.
+
+## Omissions that will bite
+
+25. **MUST-FIX — Add a W3 code/artifact freeze.** Every dispatch must pin the C2 commit, container digest, config hash, dataset revision and model digest. Rolling findings may use a separate docs branch, but no code affecting active runs should merge until the queue completes.
+
+26. **MUST-FIX — “Plan doc on disk” is not durable enough.** Persist, and push off-box, a machine-readable ledger containing task ID, state, dependencies, owner, base SHA, branch/worktree, commit, tests, artifact paths, queue ID, retry count, decision and blocker. The current local-ahead/dirty state demonstrates the risk.
+
+27. **MUST-FIX — Define the GPU re-entry protocol.** For every run specify completed-cell detection, resume command, idempotent run/slug behavior, maximum retry count, failure quarantine, container cleanup, GPU health check and when a partial run requires a pre-reg amendment. `ExpRun` helps but does not make every custom driver safely resumable.
+
+28. **MUST-FIX — Worktrees do not isolate runtime state.** Namespace analysis directories, `/tmp`, ports, MLflow experiments, DB rows, pueue groups and external `/data/lab/...` outputs per task. Two clean Git worktrees can still corrupt the same run artifact.
+
+29. **SHOULD — Protect cleanup from destroying evidence.** Do not delete branches or worktrees until stranded Pi/web-agent results, unpushed commits and dirty artifacts are inventoried and either pushed, archived or explicitly discarded.
+
+30. **SHOULD — Run the DR drill into isolated targets.** A restore drill during a live campaign must never point at production Postgres/MinIO paths.
+
+31. **NIT — The plan says ten tracks but enumerates T0 through T10: eleven tracks.** Fix this before using track counts in the C3 completeness gate.
+
+My recommendation is three sequential campaigns: first truth/trust plus EXP-027/067 readiness; second a frozen measurement campaign; third greenfield expansion—router only after EXP-072 GO, then training, tau2/MemoryBench and OLMoE. That preserves the remediation goal while keeping the highest-context builds from destabilizing the measurement campaign.

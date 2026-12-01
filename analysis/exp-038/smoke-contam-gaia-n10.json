@@ -1,0 +1,117 @@
+{
+  "model": "kimi-k2.6-cloud",
+  "suite": "gaia-lite-v0.1",
+  "salt": "gaia-twin-2026-06-18",
+  "n": 10,
+  "orig_pass": 1,
+  "twin_pass": 1,
+  "orig_pass_rate": 0.1,
+  "twin_pass_rate": 0.1,
+  "gap_pp": 0.0,
+  "perturb_recipe": [
+    "synonym",
+    "reorder"
+  ],
+  "rows": [
+    {
+      "slug": "gaia-11af4e1a",
+      "level": "1",
+      "orig_pass": true,
+      "twin_pass": true,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-114d5fd0",
+      "level": "2",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-00d579ea",
+      "level": "3",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-23dd907f",
+      "level": "1",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-14569e28",
+      "level": "2",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-0512426f",
+      "level": "3",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-27d5d136",
+      "level": "1",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-20194330",
+      "level": "2",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-384d0dd8",
+      "level": "3",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    },
+    {
+      "slug": "gaia-305ac316",
+      "level": "1",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "synonym",
+        "reorder"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+"""`lab log` — daily-log scaffolding."""
+
+from __future__ import annotations
+
+import typer
+
+from lab.cli._common import console
+
+# ---------------------------------------------------------------------------
+# log — daily log scaffolding (R-A7-03, 2026-06-15 audit P6.3).
+# `lab today` opens today's log (with $EDITOR); `lab log new [date]` is the
+# minimal-deps scaffold path for arbitrary dates, no editor spawn. Both share
+# the docs/log/ root via lab.core.settings.code_root.
+# ---------------------------------------------------------------------------
+
+log_app = typer.Typer(help="Daily-log helpers (scaffold, list)")
+
+
+@log_app.command("new")
+def log_new(
+    log_date: str | None = typer.Argument(None, help="ISO date (YYYY-MM-DD); defaults to today"),
+) -> None:
+    """Scaffold a new daily log file from the template. No-overwrite if it exists."""
+    from datetime import date as _date
+
+    from lab.core.settings import get_settings
+
+    iso_date = log_date or _date.today().isoformat()
+    # Validate the date string so a typo doesn't silently create `bad-date.md`.
+    try:
+        _date.fromisoformat(iso_date)
+    except ValueError as exc:
+        console.print(f"[red]invalid date:[/] {iso_date} ({exc})")
+        raise typer.Exit(code=2) from exc
+
+    log_dir = get_settings().code_root / "docs" / "log"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    target = log_dir / f"{iso_date}.md"
+    if target.exists():
+        console.print(f"[yellow]exists:[/] {target}")
+        raise typer.Exit(code=0)
+    # DocMeta-conforming frontmatter (doc-meta spec) — the old
+    # title/date/kind:daily-log shape failed `m docs lint` on every log.
+    template = f"""---
+doc_id: log-{iso_date}
+title: 'Daily log: {iso_date}'
+zone: lab
+kind: log
+status: active
+owner: m
+created: '{iso_date}'
+last_updated: '{iso_date}'
+last_verified: '{iso_date}'
+tags: [lab, log]
+---
+
+# {iso_date}
+
+## Intent
+
+## Did
+
+## Stuck
+
+## Notes
+
+## Tomorrow
+"""
+    target.write_text(template, encoding="utf-8")
+    console.print(f"[green]created:[/] {target}")
+
+
+@log_app.command("backfill")
+def log_backfill(
+    log_date: str = typer.Argument(..., help="ISO date (YYYY-MM-DD) to backfill"),
+    overwrite: bool = typer.Option(
+        False, "--overwrite", help="Replace an existing log (default: refuse if it has content)."
+    ),
+) -> None:
+    """Deterministically reconstruct a past day's log from git history.
+
+    The audit found narrative holes (e.g. 2026-06-29→07-05: real commits, empty
+    or absent logs). This scaffolds the day's log and auto-populates a **Did**
+    section from that day's git commits — a deterministic, always-available
+    signal — clearly marked as an auto-generated skeleton to review + augment.
+    """
+    import subprocess
+    from datetime import date as _date
+    from datetime import timedelta
+
+    from lab.core.settings import get_settings
+
+    try:
+        d = _date.fromisoformat(log_date)
+    except ValueError as exc:
+        console.print(f"[red]invalid date:[/] {log_date} ({exc})")
+        raise typer.Exit(code=2) from exc
+
+    root = get_settings().code_root
+    log_dir = root / "docs" / "log"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    target = log_dir / f"{log_date}.md"
+
+    if target.exists() and not overwrite:
+        body = target.read_text(encoding="utf-8")
+        # "Has content" = a Did/Notes section with non-whitespace after it.
+        after_intent = body.split("## Did", 1)[-1] if "## Did" in body else ""
+        if after_intent.strip().split("## Stuck", 1)[0].strip():
+            console.print(f"[yellow]log has content, refusing (use --overwrite):[/] {target}")
+            raise typer.Exit(code=0)
+
+    nxt = (d + timedelta(days=1)).isoformat()
+    try:
+        out = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(root),
+                "log",
+                f"--since={log_date} 00:00",
+                f"--until={nxt} 00:00",
+                "--format=%h %s",
+                "--no-merges",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        console.print(f"[red]git log failed:[/] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    commits = [ln for ln in out.splitlines() if ln.strip()]
+    did = (
+        "\n".join(f"- `{c.split(' ', 1)[0]}` {c.split(' ', 1)[1]}" for c in commits)
+        if commits
+        else "- (no commits recorded this day)"
+    )
+    template = f"""---
+doc_id: log-{log_date}
+title: 'Daily log: {log_date}'
+zone: lab
+kind: log
+status: active
+owner: m
+created: '{log_date}'
+last_updated: '{_date.today().isoformat()}'
+last_verified: '{_date.today().isoformat()}'
+tags: [lab, log, backfilled]
+---
+
+# {log_date}
+
+> **Auto-backfilled from git history ({len(commits)} commit(s)) — review + augment.**
+> Generated by `lab log backfill` (audit L-5) to close a narrative hole. The Did
+> section below is derived from commit subjects, not a hand-written account.
+
+## Intent
+
+## Did
+
+{did}
+
+## Stuck
+
+## Notes
+
+## Tomorrow
+"""
+    target.write_text(template, encoding="utf-8")
+    console.print(f"[green]backfilled:[/] {target} ({len(commits)} commits)")

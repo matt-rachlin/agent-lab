@@ -1,0 +1,18 @@
+{
+  "deferred_axes": {
+    "H2": "judge-scored inline when --judge",
+    "H3": "HUMAN-GATED acceptance edit-count labeling vs gold",
+    "H4": "authoritative gate is `m docs lint` over recorded drafts"
+  },
+  "errors": 0,
+  "exp": "EXP-025",
+  "h1_pass_at_1": 1.0,
+  "h1_pass_at_1_ci95": [
+    1.0,
+    1.0
+  ],
+  "h1_read_only_violations": 0,
+  "h5_all_under_120s": true,
+  "h5_latency_max_s": 51.1,
+  "n_cells": 40
+}

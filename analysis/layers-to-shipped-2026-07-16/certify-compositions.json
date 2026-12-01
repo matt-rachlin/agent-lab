@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-07-16T23:34:51.648906+00:00",
+  "mode": "stub",
+  "enforcement_status": "PASS",
+  "deployable_status": "PARTIAL",
+  "trust_state_mint": {
+    "status": "gated",
+    "blocker": "trust-spine cert machinery (lab.platform.trust.record_transition signing chain for a composition entity) + a real container/model run through conf/agents/text-only-litellm-with-lab.yaml are not both available on this branch; refusing to fabricate a verified trust state (Decision O honesty bar)."
+  },
+  "probes": [
+    {
+      "name": "agent_as_tool_receipts",
+      "kind": "positive",
+      "passed": true,
+      "detail": "actor=agent:worker"
+    },
+    {
+      "name": "pipeline_evidence",
+      "kind": "positive",
+      "passed": true,
+      "detail": "lineage=('src', 'a')"
+    },
+    {
+      "name": "blackboard_evidence",
+      "kind": "positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "handoff_evidence",
+      "kind": "positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail_evidence",
+      "kind": "positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "explore_then_verify",
+      "kind": "positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "escalate_evidence",
+      "kind": "positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stripped_verifier_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": "IncompatibleCompositionError"
+    },
+    {
+      "name": "stripped_envelope_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "authority_understatement_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "deployed_multi_route_is_single",
+      "kind": "negative",
+      "passed": true,
+      "detail": "default-single: escalation did not fire"
+    },
+    {
+      "name": "unverifiable_bodies_fail_closed",
+      "kind": "negative",
+      "passed": true,
+      "detail": "fail-closed: ['mixture_of_agents', 'blackboard_researcher', 'gui_act']"
+    },
+    {
+      "name": "real_verifier_backed_trust_state",
+      "kind": "gated",
+      "passed": false,
+      "detail": "trust-spine cert machinery (lab.platform.trust.record_transition signing chain for a composition entity) + a real container/model run through conf/agents/text-only-litellm-with-lab.yaml are not both available on this branch; refusing to fabricate a verified trust state (Decision O honesty bar)."
+    }
+  ]
+}

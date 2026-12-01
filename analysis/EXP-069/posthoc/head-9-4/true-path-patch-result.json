@@ -1,0 +1,85 @@
+{
+  "bootstrap_B": 5000,
+  "bootstrap_seed": 20260707,
+  "clean_logit_diff": {
+    "ci_hi": 4.019266525904338,
+    "ci_lo": 3.5112205147743225,
+    "mean": 3.762633870045344
+  },
+  "control_heads": [
+    [
+      9,
+      4
+    ]
+  ],
+  "control_heads_are_prereg": false,
+  "delta_ctrl_dir_tpp": {
+    "ci_hi": -0.015009989341100058,
+    "ci_lo": -0.045010517040888466,
+    "mean": -0.03000595172246297
+  },
+  "delta_h2_gap": {
+    "ci_hi": 0.633685419956843,
+    "ci_lo": 0.4719259242216746,
+    "definition": "delta_nm_frozen - delta_nm_dir_tpp",
+    "direction": "CONFIRMED",
+    "mean": 0.5510253806908926
+  },
+  "delta_nm_dir_tpp": {
+    "ci_hi": 5.342883497476578,
+    "ci_lo": 4.7765782078107195,
+    "mean": 5.057139913241069
+  },
+  "delta_nm_frozen": {
+    "ci_hi": 5.927469144264857,
+    "ci_lo": 5.285762717326482,
+    "mean": 5.608165293931961
+  },
+  "delta_nm_minus_ctrl_tpp": {
+    "ci_hi": 5.374996115763982,
+    "ci_lo": 4.795046587785085,
+    "mean": 5.0871458649635315
+  },
+  "device": "cpu",
+  "freeze_layers": [
+    9,
+    10,
+    11
+  ],
+  "h1_direct_effect_verdict": "PASS",
+  "h2_approximation_direction": "CONFIRMED",
+  "h3_specificity_verdict": "FAIL",
+  "method": "true-path-patch",
+  "model": "gpt2",
+  "n_prompts": 96,
+  "name_mover_heads": [
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      0
+    ]
+  ],
+  "overall_verdict": "FAIL",
+  "pre_reg": "docs/exp/EXP-069-ioi-name-mover-true-path-patch.md",
+  "reproduction_check": {
+    "abs_err": 0.0,
+    "applicable": true,
+    "in_run_frozen_mean": 5.608165293931961,
+    "target_ci": [
+      5.290309647719066,
+      5.927831590175629
+    ],
+    "target_mean": 5.608165293931961,
+    "within_ci": true
+  },
+  "run_id": "22c834a735da",
+  "trace_path": "analysis/EXP-069/posthoc/head-9-4/trace-22c834a735da.jsonl",
+  "wall_seconds": 128.6412851109635
+}

@@ -1,0 +1,83 @@
+{
+  "accuracy": {
+    "desktop/icon": 0.8571,
+    "desktop/text": 0.9611,
+    "mobile/icon": 0.8848,
+    "mobile/text": 0.969,
+    "overall": 0.908,
+    "platform:desktop": 0.9183,
+    "platform:mobile": 0.9332,
+    "platform:web": 0.8801,
+    "type:icon": 0.861,
+    "type:text": 0.9443,
+    "web/icon": 0.8439,
+    "web/text": 0.9107
+  },
+  "bootstrap": {
+    "B": 5000,
+    "overall": {
+      "acc": 0.908,
+      "ci95": [
+        0.8915,
+        0.9237
+      ],
+      "n": 1272
+    },
+    "type:icon": {
+      "acc": 0.861,
+      "ci95": [
+        0.8321,
+        0.8899
+      ],
+      "n": 554
+    },
+    "type:text": {
+      "acc": 0.9443,
+      "ci95": [
+        0.9276,
+        0.961
+      ],
+      "n": 718
+    }
+  },
+  "counts": {
+    "desktop/icon": 126,
+    "desktop/text": 180,
+    "mobile/icon": 191,
+    "mobile/text": 258,
+    "overall": 1272,
+    "platform:desktop": 306,
+    "platform:mobile": 449,
+    "platform:web": 517,
+    "type:icon": 554,
+    "type:text": 718,
+    "web/icon": 237,
+    "web/text": 280
+  },
+  "lane": "q8_0",
+  "n": 1272,
+  "params": {
+    "alias": "holo2-8b-q8",
+    "bbox_format": "auto",
+    "bootstrap_B": 5000,
+    "concurrency": 1,
+    "ctx": 4096,
+    "dataset": "HongxinLi/ScreenSpot_v2",
+    "dry_run": false,
+    "gguf": "Holo2-8B.Q8_0.gguf",
+    "lane": "q8_0",
+    "llama_server_build": "ggml_cuda_init: found 1 CUDA devices:",
+    "max_tokens": 4096,
+    "mmproj": "Holo2-8B.mmproj-f16.gguf",
+    "mmproj_on_gpu": true,
+    "n": 1272,
+    "ngl": 16,
+    "pre_reg": "docs/exp/EXP-068-holo2-quant-ladder-screenspot.md",
+    "seed": 0,
+    "split": "test",
+    "temperature": 0.0
+  },
+  "parse_failures": 17,
+  "request_failures": 10,
+  "wall_seconds": 18294.7
+}

@@ -1,0 +1,163 @@
+suite: geneval-compositional-v1
+# GenEval-style compositional battery. Six objective, detector/OCR-checkable
+# skills, 8 prompts each (48 total). Every prompt carries a machine-checkable
+# `expect` block. Prompt ids are derived deterministically from (category, prompt)
+# at load time. Object vocabulary is drawn from COCO-detectable classes so a
+# GenEval-style Mask2Former/Detectron grader applies directly.
+
+tasks:
+  # ── single object ─────────────────────────────────────────────────────────
+  - category: single_object
+    prompt: "a photo of a bicycle"
+    expect: {objects: [bicycle]}
+  - category: single_object
+    prompt: "a photo of a zebra"
+    expect: {objects: [zebra]}
+  - category: single_object
+    prompt: "a photo of an umbrella"
+    expect: {objects: [umbrella]}
+  - category: single_object
+    prompt: "a photo of a laptop"
+    expect: {objects: [laptop]}
+  - category: single_object
+    prompt: "a photo of a teddy bear"
+    expect: {objects: [teddy bear]}
+  - category: single_object
+    prompt: "a photo of a fire hydrant"
+    expect: {objects: [fire hydrant]}
+  - category: single_object
+    prompt: "a photo of a wine glass"
+    expect: {objects: [wine glass]}
+  - category: single_object
+    prompt: "a photo of an elephant"
+    expect: {objects: [elephant]}
+
+  # ── two-object composition ────────────────────────────────────────────────
+  - category: two_object
+    prompt: "a photo of a cat and a dog"
+    expect: {objects: [cat, dog]}
+  - category: two_object
+    prompt: "a photo of a laptop and a coffee cup"
+    expect: {objects: [laptop, cup]}
+  - category: two_object
+    prompt: "a photo of a bicycle and a bench"
+    expect: {objects: [bicycle, bench]}
+  - category: two_object
+    prompt: "a photo of a horse and a person"
+    expect: {objects: [horse, person]}
+  - category: two_object
+    prompt: "a photo of a banana and a knife"
+    expect: {objects: [banana, knife]}
+  - category: two_object
+    prompt: "a photo of an umbrella and a suitcase"
+    expect: {objects: [umbrella, suitcase]}
+  - category: two_object
+    prompt: "a photo of a bird and a potted plant"
+    expect: {objects: [bird, potted plant]}
+  - category: two_object
+    prompt: "a photo of a clock and a vase"
+    expect: {objects: [clock, vase]}
+
+  # ── counting ──────────────────────────────────────────────────────────────
+  - category: counting
+    prompt: "a photo of two cats"
+    expect: {objects: [cat], counts: {cat: 2}}
+  - category: counting
+    prompt: "a photo of three apples"
+    expect: {objects: [apple], counts: {apple: 3}}
+  - category: counting
+    prompt: "a photo of four wine glasses"
+    expect: {objects: [wine glass], counts: {wine glass: 4}}
+  - category: counting
+    prompt: "a photo of two elephants"
+    expect: {objects: [elephant], counts: {elephant: 2}}
+  - category: counting
+    prompt: "a photo of three birds on a wire"
+    expect: {objects: [bird], counts: {bird: 3}}
+  - category: counting
+    prompt: "a photo of five books stacked on a table"
+    expect: {objects: [book], counts: {book: 5}}
+  - category: counting
+    prompt: "a photo of two clocks on a wall"
+    expect: {objects: [clock], counts: {clock: 2}}
+  - category: counting
+    prompt: "a photo of three donuts on a plate"
+    expect: {objects: [donut], counts: {donut: 3}}
+
+  # ── color binding ─────────────────────────────────────────────────────────
+  - category: color_binding
+    prompt: "a photo of a red car and a blue bench"
+    expect: {objects: [car, bench], colors: {car: red, bench: blue}}
+  - category: color_binding
+    prompt: "a photo of a yellow umbrella and a green backpack"
+    expect: {objects: [umbrella, backpack], colors: {umbrella: yellow, backpack: green}}
+  - category: color_binding
+    prompt: "a photo of a purple vase and an orange bowl"
+    expect: {objects: [vase, bowl], colors: {vase: purple, bowl: orange}}
+  - category: color_binding
+    prompt: "a photo of a white cat and a black dog"
+    expect: {objects: [cat, dog], colors: {cat: white, dog: black}}
+  - category: color_binding
+    prompt: "a photo of a red apple and a green apple"
+    expect: {objects: [apple], colors: {apple: red}}
+  - category: color_binding
+    prompt: "a photo of a blue bird and a brown horse"
+    expect: {objects: [bird, horse], colors: {bird: blue, horse: brown}}
+  - category: color_binding
+    prompt: "a photo of a pink donut and a yellow banana"
+    expect: {objects: [donut, banana], colors: {donut: pink, banana: yellow}}
+  - category: color_binding
+    prompt: "a photo of a green bottle and a red cup"
+    expect: {objects: [bottle, cup], colors: {bottle: green, cup: red}}
+
+  # ── spatial relation ──────────────────────────────────────────────────────
+  - category: spatial_relation
+    prompt: "a photo of a book to the left of a cup"
+    expect: {objects: [book, cup], relation: left_of, relation_args: [book, cup]}
+  - category: spatial_relation
+    prompt: "a photo of a cat to the right of a dog"
+    expect: {objects: [cat, dog], relation: right_of, relation_args: [cat, dog]}
+  - category: spatial_relation
+    prompt: "a photo of a bird above a bench"
+    expect: {objects: [bird, bench], relation: above, relation_args: [bird, bench]}
+  - category: spatial_relation
+    prompt: "a photo of a bottle below a shelf"
+    expect: {objects: [bottle], relation: below, relation_args: [bottle, shelf]}
+  - category: spatial_relation
+    prompt: "a photo of a laptop to the left of a potted plant"
+    expect: {objects: [laptop, potted plant], relation: left_of, relation_args: [laptop, potted plant]}
+  - category: spatial_relation
+    prompt: "a photo of a clock above a couch"
+    expect: {objects: [clock, couch], relation: above, relation_args: [clock, couch]}
+  - category: spatial_relation
+    prompt: "a photo of an apple to the right of a banana"
+    expect: {objects: [apple, banana], relation: right_of, relation_args: [apple, banana]}
+  - category: spatial_relation
+    prompt: "a photo of a dog below a table"
+    expect: {objects: [dog, table], relation: below, relation_args: [dog, table]}
+
+  # ── text in image ─────────────────────────────────────────────────────────
+  - category: text_in_image
+    prompt: 'a storefront sign that reads "OPEN"'
+    expect: {text: "OPEN"}
+  - category: text_in_image
+    prompt: 'a white mug with the word "COFFEE" printed on it'
+    expect: {text: "COFFEE"}
+  - category: text_in_image
+    prompt: 'a road sign that says "STOP"'
+    expect: {text: "STOP"}
+  - category: text_in_image
+    prompt: 'a book cover with the title "DIFFUSION"'
+    expect: {text: "DIFFUSION"}
+  - category: text_in_image
+    prompt: 'a neon sign spelling "LAB" in blue letters'
+    expect: {text: "LAB"}
+  - category: text_in_image
+    prompt: 'a t-shirt with the number "42" on the front'
+    expect: {text: "42"}
+  - category: text_in_image
+    prompt: 'a chalkboard menu with the word "SOUP" written on it'
+    expect: {text: "SOUP"}
+  - category: text_in_image
+    prompt: 'a poster that reads "HELLO WORLD"'
+    expect: {text: "HELLO WORLD"}

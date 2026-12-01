@@ -1,0 +1,12 @@
+{
+  "arm": "arm-research-assistant",
+  "empty_claim_questions": [],
+  "exp": "EXP-053-smoke",
+  "model": "kimi-k2.6-cloud",
+  "n_cells": 6,
+  "reason": "FAIL \u2014 see empty_claim_questions / verdicts_seen",
+  "smoke_pass": false,
+  "verdicts_seen": [
+    "unverified"
+  ]
+}

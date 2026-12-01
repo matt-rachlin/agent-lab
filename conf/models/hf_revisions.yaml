@@ -1,0 +1,81 @@
+# HuggingFace dataset / model revision pins per 2026-06-15 audit P3.5.
+#
+# Each entry is { model_id -> { revision: <sha>, captured: <ISO date>,
+# captured_via: <how the SHA was obtained>, notes: ... } }
+#
+# When loading from HF in lab code, pass revision=<this value>. Use
+# `lab models check-revisions` to validate every entry resolves.
+#
+# To add an entry: grab the SHA from
+# `https://huggingface.co/<owner>/<repo>/commits/main`
+# (or the dataset's `commits/main` page), record the date, paste here.
+
+datasets:
+  # The audit explicitly named these. Pre-populate with placeholders;
+  # backfill the real SHAs as part of the dataset-card work (P4.2).
+  "gorilla-llm/Berkeley-Function-Calling-Leaderboard":
+    revision: "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+    notes: "BFCL v3; A4 finding 4 + F-019"
+  "HuggingFaceH4/ultrachat_200k":
+    revision: "8049631c405ae6576f93f445c6b8166f76f5505a"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+    notes: "FT mix general-chat lane; A4 finding 5 (PII)"
+  "Salesforce/xlam-function-calling-60k":
+    revision: "26d14ebfe18b1f7b524bd39b404b50af5dc97866"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+    notes: "FT mix; CC-BY-4.0 attribution per A4 finding 7"
+  "NousResearch/hermes-function-calling-v1":
+    revision: "dae3e1d28cfbcf4b915c04ea1e072030529b4bda"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+  "Team-ACE/ToolACE":
+    revision: "6bda777c88d21e5a204703c1ee45597a8fa4f734"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+  "cat-searcher/minif2f-lean4":
+    revision: "70a1249ce240667f6bcdd1ccd62f847f0e065d57"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().dataset_info().sha"
+    notes: "miniF2F Lean4 vendored split (scripts/vendor_minif2f_split.py)"
+
+models:
+  "Qwen/Qwen3-Reranker-0.6B":
+    revision: "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+    notes: "Default reranker; lab-rag/__init__.py"
+  "BAAI/bge-reranker-v2-m3":
+    revision: "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    captured: "2026-07-11"
+    captured_via: "huggingface_hub HfApi().{dataset,model}_info().sha (audit X-6)"
+    notes: "Fallback reranker"
+  # Diffusion scorers + grounding NLI (2026-07-15, just-check ratchet fix):
+  "yuvalkirstain/PickScore_v1":
+    revision: "a4e4367c6dfa7288a00c550414478f865b875800"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().model_info().sha"
+    notes: "PickScore scorer (lab-eval scorers/diffusion/pickscore.py)"
+  "laion/CLIP-ViT-H-14-laion2B-s32B-b79K":
+    revision: "1c2b8495b28150b8a4922ee1c8edee224c284c0c"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().model_info().sha"
+    notes: "PickScore processor"
+  "openai/clip-vit-large-patch14-336":
+    revision: "ce19dc912ca5cd21c8a653c79e251e808ccabcd1"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().model_info().sha"
+    notes: "CMMD CLIP embedder (lab-eval scorers/diffusion/cmmd.py)"
+  "Qwen/Qwen2.5-VL-3B-Instruct":
+    revision: "66285546d2b821cf421d4f5eb2576359d3770cd3"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().model_info().sha"
+    notes: "VQAScore judge (lab-eval scorers/diffusion/vqascore.py)"
+  "cross-encoder/nli-deberta-v3-base":
+    revision: "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+    captured: "2026-07-15"
+    captured_via: "huggingface_hub HfApi().model_info().sha"
+    notes: "Grounding NLI cross-encoder (scripts/document_grounding_backends.py)"

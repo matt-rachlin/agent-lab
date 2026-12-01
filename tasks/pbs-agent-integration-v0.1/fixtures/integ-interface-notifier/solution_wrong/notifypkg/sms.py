@@ -1,0 +1,6 @@
+from notifypkg.base import Notifier
+
+
+class SmsNotifier(Notifier):
+    def send(self, msg: str) -> str:
+        return f"sms:{msg}"

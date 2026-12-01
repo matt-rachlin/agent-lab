@@ -1,0 +1,17 @@
+[Unit]
+Description=Lab dependency audit — weekly warn-only OSV/pip-audit scan of uv.lock (2026-07-10 review, Deps finding 4)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Run through uv so the lab venv (labjobs client + pip-audit fallback) is on
+# PATH. WorkingDirectory anchors uv.lock / uv export resolution at the repo.
+WorkingDirectory=/data/lab/code
+ExecStart=/usr/bin/env uv run python scripts/dep_audit.py
+# Warn-only: the script always exits 0 on a completed scan (advisories are
+# reported to the journal + labjobs TUI, never gated). Exit 2 (no scanner)
+# surfaces as a failed unit so a broken audit stays visible.
+TimeoutStartSec=600
+StandardOutput=journal
+StandardError=journal

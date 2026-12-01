@@ -1,0 +1,130 @@
+{
+  "exp": "EXP-072",
+  "title": "orchestrator vs single agent on tightly-coupled multi-file code (scaffolded GO/KILL pre-test)",
+  "generated": "2026-07-15",
+  "authoritative_run": {
+    "run_id": "1ce4091d28ad",
+    "pueue_task": 333,
+    "started_at": "2026-07-15T00:10:46Z",
+    "wall_seconds": 4748.02,
+    "trace": "analysis/exp-072/trace-1ce4091d28ad.jsonl",
+    "checkpoint": "analysis/exp-072/checkpoint-1ce4091d28ad.json",
+    "why_authoritative": "cleaner replica (0 agent_errors vs 3 in the morning run); named run-of-record by dispatch (pueue 333)"
+  },
+  "corroborating_run": {
+    "run_id": "685238278271",
+    "started_at": "2026-07-14T13:05:56Z",
+    "wall_seconds": 8170.93,
+    "trace": "analysis/exp-072/paired-20260714/trace-685238278271.jsonl",
+    "note": "independent earlier run; 3 multi agent_errors; identical per-task pass pattern -> direction run-replicated"
+  },
+  "config": {
+    "arms": [
+      "single",
+      "multi"
+    ],
+    "conductor": "qwen3-8b",
+    "worker_local": "qwen3-8b",
+    "worker_cloud": "minimax-m3-cloud",
+    "verifier": "kimi-k2.6-cloud",
+    "seeds": 8,
+    "tasks": 12,
+    "suite": "pbs-agent-integration-v0.1",
+    "token_budget_B": 24000
+  },
+  "metric_reconciliation": {
+    "authoritative_field": "passed",
+    "passed_means": "_eval_integration_pytest score==1.0 -> the pre-reg agent-invisible hidden pytest end-state gate (exact H1/H2 metric)",
+    "verified_rate_is_artifact": true,
+    "verified_explanation": "driver _trace_cell never emits a 'verified' key; ExpRun.record_cell computes bool(record.get('verified'))->None->False for all 192 cells. n_verified=0/verified_rate=0.0 in BOTH checkpoints is a null instrumentation field, NOT a score, NOT evidence of 0/96 suite failure. Same null value was logged to MLflow.",
+    "checkpoint_0of96_refuted": true
+  },
+  "temp0_determinism": {
+    "all_arm_task_seed_groups_identical": true,
+    "consequence": "8 seeds pure duplication (temp-0); independent unit = 12 task clusters, each a single deterministic Bernoulli. pass^8 trivially 0/1. F-025-class: zero seed-level reliability signal.",
+    "findings_lane_CI_artifact": "cited CI[-0.333,-0.333] is the degenerate zero-variance interval from resampling identical seeds; hides real between-task uncertainty"
+  },
+  "per_arm": {
+    "single": {
+      "tasks_passed": 5,
+      "tasks_total": 12,
+      "mean": 0.417,
+      "ci95": [
+        0.167,
+        0.667
+      ],
+      "eff_n_tasks": 12,
+      "n_obs": 96,
+      "passed_tasks": [
+        "integ-field-currency",
+        "integ-field-priority",
+        "integ-interface-notifier",
+        "integ-invariant-merge-order",
+        "integ-schema-version-bump"
+      ]
+    },
+    "multi": {
+      "tasks_passed": 1,
+      "tasks_total": 12,
+      "mean": 0.083,
+      "ci95": [
+        0.0,
+        0.25
+      ],
+      "eff_n_tasks": 12,
+      "n_obs": 96,
+      "passed_tasks": [
+        "integ-signature-return-item"
+      ],
+      "mean_tokens_out": 3109,
+      "single_mean_tokens_out": 383,
+      "note": "~8x tokens, fewer committer tool-calls (4.0 vs 6.7), passes NONE of single's 5 solvable tasks"
+    }
+  },
+  "paired_H2": {
+    "stat": "cluster_bootstrap_ci over 12 tasks, B=5000, seed=72, paired per-task diff (multi-single)",
+    "diffs_per_task": {
+      "integ-bugfix-pagination": 0,
+      "integ-bugfix-timezone": 0,
+      "integ-enum-event-handler": 0,
+      "integ-field-currency": -1,
+      "integ-field-priority": -1,
+      "integ-interface-notifier": -1,
+      "integ-invariant-merge-order": -1,
+      "integ-rename-ledger-posting": 0,
+      "integ-rename-shape-measure": 0,
+      "integ-schema-version-bump": -1,
+      "integ-signature-retry-policy": 0,
+      "integ-signature-return-item": 1
+    },
+    "mean_diff": -0.333,
+    "ci95": [
+      -0.667,
+      0.0
+    ],
+    "eff_n": 12,
+    "go_gate": "CI_lower(multi-single) > 0",
+    "ci_lower": -0.667,
+    "go_gate_fires": false
+  },
+  "verdicts": {
+    "H1_null_is_strong": "PASS (single 0.417 >= 0.40; suite calibrated, not saturated, not floored)",
+    "H2_go_kill": "KILL (GO gate not met: CI_lower=-0.667 <= 0; pre-registered prediction multi<=single+0.05 CONFIRMED)",
+    "H3_mechanism": "SUPPORTED on sampled failures (currency not threaded to output; ImportError from broken contract; schema version not propagated) = cross-file incoherence, NOT empty-diff scaffold artifacts",
+    "VOID_suite_miscalibration": "DOES NOT APPLY (VOID requires both arms ~0; single is 0.417). The checkpoint 0/96 was the null 'verified' field."
+  },
+  "finding_writability": {
+    "kill_finding_honest": true,
+    "trust_cap": "raw",
+    "trust_rationale": "temp-0 -> seeds not independent (F-025); one deterministic obs per task; ADR-008 caps at raw. Direction run-replicated (two independent dispatches, identical per-task pattern), so KILL is actionable.",
+    "exact_claim_supported": "multi-agent did NOT beat single at equal compute (5/12 vs 1/12; paired diff -0.333, cluster-over-tasks CI [-0.667,0.000] over 12 tasks); GO gate fails -> KILL the harness program (do not build G4/G5/G6).",
+    "claim_NOT_supported": "'multi-agent is statistically WORSE/harmful' \u2014 CI upper bound touches 0.000; significance of harm NOT established at 95%. Claim 'did not earn complexity', not 'significantly harmful'.",
+    "scaffold_tax_caveat": "conductor 5/12 solo -> 1/12 orchestrated; hand-scripted scaffold imposes a large capability tax atop genuine incoherence. KILL of THIS scaffold sound; a claim about orchestration-in-general is broader than the evidence.",
+    "rerun_required_to_act": false,
+    "rerun_needed_for_strong_claim": "yes if publishing 'MAS harmful' \u2014 needs temp>0 for real seed variance AND/OR a wider task suite to tighten [-0.667,0.000]; more temp-0 seeds add nothing"
+  },
+  "adr070_dependency": {
+    "router_default_single_depends_on_this": false,
+    "basis": "ADR-070 Status: DEFAULT-SINGLE doctrine defined 'independent of that outcome'; stands on F-030 gate #5 + F-027 + F-040. EXP-072 only bounds how far the multi branch travels outside an experiment. A KILL REINFORCES default-single but is not load-bearing for the router design."
+  }
+}

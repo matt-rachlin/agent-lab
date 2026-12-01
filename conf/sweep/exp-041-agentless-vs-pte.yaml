@@ -1,0 +1,115 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-041 — agentless 3-phase vs plan_then_execute(coder, debugger,
+# diff_reviewer) on swe-bench-mini-v0.1.
+#
+# Pre-registration: docs/exp/EXP-041-agentless-vs-pte.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. EXP-029 cloud-driver winner pinned in run metadata.
+#   2. scripts/swe_bench_live_perturbed_twin.py landed (post-cutoff
+#      perturbed twin generator). Contamination probe results land at
+#      n=100 stratified (25 per category × 4 categories): bug-fix /
+#      feature-add / refactor / doc. |Δ(orig − perturbed)| ≤ 0.05 abs
+#      on pass@1 on the driver model alone. Failure → cap at
+#      importance ≤ 5.
+#   3. swe-bench-mini-v0.1's patch-and-test harness (apply_patch +
+#      run_test) verified deterministic on a smoke run.
+#   4. arm-agentless commit pinned to `c8ab681` (Phase 2 landing).
+#      Dispatcher checks out the agentless module at this rev for the
+#      agentless cells.
+#   5. ADR-026 actor `swe-mini-compose`: per-day cap $15, end-to-end
+#      hard cap $40.
+
+experiment:
+  slug: SWE-MINI-COMPOSE-001
+  title: "EXP-041 — agentless vs plan_then_execute on swe-bench-mini"
+  hypothesis: >
+    H1 (PTE lift): mean pass@1 for arm-pte >= mean pass@1 for
+    arm-agentless + 0.10 absolute, 95% paired-bootstrap CI lower bound
+    > 0 (paired across 6 tasks × 8 seeds).
+    H2 (no per-task regression): PTE pass@1 >= agentless pass@1 - 0.10
+    on every individual task.
+    H3 (pass^k consistency): pass^k at k ∈ {1, 4, 8} ranks consistently
+    PTE >= agentless.
+    H4 (stage attribution): diff_reviewer deviation_signals fire on
+    >= 30% of PTE cells.
+    H5 (budget parity): total cloud tokens per cell in arm-pte within
+    ±20% of arm-agentless on average.
+  plan_path: docs/exp/EXP-041-agentless-vs-pte.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suite: swe-bench-mini-v0.1
+  # Existing 6-task suite at docs/exp/_data/swe-bench-mini-v0.1.yaml:
+  #   - coding-verifier-docstring
+  #   - coding-fileentry-repr
+  #   - coding-rerank-unused-import
+  #   - coding-coder-shape-test
+  #   - coding-agent-runtime-magic-number
+  #   - coding-coder-future-annotations
+
+# Single driver model pinned at dispatch from EXP-029's tier-1 winner.
+models:
+  - PIN_AT_DISPATCH_FROM_EXP029_WINNER
+
+configs:
+  - name: arm-agentless
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: agentless_3phase
+    extra:
+      arm: agentless
+      body_rev: c8ab681   # Phase 2 commit; dispatcher checks out at this rev
+      max_turns: 12
+      tool_budget: 16
+      stage_timeout_sec: 240
+  - name: arm-pte
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: plan_then_execute
+      stages: ["coder", "debugger", "diff_reviewer"]
+      max_tool_calls: 16
+      stage_timeout_sec: 240
+      coder_max_turns: 6
+      debugger_max_turns: 4
+      diff_reviewer_max_turns: 2
+
+# N=8 seeds per ADR-004; pass^k bootstrap CIs + paired-bootstrap on the
+# PTE-vs-agentless delta across 48 paired cells.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 300
+
+# Importance 6 — single-suite ai-coding composition A/B. Promotes to 7
+# only if H1+H2+H5 confirm AND a real-app drive validates within a week.
+target_importance: 6
+
+analysis:
+  metrics:
+    - pass_at_1
+    - pass_at_k
+    - per_task_pass_at_1
+    - total_tokens_per_cell
+    - diff_reviewer_deviation_signal_fire_rate
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_task_and_seed: true
+  contamination_amendment_2026_06_17:
+    probe_corpus: swe-bench-live-post-cutoff
+    probe_n_paired: 100
+    probe_strata:
+      - bug_fix
+      - feature_add
+      - refactor
+      - doc
+    probe_strata_per_category: 25
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5

@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-07-17T20:19:03.458714+00:00",
+  "ran": true,
+  "passed": true,
+  "error": null,
+  "checks": {
+    "nvidia_smi_reachable": true,
+    "free_gpu_returns_promptly": true,
+    "occupied_gpu_blocks": true,
+    "gpu_busy_reflects_load": true,
+    "falsifiable_regression_detected": true,
+    "real_read_corroboration": true
+  },
+  "detail": {
+    "real_used_mb": 982,
+    "free_reading_mb": 150,
+    "occupied_reading_mb": 11000,
+    "real_wait_says_free_under_load": false,
+    "broken_wait_says_free_under_load": true,
+    "real_read_ceiling_mb": 491
+  }
+}

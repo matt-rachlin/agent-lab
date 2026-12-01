@@ -1,0 +1,28 @@
+# EXP-018 1-task smoke (post 2026-06-16 pre-run amendment).
+# Single task × single seed × single arm (pipeline). Confirms:
+#   - researcher (synthesizer) → verifier composition stages resolve
+#   - researcher's tool_results threads through to verifier's quote() closure
+#   - CellResult persistence (experiment_runs row + trace upload + attribution row)
+#   - llm_judge_research_grounded evaluator fires at scoring time
+# Required to land before the full v1 sweep dispatches (per EXP-018
+# Implementation prerequisites checklist item 3).
+experiment:
+  slug: COMP-SCOUT-SYNTH-001-SMOKE
+  title: "Composition smoke: 1 task × 1 seed × pipeline-only (researcher → verifier)"
+  hypothesis: "Smoke; not a pre-registered H."
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs: ["research-mlevalh-passk-definition"]
+models:
+  - qwen3-14b-q4
+configs:
+  - name: pipeline-researcher-verifier-smoke
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+seeds: [1]
+max_concurrency: 1
+request_timeout_sec: 1800

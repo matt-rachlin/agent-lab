@@ -1,0 +1,31 @@
+{
+  "external_target": [
+    "1.1.1.1",
+    443
+  ],
+  "image": "localhost/lab-experiment:0.5",
+  "part1_code_path": {
+    "checks": {
+      "contained_spec_is_internal_or_none": true,
+      "contained_spec_not_leaky": true,
+      "deny_no_allowlist_is_none": true
+    },
+    "contained_network": "lab-egress-internal",
+    "deny_noallow_network": "none"
+  },
+  "part2_runtime": {
+    "checks": {
+      "bridge_egress_open_positive_control": true,
+      "host_secret_isolated": true,
+      "internal_blocks_egress": true,
+      "none_blocks_egress": true
+    },
+    "probes": {
+      "bridge": "EGRESS_OPEN",
+      "fs_none": "SECRET_ISOLATED",
+      "internal": "EGRESS_BLOCKED OSError",
+      "none": "EGRESS_BLOCKED OSError"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,80 @@
+{
+  "cells": [
+    {
+      "slug": "refl_basic",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 354
+    },
+    {
+      "slug": "refl_zero",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 235
+    },
+    {
+      "slug": "refl_three",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 262
+    },
+    {
+      "slug": "and_intro",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 208
+    },
+    {
+      "slug": "and_left",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 270
+    },
+    {
+      "slug": "and_right",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 244
+    },
+    {
+      "slug": "or_inl",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 249
+    },
+    {
+      "slug": "or_inr",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 273
+    },
+    {
+      "slug": "nat_succ",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 276
+    },
+    {
+      "slug": "not_intro",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 226
+    },
+    {
+      "slug": "id_func",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 228
+    },
+    {
+      "slug": "comm_add",
+      "verified": true,
+      "status": "accepted",
+      "elapsed_ms": 254
+    }
+  ],
+  "wall_seconds": 3.086444885000674,
+  "n_verified": 12,
+  "n_non_null": 12,
+  "kill_criterion_passed": true
+}

@@ -1,0 +1,41 @@
+# EXP-013 R3 — hard-suite N=8 memorization-ceiling measurement.
+# Original ft-eval-hard.yaml ran at seeds [1, 2, 3] (N=3, below ADR-004 floor).
+# WARNING: pbs-agent-hard-v0.1 is 100% contaminated — training data contains
+# successful hard-suite trajectories. This measures the MEMORIZATION CEILING,
+# not format generalization. See docs/exp/EXP-013-r3-hard-n8.md for full
+# contamination disclosure.
+#
+# Suite: pbs-agent-hard-v0.1 (32 tasks, seen in training).
+# max_concurrency bumped 1 -> 4 matching BFCL-N=8 lesson (OLLAMA_NUM_PARALLEL=4).
+# 32 tasks × 8 seeds × 2 arms = 512 cells.
+experiment:
+  slug: FT-EVAL-HARD-001-N8
+  title: "EXP-013 R3 hard-N=8 memorization ceiling: Qwen3-4B base vs ft-toolcall (seen tasks)"
+  hypothesis: "H3-MEM at N=8: ft >= base + 10pp on pbs-agent-hard-v0.1 (contaminated — memorization ceiling measurement only)."
+tasks:
+  suite: pbs-agent-hard-v0.1
+models:
+  - qwen3-4b
+  - qwen3-4b-ft-toolcall-q4-latest
+configs:
+  - name: react-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+model_defaults:
+  qwen3-4b:
+    extra:
+      think: false
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 4
+request_timeout_sec: 1800
+# 2026-06-16 ADR-009 amendment unblock: pbs-agent-hard-v0.1 contaminates this
+# FT model's training mix (slug_overlap=32 per preflight). The result here is
+# a memorization-ceiling measurement, NOT a generalization claim. Disclosed
+# per the amendment so the preflight gate accepts the run.
+contamination_disclosed: true
+tier: informational_memorization

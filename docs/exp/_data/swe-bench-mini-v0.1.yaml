@@ -1,0 +1,133 @@
+# swe-bench-mini-v0.1 — 6 hand-curated micro-coding tasks against THIS repo.
+#
+# Each task asks the coder body to PROPOSE a patch (unified diff). Patches are
+# NOT applied by the body; the sweep harness (later wave) will apply, run the
+# rubric.test_invocation, and grade. Tasks are deliberately low-stakes — they
+# exercise the body's tool-use loop, not domain depth.
+#
+# Pre-reg gate: this suite cannot ground a finding until the patch/scoring
+# harness (still TBD) lands and we have ≥1 dispatch run with N≥3 seeds.
+suite: swe-bench-mini-v0.1
+category: coding
+tasks:
+- slug: coding-verifier-docstring
+  category: coding
+  input: 'The function `lab.bodies.verifier.verifier.verify` may be missing a
+    one-paragraph docstring describing the return shape. If it is missing,
+    add a concise docstring (3-5 lines). If it already has one, leave the
+    file unchanged and explain.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - packages/lab-bodies/src/lab/bodies/verifier/verifier.py
+    test_invocation: uv run pytest tests/unit/test_verifier.py -x
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16
+- slug: coding-fileentry-repr
+  category: coding
+  input: 'Add a `__repr__` method to the `FileEntry` dataclass in
+    `lab.platform.repo_map` that prints `FileEntry(<path>, <lines> lines,
+    lang=<lang>)`. If it already exists, leave the file unchanged.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - packages/lab-platform/src/lab/platform/repo_map.py
+    test_invocation: uv run pytest tests/unit/test_repo_map.py::test_file_entry_repr_short
+      -x
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16
+- slug: coding-rerank-unused-import
+  category: coding
+  input: 'Find and remove any unused import in `lab.rag.rerank` (any module
+    under `packages/lab-rag/src/lab/rag/rerank*`). If there are no unused
+    imports, say so and propose no patch.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - packages/lab-rag/src/lab/rag/rerank.py
+    test_invocation: uv run ruff check packages/lab-rag/src/lab/rag/rerank.py
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16
+- slug: coding-coder-shape-test
+  category: coding
+  input: 'Add a smoke test for `lab.bodies.coder.code` to
+    `tests/unit/test_coder.py` that asserts the returned dict has the keys
+    `patch`, `files_touched`, `explanation`, `tool_results`, `tool_calls`,
+    and `stop`. Use the same monkeypatch+_FakeSettings pattern already in
+    the file; do not call a real LLM.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - tests/unit/test_coder.py
+    test_invocation: uv run pytest tests/unit/test_coder.py -x
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16
+- slug: coding-agent-runtime-magic-number
+  category: coding
+  input: 'In `lab.platform.agent_runtime`, the tool-result content is
+    truncated at `4000` characters via `[:4000]`. Replace the magic literal
+    with a module-level constant named `_TOOL_RESULT_MAX_CHARS` and use it
+    at the truncation site.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - packages/lab-platform/src/lab/platform/agent_runtime.py
+    test_invocation: uv run pytest tests/unit/test_agent_runtime.py -x
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16
+- slug: coding-coder-future-annotations
+  category: coding
+  input: 'Ensure every Python module under
+    `packages/lab-bodies/src/lab/bodies/coder/` starts with
+    `from __future__ import annotations` (after any module docstring). If a
+    file already has it, skip that file.
+
+    '
+  rubric:
+    type: llm_judge
+    required_files:
+    - packages/lab-bodies/src/lab/bodies/coder/body.py
+    - packages/lab-bodies/src/lab/bodies/coder/__init__.py
+    test_invocation: uv run ruff check packages/lab-bodies/src/lab/bodies/coder/
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: propose_patch
+  max_turns: 12
+  tool_budget: 16

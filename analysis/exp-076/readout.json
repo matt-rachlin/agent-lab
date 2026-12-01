@@ -1,0 +1,46 @@
+{
+  "exp": "EXP-076-BFCL-AST-LOCAL",
+  "db_experiment_id": 196,
+  "mlflow_experiment_id": 185,
+  "pueue_task": 343,
+  "subject": "qwen3-8b",
+  "suite": "bfcl-v3-ast",
+  "n_cells": 800,
+  "n_tasks": 100,
+  "n_seeds": 8,
+  "evaluator": "bfcl_ast_match",
+  "judge": "none (deterministic AST match)",
+  "eval_applied_inline_during_sweep": true,
+  "pinned_commit": "86f64d82bb735437e8820f433e9c2659bb03a208",
+  "manifest_sha": "0006e8675c3d30b8b94804d891bc40ae0f015bb52095005557dd533bdae10fe5",
+  "collapse_preflight": "PASS (emission_rate 1.0, name_match 1.0, infra_error 0.0)",
+  "stats_method": "cluster_bootstrap_ci over 100 tasks (seed=2026), pass^8 per task mean; house lab.analyze.stats",
+  "headline": {
+    "overall_pass_at_1": 0.8588,
+    "ci95": [0.79, 0.9225],
+    "pass_caret_8_mean": 0.85,
+    "effective_n_tasks": 100,
+    "category_spread": 0.175
+  },
+  "per_category": {
+    "simple":            {"pass_at_1": 0.920, "ci95": [0.800, 1.000]},
+    "multiple":          {"pass_at_1": 0.840, "ci95": [0.680, 0.960]},
+    "parallel":          {"pass_at_1": 0.925, "ci95": [0.810, 1.000]},
+    "parallel_multiple": {"pass_at_1": 0.750, "ci95": [0.580, 0.910]}
+  },
+  "hypotheses": {
+    "H1_capability_band": {"gate": "point in [0.65,0.92] AND CI_lo >= 0.60", "point": 0.8588, "ci_lo": 0.79, "verdict": "PASS"},
+    "H2_scoreboard_candidate": {"gate": ">= 0.75 AND CI_lo >= 0.70", "point": 0.8588, "ci_lo": 0.79, "verdict": "PASS"},
+    "H3_category_spread": {"gate": "spread <= 0.25", "spread": 0.175, "verdict": "PASS"}
+  },
+  "overall_verdict": "CONFIRMED + STRONG (H1 & H2 & H3 all PASS); non-degenerate confirmed by real scores",
+  "degenerate_flags": [],
+  "trust_readiness": {
+    "local_subject": true, "pre_registered": true, "n_ge_8": true, "deterministic_evaluator": true,
+    "current_ceiling": "validity_passed",
+    "eligible_to_climb_toward_verified": true,
+    "path_to_verified": "BFCL battery via scripts/cand_battery_promote.py (16-seed/5-variant/2-regrade/2-anchor floor) — NOT duplicated here",
+    "feeds_axis": "capability axis of the gold-G qwen3-8b scoreboard row-set",
+    "certify_action": "PROMOTE to validity_passed; queue BFCL battery for verified lift"
+  }
+}

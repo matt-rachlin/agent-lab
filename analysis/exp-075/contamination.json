@@ -1,0 +1,9 @@
+{
+  "n_pairs": 35,
+  "arm": "B",
+  "acc_original": 0.4571,
+  "acc_paraphrase_twin": 0.5143,
+  "delta": 0.0571,
+  "threshold": 0.1,
+  "verdict": "PASS"
+}

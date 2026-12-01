@@ -1,0 +1,33 @@
+# EXP-018 / COMP-SCOUT-SYNTH-001 — first multi-agent composition experiment.
+# Pre-registered in docs/exp/EXP-018-comp-scout-synth-research.md.
+# Two arms, single model, 16 tasks × 8 seeds × 2 arms = 256 cells.
+#
+# Pre-run amendment 2026-06-16: stages renamed scout/synth → researcher/verifier
+# (see EXP-018 doc §Pre-run amendment). Slug kept as COMP-SCOUT-SYNTH-001 for
+# traceability against the original pre-reg commit.
+experiment:
+  slug: COMP-SCOUT-SYNTH-001
+  title: "First composition: researcher → verifier pipeline vs single-agent baseline (qwen3-14b-q4)"
+  hypothesis: "H1: pipeline pass@1 ≥ single-agent + 5pp. H4: attribution accuracy ≥ 0.80 vs human."
+tasks:
+  suite: pbs-comp-research-v0.1
+models:
+  - qwen3-14b-q4
+configs:
+  - name: pipeline-researcher-verifier-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+  - name: single-agent-react-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      tools: ["web_search", "arxiv_search", "github_search", "fetch_url", "quote", "link_check"]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 4
+request_timeout_sec: 1800

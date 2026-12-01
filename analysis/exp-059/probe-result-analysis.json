@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "pre_reg": "docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md",
+    "pre_reg_commit": "d17c581cc72ed024dd63dfe8758d7ef61c9fa0f9",
+    "run_id": "merged-traces",
+    "run_label": "?",
+    "wall_seconds": 0.0,
+    "trace_path": "analysis/exp-059/trace-*.jsonl",
+    "bootstrap_B": 5000,
+    "analyzer_wall_seconds": 0.5188671210198663
+  },
+  "outcome": "INCONCLUSIVE - revisit when message-bus delivery semantics land (multi-container debate may behave differently)",
+  "h1_primary_debate_vs_baseline_orig": {
+    "n_paired": 37,
+    "delta_mean": -0.05405405405405406,
+    "delta_ci_lo": -0.16216216216216217,
+    "delta_ci_hi": 0.05405405405405406,
+    "h1_floor": 0.1,
+    "verdict": "FAIL"
+  },
+  "h1_secondary_debate_vs_equal_compute_orig": {
+    "n_paired": 36,
+    "delta_mean": -0.1111111111111111,
+    "delta_ci_lo": -0.2222222222222222,
+    "delta_ci_hi": -0.027777777777777776,
+    "verdict_observational": "FAIL",
+    "note": "if debate doesn't beat equal-compute control by >0, debate is just expensive multi-attempt; this is the burden-of-proof framing"
+  },
+  "h1_sanity_equal_compute_vs_baseline_orig": {
+    "n_paired": 36,
+    "delta_mean": 0.05555555555555555,
+    "delta_ci_lo": 0.0,
+    "delta_ci_hi": 0.1388888888888889,
+    "note": "sanity: 7 OR'd attempts should beat 1 attempt; if not, the cell shape is broken (e.g. all attempts share the same trivial failure mode)"
+  },
+  "h2_contamination_lift_invariance": {
+    "n_paired": 36,
+    "lift_diff_mean": 0.16666666666666666,
+    "lift_diff_ci_lo": 0.05555555555555555,
+    "lift_diff_ci_hi": 0.3055555555555556,
+    "h2_ceiling": 0.05,
+    "verdict": "FAIL"
+  },
+  "arm_pass_at_k_by_system": {
+    "iterated_debate": {
+      "orig": {
+        "n_rows": 37.0,
+        "pass_at_k": 0.5405405405405406,
+        "ci_lo": 0.3783783783783784,
+        "ci_hi": 0.7027027027027027
+      },
+      "paraphrase_informal": {
+        "n_rows": 36.0,
+        "pass_at_k": 0.5833333333333334,
+        "ci_lo": 0.4166666666666667,
+        "ci_hi": 0.75
+      }
+    },
+    "theorem_prover": {
+      "orig": {
+        "n_rows": 37.0,
+        "pass_at_k": 0.5945945945945946,
+        "ci_lo": 0.43243243243243246,
+        "ci_hi": 0.7567567567567568
+      },
+      "paraphrase_informal": {
+        "n_rows": 36.0,
+        "pass_at_k": 0.5833333333333334,
+        "ci_lo": 0.4166666666666667,
+        "ci_hi": 0.75
+      }
+    },
+    "theorem_prover_x7": {
+      "orig": {
+        "n_rows": 36.0,
+        "pass_at_k": 0.6666666666666666,
+        "ci_lo": 0.5,
+        "ci_hi": 0.8055555555555556
+      },
+      "paraphrase_informal": {
+        "n_rows": 36.0,
+        "pass_at_k": 0.6666666666666666,
+        "ci_lo": 0.5,
+        "ci_hi": 0.8055555555555556
+      }
+    }
+  },
+  "per_stratum_debate_vs_baseline_orig": {
+    "competition": {
+      "n_rows": 15.0,
+      "rate_a": 0.26666666666666666,
+      "rate_b": 0.26666666666666666,
+      "delta": 0.0
+    },
+    "algebra": {
+      "n_rows": 22.0,
+      "rate_a": 0.7272727272727273,
+      "rate_b": 0.8181818181818182,
+      "delta": -0.09090909090909094
+    }
+  },
+  "per_stratum_debate_vs_baseline_paraphrase": {
+    "competition": {
+      "n_rows": 14.0,
+      "rate_a": 0.2857142857142857,
+      "rate_b": 0.2857142857142857,
+      "delta": 0.0
+    },
+    "algebra": {
+      "n_rows": 22.0,
+      "rate_a": 0.7727272727272727,
+      "rate_b": 0.7727272727272727,
+      "delta": 0.0
+    }
+  },
+  "per_stratum_debate_vs_equal_compute_orig": {
+    "competition": {
+      "n_rows": 14.0,
+      "rate_a": 0.2857142857142857,
+      "rate_b": 0.35714285714285715,
+      "delta": -0.07142857142857145
+    },
+    "algebra": {
+      "n_rows": 22.0,
+      "rate_a": 0.7272727272727273,
+      "rate_b": 0.8636363636363636,
+      "delta": -0.13636363636363635
+    }
+  },
+  "h3_amplification_signal": {
+    "n_debate_cells": 284,
+    "n_amplification_warnings": 0,
+    "fraction_warnings": 0.0,
+    "mean_family_overlap": 0.3333333333333333,
+    "mean_disagreement_per_round": {
+      "0": 0.665994531509867,
+      "1": 0.664035000637655
+    },
+    "n_decayed_trajectories": 92,
+    "fraction_decayed_trajectories": 0.323943661971831
+  },
+  "h5_cost_ratio": {
+    "per_system": {
+      "iterated_debate": {
+        "n_cells": 284.0,
+        "total_lm_calls": 2556.0,
+        "mean_calls_per_cell": 9
+      },
+      "theorem_prover": {
+        "n_cells": 284.0,
+        "total_lm_calls": 284.0,
+        "mean_calls_per_cell": 1
+      },
+      "theorem_prover_x7": {
+        "n_cells": 280.0,
+        "total_lm_calls": 1960.0,
+        "mean_calls_per_cell": 7
+      }
+    },
+    "ratios": {
+      "debate_over_baseline": {
+        "ratio": 9.0,
+        "expected_min": 6.0,
+        "expected_max": 9.0,
+        "sanity": "ok"
+      },
+      "equal_compute_over_baseline": {
+        "ratio": 7.0,
+        "expected": 7.0
+      }
+    }
+  },
+  "error_breakdown_by_system": {
+    "iterated_debate": {
+      "accepted": 113,
+      "rejected": 171
+    },
+    "theorem_prover": {
+      "accepted": 119,
+      "rejected": 164,
+      "timed_out": 1
+    },
+    "theorem_prover_x7": {
+      "accepted": 116,
+      "rejected": 164
+    }
+  },
+  "meaningfully_different_carveout": {
+    "n_low_quality_paraphrases": 2,
+    "low_quality_rows": [
+      "row0103",
+      "row0110"
+    ],
+    "h1_excluding_low_quality": {
+      "n_paired": 37,
+      "delta_mean": -0.05405405405405406,
+      "delta_ci_lo": -0.16216216216216217,
+      "delta_ci_hi": 0.05405405405405406,
+      "verdict": "FAIL"
+    },
+    "note": "diagnostic only; the headline H1 verdict above is the pre-registered one."
+  },
+  "cells_seen": 848,
+  "systems": [
+    "iterated_debate",
+    "theorem_prover",
+    "theorem_prover_x7"
+  ],
+  "arms": [
+    "orig",
+    "paraphrase_informal"
+  ]
+}

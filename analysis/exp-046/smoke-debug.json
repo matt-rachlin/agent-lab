@@ -1,0 +1,98 @@
+{
+  "cells": [
+    {
+      "category": "competition",
+      "elapsed_ms": 16223,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-amc12a_2015_p10",
+      "verified": false
+    },
+    {
+      "category": "competition",
+      "elapsed_ms": 15914,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-amc12a_2008_p8",
+      "verified": false
+    },
+    {
+      "category": "algebra",
+      "elapsed_ms": 8652,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-mathd_algebra_182",
+      "verified": false
+    },
+    {
+      "category": "competition",
+      "elapsed_ms": 41071,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-amc12a_2019_p21",
+      "verified": false
+    },
+    {
+      "category": "numbertheory",
+      "elapsed_ms": 26497,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-mathd_numbertheory_780",
+      "verified": false
+    },
+    {
+      "category": "competition",
+      "elapsed_ms": 33651,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1984_p5",
+      "verified": false
+    }
+  ],
+  "k_implied": 1,
+  "model": "deepseek-r1-7b",
+  "n_seeds": 1,
+  "n_tasks": 6,
+  "pass_at_k_overall": {
+    "ci_hi": 0.0,
+    "ci_lo": 0.0,
+    "h1_ci_lower_required": 0.35,
+    "h1_gate_threshold": 0.45,
+    "h1_pass": false,
+    "mean": 0.0
+  },
+  "per_stratum": {
+    "algebra": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 1,
+      "pass_at_k": 0.0
+    },
+    "competition": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 4,
+      "pass_at_k": 0.0
+    },
+    "numbertheory": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 1,
+      "pass_at_k": 0.0
+    }
+  },
+  "pre_reg": "docs/exp/EXP-046-theorem-prover-001.md",
+  "wall_seconds": 74.643968539
+}

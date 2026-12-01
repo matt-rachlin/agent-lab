@@ -1,0 +1,29 @@
+[project]
+name = "lab-crew"
+version = "0.0.1"
+description = "crew: durable cross-session coordination for the human + parallel Claude instances — registry, claims, inbox, reaper, and a management TUI. Replaces claude-nexus (ADR-069)."
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+dependencies = [
+    "lab-core",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "psycopg[binary,pool]>=3.2.0",
+    "redis>=5.1.0",
+]
+
+[project.scripts]
+crew = "lab.crew.cli:main"
+crew-hook = "lab.crew.hook:main"
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab"]

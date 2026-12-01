@@ -1,0 +1,135 @@
+# pbs-math-prm-v0.1 — frozen at the EXP-036 pre-reg commit.
+# 12 math-reasoning tasks across algebra (3), calculus (3),
+# probability (3), discrete-math (3). MATH level-3/4 difficulty.
+# Each has canonical 3-5 step solution + verifiable final answer.
+# Used by EXP-036 to compare PRM-scored best-of-N vs outcome-only
+# majority-vote vs single-sample.
+suite: pbs-math-prm-v0.1
+category: math-reasoning
+tasks:
+- slug: alg-quadratic-roots
+  category: algebra
+  input: |
+    Find all real roots of x^4 - 5x^2 + 4 = 0.
+  canonical_steps:
+  - Substitute u = x^2 to get u^2 - 5u + 4 = 0.
+  - Factor (u-1)(u-4) = 0, so u = 1 or u = 4.
+  - Resubstitute x^2 = 1 → x = ±1; x^2 = 4 → x = ±2.
+  - The four real roots are -2, -1, 1, 2.
+  final_answer: "-2, -1, 1, 2"
+- slug: alg-system-three-vars
+  category: algebra
+  input: |
+    Solve the system x + y + z = 6, 2x - y + z = 3, x + 2y - z = 5.
+  canonical_steps:
+  - Add equations 1 and 3 to eliminate z; get 2x + 3y = 11.
+  - Subtract equation 2 from equation 1 to get 3y - z + ... and reduce.
+  - Solve the resulting 2x2 system to get x = 1, y = 2, z = 3.
+  final_answer: "x=1, y=2, z=3"
+- slug: alg-log-equation
+  category: algebra
+  input: |
+    Solve log_2(x) + log_2(x-2) = 3 for real x.
+  canonical_steps:
+  - Combine logs to log_2(x(x-2)) = 3.
+  - Exponentiate, x(x-2) = 8.
+  - Expand x^2 - 2x - 8 = 0; factor (x-4)(x+2) = 0.
+  - Discard x = -2 (domain); x = 4 satisfies the original equation.
+  final_answer: "4"
+- slug: calc-derivative-chain
+  category: calculus
+  input: |
+    Compute d/dx of sin(x^2) * e^(3x) and evaluate at x = 0.
+  canonical_steps:
+  - Apply product rule, get (2x cos(x^2)) e^(3x) + sin(x^2) (3 e^(3x)).
+  - Evaluate at x = 0; sin(0) = 0, cos(0) = 1, e^0 = 1.
+  - First term = 0; second term = 0. Result is 0.
+  final_answer: "0"
+- slug: calc-definite-integral
+  category: calculus
+  input: |
+    Evaluate the integral from 0 to pi/2 of sin(x) cos(x) dx.
+  canonical_steps:
+  - Recognize sin(x)cos(x) = sin(2x)/2.
+  - Integrate, -cos(2x)/4 evaluated from 0 to pi/2.
+  - At pi/2, -cos(pi)/4 = 1/4; at 0, -cos(0)/4 = -1/4.
+  - Difference is 1/4 - (-1/4) = 1/2.
+  final_answer: "1/2"
+- slug: calc-optimization
+  category: calculus
+  input: |
+    A rectangle is inscribed in a semicircle of radius 5 with its
+    base on the diameter. What is its maximum area?
+  canonical_steps:
+  - Parameterize width = 2x, height = sqrt(25 - x^2).
+  - Area A(x) = 2x sqrt(25 - x^2).
+  - dA/dx = 0 gives x^2 = 25/2, so x = 5/sqrt(2).
+  - Max area = 2 (5/sqrt(2)) sqrt(25/2) = 25.
+  final_answer: "25"
+- slug: prob-bayes-disease
+  category: probability
+  input: |
+    A test for a disease has 99% sensitivity and 95% specificity.
+    The disease has prevalence 1% in the population. Given a
+    positive test, what is the probability the person has the
+    disease?
+  canonical_steps:
+  - P(D)=0.01, P(+|D)=0.99, P(+|notD)=0.05.
+  - P(+) = 0.01*0.99 + 0.99*0.05 = 0.0099 + 0.0495 = 0.0594.
+  - P(D|+) = (0.01*0.99) / 0.0594 ≈ 0.0099 / 0.0594.
+  - Result is approximately 0.167 or 16.7%.
+  final_answer: "0.167"
+- slug: prob-expected-value-dice
+  category: probability
+  input: |
+    What is the expected value of the maximum of two fair six-sided
+    dice rolls?
+  canonical_steps:
+  - P(max <= k) = (k/6)^2; P(max = k) = (k/6)^2 - ((k-1)/6)^2.
+  - Enumerate k=1..6 the probabilities are 1/36, 3/36, 5/36, 7/36, 9/36, 11/36.
+  - E[max] = sum of k * P(max=k) = (1+6+15+28+45+66)/36 = 161/36.
+  - Numerical value ≈ 4.472.
+  final_answer: "161/36"
+- slug: prob-binomial-confidence
+  category: probability
+  input: |
+    Out of 100 trials, 64 are successes. Compute a 95% Wilson score
+    confidence interval for the success probability p.
+  canonical_steps:
+  - Wilson center = (p_hat + z^2/(2n)) / (1 + z^2/n) with z=1.96.
+  - p_hat = 0.64, n=100, z^2/n = 0.0384.
+  - Center ≈ (0.64 + 0.0192) / 1.0384 ≈ 0.634.
+  - Half-width ≈ z*sqrt(p_hat(1-p_hat)/n + z^2/(4n^2)) / (1+z^2/n) ≈ 0.092.
+  - CI ≈ [0.542, 0.726].
+  final_answer: "[0.542, 0.726]"
+- slug: disc-counting-paths
+  category: discrete-math
+  input: |
+    How many lattice paths are there from (0,0) to (5,3) using
+    only right or up unit steps?
+  canonical_steps:
+  - Total steps = 8 = 5 right + 3 up.
+  - Number of paths = C(8, 3) = 8! / (3! 5!).
+  - Compute 8*7*6/6 = 56.
+  final_answer: "56"
+- slug: disc-modular-arithmetic
+  category: discrete-math
+  input: |
+    What is the last digit of 7^100?
+  canonical_steps:
+  - Compute 7^1 = 7, 7^2 = 49 (last digit 9), 7^3 (last 3), 7^4 (last 1).
+  - The cycle of last digits is 7, 9, 3, 1 with period 4.
+  - 100 mod 4 = 0, so the last digit is the 4th in cycle = 1.
+  final_answer: "1"
+- slug: disc-pigeonhole
+  category: discrete-math
+  input: |
+    Show by the pigeonhole principle that any selection of 6
+    integers from {1,...,10} must contain two whose sum is 11.
+    Identify the pigeonholes.
+  canonical_steps:
+  - Partition {1,...,10} into 5 pairs that each sum to 11.
+  - Pairs are {1,10}, {2,9}, {3,8}, {4,7}, {5,6}.
+  - By pigeonhole, selecting 6 integers from 5 pairs puts two in some pair.
+  - That pair sums to 11.
+  final_answer: "5 pairs {1,10},{2,9},{3,8},{4,7},{5,6}"

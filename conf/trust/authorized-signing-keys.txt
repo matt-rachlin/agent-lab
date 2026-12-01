@@ -1,0 +1,14 @@
+# Authorized trust-promotion signing keys (ADR-008; TS-06).
+#
+# One hex-encoded 32-byte Ed25519 PUBLIC key per line; "name <hex>" is accepted
+# (the loader takes the last whitespace token). Lines starting with `#` are
+# comments. Point LAB_TRUST_SIGNING_KEYS at this file to make the upper-rung
+# signing gate (lab.platform.trust.record_transition) ENFORCE signatures on
+# `verified` / `finding` promotions.
+#
+# Public keys are non-secret and safe to commit. The matching PRIVATE seed is
+# held ONLY in the `cs` secret store as LAB_TRUST_SIGNING_KEY (libsecret,
+# persisted) — it is never committed and the agent runtime identity does not hold
+# it. Custody / rotation / break-glass: docs/runbooks/trust-signing-custody.md.
+
+campaign-2026-07 75a1c15997ef7442fc18986300fe0d67bc20303723f705f1a74798d97ee7f192

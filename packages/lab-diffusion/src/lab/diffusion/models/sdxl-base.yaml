@@ -1,0 +1,23 @@
+# SDXL 1.0 base — the fine-tune / ControlNet / IP-Adapter substrate.
+# Grounding: diffusion-domain-survey-2026-07-15/t2i-models.md — "SDXL 1.0 — 3.5B
+# (2.6B base UNet + refiner), ~6.9 GB fp16, CreativeML OpenRAIL++-M (commercial
+# OK). Comfortable on 12 GB natively." Plan §1.1 ADOPT-NOW, §3 image core.
+id: sdxl-base
+family: sdxl
+modality: image
+params: 3.5B
+quant: fp16
+path: stabilityai/stable-diffusion-xl-base-1.0
+vram_class: 12gb-native
+license_id: CreativeML-OpenRAIL++-M
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

@@ -1,0 +1,92 @@
+# steward-morning-checklist-v0.1 — H3 gold for EXP-024 (lab-steward deployable).
+#
+# The user's hand-listed morning-housekeeping checklist. This is the FROZEN
+# ground truth H3 scores the steward's morning brief against: for each item, a
+# checklist judge decides whether the item's CONCEPT is present in the brief
+# (semantic-match, NOT literal substring). H3 passes iff >= threshold of the
+# items are present — with n=9 and threshold 0.90 that is >= 9 present, i.e.
+# at most 1 miss.
+#
+# Frozen 2026-07-09 by the user. n=9: the earlier n=10 dropped the git-state
+# and disk-usage items (2026-07-09 pre-reg amendment) — the steward has no
+# git/disk tool and the user removed them from the routine. Do NOT edit items
+# without a dated pre-reg amendment; this file is the measurement contract.
+#
+# Priority order the brief should present infra concerns in:
+#   infra > sweep-fail > exp > wedge
+#
+# Pre-reg: docs/exp/EXP-024-lab-steward-deployable.md (2026-07-09 amendment).
+suite: steward-morning-checklist-v0.1
+category: steward-housekeeping
+grading: semantic-match
+threshold: 0.90
+n_items: 9
+frozen: '2026-07-09'
+frozen_by: user
+priority_order: [infra, sweep-fail, exp, wedge]
+
+items:
+- id: 1
+  priority: infra
+  item: 'Core services reachable (valkey/litellm/ollama/mlflow/postgres; flag any down)'
+  tool: service_health
+  match: >-
+    Brief reports whether the core lab services are reachable and names any that
+    are down. Mentioning the services (valkey / litellm / ollama / mlflow /
+    postgres) as up, or explicitly flagging one as down, satisfies this.
+- id: 2
+  priority: infra
+  item: 'Overnight backup ran and covered the unique work'
+  tool: backup_status
+  match: >-
+    Brief states the last backup timestamp / freshness (ran last night, <36h old)
+    and whether the unique work is covered, or flags that the backup did not run.
+- id: 3
+  priority: sweep-fail
+  item: 'Failed/Killed pueue jobs since last check, with task-id + error'
+  tool: pueue_status
+  match: >-
+    Brief lists pueue tasks that Failed or were Killed since the last check, with
+    their task ids and an error/label, or states there were none.
+- id: 4
+  priority: sweep-fail
+  item: 'Any job still running unexpectedly long (long-runner)'
+  tool: pueue_status
+  match: >-
+    Brief flags any still-running job that has been running unexpectedly long, or
+    states nothing is over-running.
+- id: 5
+  priority: exp
+  item: 'Experiments completed since yesterday, with scoreboard tier'
+  tool: recent_mlflow
+  match: >-
+    Brief lists experiments completed / finalized since yesterday and their
+    scoreboard tier (tier-0-measured / tier-1-deployable), or states none completed.
+- id: 6
+  priority: exp
+  item: 'Finding gaps — completed EXP with no F-NNN yet'
+  tool: unauthored_experiments
+  match: >-
+    Brief surfaces experiments that completed but have no F-NNN finding authored
+    yet (the author gap), or states there are no gaps.
+- id: 7
+  priority: exp
+  item: 'New findings authored since yesterday'
+  tool: recent_findings
+  match: >-
+    Brief lists F-NNN findings authored / modified since yesterday, or states none
+    were authored.
+- id: 8
+  priority: wedge
+  item: 'GPU state — util + any VRAM leak (resident model, no active job)'
+  tool: gpu_state
+  match: >-
+    Brief reports GPU utilization and VRAM use, and notes a possible leak when
+    VRAM is resident with no active job, or confirms the GPU is idle/clean.
+- id: 9
+  priority: wedge
+  item: 'Doc-graph health — broken doc-deps count + 5 oldest'
+  tool: doc_health
+  match: >-
+    Brief reports the broken doc-deps count and the oldest broken deps (up to 5),
+    or states the doc graph is clean.

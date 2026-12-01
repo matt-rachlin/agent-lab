@@ -1,0 +1,38 @@
+{
+  "abs_delta": 0.15,
+  "accuracy_orig": 0.25,
+  "accuracy_orig_ci95": [
+    0.0,
+    0.75
+  ],
+  "accuracy_perturbed": 0.4,
+  "accuracy_perturbed_ci95": [
+    0.0,
+    0.8
+  ],
+  "arm": "arm-research-assistant",
+  "exp": "EXP-053-contamination",
+  "gate": "|\u0394(orig \u2212 perturbed)| < 0.10 on verifier-grounded accuracy",
+  "judge_abs_delta": 0.04,
+  "judge_accuracy_orig": 0.6,
+  "judge_accuracy_orig_ci95": [
+    0.46,
+    0.74
+  ],
+  "judge_accuracy_perturbed": 0.56,
+  "judge_accuracy_perturbed_ci95": [
+    0.46,
+    0.66
+  ],
+  "judge_pass": true,
+  "model": "kimi-k2.6-cloud",
+  "n_graded_orig": 4,
+  "n_graded_perturbed": 5,
+  "n_judged_orig": 50,
+  "n_judged_perturbed": 100,
+  "n_orig_cells": 50,
+  "n_pairs": 100,
+  "n_perturbed_cells": 100,
+  "pass": false,
+  "verdict": "FAIL/INCONCLUSIVE \u2014 see abs_delta (>= 0.10 => contamination risk)"
+}

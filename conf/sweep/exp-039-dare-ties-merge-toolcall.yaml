@@ -1,0 +1,204 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-039 — DARE-TIES merge of EXP-037 DoRA-SFT + EXP-049 GRPO.
+#
+# Produces one deployable qwen3-4b artifact from two training pipelines.
+#
+# Pre-registration: docs/exp/EXP-039-dare-ties-merge-toolcall.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. EXP-037 DoRA-SFT winning seed picked + EXP-037 contamination
+#      probe (BFCL paired orig/perturbed n=100) landed and passing.
+#   2. EXP-049 GRPO winning seed picked + EXP-049 contamination probe
+#      (BFCL multi-turn paired orig/perturbed n=100) landed and passing.
+#   3. mergekit dep decision (option 1: workspace optional-extra;
+#      option 2: sidecar). TBD per pre-reg §New deps. Sweep cannot
+#      dispatch until decided.
+#   4. packages/lab-bodies/src/lab/bodies/merge/merge.py — mergekit
+#      wrapper body. Not yet shipped (Phase 1+2 followup).
+#   5. scripts/dare_ties_merge.py + conf/merge/exp-039-grid.yaml —
+#      sidecar driver + 4-variant grid spec. Not yet shipped.
+#   6. 4 merged GGUFs (q4_k_m) registered as
+#      qwen3-4b-merge-exp039-{d0.5-w0.5,d0.5-w0.6A,d0.5-w0.6B,d0.3-w0.5}
+#      via lab.models.
+#   7. Parent baseline GGUFs (EXP-037 winning DoRA seed + EXP-049
+#      winning GRPO seed) re-registered as
+#      qwen3-4b-merge-exp039-parent-{A,B} for paired comparison.
+#   8. Joint contamination probe (union of EXP-037 + EXP-049 probes;
+#      n=200 paired total, |Δ| ≤ 0.05 abs on retention) — passes or
+#      finding capped at importance ≤ 5.
+#   9. ADR-026 actor `dare-ties-merge` provisioned (per-day cap $5,
+#      end-to-end hard cap $30 — essentially all-local).
+
+experiment:
+  slug: EXP-039
+  title: "EXP-039: DARE-TIES merge of DoRA-SFT + GRPO into single deployable qwen3-4b artifact"
+  hypothesis: >
+    H1 (parent-A retention): best merge arm retains >= 95% of parent A
+    mean bfcl_ast_match, 95% paired-bootstrap CI lower bound on
+    relative retention > 0.90.
+    H2 (parent-B retention): best merge arm retains >= 95% of parent B
+    mean BFCL multi-turn pass^4, same shape.
+    H3 (joint retention): at least one merge arm satisfies H1 AND H2.
+    H4 (no MMLU-STEM regression): best merge arm's MMLU-STEM-100 mean
+    does not regress > 2pp vs parent A's mean.
+    H5 (density sensitivity): Δmean retention across density grid
+    {0.3, 0.5} <= 0.03 absolute.
+    H6 (deployable threshold): H1 + H2 + H3 + H4 all confirm.
+  plan_path: docs/exp/EXP-039-dare-ties-merge-toolcall.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  # Three suites run in this sweep — the dispatcher fans out per
+  # (arm, suite, seed) cell.
+  suites:
+    - name: bfcl-v3-ast
+      scorer: bfcl_ast_match
+      retention_anchor: parent_A
+    - name: bfcl-v3-multi-turn
+      scorer: bfcl_multi_pass_at_k
+      pass_at_k_k: 4
+      retention_anchor: parent_B
+    - name: mmlu-stem-100
+      scorer: exact_match
+      retention_anchor: parent_A   # parent A is closer to base on stem
+
+# Two parent baselines + 4 merge variants. Parent ids pinned at
+# dispatch from the EXP-037 + EXP-049 winning seeds.
+models:
+  # Parents — re-registered with stable alias for this EXP.
+  - qwen3-4b-merge-exp039-parent-A   # alias for EXP-037 dora-s{N_win}
+  - qwen3-4b-merge-exp039-parent-B   # alias for EXP-049 grpo-s{M_win}
+  # Merge variants — produced by scripts/dare_ties_merge.py.
+  - qwen3-4b-merge-exp039-d0.5-w0.5
+  - qwen3-4b-merge-exp039-d0.5-w0.6A
+  - qwen3-4b-merge-exp039-d0.5-w0.6B
+  - qwen3-4b-merge-exp039-d0.3-w0.5
+
+configs:
+  - name: arm-parent-A
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: parent_A
+      role: baseline_ceiling_for_bfcl_ast
+      density: null
+      weight_A: null
+      weight_B: null
+  - name: arm-parent-B
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: parent_B
+      role: baseline_ceiling_for_bfcl_multi
+      density: null
+      weight_A: null
+      weight_B: null
+  - name: arm-merge-d0.5-w0.5
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: merge
+      density: 0.5
+      weight_A: 0.5
+      weight_B: 0.5
+      mergekit_method: dare_ties
+  - name: arm-merge-d0.5-w0.6A
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: merge
+      density: 0.5
+      weight_A: 0.6
+      weight_B: 0.4
+      mergekit_method: dare_ties
+  - name: arm-merge-d0.5-w0.6B
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: merge
+      density: 0.5
+      weight_A: 0.4
+      weight_B: 0.6
+      mergekit_method: dare_ties
+  - name: arm-merge-d0.3-w0.5
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: merge
+      density: 0.3
+      weight_A: 0.5
+      weight_B: 0.5
+      mergekit_method: dare_ties
+
+# qwen3 reasoning off for all arms — matches the FT-EVAL-BFCL-001-N8 +
+# qwen3-4b-ft-toolcall-q4-latest deployment convention.
+model_defaults:
+  qwen3-4b-merge-exp039-parent-A: {extra: {think: false}}
+  qwen3-4b-merge-exp039-parent-B: {extra: {think: false}}
+  qwen3-4b-merge-exp039-d0.5-w0.5: {extra: {think: false}}
+  qwen3-4b-merge-exp039-d0.5-w0.6A: {extra: {think: false}}
+  qwen3-4b-merge-exp039-d0.5-w0.6B: {extra: {think: false}}
+  qwen3-4b-merge-exp039-d0.3-w0.5: {extra: {think: false}}
+
+# N=8 seeds per ADR-004. Cells paired across arms by seed; serving
+# non-determinism (Ollama batching jitter at OLLAMA_NUM_PARALLEL=4) is
+# the source of seed-level variance (temp=0, greedy).
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 600
+
+# Importance 6 — deployable single-artifact merge.
+target_importance: 6
+
+analysis:
+  metrics:
+    - bfcl_ast_match_mean
+    - bfcl_multi_pass_at_4_mean
+    - mmlu_stem_100_mean
+    - retention_vs_parent_A         # mean_arm / mean_parent_A
+    - retention_vs_parent_B         # mean_arm / mean_parent_B
+    - density_sensitivity_delta     # H5
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_arm_and_seed: true
+    retention_metric: ratio_to_parent_mean
+  retention_thresholds:
+    H1_parent_A_min: 0.95
+    H2_parent_B_min: 0.95
+    H1_ci_lb_min: 0.90
+    H2_ci_lb_min: 0.90
+  regression_guards:
+    mmlu_stem_max_drop_abs: 0.02    # 2pp absolute on parent A baseline
+  density_sensitivity:
+    grid: [0.3, 0.5]
+    max_delta_abs: 0.03
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 200             # 100 from EXP-037 + 100 from EXP-049
+    probe_strata: union_of_parent_probes
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+  notes:
+    selection_bias: >
+      Parent A and Parent B are each the BEST seed on their source
+      eval — already a peak pick. Retention is measured against that
+      peak; the merge bar is therefore harder than against mean-seed.
+    quantization_pinning: >
+      Parent baselines re-use existing served q4_k_m GGUFs (no re-
+      quant). Merged weights are quantized via the same llama.cpp git
+      rev recorded in dispatch metadata.

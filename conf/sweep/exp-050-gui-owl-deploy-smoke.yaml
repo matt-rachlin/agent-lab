@@ -1,0 +1,165 @@
+# DISPATCH-GATED: do not pueue add without (a) GUI-Owl-7B weights vendored,
+# (b) AndroidWorld vendored, (c) gui_act body wired beyond skeleton.
+#
+# EXP-050 — GUI-OWL-DEPLOY-SMOKE.
+#
+# GUI-Owl-7B (arXiv 2508.15144) at bf16 on a single RTX 3080 Ti (12 GB),
+# wired via the new lab.bodies.gui_act body. First GUI-agent experiment
+# the lab has run. This yaml describes the SMOKE pass — N=2 tasks, single
+# seed, single model — really a wiring test. The full N=8 falsification
+# matrix lands in a follow-up commit after smoke verdict.
+#
+# Pre-registration: docs/exp/EXP-050-gui-owl-deploy-smoke.md
+# (commit SHA of file's first landing is the pre-reg record per ADR-004).
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. GUI-Owl-7B weights vendored at a pinned SHA in
+#      /data/lab/models/gui-owl-7b-bf16/. NOT YET VENDORED.
+#   2. AndroidWorld + OSWorld harness — lab runner at /data/lab/gui/
+#      OR vendored task definitions at /data/lab/datasets/androidworld/
+#      and /data/lab/datasets/osworld/ + suite manifests. NOT YET LANDED.
+#   3. bf16 12 GB fit confirmed via a one-cell load + screenshot
+#      inference smoke; peak VRAM < 12 GB. NOT YET RUN.
+#   4. gui_act body wired beyond skeleton (currently raises
+#      NotImplementedError). NOT YET WIRED.
+#   5. scripts/gui_perturbed_twin.py — rotation + label paraphrase at
+#      n=100 stratified. NOT YET SHIPPED.
+#   6. ADR-026 actor `gui-owl-eval` provisioned (default tier-0 local
+#      — no cloud spend; entry exists for audit uniformity).
+#   7. LLM-judge model pinned at dispatch + recorded in run metadata.
+#
+# Cell count (smoke pass only):
+#   1 arm × 2 tasks × 1 seed = 2 cells.
+#   The full N=8 matrix (1 arm × N tasks × 8 seeds per ADR-004) lands in
+#   a follow-up yaml after smoke verdict — kept separate so the smoke
+#   can dispatch without re-pre-registering.
+
+experiment:
+  slug: EXP-050
+  title: "EXP-050: GUI-OWL-DEPLOY-SMOKE — GUI-Owl-7B at bf16 on 3080 Ti, gui_act body wiring test (smoke pass)"
+  hypothesis: >
+    H1 (AndroidWorld parity, full matrix only): pass^k at k=4 >= 0.65
+    absolute with 95% bootstrap CI lower bound >= 0.55 on AndroidWorld
+    (full N=8 matrix in follow-up yaml; smoke does not test H1).
+    H2 (OSWorld parity, full matrix only): pass^k at k=4 >= 0.30
+    absolute with 95% bootstrap CI lower bound >= 0.25 on OSWorld
+    (full N=8 matrix in follow-up yaml; smoke does not test H2).
+    H3 (deployability — ADR-014 integration, tested by smoke): the
+    gui_act body emits a populated verifier_stage declaration on every
+    Action's audit record; BODY_VERIFICATION posture is REQUIRED. Smoke
+    passes when 2-cell trace audit shows the field populated.
+    Smoke-pass gate: every cell returns a non-null Action AND the
+    verifier_stage metadata round-trips. Smoke FAILURE blocks the full
+    N=8 dispatch.
+  plan_path: docs/exp/EXP-050-gui-owl-deploy-smoke.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suites:
+    - androidworld-v0.1-smoke           # 2 sample tasks (smoke)
+  per_suite_arm_filter:
+    androidworld-v0.1-smoke:
+      include_arms:
+        - arm-gui-owl-bf16-smoke
+
+# Single model pinned at dispatch from the vendored GUI-Owl-7B weights.
+# HF repo: mPLUG/GUI-Owl-7B, revision 7c1644c0288da07435a485701d0fea0ac353f38a
+# (last modified 2025-08-22, vendored locally at /data/lab/models/gui-owl-7b-bf16/).
+models:
+  - gui-owl-7b-bf16
+
+configs:
+  # --- arm-gui-owl-bf16-smoke ----------------------------------------
+  - name: arm-gui-owl-bf16-smoke
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 2048
+    scaffold: gui_act
+    extra:
+      arm: gui_owl_bf16_smoke
+      body: lab.bodies.gui_act
+      body_commit: PIN_AT_DISPATCH_FROM_GUI_ACT_HEAD
+      model_dtype: bfloat16
+      vram_budget_gb: 11.5      # 12 GB - 0.5 GB safety margin
+      per_cell_timeout_sec: 600
+      max_steps_per_task: 30    # AndroidWorld task horizon
+      tools: ["screenshot", "gui_act"]  # screenshot capture + the body
+
+# Single seed — this is the SMOKE pass, not the falsification matrix.
+# Full N=8 lands in conf/sweep/exp-050-gui-owl-deploy-smoke-full.yaml
+# after smoke verdict.
+seeds: [1]
+
+max_concurrency: 1                 # single 3080 Ti; bf16 model load is sticky
+request_timeout_sec: 900
+
+# Smoke target_importance is implicitly 0 (wiring test, not a finding-
+# generating run). The full N=8 matrix targets importance 7 if H1 + H2
+# + H3 all confirm (first deployable GUI agent on local hardware).
+target_importance: 0
+
+analysis:
+  metrics:
+    - non_null_action_rate              # smoke gate: every cell emits an Action
+    - verifier_stage_field_populated    # H3 gate: ADR-014 metadata round-trip
+    - peak_vram_per_cell_gb             # bf16 12 GB fit verification
+    - per_cell_wallclock_p50_p95         # baseline for full-matrix wall-time
+    - emulator_restart_count             # AndroidWorld stability proxy
+  bootstrap:
+    # Smoke has N=1 seed × 2 tasks; bootstrap CI is degenerate at this
+    # cell count by design — the smoke gates wiring, not statistical
+    # power. Full N=8 matrix uses paired bootstrap per ADR-004.
+    n_resamples: 0
+    ci: null
+    paired_by_task_and_seed: false
+  absolute_thresholds:
+    smoke_non_null_action_rate_min: 1.0       # every cell MUST emit
+    smoke_verifier_stage_populated_min: 1.0    # every cell MUST round-trip
+    smoke_peak_vram_max_gb: 11.5                # bf16 12 GB fit hard cap
+  contamination_amendment_2026_06_17:
+    # Probe lands separately (scripts/gui_perturbed_twin.py at n=100
+    # stratified) and gates the FULL N=8 matrix, not this smoke pass.
+    probe_n_paired: 100
+    probe_strata:
+      - androidworld:settings
+      - androidworld:messaging
+      - androidworld:browser
+      - androidworld:media
+      - osworld:settings
+      - osworld:browser
+      - osworld:files
+      - osworld:productivity
+    delta_ceiling_abs: 0.10
+    importance_cap_on_fail: 5
+    probed_arms:
+      - arm-gui-owl-bf16              # the full-matrix arm name (not -smoke)
+  methodology_audit:
+    # LLM-judge secondary scorer runs on the full matrix; smoke uses
+    # only the programmatic grader to keep the wiring test deterministic.
+    H3_verifier_stage_metadata_audit: true
+    audit_evidence: trace_assert_verifier_stage_populated_per_action
+    # LLM-judge pin (Dispatch dep #7): locked at the sweep yaml's first
+    # landing commit. Vision-capable cloud model so it can score
+    # screenshot-grounded Actions on the AndroidWorld / OSWorld
+    # trajectories; agrees with the "An Illusion of Progress"
+    # methodology shape (~85% LLM-judge / programmatic-grader agreement
+    # threshold) referenced in §notes.illusion_of_progress_caveat.
+    llm_judge_model: kimi-k2.6-cloud
+    llm_judge_temperature: 0.0
+    llm_judge_arms: [arm-gui-owl-bf16]   # full-matrix arm only; smoke skips judge
+  notes:
+    abstract_grounding: >
+      Published GUI-Owl-7B (foundation-model only) is 66.4 AndroidWorld /
+      29.4 OSWorld; Mobile-Agent-v3 framework wrapper is 73.3 / 37.7
+      (both per the abstract of arXiv 2508.15144). This EXP gates the
+      FOUNDATION-MODEL path; framework wrapper is EXP-050b followup.
+    illusion_of_progress_caveat: >
+      Per "An Illusion of Progress" (2504.01382), programmatic GUI-task
+      graders miss 15-30% of valid completions on realistic tasks; the
+      full-matrix yaml adds an LLM-judge secondary scorer per the paper's
+      ~85% agreement methodology. Smoke does not run the LLM-judge.
+    smoke_scope: >
+      This yaml is the SMOKE PASS — 1 arm × 2 tasks × 1 seed = 2 cells.
+      Wiring gate, not finding-generating. The full N=8 falsification
+      matrix lands in a separate yaml after smoke verdict.

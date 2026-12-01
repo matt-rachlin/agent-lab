@@ -1,0 +1,35 @@
+# Wan 2.2 TI2V-5B — the video quality engine; best native 12 GB fit.
+# Grounding: video-diffusion.md — "Wan 2.2 TI2V-5B — dense, 5B, text+image-to-
+# video, 720p @ 24 fps, 121 frames (5 s) ... community reports it runs cleanly
+# at 480p on any 12 GB card without heavy optimization ... This is the best
+# quality/effort point that natively targets 12 GB." Plan §1.2 ADOPT-NOW
+# (Phase 5), §3 "Video | Wan 2.2 TI2V-5B | fp16 | 11 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): cardData license:
+# apache-2.0 on Wan-AI/Wan2.2-TI2V-5B-Diffusers (the official Alibaba Wan-AI
+# org, matching every survey mention of "Wan 2.2 ... Apache-2.0").
+id: wan22-ti2v-5b
+family: wan
+modality: video
+params: 5B
+quant: fp16
+path: Wan-AI/Wan2.2-TI2V-5B-Diffusers
+# Pinned (audit X-6 "no unpinned HF loads"). Without it the load floats on `main`,
+# which REQUIRES network: the /home diffusion cache stores the snapshot under its
+# SHA with no refs/main, so an offline load of an unpinned entry fails outright.
+# SHA cross-checked against scripts/diffusion_download.py PINNED_REVISIONS (the
+# single source of truth — it is what actually fetched these bytes).
+revision: b8fff7315c768468a5333511427288870b2e9635
+vram_class: fp16-11gb
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

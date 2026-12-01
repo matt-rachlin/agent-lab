@@ -1,0 +1,58 @@
+line-length = 100
+target-version = "py312"
+# Archived bodies (retired, kept for git history/reference) — not part of the
+# active portfolio, not maintained against future rule changes.
+extend-exclude = ["**/_archive/**"]
+# Phase 15.1: workspace layout. ruff uses these for first-party import
+# detection during isort.
+src = [
+    "tests",
+    "packages/lab-core/src",
+    "packages/lab-platform/src",
+    "packages/lab-bodies/src",
+    "packages/lab-rag/src",
+    "packages/lab-agent/src",
+    "packages/lab-eval/src",
+    "packages/lab-inspect/src",
+    "packages/lab-sweep/src",
+    "packages/lab-observability/src",
+    "packages/lab-cli/src",
+    "packages/lab-council/src",
+]
+
+[lint]
+select = [
+    "E", "W", "F", "I", "B", "C4", "UP", "RUF", "SIM",
+    "PT", "TID", "ASYNC", "PIE", "PLE", "PLW", "S",
+]
+ignore = [
+    "E501",
+    "S101",
+    "PLW2901",
+    "S607",   # partial-executable-path is fine for lab tooling that uses PATH
+    "S603",   # subprocess call with shell=False is fine — we never use shell=True
+    "B008",   # typer pattern: `path: Path = typer.Argument(...)` is the canonical idiom
+    "S608",   # we control the SQL strings (no user input); analyze queries interpolate `experiment_slug` from CLI only
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "PLR2004"]
+"packages/*/tests/**" = ["S", "PLR2004"]
+"scripts/**" = ["S", "PLR2004", "RUF001"]
+# TUI suite uses defensive try/except patterns to keep the UI
+# responsive when backends momentarily fail (S110/S112). F841 quiets
+# the variable-assigned-but-unused pattern common in Textual reactives.
+"apps/**" = [
+    "S110",   # try/except/pass — TUIs swallow backend errors to stay responsive
+    "S112",   # try/except/continue — same
+    "F841",   # assigned-but-unused — Textual reactives + match-case binders
+    "RUF012", # mutable class default — Textual reactive pattern
+    "RUF001", # ambiguous unicode (×) — used in metric formatting (e.g. "~9×")
+    "RUF002", # ambiguous unicode in docstrings — same
+    "RUF003", # ambiguous unicode in comments — same
+    "PLW1510",# subprocess.run without check — defensive in TUI polling loops
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"

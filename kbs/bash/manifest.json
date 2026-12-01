@@ -1,0 +1,70 @@
+{
+  "kb": "bash",
+  "manifest_version": 1,
+  "generated_at": "2026-07-10T13:04:46Z",
+  "file_count": 9,
+  "total_bytes": 143521671,
+  "files": [
+    {
+      "path": "chunks/.enrichments.jsonl",
+      "size": 1100517,
+      "sha256": "eca2f4d756ba8524751755f6df4c8acd367c3894a76fd7bc78285393ed4260c0",
+      "s3_url": "s3://lab-corpora/bash/chunks/.enrichments.jsonl"
+    },
+    {
+      "path": "chunks/chunks.embedded.jsonl",
+      "size": 24049814,
+      "sha256": "f0afd26205f826b1c2351235d072efb3f415343e106122bb5e36fd88b211bfd7",
+      "s3_url": "s3://lab-corpora/bash/chunks/chunks.embedded.jsonl"
+    },
+    {
+      "path": "chunks/chunks.enriched.jsonl",
+      "size": 10916523,
+      "sha256": "6f5866e00a4f0ace19d124361ce4c165c9739394c06358bd6d1f4ac1b6f99ca5",
+      "s3_url": "s3://lab-corpora/bash/chunks/chunks.enriched.jsonl"
+    },
+    {
+      "path": "chunks/chunks.jsonl",
+      "size": 9779985,
+      "sha256": "38a26813a9b98edda212cb05edeee7629cdc2b59de72003d9dbf8c5c4f5a219c",
+      "s3_url": "s3://lab-corpora/bash/chunks/chunks.jsonl"
+    },
+    {
+      "path": "index/chunks.lance/_transactions/0-3bdc71d8-2c4b-42f5-a49b-08e1d61f7631.txn",
+      "size": 928,
+      "sha256": "47950239159c370cfa057a5b73f573a39b43e24e90f7d36b59b2f89da396bf13",
+      "s3_url": "s3://lab-corpora/bash/index/chunks.lance/_transactions/0-3bdc71d8-2c4b-42f5-a49b-08e1d61f7631.txn"
+    },
+    {
+      "path": "index/chunks.lance/_transactions/1-32bdcaf6-b925-43b7-b13f-1b5bfb8cc372.txn",
+      "size": 163,
+      "sha256": "ce2d4ae96868fec50e54e2b25d4d2ec00eb0b6b04b0fbc8f4877d697d91fa753",
+      "s3_url": "s3://lab-corpora/bash/index/chunks.lance/_transactions/1-32bdcaf6-b925-43b7-b13f-1b5bfb8cc372.txn"
+    },
+    {
+      "path": "index/chunks.lance/_versions/18446744073709551613.manifest",
+      "size": 1291,
+      "sha256": "a4a22ea25fb4a1d817d7c2e838d303e51b57e23da2e23f504b0212caeee88742",
+      "s3_url": "s3://lab-corpora/bash/index/chunks.lance/_versions/18446744073709551613.manifest"
+    },
+    {
+      "path": "index/chunks.lance/_versions/18446744073709551614.manifest",
+      "size": 1935,
+      "sha256": "cc419de5f5b1140a78e83421616822bbb540f8a11873e77c0f63a18a3632d066",
+      "s3_url": "s3://lab-corpora/bash/index/chunks.lance/_versions/18446744073709551614.manifest"
+    },
+    {
+      "path": "index/chunks.lance/data/1001101001011000010001008cf10e4b45bad2fe17fa6438e1.lance",
+      "size": 97670515,
+      "sha256": "41d786e76f1443e399c48316694ae0d2f634b32dae6ffb8fd5b3bfe63e54a08d",
+      "s3_url": "s3://lab-corpora/bash/index/chunks.lance/data/1001101001011000010001008cf10e4b45bad2fe17fa6438e1.lance"
+    }
+  ],
+  "upload": {
+    "store": "minio",
+    "bucket": "lab-corpora",
+    "prefix": "bash",
+    "uploaded": true,
+    "s3_root": "s3://lab-corpora/bash/"
+  }
+}

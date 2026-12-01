@@ -1,0 +1,33 @@
+# EXP-013 R2 — brutal-suite N=8 confirmation pass.
+# Original ft-eval-brutal.yaml ran at seeds [1, 2, 3] (N=3, below ADR-004 floor).
+# Wave-2 audit: the brutal H2 (+22.2pp clean held-out) is the most defensible
+# single result in EXP-013 and requires N≥8 with bootstrap CIs before citation.
+#
+# Suite: pbs-agent-brutal-v0.1 (24 tasks, postdate training cutoff — clean).
+# max_concurrency bumped 1 -> 4 matching BFCL-N=8 lesson (OLLAMA_NUM_PARALLEL=4).
+# 24 tasks × 8 seeds × 2 arms = 384 cells.
+experiment:
+  slug: FT-EVAL-BRUTAL-001-N8
+  title: "EXP-013 R2 brutal-N=8 confirmation: Qwen3-4B base vs ft-toolcall (clean held-out)"
+  hypothesis: "H2 confirm at N=8: ft >= base + 8.3pp on pbs-agent-brutal-v0.1 with bootstrap CI not crossing zero."
+tasks:
+  suite: pbs-agent-brutal-v0.1
+models:
+  - qwen3-4b
+  - qwen3-4b-ft-toolcall-q4-latest
+configs:
+  - name: react-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+model_defaults:
+  qwen3-4b:
+    extra:
+      think: false
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 4
+request_timeout_sec: 1800

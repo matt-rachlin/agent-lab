@@ -1,0 +1,86 @@
+{
+  "base": {
+    "database-query-28": {
+      "p_toolcall": 8.43815214671469e-18,
+      "logit_The": 33.0,
+      "logit_Also": 9.25,
+      "logit_It": 14.625,
+      "max_logit": 38.75,
+      "mean_logit": -3.5820863246917725,
+      "std_logit": 3.5305633544921875,
+      "placebo_The_minus_Also": 23.75
+    },
+    "weather-27": {
+      "p_toolcall": 2.5180523987570916e-16,
+      "logit_The": 38.5,
+      "logit_Also": 12.625,
+      "logit_It": 16.25,
+      "max_logit": 38.5,
+      "mean_logit": 0.20763486623764038,
+      "std_logit": 3.3428781032562256,
+      "placebo_The_minus_Also": 25.875
+    },
+    "calculator-math-27": {
+      "p_toolcall": 2.0182718392744586e-19,
+      "logit_The": 46.25,
+      "logit_Also": 14.0625,
+      "logit_It": 18.0,
+      "max_logit": 46.25,
+      "mean_logit": -0.4013085663318634,
+      "std_logit": 3.176459789276123,
+      "placebo_The_minus_Also": 32.1875
+    },
+    "calendar-08": {
+      "p_toolcall": 5.9525823272133865e-22,
+      "logit_The": 21.125,
+      "logit_Also": 11.5,
+      "logit_It": 16.0,
+      "max_logit": 49.0,
+      "mean_logit": -1.296086072921753,
+      "std_logit": 3.2093234062194824,
+      "placebo_The_minus_Also": 9.625
+    }
+  },
+  "ft": {
+    "database-query-28": {
+      "p_toolcall": 2.230879370124228e-10,
+      "logit_The": 22.625,
+      "logit_Also": 10.625,
+      "logit_It": 18.125,
+      "max_logit": 23.75,
+      "mean_logit": 1.5908637046813965,
+      "std_logit": 2.16399884223938,
+      "placebo_The_minus_Also": 12.0
+    },
+    "weather-27": {
+      "p_toolcall": 5.0061531309264495e-11,
+      "logit_The": 24.125,
+      "logit_Also": 12.625,
+      "logit_It": 18.5,
+      "max_logit": 24.125,
+      "mean_logit": 0.8576473593711853,
+      "std_logit": 2.5669186115264893,
+      "placebo_The_minus_Also": 11.5
+    },
+    "calculator-math-27": {
+      "p_toolcall": 3.7920118434175976e-11,
+      "logit_The": 26.125,
+      "logit_Also": 12.875,
+      "logit_It": 16.25,
+      "max_logit": 26.125,
+      "mean_logit": 2.6145102977752686,
+      "std_logit": 2.103050470352173,
+      "placebo_The_minus_Also": 13.25
+    },
+    "calendar-08": {
+      "p_toolcall": 1.297445900716454e-10,
+      "logit_The": 21.125,
+      "logit_Also": 11.0625,
+      "logit_It": 16.625,
+      "max_logit": 23.375,
+      "mean_logit": 1.8717845678329468,
+      "std_logit": 2.2394909858703613,
+      "placebo_The_minus_Also": 10.0625
+    }
+  }
+}

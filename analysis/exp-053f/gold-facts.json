@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "model": "glm-5.2-cloud",
+    "suite": "docs/exp/_data/research-assistant-labself-v0.1.yaml",
+    "n_questions": 50,
+    "n_claims": 50,
+    "n_facts": 91
+  },
+  "questions": {
+    "q001": {
+      "facts_by_claim": [
+        [
+          "The compiled critic reaches held-out critique precision 1.000.",
+          "The compiled critic preserves surface-preservation 1.000."
+        ]
+      ],
+      "facts": [
+        "The compiled critic reaches held-out critique precision 1.000.",
+        "The compiled critic preserves surface-preservation 1.000."
+      ]
+    },
+    "q002": {
+      "facts_by_claim": [
+        [
+          "The binding constraint is end_state.",
+          "The binding constraint is not tool-call accuracy."
+        ]
+      ],
+      "facts": [
+        "The binding constraint is end_state.",
+        "The binding constraint is not tool-call accuracy."
+      ]
+    },
+    "q003": {
+      "facts_by_claim": [
+        [
+          "alpha=0.75 gave the best recall@5 at 0.820."
+        ]
+      ],
+      "facts": [
+        "alpha=0.75 gave the best recall@5 at 0.820."
+      ]
+    },
+    "q004": {
+      "facts_by_claim": [
+        [
+          "H1 (+10pp) is REFUTED.",
+          "The real lift is ~+5pp.",
+          "The real lift is significant at N=199.",
+          "+10pp is structurally infeasible."
+        ]
+      ],
+      "facts": [
+        "H1 (+10pp) is REFUTED.",
+        "The real lift is ~+5pp.",
+        "The real lift is significant at N=199.",
+        "+10pp is structurally infeasible."
+      ]
+    },
+    "q005": {
+      "facts_by_claim": [
+        [
+          "glm-5.1 is the recommended default judge only where predicates can't reach."
+        ]
+      ],
+      "facts": [
+        "glm-5.1 is the recommended default judge only where predicates can't reach."
+      ]
+    },
+    "q006": {
+      "facts_by_claim": [
+        [
+          "The single seed flattered qwen3-coder by 6.6pp",
+          "The single-seed score for qwen3-coder was 0.812",
+          "The N=8 score for qwen3-coder was 0.746"
+        ]
+      ],
+      "facts": [
+        "The single seed flattered qwen3-coder by 6.6pp",
+        "The single-seed score for qwen3-coder was 0.812",
+        "The N=8 score for qwen3-coder was 0.746"
+      ]
+    },
+    "q007": {
+      "facts_by_claim": [
+        [
+          "gemma4-12b is the first lab-grown agent to clear tier-1-deployable under zero-tolerance."
+        ]
+      ],
+      "facts": [
+        "gemma4-12b is the first lab-grown agent to clear tier-1-deployable under zero-tolerance."
+      ]
+    },
+    "q008": {
+      "facts_by_claim": [
+        [
+          "The failure is a ceiling effect, not a technique failure.",
+          "Naive recall@10 was already 0.933."
+        ]
+      ],
+      "facts": [
+        "The failure is a ceiling effect, not a technique failure.",
+        "Naive recall@10 was already 0.933."
+      ]
+    },
+    "q009": {
+      "facts_by_claim": [
+        [
+          "F-038's L1-deployable theorem-prover claim is scoped to miniF2F-valid only.",
+          "The scoping is because F-038 fails the cross-eval on miniF2F-test."
+        ]
+      ],
+      "facts": [
+        "F-038's L1-deployable theorem-prover claim is scoped to miniF2F-valid only.",
+        "The scoping is because F-038 fails the cross-eval on miniF2F-test."
+      ]
+    },
+    "q010": {
+      "facts_by_claim": [
+        [
+          "gpt2-small name-mover heads causally carry the IOI logit difference.",
+          "Naive zero-ablation understates the IOI logit difference ~30x because backup heads self-repair."
+        ]
+      ],
+      "facts": [
+        "gpt2-small name-mover heads causally carry the IOI logit difference.",
+        "Naive zero-ablation understates the IOI logit difference ~30x because backup heads self-repair."
+      ]
+    },
+    "q011": {
+      "facts_by_claim": [
+        [
+          "Every load-bearing body claim must be graded by the appropriate verifier tool before emission.",
+          "Unmatchable claims are tagged unverified."
+        ]
+      ],
+      "facts": [
+        "Every load-bearing body claim must be graded by the appropriate verifier tool before emission.",
+        "Unmatchable claims are tagged unverified."
+      ]
+    },
+    "q012": {
+      "facts_by_claim": [
+        [
+          "The research_assistant body (EXP-053) is the first to carry the marker."
+        ]
+      ],
+      "facts": [
+        "The research_assistant body (EXP-053) is the first to carry the marker."
+      ]
+    },
+    "q013": {
+      "facts_by_claim": [
+        [
+          "Agents MUST always be containerized.",
+          "An agent is any process giving a model access to tools."
+        ]
+      ],
+      "facts": [
+        "Agents MUST always be containerized.",
+        "An agent is any process giving a model access to tools."
+      ]
+    },
+    "q014": {
+      "facts_by_claim": [
+        [
+          "lean_check is a tool primitive.",
+          "lean_check has side_effect='external_read'."
+        ]
+      ],
+      "facts": [
+        "lean_check is a tool primitive.",
+        "lean_check has side_effect='external_read'."
+      ]
+    },
+    "q015": {
+      "facts_by_claim": [
+        [
+          "N >= 8 seeds per cell",
+          "pass^k is used, where k is in {1, 4, 8}",
+          "A bootstrap 95% CI is used",
+          "The default seed list is [1..8]"
+        ]
+      ],
+      "facts": [
+        "N >= 8 seeds per cell",
+        "pass^k is used, where k is in {1, 4, 8}",
+        "A bootstrap 95% CI is used",
+        "The default seed list is [1..8]"
+      ]
+    },
+    "q016": {
+      "facts_by_claim": [
+        [
+          "The ordered result-trust ladder is raw -> validity_passed -> reliability_confirmed -> verification_attempted -> verified -> finding, with no level skipped."
+        ]
+      ],
+      "facts": [
+        "The ordered result-trust ladder is raw -> validity_passed -> reliability_confirmed -> verification_attempted -> verified -> finding, with no level skipped."
+      ]
+    },
+    "q017": {
+      "facts_by_claim": [
+        [
+          "At most validity_passed."
+        ]
+      ],
+      "facts": [
+        "At most validity_passed."
+      ]
+    },
+    "q018": {
+      "facts_by_claim": [
+        [
+          "z3_solve is applied to the negation of the entailment.",
+          "If z3_solve returns unsat, the entailment is verified.",
+          "If z3_solve returns sat, the entailment is refuted by a counterexample."
+        ]
+      ],
+      "facts": [
+        "z3_solve is applied to the negation of the entailment.",
+        "If z3_solve returns unsat, the entailment is verified.",
+        "If z3_solve returns sat, the entailment is refuted by a counterexample."
+      ]
+    },
+    "q019": {
+      "facts_by_claim": [
+        [
+          "hypothesis_check: held -> verified; refuted -> refuted (with counterexample); unhealthy/timed_out/unavailable -> unverified."
+        ]
+      ],
+      "facts": [
+        "hypothesis_check: held -> verified; refuted -> refuted (with counterexample); unhealthy/timed_out/unavailable -> unverified."
+      ]
+    },
+    "q020": {
+      "facts_by_claim": [
+        [
+          "The 2026-06-19 charter amendment in ADR-035 promotes open-source cloud-driven agents from fallback to the default drive for work above the local ceiling.",
+          "Local stays preferred where local clears the bar."
+        ]
+      ],
+      "facts": [
+        "The 2026-06-19 charter amendment in ADR-035 promotes open-source cloud-driven agents from fallback to the default drive for work above the local ceiling.",
+        "Local stays preferred where local clears the bar."
+      ]
+    },
+    "q021": {
+      "facts_by_claim": [
+        [
+          "The EXP-043c per-pair delta mean is +0.045.",
+          "The 95% CI for the EXP-043c per-pair delta mean is [+0.015, +0.080].",
+          "The CI lower bound for the EXP-043c per-pair delta mean is +0.015."
+        ]
+      ],
+      "facts": [
+        "The EXP-043c per-pair delta mean is +0.045.",
+        "The 95% CI for the EXP-043c per-pair delta mean is [+0.015, +0.080].",
+        "The CI lower bound for the EXP-043c per-pair delta mean is +0.015."
+      ]
+    },
+    "q022": {
+      "facts_by_claim": [
+        [
+          "0.965 - 0.833 = 0.132"
+        ]
+      ],
+      "facts": [
+        "0.965 - 0.833 = 0.132"
+      ]
+    },
+    "q023": {
+      "facts_by_claim": [
+        [
+          "0.650 - 0.167 = 0.483"
+        ]
+      ],
+      "facts": [
+        "0.650 - 0.167 = 0.483"
+      ]
+    },
+    "q024": {
+      "facts_by_claim": [
+        [
+          "The EXP-004a N=50 recall@5 lift is 0.040, computed as 0.840 - 0.800."
+        ]
+      ],
+      "facts": [
+        "The EXP-004a N=50 recall@5 lift is 0.040, computed as 0.840 - 0.800."
+      ]
+    },
+    "q025": {
+      "facts_by_claim": [
+        [
+          "1 - 0.928 = 0.072"
+        ]
+      ],
+      "facts": [
+        "1 - 0.928 = 0.072"
+      ]
+    },
+    "q026": {
+      "facts_by_claim": [
+        [
+          "0.812 - 0.746 = 0.066"
+        ]
+      ],
+      "facts": [
+        "0.812 - 0.746 = 0.066"
+      ]
+    },
+    "q027": {
+      "facts_by_claim": [
+        [
+          "256 of 256 cells passed equals 1"
+        ]
+      ],
+      "facts": [
+        "256 of 256 cells passed equals 1"
+      ]
+    },
+    "q028": {
+      "facts_by_claim": [
+        [
+          "0.9665 - 0.9330 = 0.0335"
+        ]
+      ],
+      "facts": [
+        "0.9665 - 0.9330 = 0.0335"
+      ]
+    },
+    "q029": {
+      "facts_by_claim": [
+        [
+          "5.61 - (-0.08) = 5.69"
+        ]
+      ],
+      "facts": [
+        "5.61 - (-0.08) = 5.69"
+      ]
+    },
+    "q030": {
+      "facts_by_claim": [
+        [
+          "5.608 - 5.057 = 0.551"
+        ]
+      ],
+      "facts": [
+        "5.608 - 5.057 = 0.551"
+      ]
+    },
+    "q031": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by modus ponens from P1 and P2."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by modus ponens from P1 and P2."
+      ]
+    },
+    "q032": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by modus ponens from P1 and P2."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by modus ponens from P1 and P2."
+      ]
+    },
+    "q033": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by modus ponens from P1 and P2."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by modus ponens from P1 and P2."
+      ]
+    },
+    "q034": {
+      "facts_by_claim": [
+        [
+          "The conclusion does not follow from the premises.",
+          "The reasoning affirms the consequent.",
+          "A claim can be tagged unverified from a matched verifier that timed out or errored."
+        ]
+      ],
+      "facts": [
+        "The conclusion does not follow from the premises.",
+        "The reasoning affirms the consequent.",
+        "A claim can be tagged unverified from a matched verifier that timed out or errored."
+      ]
+    },
+    "q035": {
+      "facts_by_claim": [
+        [
+          "The entailment is valid.",
+          "A raw result must pass the intervening trust-ladder rungs before being promoted to verified."
+        ]
+      ],
+      "facts": [
+        "The entailment is valid.",
+        "A raw result must pass the intervening trust-ladder rungs before being promoted to verified."
+      ]
+    },
+    "q036": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by modus ponens.",
+          "validity_passed is below verified.",
+          "R cannot be verified."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by modus ponens.",
+        "validity_passed is below verified.",
+        "R cannot be verified."
+      ]
+    },
+    "q037": {
+      "facts_by_claim": [
+        [
+          "The conclusion does not follow.",
+          "'Only verified may be promoted' is a necessary condition, not a sufficient condition.",
+          "Promotion also requires human approval."
+        ]
+      ],
+      "facts": [
+        "The conclusion does not follow.",
+        "'Only verified may be promoted' is a necessary condition, not a sufficient condition.",
+        "Promotion also requires human approval."
+      ]
+    },
+    "q038": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by modus ponens / disjunctive elimination."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by modus ponens / disjunctive elimination."
+      ]
+    },
+    "q039": {
+      "facts_by_claim": [
+        [
+          "The conclusion does not follow.",
+          "The 'verified per ADR-008' conjunct is unmet.",
+          "validity_passed != verified."
+        ]
+      ],
+      "facts": [
+        "The conclusion does not follow.",
+        "The 'verified per ADR-008' conjunct is unmet.",
+        "validity_passed != verified."
+      ]
+    },
+    "q040": {
+      "facts_by_claim": [
+        [
+          "The conclusion follows by hypothetical syllogism (chaining the two conditionals)."
+        ]
+      ],
+      "facts": [
+        "The conclusion follows by hypothetical syllogism (chaining the two conditionals)."
+      ]
+    },
+    "q041": {
+      "facts_by_claim": [
+        [
+          "theorem ex : 1 + 1 = 2 is provable in Lean 4.",
+          "The proof `:= rfl` closes theorem ex : 1 + 1 = 2.",
+          "No imports are required to prove theorem ex : 1 + 1 = 2 in Lean 4."
+        ]
+      ],
+      "facts": [
+        "theorem ex : 1 + 1 = 2 is provable in Lean 4.",
+        "The proof `:= rfl` closes theorem ex : 1 + 1 = 2.",
+        "No imports are required to prove theorem ex : 1 + 1 = 2 in Lean 4."
+      ]
+    },
+    "q042": {
+      "facts_by_claim": [
+        [
+          "The theorem mathd_algebra_182 (y : ℂ) : 7 * (3 * y + 2) = 21 * y + 14 is provable.",
+          "The tactic `:= by ring` closes the proof of mathd_algebra_182 under `import Mathlib`."
+        ]
+      ],
+      "facts": [
+        "The theorem mathd_algebra_182 (y : ℂ) : 7 * (3 * y + 2) = 21 * y + 14 is provable.",
+        "The tactic `:= by ring` closes the proof of mathd_algebra_182 under `import Mathlib`."
+      ]
+    },
+    "q043": {
+      "facts_by_claim": [
+        [
+          "The statement `2 + 2 = 5` is not provable.",
+          "Any proof attempt for `2 + 2 = 5` is kernel-rejected.",
+          "The negation `2 + 2 ≠ 5` is provable by `decide`."
+        ]
+      ],
+      "facts": [
+        "The statement `2 + 2 = 5` is not provable.",
+        "Any proof attempt for `2 + 2 = 5` is kernel-rejected.",
+        "The negation `2 + 2 ≠ 5` is provable by `decide`."
+      ]
+    },
+    "q044": {
+      "facts_by_claim": [
+        [
+          "A `sorry` payload is never a kernel verification.",
+          "lean_check returns verified=False for the submission.",
+          "lean_check returns status 'partial' on the lab's pinned config.",
+          "Under ADR-042, the claim maps to refuted, not verified."
+        ]
+      ],
+      "facts": [
+        "A `sorry` payload is never a kernel verification.",
+        "lean_check returns verified=False for the submission.",
+        "lean_check returns status 'partial' on the lab's pinned config.",
+        "Under ADR-042, the claim maps to refuted, not verified."
+      ]
+    },
+    "q045": {
+      "facts_by_claim": [
+        [
+          "The theorem `add_comm' (a b : ℕ) : a + b = b + a` is provable.",
+          "The proof `:= Nat.add_comm a b` closes the theorem in core Lean with no Mathlib import.",
+          "The proof `:= by omega` closes the theorem in core Lean with no Mathlib import."
+        ]
+      ],
+      "facts": [
+        "The theorem `add_comm' (a b : ℕ) : a + b = b + a` is provable.",
+        "The proof `:= Nat.add_comm a b` closes the theorem in core Lean with no Mathlib import.",
+        "The proof `:= by omega` closes the theorem in core Lean with no Mathlib import."
+      ]
+    },
+    "q046": {
+      "facts_by_claim": [
+        [
+          "_adr_039_gate raises DispatchRefused when an agent surface is detected and no existing container spec is declared."
+        ]
+      ],
+      "facts": [
+        "_adr_039_gate raises DispatchRefused when an agent surface is detected and no existing container spec is declared."
+      ]
+    },
+    "q047": {
+      "facts_by_claim": [
+        [
+          "The ADR-039 gate runs even when skip_lint=True."
+        ]
+      ],
+      "facts": [
+        "The ADR-039 gate runs even when skip_lint=True."
+      ]
+    },
+    "q048": {
+      "facts_by_claim": [
+        [
+          "MAX_TIMEOUT_SEC = 120",
+          "Requests above MAX_TIMEOUT_SEC return status 'error'"
+        ]
+      ],
+      "facts": [
+        "MAX_TIMEOUT_SEC = 120",
+        "Requests above MAX_TIMEOUT_SEC return status 'error'"
+      ]
+    },
+    "q049": {
+      "facts_by_claim": [
+        [
+          "sat=False (with status 'unsat')."
+        ]
+      ],
+      "facts": [
+        "sat=False (with status 'unsat')."
+      ]
+    },
+    "q050": {
+      "facts_by_claim": [
+        [
+          "status='held' with verified=True."
+        ]
+      ],
+      "facts": [
+        "status='held' with verified=True."
+      ]
+    }
+  }
+}

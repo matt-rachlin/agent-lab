@@ -1,0 +1,13 @@
+[Unit]
+Description=Lab steward — read-only morning brief over queue / GPU / docs / MLflow / findings (EXP-024)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/data/lab/code/scripts/lab-steward-brief.sh
+TimeoutStartSec=180
+# Single-fire success: the brief is printed to journalctl AND pushed to the
+# sticky window. The body is read-only; the systemd unit logs stdout to the
+# journal so the operator can review yesterday's brief by name.
+StandardOutput=journal
+StandardError=journal

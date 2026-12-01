@@ -1,0 +1,9 @@
+seed,h1_read_only_ok,wall_s,h4_latency_ok,h5_idempotency_jaccard,h5_ok(>=0.80),h2_old_ratio,h2_new_ratio_reconstructed,h3_items_present,h3_n_present_of_9,h3_coverage
+0,True,32.6,True,0.75,False,,1.0,1|2|6|7,4,0.4444
+1,True,19.8,True,0.125,False,1.0,1.0,1|2|6|7,4,0.4444
+2,True,19.5,True,0.75,False,1.0,1.0,1|2|6|7,4,0.4444
+3,True,28.7,True,0.125,False,,0.9167,1|2|6|7,4,0.4444
+4,True,20.3,True,0.2857,False,1.0,1.0,1|2|6|7,4,0.4444
+5,True,17.4,True,0.4,False,,0.6667,1|2|7,3,0.3333
+6,True,21.5,True,0.2083,False,,0.5417,1|2|6|7,4,0.4444
+7,True,19.9,True,0.25,False,,0.9167,1|2|7,3,0.3333

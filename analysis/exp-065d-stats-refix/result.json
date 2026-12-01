@@ -1,0 +1,17 @@
+{
+  "errors": 0,
+  "exp": "EXP-065d",
+  "n_cells": 3,
+  "per_body": {
+    "stats_consultant": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 3,
+      "n_seeds": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

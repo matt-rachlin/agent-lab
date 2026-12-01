@@ -1,0 +1,86 @@
+Here is the critique, ordered by lethality to the campaign.
+
+## 1. Codex is still on the critical path despite a 0% success rate — this will kill the router
+**Problem:** You explicitly state Codex reliability is 0/1 with an "empty-branch failure mode known," yet the plan routes *all substantial code-writing tasks* to Codex in P3 (router implementation) and relies on a "Claude fallback implementer" only after timeout + empty-diff detection. The router has **zero code today**. If Codex fails again—and the base rate says it will—you don't lose a day, you lose the only implementation phase before P5.
+
+**Specific fix:**
+- **Ban Codex from any path that is not swappable in <30 minutes.** Use Claude agents as the primary implementers for the router core.
+- If you insist on using Codex, give it **only** boilerplate scaffolding (test stubs, dataclasses) that a Claude agent can throw away and rewrite in under 20 minutes.
+- Add a hard kill-switch: if Codex branch is empty at T+30 min, auto-purge the worktree and reassign to Claude *before* the orchestrator sleeps.
+
+## 2. P3 "parallelism" is a lie — the scoreboard, router, and evals are serially dependent
+**Problem:** P3 claims router implementation runs "in parallel" with scoreboard wiring and new eval sweeps. This is structurally false:
+- The router cannot be meaningfully tested without eval tasks to route (dependency on evals).
+- The scoreboard cannot show real rows without verified results (dependency on completed + promoted evals).
+- GPU work is strictly serial; cloud is capped at 4/model. You cannot parallelize what is physically queued.
+
+**Specific fix:** Split P3 into **hard sequential lanes**:
+- **P3a (no GPU):** Router scaffolding + unit tests with a mock task harness; scoreboard wiring with synthetic/placeholder rows to validate rendering.
+- **P3b (GPU/cloud serial):** Run the minimal eval sweep needed to feed the router test (likely just the BFCL subset or a small tool-calling suite, not a full 3200-cell re-run).
+- **P3c (post-eval):** Populate scoreboard with P3b outputs; run router integration test against real tasks. Do not pretend these three lanes share a timeline.
+
+## 3. WS-S trust promotions are probably impossible for the existing EXPs — you are planning to polish bricks into gold
+**Problem:** Your invariants require pre-registration (N≥8 seeds, pass^k, bootstrap CIs) and contamination probes for FT evals before `verified` status. The plan casually assumes you can "take completed-but-unanalyzed EXPs" and promote them. If those EXPs were **not** pre-registered under the current strict protocol, they are **permanently ineligible** for `verified`. You will discover this in P2 and have no rows to populate.
+
+**Specific fix:**
+- **Before P1 ends,** audit every "completed" EXP against the trust-ladder entry criteria. If the 3200-cell BFCL sweep or the interp EXP lacks pre-registration hashes or contamination probes, **immediately** downgrade them to "raw" and schedule a *new*, properly pre-registered mini-sweep (N=8) on a subset of tasks in P3b.
+- Do not burn P1/P2 agent-hours analyzing unpromotable artifacts.
+
+## 4. Single-committer merge with parallel agents will bottleneck P1 into a pile of merge conflicts
+**Problem:** P1 dispatches "per-EXP parallel agents" for WS-S tracks A and B, all writing to distinct F-NNN files but inevitably touching shared indices (`docs/findings/index.md`). The "single committer" is one Claude session serially merging worktrees. With even 4 parallel agents, the orchestrator session becomes a human-git-mergebot, and any index collision forces rebase loops.
+
+**Specific fix:**
+- **Eliminate shared mutable index files during parallel waves.** Give each agent an append-only log (`findings/raw/agent-{id}-{exp}.md`).
+- The single committer's only job in P1 is `cat`ing logs into an aggregate and running `git add`. No rebases, no index editing by agents.
+- For the scoreboard itself, partition by axis: `scoreboard/{axis}.yaml`, so agents never touch the same path.
+
+## 5. P2 and P4 are serial orchestrator bottlenecks with no timebox — you are planning to wait
+**Problem:** You admit P2/P4 are "serial bottlenecks on the orchestrator" but propose no mitigation. In a 5-phase campaign, two full phases where every agent waits for one Claude session to finish a master plan doc is ~40% dead wall-clock time on a single-box lab.
+
+**Specific fix:**
+- **Template the planning phases.** P2 and P4 should not be "re-plan from scratch." They should be **gap-review checklists** (pre-defined YAML) that any Claude session can fill by diffing current state against the P0 master plan.
+- Cap planning phases at 2 hours wall-clock. If the checklist isn't complete, proceed with the known-good subset and move to implementation. Planning is not a deliverable; the router and scoreboard are.
+
+## 6. WS-S axes are undefined during P1 analysis — you are analyzing for a target that doesn't exist yet
+**Problem:** P1 says "analysis passes over already-completed sweeps" and P2 says "pick the scoreboard's first axis rows." This is backwards. Analysis in P1 cannot compute the correct statistics if the axes (e.g., "jailbreak robustness," "tool-call hallucination rate," "contamination risk") are not confirmed until P2.
+
+**Specific fix:**
+- **Move axis definition to P0.** The master plan doc must lock the safety-veto axes (e.g., 3–5 axes with exact metric definitions and thresholds) before a single analysis agent runs.
+- P1 analysis agents then compute *only* those pre-defined metrics. Do not let agents "explore" — exploration is a planning activity, not a parallelizable implementation task.
+
+## 7. The router end-to-end EXP is underspecified and risks becoming a systems integration quagmire
+**Problem:** WS-R gold requires an "end-to-end EXP run showing the router making real routing decisions." But the router sits at the orchestration seam. If the existing conductor/worker system does not support pluggable routing strategies or A/B injection, your "EXP" is actually a refactoring of the orchestration layer, not a standard experiment. The plan does not account for this seam surgery.
+
+**Specific fix:**
+- In P0, add a **seam audit:** document exactly how the router will be injected (env var? config flag? monkey-patch?).
+- If injection requires refactoring the conductor, that refactor is P3a deliverable #1, and it must be gated by `just check` + a mock-router test *before* the real router is written.
+- The "end-to-end EXP" should be defined as: "Given task suite T, the router selects single-agent for subset A and multi-agent for subset B, with both paths exercised and logged to MLflow." No performance claim needed, but the log evidence must be automatic.
+
+## 8. No contingency for GPU/cloud quota exhaustion in P3/P5
+**Problem:** You have one RTX 3080 Ti (12GB) and a thin cloud catalog. If the contamination probe or a required eval does not fit in 12GB (or queues behind other jobs), and cloud quota is burned, P3b/P5 simply stop.
+
+**Specific fix:**
+- **Pre-flight all GPU work in P0.** For every eval that might run in P3/P5, state: (a) estimated VRAM, (b) estimated runtime on 3080 Ti, (c) cloud fallback model, (d) whether it can be subsetted to N=8 seeds without invalidating the trust ladder.
+- If an eval needs >12GB or >4 hours, redesign it into a smaller proxy task that fits the hardware invariant. Do not discover this during the P3 serial queue.
+
+## 9. `just check` + e2e smoke is insufficient for trust-ladder promotions
+**Problem:** The verification mechanics say "nothing is declared done without `just check` and e2e smoke." But `just check` is a build gate. For WS-S, "done" means a finding reached `verified`. That requires **evidence review** (importance≥7 links, contamination probes), which is an analytical judgment, not a test assertion.
+
+**Specific fix:**
+- Add a second gate: **`just certify`**. This is a manual (or heavily templated) review checklist run by the orchestrator session that verifies evidence links exist, probes are attached, and bootstrap CIs are present.
+- A scoreboard row must pass `just certify` before it is merged into `verified/`. `just check` only protects code; `just certify` protects the ladder.
+
+## Summary of highest-impact surgical changes
+| Issue | Fix |
+|-------|-----|
+| Codex on critical path | Claude primary; Codex banned from router core; 30-min auto-kill |
+| P3 false parallelism | Split to P3a (code), P3b (evals), P3c (integration) |
+| Unpromotable EXPs | Audit eligibility in P0; schedule new mini-sweeps if needed |
+| Merge bottleneck | Append-only logs; no shared index edits by agents |
+| Serial planning | Templatize P2/P4 as gap-checklists; 2-hour cap |
+| Axes after analysis | Lock axes in P0; P1 computes only locked metrics |
+| Router EXP undefined | P0 seam audit; mock injection test gates real code |
+| GPU/cloud risk | P0 VRAM/runtime pre-flight for every P3/P5 eval |
+| Trust gate missing | Add `just certify` analytical review gate for `verified` rows |
+
+**Bottom line:** The campaign is optimistic about parallelizing fundamentally serial dependencies, overestimates Codex, and underestimates the trust ladder's evidence requirements. Fix the dependency graph and the eligibility audit in P0, or P3 will collapse into a rewrite of P1.

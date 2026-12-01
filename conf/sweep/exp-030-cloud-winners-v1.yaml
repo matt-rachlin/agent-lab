@@ -1,0 +1,75 @@
+# EXP-030 v1 — composition with cloud winners.
+#
+# Tests whether the researcher+verifier composition (EXP-018 pipeline)
+# yields a measurable lift over a single-agent baseline when both arms
+# use the EXP-029c cap-scan winner: minimax-m3-cloud at max_turns=60.
+#
+# F-026 v3 names minimax-m3-cloud@cap60 as the primary candidate based
+# on monotone citation-axis improvement (0.078 → 0.250) across the
+# cap-scan. gpt-oss-120b-cloud@cap60 is the secondary, kept for a
+# future v2 dispatch if v1 is inconclusive.
+#
+# Cells: 16 tasks × 8 seeds × 2 arms = 256 cells. Tier-1 actor
+# `bakeoff-tier1` ($20/day cap, today's spend $1.24 → $18.76 headroom).
+# Estimated wall clock at the cap-scan rate of ~250 cells/h via the
+# cloud-process path: ~1 hour.
+
+experiment:
+  slug: COMP-CLOUD-WINNERS-001
+  title: "EXP-030 v1 — researcher+verifier pipeline vs single-agent on cloud winner"
+  hypothesis: >
+    H1: Arm A (pipeline) mean_research > Arm B (single-agent)
+    mean_research, paired-bootstrap CI excludes 0.
+    H2: Arm A's verified_citations ⊆ Arm A's researcher.citations
+    on ≥95% of cells (no fabrication in the verifier).
+    H3: per-cell cost ≤ $0.10 even with two LLM calls per cell.
+    H4: ≥ 1 attribution verdict = "verifier" on the failure set
+    (verifier earns its keep at least once).
+    H5: zero ADR-026 spend-cap violations.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - minimax-m3-cloud
+
+configs:
+  - name: arm-pipeline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 16
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 90
+  - name: arm-single-agent
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      max_turns: 60   # match the EXP-029c cap-scan winner
+      tool_budget: 16
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3   # uses cloud-process path; agent-path single arm + composition arm both
+request_timeout_sec: 240

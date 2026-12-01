@@ -1,0 +1,43 @@
+# MMAudio (Sony/HKUST) — SOTA video-to-audio/foley, frame-level A/V sync.
+# Grounding: audio-generation.md — "MMAudio (Sony/HKUST) | 157 M | ~2-4 GB |
+# 8 s (extendable) | MIT / open | Video->audio (foley) SOTA ... 8 s clip in
+# 1.23 s ... CVPR 2025. Best local foley-from-video." Plan §1.3 ADOPT-NOW
+# (Phase 5), §3 "Audio | ... MMAudio + ... | fp16 | 12 GB | 5".
+#
+# License CORRECTION (2026-07-15, direct HF check — the survey note's "MIT /
+# open" tag is a code-vs-weights confound): the GitHub repo (hkchengrex/
+# MMAudio) IS MIT for the code (confirmed, Sony Research Inc. copyright). But
+# the actual CHECKPOINTS on hkchengrex/MMAudio (HF) carry cardData license:
+# cc-by-nc-4.0, and the model card says explicitly: "Please note that the
+# checkpoints are licensed under CC BY-NC 4.0 and can be used for
+# non-commercial purposes only." Since the registry gates on the WEIGHT
+# license (what actually gets loaded), this entry is non-commercial,
+# internal_only, contradicting the plan's assumption that MMAudio belongs in
+# the Apache/MIT commercial-clean bucket alongside Chatterbox/ACE-Step.
+#
+# STRUCTURAL NON-LOADABLE NOTE: the official checkpoints are pickle-only
+# (checkpoints/*.pth, weights/*.pth — no safetensors release from Sony/HKUST
+# as of this pass). format: pth is in registry.PICKLE_FORMATS, so this entry
+# is schema-valid but ModelEntry.is_loadable is False (refused as a pickle-
+# class RCE surface, ADR-074 rule 2) — doubly non-usable (license AND format)
+# until either Sony publishes safetensors weights or the lab does its own
+# verified safetensors conversion.
+id: mmaudio
+family: mmaudio
+modality: audio
+params: 157M
+quant: fp16
+path: hkchengrex/MMAudio
+vram_class: fp16-3gb
+license_id: CC-BY-NC-4.0
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: non-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: pth
+scanned: true
+provenance_reviewed: true
+internal_only: true

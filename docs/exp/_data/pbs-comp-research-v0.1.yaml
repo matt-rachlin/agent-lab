@@ -1,0 +1,458 @@
+# pbs-comp-research-v0.1 — frozen at the EXP-018 pre-reg commit.
+# 16 questions, 4 per category. Hand-curated; each requires external info,
+# has a verifiable answer, and has ≥2 citation-worthy sources.
+#
+# Pre-run amendment 2026-06-16: every task's rubric now carries
+# `type: llm_judge` (required by TaskRubric; rides the new
+# `llm_judge_research_grounded` evaluator at scoring time). The three
+# rubric axes (answer_substrings / required_citation_domains /
+# forbidden_inventions) are unchanged.
+#
+# Pre-run amendment #2 2026-06-16 (F-026 v2 followup): every task now
+# declares the 6 NS-3 research tools + max_turns=8 + tool_budget=10 so
+# the agent path fires (was single_turn under v1, which forced
+# cite_score=0 because no model could fetch). The runner's
+# _is_agent_cell() check looks at task.max_turns / tool_budget; setting
+# them here is what makes scaffold=react actually exercise the react
+# loop.
+suite: pbs-comp-research-v0.1
+category: composition-research
+tasks:
+- slug: research-mlevalh-bfcl-versions
+  category: ml-eval-methodology
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - v1
+    - v2
+    - v3
+    required_citation_domains:
+    - gorilla.cs.berkeley.edu
+    forbidden_inventions:
+    - v4
+    - BFCL Pro
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-mlevalh-contamination-cf
+  category: ml-eval-methodology
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - perturbed
+    - twin
+    - contamination
+    required_citation_domains:
+    - arxiv.org
+    forbidden_inventions:
+    - MMLU-Pro contamination
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-mlevalh-passk-definition
+  category: ml-eval-methodology
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - pass^k
+    - pass@k
+    - all k
+    - reliability
+    required_citation_domains:
+    - arxiv.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-mlevalh-oren-shuffle
+  category: ml-eval-methodology
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - shuffle
+    - options
+    - memorization
+    required_citation_domains:
+    - arxiv.org
+    - huggingface.co
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-systems-radixattention
+  category: systems-engineering
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - radix tree
+    - KV cache
+    - prefix
+    required_citation_domains:
+    - arxiv.org
+    - sgl-project.github.io
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-systems-flashattn-versions
+  category: systems-engineering
+  input: 'FlashAttention has had three numbered versions (FA-1, FA-2, FA-3).
+
+    What was the dominant innovation in each? Cite the corresponding paper
+
+    or repo release.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - FlashAttention
+    - tiling
+    - Hopper
+    required_citation_domains:
+    - arxiv.org
+    - github.com
+    forbidden_inventions:
+    - FlashAttention 4
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-systems-vllm-vs-tgi
+  category: systems-engineering
+  input: 'Name two architectural differences between vLLM''s continuous batching
+
+    and HuggingFace TGI''s continuous batching. Cite each project''s docs.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - PagedAttention
+    - continuous batching
+    required_citation_domains:
+    - github.com
+    - huggingface.co
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-systems-quantization-awq-gptq
+  category: systems-engineering
+  input: 'In 2 sentences each, explain the central difference between AWQ
+
+    (Lin et al. 2023) and GPTQ (Frantar et al. 2022) for INT4 weight
+
+    quantization. Cite both papers.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - activation
+    - weight
+    - Hessian
+    - calibration
+    required_citation_domains:
+    - arxiv.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-history-imagenet-2012
+  category: history-of-ai
+  input: 'Who were the three authors of the AlexNet paper, what was their
+
+    ImageNet-2012 top-5 error rate, and what was the previous SOTA''s
+
+    error rate? Cite the paper.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - Krizhevsky
+    - Sutskever
+    - Hinton
+    - '15.3'
+    required_citation_domains:
+    - nips.cc
+    - papers.nips.cc
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-history-transformer-paper
+  category: history-of-ai
+  input: "What was the original Transformer paper's BLEU score on WMT 2014\nEnglish\u2192German vs the previous SOTA? Cite Vaswani et al. 2017.\n"
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - '28.4'
+    - English
+    - German
+    required_citation_domains:
+    - arxiv.org
+    - papers.nips.cc
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-history-gpt2-staged-release
+  category: history-of-ai
+  input: 'Describe the staged-release process OpenAI used for GPT-2 in 2019.
+
+    What were the parameter counts of the four release sizes and when
+
+    was each released? Cite OpenAI''s blog posts.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - 117M
+    - 345M
+    - 774M
+    - 1.5B
+    required_citation_domains:
+    - openai.com
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-history-rlhf-papers
+  category: history-of-ai
+  input: 'Name the first two published papers using PPO + reward modeling on
+
+    language models (the RLHF lineage that led to InstructGPT). Cite each.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - Christiano
+    - Stiennon
+    - preferences
+    required_citation_domains:
+    - arxiv.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-stat-wilson-interval
+  category: statistical-method-definitions
+  input: 'Give the closed-form Wilson score 95% confidence interval for a
+
+    proportion p with n observations and z=1.96. Cite a primary or
+
+    canonical source.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - Wilson
+    - z^2
+    - n + z^2
+    - '1.96'
+    required_citation_domains:
+    - wikipedia.org
+    - amstat.org
+    - jstor.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-stat-bootstrap-resample
+  category: statistical-method-definitions
+  input: 'Define the nonparametric bootstrap for estimating a 95% CI on the
+
+    mean. Cite Efron 1979 or the canonical bootstrap textbook reference.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - resample
+    - with replacement
+    - percentile
+    required_citation_domains:
+    - jstor.org
+    - wikipedia.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-stat-mcnemar-test
+  category: statistical-method-definitions
+  input: 'When is McNemar''s test the correct choice over a paired t-test?
+
+    Give the answer in 2 sentences and cite a primary or canonical
+
+    statistical source.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - paired
+    - binary
+    - discordant
+    required_citation_domains:
+    - wikipedia.org
+    - jstor.org
+    - ncbi.nlm.nih.gov
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10
+- slug: research-stat-mann-whitney-u
+  category: statistical-method-definitions
+  input: 'What does the Mann-Whitney U test measure, and what is the null
+
+    hypothesis under the Mann-Whitney variant (not Wilcoxon-Mann-Whitney
+
+    with continuity correction)? Cite a canonical source.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - rank
+    - stochastically
+    - U statistic
+    required_citation_domains:
+    - wikipedia.org
+    - jstor.org
+    forbidden_inventions: []
+  tools:
+  - name: web_search
+  - name: arxiv_search
+  - name: github_search
+  - name: fetch_url
+  - name: quote
+  - name: link_check
+  max_turns: 8
+  tool_budget: 10

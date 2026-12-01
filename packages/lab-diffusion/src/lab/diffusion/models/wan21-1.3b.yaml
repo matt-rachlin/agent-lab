@@ -1,0 +1,31 @@
+# Wan 2.1 1.3B — dense, the safe video baseline that "just runs."
+# Grounding: video-diffusion.md — "Wan 2.1 1.3B — dense. ~8.2 GB VRAM native
+# (no quant), 480p, ~4-6 min per 5 s clip on a 12 GB card. The one variant
+# that 'just runs.' Lower quality but the safe baseline." Plan §1.2 ADOPT-NOW
+# (Phase 5), §3 "Video | Wan 2.1 1.3B + VACE 1.3B | fp16 | 7 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): cardData license:
+# apache-2.0 on Wan-AI/Wan2.1-T2V-1.3B-Diffusers (official Alibaba Wan-AI org),
+# matching every survey mention of "Wan ... Apache-2.0 across 2.1/2.2/2.7."
+id: wan21-1.3b
+family: wan
+modality: video
+params: 1.3B
+quant: fp16
+path: Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+# Pinned (audit X-6) — see wan22-ti2v-5b.yaml for the offline-load rationale.
+# SHA cross-checked against scripts/diffusion_download.py PINNED_REVISIONS.
+revision: 0fad780a534b6463e45facd96134c9f345acfa5b
+vram_class: fp16-8gb
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

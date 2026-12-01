@@ -1,0 +1,29 @@
+# apps/_common-constraints.txt
+#
+# Shared version constraints for the lab TUI apps. This is a REAL uv/pip
+# constraints file (valid PEP 508 lines, usable with `uv pip install -c
+# apps/_common-constraints.txt ...`), not the comment-only crib it used to be
+# (2026-06-15 audit P3.9). Each TUI mirrors the relevant lines into its own
+# `[tool.uv] constraint-dependencies` so the constraint travels with the app's
+# per-app uv.lock; this file is the human-readable source of truth.
+#
+# ⚠ Two Textual islands (2026-07-10 review, Dependencies finding 7). The 12
+# legacy TUIs resolve on the 0.89.x line; apps/labjobs jumped to 8.2.7 on an
+# unbounded `>=0.85` spec. We encode BOTH honestly rather than silently force a
+# migration — each app constrains the island it actually resolves to:
+#   * council → textual>=8,<9; apps/bench, apps/docs, apps/expctl, apps/papers, apps/sweep → textual>=8,<9
+#     (this file's active pin); apps/labjobs, apps/models, apps/proxy,
+#     apps/runs, apps/today, apps/traj, apps/vram → textual>=8,<9
+#
+# OPEN ITEM (do not resolve here): unify onto Textual 8.x by migrating the 12,
+# or cap labjobs back to 0.x. Tracked as an open decision; the constraint below
+# only *freezes the status quo* so neither island drifts across a major on the
+# next `uv lock --upgrade`.
+
+# --- shared across every TUI (single island, post 2026-07-10 migration) ---
+rich>=14.2,<15
+httpx>=0.27,<0.29
+
+# --- textual: ALL 13 apps on the 8.x island (0.89 retired 2026-07-10,
+# --- codex window-1 migration; labjobs was already 8.x) ---
+textual>=8,<9

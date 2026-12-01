@@ -1,0 +1,52 @@
+# LTX-Video 2B distilled — the fast one that fits; 8-step, near-real-time.
+# Grounding: video-diffusion.md — "LTX-Video / LTXV (Lightricks) ... first
+# model to do near-real-time generation ... recommended sampling is ~8
+# diffusion steps ... The distilled 2B is the fastest thing that fits on
+# 12 GB. Best local choice when speed and iteration matter more than peak
+# fidelity." Plan §1.2 ADOPT-NOW (Phase 5), §3 "Video | LTX-Video 2B distilled
+# | 8/4-bit | 7 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): NOT Apache-2.0 — LTX-
+# Video ships under Lightricks' own "LTXV Open Weights License" (cardData
+# license: other; confirmed by reading the actual LICENSE text on the repo,
+# matching safety-licensing.md's license matrix: "LTX-Video / LTX-2 |
+# Lightricks license; separate commercial agreement required | Conditional").
+# The license text: commercial use is granted to everyone EXCEPT entities with
+# annual revenue >= $10,000,000 (the "Commercial Entities"), who must obtain a
+# separate paid Commercial Use Agreement — a revenue-gated conditional grant
+# structurally identical in shape to Stability's $1M gate, just a different
+# threshold and licensor. "Licensor claims no rights in the Output" (§5), so
+# output_rights stays full-commercial even though the MODEL grant is
+# conditional. commercial_ok: "conditional" is exactly what this field exists
+# for; agent_selectable(intent=commercial) requires commercial_ok is True
+# strictly, so this entry is correctly excluded from the default commercial
+# pool without needing internal_only=true.
+id: ltx-video-2b
+family: ltx
+modality: video
+params: 2B
+quant: fp16
+path: Lightricks/LTX-Video
+# Pinned (audit X-6) — see wan22-ti2v-5b.yaml for the offline-load rationale.
+# SHA cross-checked against scripts/diffusion_download.py PINNED_REVISIONS.
+revision: 8984fa25007f376c1a299016d0957a37a2f797bb
+# Lightricks/LTX-Video ships EVERY LTX release side by side (0.9, 0.9.1, 0.9.5, …
+# plus the distilled variants), so — exactly like the `gguf_file` case — the repo
+# id alone does not identify the weight. This names the distilled 2B checkpoint
+# the entry's `params: 2B` / 8-step recipe actually describes; the loader
+# assembles transformer + VAE from it via from_single_file and takes the text
+# encoder / tokenizer / scheduler from the same repo at the same pinned SHA.
+single_file: ltxv-2b-0.9.8-distilled.safetensors
+vram_class: fp16-7gb
+license_id: LTXV-Open-Weights-License
+commercial_ok: conditional
+revenue_or_mau_gate: "$10M/yr total company annual revenue - Commercial Use Agreement required at/above threshold"
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

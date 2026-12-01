@@ -1,0 +1,29 @@
+{
+  "errors": 0,
+  "exp": "EXP-065h",
+  "n_cells": 9,
+  "per_body": {
+    "computer_use": {
+      "pass_at_1": 0.2222,
+      "pass_at_1_ci95": [
+        0.0,
+        0.4444
+      ],
+      "pass_hat_k_at_n": 0.0,
+      "per_item": {
+        "list_files": [
+          0,
+          3
+        ],
+        "noop": [
+          2,
+          3
+        ],
+        "open_url": [
+          0,
+          3
+        ]
+      }
+    }
+  }
+}

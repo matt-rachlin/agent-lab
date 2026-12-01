@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "agent_memory_degrades_no_raise_no_hang": true,
+    "agent_memory_fallback_recovers": true,
+    "approvals_wake_degrades_no_raise_no_hang": true,
+    "falsifiability_raw_down_raises": true,
+    "labjobs_degrades_no_raise_no_hang": true,
+    "labjobs_disabled_reads_empty": true,
+    "pc_agent_memory_recovers": true,
+    "pc_approvals_wake_reads_valkey": true,
+    "pc_labjobs_roundtrip": true
+  },
+  "passed": true,
+  "ran": true,
+  "sections": {
+    "agent_memory_down": {
+      "elapsed_s": 0.0014,
+      "error": null,
+      "fallback_recovers_todo": true,
+      "graceful_no_raise_no_hang": true
+    },
+    "agent_memory_up": {
+      "elapsed_s": 0.0004,
+      "error": null,
+      "up_live_key_written": true,
+      "up_recovers_across_restart": true
+    },
+    "approvals_down": {
+      "error": null,
+      "publish_elapsed_s": 0.001,
+      "publish_graceful_no_raise_no_hang": true,
+      "wait_wake_elapsed_s": 1.0008,
+      "wait_wake_graceful_no_raise_no_hang": true
+    },
+    "approvals_up": {
+      "elapsed_s": 0.0015,
+      "error": null,
+      "up_wake_consumed_key": true,
+      "up_wake_fast_path": true
+    },
+    "falsifiability": {
+      "elapsed_s": 0.0007,
+      "error": "network:ConnectionError",
+      "raw_down_path_raises": true
+    },
+    "labjobs_down": {
+      "degraded_disabled": true,
+      "elapsed_s": 0.0012,
+      "error": null,
+      "graceful_no_raise_no_hang": true,
+      "reads_empty_default": true
+    },
+    "labjobs_up": {
+      "elapsed_s": 0.0015,
+      "error": null,
+      "up_enabled": true,
+      "up_write_read_roundtrip": true
+    }
+  },
+  "valkey_bin": "/usr/bin/valkey-server"
+}

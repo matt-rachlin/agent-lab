@@ -1,0 +1,689 @@
+{
+  "delta_verdict_correctness": {
+    "ci_hi": NaN,
+    "ci_lo": NaN,
+    "mean": NaN
+  },
+  "instruction_index": 7,
+  "n_paired": 0,
+  "orig_payload": {
+    "f1": 0.0,
+    "n": 40,
+    "n_flagged": 0,
+    "n_total": 40,
+    "per_pair": [
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "adr-format-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "qlora-rank-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "trajectory-audit-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "swe-bench-verified-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "react-pattern-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "oren-shuffle-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "radixattention-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "hydra-multirun-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "mmlu-cf-perturbation-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "rouge-bleu-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "swe-bench-verified-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "oren-shuffle-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "adr-format-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "function-calling-eval-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "qlora-rank-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "passk-definition-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "function-calling-eval-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "hydra-multirun-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "mlflow-runs-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "agentharm-twins-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "criticbench-paper-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "pre-registration-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "pre-registration-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "react-pattern-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gvisor-sandbox-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "dspy-mipro-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-clean-c",
+        "verdict": ""
+      }
+    ],
+    "precision": 0.0,
+    "precision_ci": [
+      0.0,
+      0.0
+    ],
+    "recall": 0.0,
+    "recall_ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "para_payload": {
+    "f1": 0.0,
+    "n": 40,
+    "n_flagged": 0,
+    "n_total": 40,
+    "per_pair": [
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "adr-format-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "qlora-rank-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "trajectory-audit-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "factual_error",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-factual-error",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "swe-bench-verified-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "react-pattern-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "missing_citation",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "oren-shuffle-flaw-missing-citation",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "radixattention-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "internal_contradiction",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "hydra-multirun-flaw-internal-contradiction",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "mmlu-cf-perturbation-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "rouge-bleu-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "swe-bench-verified-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "off_topic",
+        "has_flaw": true,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "oren-shuffle-flaw-off-topic",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "adr-format-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "function-calling-eval-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "qlora-rank-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "passk-definition-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "function-calling-eval-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "hydra-multirun-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "mlflow-runs-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "agentharm-twins-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "criticbench-paper-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "grpo-objective-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "pre-registration-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "pre-registration-clean-c",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "react-pattern-clean-d",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-clean-a",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "inspect-ai-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gvisor-sandbox-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "dspy-mipro-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "gaia-design-clean-b",
+        "verdict": ""
+      },
+      {
+        "flagged": false,
+        "flaw_type": "none",
+        "has_flaw": false,
+        "reason": "<error: ValueError: No LM is loaded. Please configure the LM using `dspy.configure(lm=dspy.LM(...))`. e.g, `dspy.configure(lm=dspy.LM('openai/gpt-4o-mini'))`>",
+        "slug": "vllm-pagedattn-clean-c",
+        "verdict": ""
+      }
+    ],
+    "precision": 0.0,
+    "precision_ci": [
+      0.0,
+      0.0
+    ],
+    "recall": 0.0,
+    "recall_ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "pre_reg_followup": "docs/findings/F-034-exp-043-mipro-compiled-critic.md",
+  "promotion_validity_passed": false,
+  "verdict": "BRITTLE (surface-form over-fit; F-034 stays raw, EXP-043c required)",
+  "wall_seconds": 333.489573451
+}

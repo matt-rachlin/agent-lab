@@ -1,0 +1,35 @@
+# ntfy-user-notify@.service — plan-lab-hardening-2026-07-15 item 1.9.
+#
+# User-level clone of the system unit /etc/systemd/system/service-failure-notify@.service.
+# Instantiated by OnFailure= drop-ins as ntfy-user-notify@<unit>.service.service
+# (the OnFailure passes %n, so the instance %i carries the full "<unit>.service").
+#
+# INSTALL: ~/.config/systemd/user/ntfy-user-notify@.service  (apply-hardening.sh does this)
+#
+# NOTIFY PATH: POSTs to the same self-hosted ntfy the alert stack + sentinel use:
+# lab-ntfy container on 127.0.0.1:8090, topic `lab-alerts`. Auth token + topic are
+# read from the credentials file via EnvironmentFile (the same file the system unit
+# sources inline). Loopback only — no tailnet/APNs dependency for the POST itself.
+#
+# The `$$token`/`$$topic` escaping makes SYSTEMD emit a literal `$token`/`$topic`
+# that the /bin/sh child expands from its (EnvironmentFile-provided) environment —
+# so the secret never lands in the rendered ExecStart shown by `systemctl cat`.
+[Unit]
+Description=ntfy notification for failed user unit %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=/data/lab/services/ntfy/credentials
+ExecStart=/bin/sh -c 'curl -fsS -m 10 -H "Authorization: Bearer $$token" -H "Title: m-box user unit FAILED: %i" -H "Priority: 4" -H "Tags: rotating_light" -d "User unit %i failed at $$(date). Check: journalctl --user -u %i" "http://127.0.0.1:8090/$$topic" || true'
+# Do not let a notify failure mask the original unit failure.
+SuccessExitStatus=0 1
+
+# --- FALLBACK: desktop notification variant -----------------------------------
+# If the ntfy container is down (or for a purely local heads-up), swap the
+# ExecStart above for a desktop bubble. Requires a running graphical user session
+# with a bus (DISPLAY / WAYLAND_DISPLAY + DBUS_SESSION_BUS_ADDRESS), which user
+# timers under systemd --user usually inherit. Uncomment to use instead of / in
+# addition to the ntfy ExecStart:
+#
+# Environment=DISPLAY=:0
+# ExecStart=/usr/bin/notify-send -u critical "m-box user unit FAILED" "%i failed — journalctl --user -u %i"

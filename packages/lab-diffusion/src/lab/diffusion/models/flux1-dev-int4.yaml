@@ -1,0 +1,29 @@
+# FLUX.1 [dev] via nunchaku SVDQuant INT4 — hero images, INTERNAL USE ONLY.
+# Grounding: diffusion-domain-survey-2026-07-15/t2i-models.md — "FLUX.1 [dev] —
+# 12B ... FLUX.1 [dev] Non-Commercial License. Best-in-class prompt adherence +
+# in-image text ... Fits this box via nunchaku INT4 (~6-7 GB VRAM)." Plan §1.1
+# ADOPT-NOW "dev is non-commercial (internal use only)"; §8-item-1 carries
+# internal_only=true and requires an explicit intent=internal request to select.
+# The output is commercially usable but the MODEL is not (output_rights below).
+id: flux1-dev-int4
+family: flux
+modality: image
+params: 12B
+quant: svdq-int4
+path: mit-han-lab/svdq-int4-flux.1-dev
+vram_class: int4-9gb
+license_id: FLUX.1-dev-Non-Commercial-v2.0
+commercial_ok: false
+revenue_or_mau_gate: null
+# Distinct from model rights: dev OUTPUTS are usable, but not to train competing
+# models, and the model weights themselves are non-commercial (ADR-074 rule 1
+# output_rights field, the Flux-dev split).
+output_rights: outputs-usable-not-for-competitor-training
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

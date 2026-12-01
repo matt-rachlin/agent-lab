@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "experiment_db_id": 60,
+    "experiment_slug": "ARCH-BENCH-001",
+    "registration_slug": "EXP-014 (db exp 45, mlflow exp 48, abandoned)",
+    "mlflow_experiment_runs_landed_in": 64,
+    "suite": "pbs-agent-hard-v0.1",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "trust": "raw (legacy=True, pre_registered=False) -> capped validity_passed",
+    "readout_class": "HYPOTHESIS-GENERATING (not confirmatory)",
+    "boot_seed": 20260714,
+    "pass_definition": "MLflow metric score == 1.0"
+  },
+  "coverage": {
+    "n_rows": 192,
+    "n_done": 185,
+    "n_error": 7,
+    "n_done_with_mlflow_score": 185,
+    "n_done_missing_score": 0
+  },
+  "per_model": {
+    "gpt-oss": {
+      "n_cells_total": 96,
+      "n_done_scored": 89,
+      "n_error": 7,
+      "pass_rate_exclude_errors": 0.9663,
+      "ci95_exclude_iid": [
+        0.9213,
+        1.0
+      ],
+      "pass_rate_errors_as_fail": 0.8958,
+      "ci95_errorsfail_iid": [
+        0.8333,
+        0.9479
+      ],
+      "cluster_bootstrap_by_task": {
+        "mean": 0.9663,
+        "ci95": [
+          0.8977,
+          1.0
+        ],
+        "effective_n_tasks": 30,
+        "n_obs": 89
+      }
+    },
+    "granite4": {
+      "n_cells_total": 96,
+      "n_done_scored": 96,
+      "n_error": 0,
+      "pass_rate_exclude_errors": 0.1875,
+      "ci95_exclude_iid": [
+        0.1146,
+        0.2607
+      ],
+      "pass_rate_errors_as_fail": 0.1875,
+      "ci95_errorsfail_iid": [
+        0.1146,
+        0.2607
+      ],
+      "cluster_bootstrap_by_task": {
+        "mean": 0.1875,
+        "ci95": [
+          0.0625,
+          0.3438
+        ],
+        "effective_n_tasks": 32,
+        "n_obs": 96
+      }
+    }
+  },
+  "per_category": {
+    "gpt-oss": {
+      "code": {
+        "pass_rate": 1.0,
+        "n_scored": 17,
+        "n_total": 24,
+        "n_error": 7
+      },
+      "data": {
+        "pass_rate": 1.0,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      },
+      "multi": {
+        "pass_rate": 1.0,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      },
+      "shell": {
+        "pass_rate": 0.875,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      }
+    },
+    "granite4": {
+      "code": {
+        "pass_rate": 0.125,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      },
+      "data": {
+        "pass_rate": 0.25,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      },
+      "multi": {
+        "pass_rate": 0.25,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      },
+      "shell": {
+        "pass_rate": 0.125,
+        "n_scored": 24,
+        "n_total": 24,
+        "n_error": 0
+      }
+    }
+  },
+  "pass_caret_3": {
+    "gpt-oss": {
+      "mean_pass_caret_3": 0.9655,
+      "n_tasks_with_3_seeds": 29,
+      "n_tasks_partial": 1,
+      "n_tasks_all3_pass": 28,
+      "n_tasks_all3_fail": 1
+    },
+    "granite4": {
+      "mean_pass_caret_3": 0.1875,
+      "n_tasks_with_3_seeds": 32,
+      "n_tasks_partial": 0,
+      "n_tasks_all3_pass": 6,
+      "n_tasks_all3_fail": 26
+    }
+  },
+  "H1_moe_gt_ssm": {
+    "n_shared_tasks": 30,
+    "mean_pass_gpt_oss": 0.9667,
+    "mean_pass_granite": 0.1667,
+    "mean_diff_oss_minus_granite": 0.8,
+    "diff_ci95_cluster_by_task": [
+      0.6333,
+      0.9333
+    ],
+    "effective_n_tasks": 30,
+    "threshold_confirm": 0.094
+  },
+  "H2_dense_ceiling": {
+    "gemma4_12b_comparator": 0.938,
+    "refute_line_within_1_task": 0.907,
+    "gpt_oss_pass_primary_exclude_errors": 0.9663,
+    "gpt_oss_pass_conservative_errors_as_fail": 0.8958,
+    "granite_pass": 0.1875,
+    "verdict": "CONTRADICTED (legacy-signal): gpt-oss 0.966 >= refute line 0.907, i.e. reaches/exceeds gemma band; joint 'both<0.90' fails. Sensitive: errors-as-fail floor 0.896 sits at the 0.90 boundary."
+  },
+  "H3_failure_shape_proxy": {
+    "note": "H3 PROXY ONLY. trajectory_audit never ran for ARCH-BENCH-001; raw model text is not in agent_logs.turns, so narration / text_emitted_call cannot be detected directly. These are structural telemetry proxies.",
+    "per_model": {
+      "gpt-oss": {
+        "n": 89,
+        "n_fail": 3,
+        "stalled_giveup": 0,
+        "zero_tool_run": 0,
+        "budget_exhausted_fail": 0,
+        "tool_error_seen": 9
+      },
+      "granite4": {
+        "n": 96,
+        "n_fail": 78,
+        "stalled_giveup": 75,
+        "zero_tool_run": 3,
+        "budget_exhausted_fail": 0,
+        "tool_error_seen": 3
+      }
+    },
+    "stalled_giveup_examples": {
+      "granite4": [
+        {
+          "task": "code-dijkstra-multifile",
+          "seed": "1",
+          "actual_turns": "2",
+          "total_tool_calls": 1,
+          "end_state_explanation": "file 'answer.txt' not present"
+        },
+        {
+          "task": "code-dijkstra-multifile",
+          "seed": "2",
+          "actual_turns": "2",
+          "total_tool_calls": 1,
+          "end_state_explanation": "file 'answer.txt' not present"
+        },
+        {
+          "task": "code-dijkstra-multifile",
+          "seed": "3",
+          "actual_turns": "7",
+          "total_tool_calls": 6,
+          "end_state_explanation": "file 'answer.txt' did not contain '10'"
+        },
+        {
+          "task": "code-fibonacci-bug-fix",
+          "seed": "1",
+          "actual_turns": "3",
+          "total_tool_calls": 2,
+          "end_state_explanation": "file 'answer.txt' not present"
+        },
+        {
+          "task": "code-fibonacci-bug-fix",
+          "seed": "2",
+          "actual_turns": "3",
+          "total_tool_calls": 2,
+          "end_state_explanation": "file 'answer.txt' not present"
+        }
+      ]
+    }
+  },
+  "hypothesis_verdicts": {
+    "H1_moe_gt_ssm": "SUPPORTED (legacy-signal): +80.0pp gpt-oss over granite, cluster-CI [63.3,93.3]pp, far exceeds the 9.4pp confirm threshold.",
+    "H2_dense_ceiling": "CONTRADICTED (legacy-signal): gpt-oss reaches/exceeds gemma4's band; treatment-sensitive at the 0.90 boundary.",
+    "H3_failure_shape": "UNDERPOWERED/DEFERRED: trajectory_audit never ran (0 eval_results). Telemetry proxy strongly consistent with direction (75/96 granite cells early-stall vs 0/89 gpt-oss) but cannot confirm the narration/text-emitted mechanism."
+  },
+  "recommendation": {
+    "decision": "YES-with-changes (confirmatory re-run worth ~2-4 GPU-h) OR cheaper targeted re-run",
+    "confidence": "high on H1 direction; moderate on necessity of a FULL re-run",
+    "required_changes": [
+      "Collapse the 3-way registration split (ARCH-BENCH-001 exp60 / EXP-014 exp45 / mlflow exp64) into ONE experiment row with plan_git_sha + pre_registered=True + linked mlflow_experiment_id, so trust can exceed validity_passed.",
+      "Harden the gpt-oss litellm lane (host :4000 502s / use :14000 socat forwarder) to eliminate the 7 transport dropouts.",
+      "Wire trajectory_audit to actually write eval_results (it was auto-queued but produced 0 rows) for the real H3 test.",
+      "Add a live gemma4-12b comparator row (or re-confirm 0.938 on the current sealed suite) to ground the H2 surprise on-paradigm."
+    ],
+    "cheaper_alternative": "H1 gap is 80pp (not near the 9.4pp threshold) so a re-run will NOT flip H1. If GPU is scarce: re-run only the 7 errored gpt-oss code cells + run trajectory_audit over the existing 96 granite transcripts to settle H3. But legacy/unregistered data caps at importance-5; a full clean registered re-run is the only path to a citable finding.",
+    "resume_skip_hazard": "Re-dispatching under the SAME slug ARCH-BENCH-001 / reusing experiment_id 60 makes the sweeper resume-skip the 185 'done' cells (idempotent by run identity): you would retry only the 7 error cells and mix legacy raw cells with new registered cells under one id. Use a NEW slug (e.g. ARCH-BENCH-002) with its own experiment_id, or explicitly purge/relabel the legacy rows first."
+  }
+}

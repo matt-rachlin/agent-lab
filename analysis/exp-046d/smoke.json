@@ -1,0 +1,110 @@
+{
+  "cells": [
+    {
+      "category": "algebra",
+      "elapsed_ms": 47725,
+      "error": null,
+      "seed": 0,
+      "status": "accepted",
+      "task_slug": "minif2f-test-mathd_algebra_478",
+      "verified": true
+    },
+    {
+      "category": "other",
+      "elapsed_ms": 48399,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-test-numbertheory_4x3m7y3neq2003",
+      "verified": false
+    },
+    {
+      "category": "competition",
+      "elapsed_ms": 36733,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-test-aime_1983_p1",
+      "verified": false
+    },
+    {
+      "category": "competition",
+      "elapsed_ms": 37180,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-test-amc12_2001_p5",
+      "verified": false
+    },
+    {
+      "category": "algebra",
+      "elapsed_ms": 30903,
+      "error": null,
+      "seed": 0,
+      "status": "accepted",
+      "task_slug": "minif2f-test-mathd_algebra_141",
+      "verified": true
+    },
+    {
+      "category": "numbertheory",
+      "elapsed_ms": 31623,
+      "error": null,
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-test-mathd_numbertheory_3",
+      "verified": false
+    }
+  ],
+  "exp_slug": "EXP-046d-SMOKE",
+  "k_implied": 1,
+  "model": "deepseek-r1-7b",
+  "n_seeds": 1,
+  "n_tasks": 6,
+  "pass_at_k_overall": {
+    "ci_hi": 0.6666666666666666,
+    "ci_lo": 0.0,
+    "h1_ci_lower_required": 0.35,
+    "h1_gate_threshold": 0.45,
+    "h1_pass": false,
+    "mean": 0.3333333333333333
+  },
+  "per_stratum": {
+    "algebra": {
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "n_tasks": 2,
+      "pass_at_k": 1.0
+    },
+    "competition": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 2,
+      "pass_at_k": 0.0
+    },
+    "numbertheory": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 1,
+      "pass_at_k": 0.0
+    },
+    "other": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 1,
+      "pass_at_k": 0.0
+    }
+  },
+  "pre_reg": "docs/exp/EXP-046d-l1-cross-eval-minif2f-test.md",
+  "run_id": "06e5045fdd48",
+  "suite_manifest": "docs/exp/_data/minif2f-test-v0.1.yaml",
+  "trace_path": "analysis/exp-046d/trace-06e5045fdd48.jsonl",
+  "wall_seconds": 365.48413060400003
+}

@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-07-17T13:50:35.104432+00:00",
+  "mode": "real",
+  "gpu_authorized": true,
+  "paid_authorized": true,
+  "catalog_source": "/data/lab/code/conf/serving/litellm-config.yaml",
+  "matrix_status": "PASS",
+  "enforcement_status": "PASS",
+  "equivalence_status": "PASS",
+  "overall_status": "PASS",
+  "cells": [
+    {
+      "engine": "llama-swap",
+      "tier": 0,
+      "layer": "local",
+      "gate_class": "gpu_local",
+      "representative": "gpt-oss-20b-local",
+      "members": [
+        "gpt-oss-20b-local",
+        "hermes-4.3-36b",
+        "nemotron-nano-9b-v2",
+        "phi-4-reasoning-14b",
+        "qwen3-30b-a3b-moe"
+      ],
+      "disposition": "run",
+      "status": "ran",
+      "reached_engine": true,
+      "route_receipt": {
+        "requested_model": "gpt-oss-20b-local",
+        "selected_model": "gpt-oss-20b-local",
+        "tier": 0,
+        "engine": "llama-swap",
+        "layer": "local",
+        "certified_route": true,
+        "actor": "exec-fabric-cert",
+        "effective_max_tier": 0,
+        "effective_local_only": false,
+        "require_certified": true,
+        "catalog_source": "/data/lab/code/conf/serving/litellm-config.yaml",
+        "ts": 1784296236.9380229
+      },
+      "answer": 42,
+      "response_model": "gpt-oss-20b-local",
+      "elapsed_ms": 12400,
+      "detail": "answer=42 model_echo=gpt-oss-20b-local"
+    },
+    {
+      "engine": "ollama",
+      "tier": 0,
+      "layer": "local",
+      "gate_class": "local_ollama",
+      "representative": "granite4-tiny-h",
+      "members": [
+        "deepseek-r1-7b",
+        "devstral-24b",
+        "devstral-24b-local",
+        "gemma3-12b-q4",
+        "gemma4-12b",
+        "gpt-oss-20b-ollama",
+        "granite4-tiny-h",
+        "guard/llama-guard-3-8b",
+        "llama3.1-8b",
+        "llama3.1-8b-q4",
+        "mathstral-7b",
+        "nemotron-3-nano-4b",
+        "nemotron-3-nano-4b-official",
+        "nemotron-nano-9b-v2-ollama",
+        "nemotron-nano-9b-v2-q6-ollama",
+        "phi-4-q4",
+        "phi4",
+        "qwen2-math-7b",
+        "qwen2.5-7b-instruct",
+        "qwen2.5-coder-32b-q4_k_m",
+        "qwen2.5-coder-7b-q8",
+        "qwen2.5-math-7b",
+        "qwen2.5-vl-7b-local",
+        "qwen3-14b-q4",
+        "qwen3-30b-a3b-ollama",
+        "qwen3-4b",
+        "qwen3-4b-ft-toolcall-q4-latest",
+        "qwen3-8b",
+        "qwen3-8b-q5",
+        "qwen3-coder-30b"
+      ],
+      "disposition": "run",
+      "status": "ran",
+      "reached_engine": true,
+      "route_receipt": {
+        "requested_model": "granite4-tiny-h",
+        "selected_model": "granite4-tiny-h",
+        "tier": 0,
+        "engine": "ollama",
+        "layer": "local",
+        "certified_route": true,
+        "actor": "exec-fabric-cert",
+        "effective_max_tier": 0,
+        "effective_local_only": false,
+        "require_certified": true,
+        "catalog_source": "/data/lab/code/conf/serving/litellm-config.yaml",
+        "ts": 1784296249.348321
+      },
+      "answer": 42,
+      "response_model": "granite4-tiny-h",
+      "elapsed_ms": 4551,
+      "detail": "answer=42 model_echo=granite4-tiny-h"
+    },
+    {
+      "engine": "sglang",
+      "tier": 0,
+      "layer": "local",
+      "gate_class": "gpu_local",
+      "representative": "qwen3-4b-awq",
+      "members": [
+        "qwen3-4b-awq"
+      ],
+      "disposition": "run",
+      "status": "ran",
+      "reached_engine": true,
+      "route_receipt": {
+        "requested_model": "qwen3-4b-awq",
+        "selected_model": "qwen3-4b-awq",
+        "tier": 0,
+        "engine": "sglang",
+        "layer": "local",
+        "certified_route": false,
+        "actor": "exec-fabric-cert",
+        "effective_max_tier": 0,
+        "effective_local_only": false,
+        "require_certified": false,
+        "catalog_source": "/data/lab/code/conf/serving/litellm-config.yaml",
+        "ts": 1784296253.9062705
+      },
+      "answer": 42,
+      "response_model": "qwen3-4b-awq",
+      "elapsed_ms": 258178,
+      "detail": "answer=42 model_echo=qwen3-4b-awq"
+    },
+    {
+      "engine": "ollama-cloud",
+      "tier": 1,
+      "layer": "cloud",
+      "gate_class": "paid_cloud",
+      "representative": "deepseek-v31-671b-cloud",
+      "members": [
+        "deepseek-v31-671b-cloud",
+        "deepseek-v4-pro-cloud",
+        "glm-5.1-cloud",
+        "glm-5.2-cloud",
+        "gpt-oss-120b-cloud",
+        "gpt-oss-20b-cloud",
+        "kimi-k2.6-cloud",
+        "minimax-m3-cloud",
+        "qwen3-coder-480b-cloud",
+        "qwen3-vl-235b-cloud"
+      ],
+      "disposition": "run",
+      "status": "ran",
+      "reached_engine": true,
+      "route_receipt": {
+        "requested_model": "deepseek-v31-671b-cloud",
+        "selected_model": "deepseek-v31-671b-cloud",
+        "tier": 1,
+        "engine": "ollama-cloud",
+        "layer": "cloud",
+        "certified_route": true,
+        "actor": "exec-fabric-cert",
+        "effective_max_tier": 1,
+        "effective_local_only": false,
+        "require_certified": true,
+        "catalog_source": "/data/lab/code/conf/serving/litellm-config.yaml",
+        "ts": 1784296512.0944767
+      },
+      "answer": 42,
+      "response_model": "ollama_chat/gpt-oss:120b-cloud",
+      "elapsed_ms": 10707,
+      "detail": "answer=42 model_echo=ollama_chat/gpt-oss:120b-cloud"
+    }
+  ],
+  "probes": [
+    {
+      "name": "sglang_uncertified_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": "qwen3-4b-awq: uncertified_traffic"
+    },
+    {
+      "name": "local_only_refuses_cloud",
+      "kind": "negative",
+      "passed": true,
+      "detail": "deepseek-v31-671b-cloud: local_only_violation"
+    },
+    {
+      "name": "unknown_alias_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": "ServingCatalogError"
+    },
+    {
+      "name": "frontier_admission_refused",
+      "kind": "negative",
+      "passed": true,
+      "detail": "tier-2 refused (inert)"
+    },
+    {
+      "name": "fallbacks_cross_no_boundary",
+      "kind": "negative",
+      "passed": true,
+      "detail": "clean"
+    }
+  ],
+  "equivalence": {
+    "reference": 42,
+    "tolerance": 0,
+    "per_cell": {
+      "llama-swap/tier0": 42,
+      "ollama/tier0": 42,
+      "sglang/tier0": 42,
+      "ollama-cloud/tier1": 42
+    },
+    "n_tiers": 4,
+    "all_present": true,
+    "equivalent": true,
+    "max_abs_dev": 0,
+    "note": "all tiers agree within tolerance"
+  }
+}

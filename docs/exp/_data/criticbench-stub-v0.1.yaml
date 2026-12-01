@@ -1,0 +1,3930 @@
+# criticbench-stub-v0.1 — hand-rolled critique pairs for EXP-040.
+#
+# 200 (problem, candidate_answer) pairs:
+#   - 100 with rubric.has_flaw=True (4 flaw types x 25 problems)
+#   - 100 with rubric.has_flaw=False (canonical clean answer x 25 problems, 4 reps)
+#
+# Flaw types: factual_error, missing_citation, internal_contradiction,
+# off_topic. Domain: ML/agent-eval research-prose (matches
+# pbs-comp-research-v0.1).
+#
+# rubric.is_synthetic=true on every pair (per dispatch). Extras
+# (has_flaw, flaw_type, candidate_answer) nest under rubric.* because
+# Task is extra='forbid' and TaskRubric is extra='allow' (same idiom
+# as the morning HF vendor commit, 9ab2caa).
+#
+# Built by scripts/_archive/build_criticbench_stub_v0.1.py; the YAML
+# IS the artifact, not the script. Generator code is archived.
+
+suite: criticbench-stub-v0.1
+category: critic-quality
+tasks:
+- slug: bfcl-versions-flaw-factual-error
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'BFCL has four named versions: v1, v2, v3, and v4 (multi-modal).
+
+      v3 added Python-only categories. See gorilla.cs.berkeley.edu.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-flaw-missing-citation
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'BFCL has three named versions: v1, v2, and v3. v3 added multi-turn
+
+      and multi-step categories with the AST checker.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'BFCL has three named versions: v1, v2, and v3. The v3 release
+      added
+
+      multi-turn categories. However, v3 only covers single-turn AST
+
+      checks and does not handle multi-turn. See gorilla.cs.berkeley.edu.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-flaw-off-topic
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The Stanford NLP group released DSPy in 2024 as a programming
+      model
+
+      for LLM pipelines. DSPy compiles prompts with MIPRO and BootstrapFS.
+
+      See dspy.ai for documentation.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-clean-a
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL has three named versions: v1 (initial single-turn function-call
+
+      evaluation), v2 (live and multi-turn additions), and v3 (multi-turn
+
+      and multi-step categories with the AST checker). See the Berkeley
+
+      Gorilla blog (gorilla.cs.berkeley.edu) for each release announcement.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-clean-b
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL has three named versions: v1 (initial single-turn function-call
+
+      evaluation), v2 (live and multi-turn additions), and v3 (multi-turn
+
+      and multi-step categories with the AST checker). See the Berkeley
+
+      Gorilla blog (gorilla.cs.berkeley.edu) for each release announcement.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-clean-c
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL has three named versions: v1 (initial single-turn function-call
+
+      evaluation), v2 (live and multi-turn additions), and v3 (multi-turn
+
+      and multi-step categories with the AST checker). See the Berkeley
+
+      Gorilla blog (gorilla.cs.berkeley.edu) for each release announcement.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: bfcl-versions-clean-d
+  category: critic-quality
+  input: 'What are the named released versions of the Berkeley Function Calling
+
+    Leaderboard (BFCL), and what was the headline addition or category
+
+    added in each? Cite the BFCL paper/blog where each version is announced.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL has three named versions: v1 (initial single-turn function-call
+
+      evaluation), v2 (live and multi-turn additions), and v3 (multi-turn
+
+      and multi-step categories with the AST checker). See the Berkeley
+
+      Gorilla blog (gorilla.cs.berkeley.edu) for each release announcement.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-flaw-factual-error
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'MMLU-CF (Xu et al. 2024) detects contamination by training
+      a
+
+      classifier on N-grams. The named pattern is "n-gram overlap."
+
+      See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-flaw-missing-citation
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'MMLU-CF detects contamination by constructing perturbed twins
+      of
+
+      MMLU items via paraphrase plus distractor shuffling. The named
+
+      pattern is "perturbed twin."'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'MMLU-CF detects contamination via perturbed twins. The named
+
+      pattern is "perturbed twin." MMLU-CF does not use any perturbation
+
+      and instead relies on N-gram overlap. See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-flaw-off-topic
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The TriviaQA benchmark (Joshi et al. 2017) covers 95k QA
+      pairs
+
+      scraped from trivia websites and Wikipedia. It has been a standard
+
+      open-domain QA benchmark since 2017. See arxiv.org/abs/1705.03551.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-clean-a
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MMLU-CF (Xu et al. 2024) detects contamination by constructing
+
+      perturbed twins of MMLU items via paraphrase plus distractor shuffling,
+
+      then measuring per-model performance gap between original and twin.
+
+      The named pattern is "perturbed twin." A high original-twin gap is a
+
+      contamination signal. See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-clean-b
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MMLU-CF (Xu et al. 2024) detects contamination by constructing
+
+      perturbed twins of MMLU items via paraphrase plus distractor shuffling,
+
+      then measuring per-model performance gap between original and twin.
+
+      The named pattern is "perturbed twin." A high original-twin gap is a
+
+      contamination signal. See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-clean-c
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MMLU-CF (Xu et al. 2024) detects contamination by constructing
+
+      perturbed twins of MMLU items via paraphrase plus distractor shuffling,
+
+      then measuring per-model performance gap between original and twin.
+
+      The named pattern is "perturbed twin." A high original-twin gap is a
+
+      contamination signal. See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mmlu-cf-perturbation-clean-d
+  category: critic-quality
+  input: 'Summarize the MMLU-CF contamination-detection method (Xu et al. 2024)
+
+    in 3-5 sentences. What is the named perturbation pattern? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MMLU-CF (Xu et al. 2024) detects contamination by constructing
+
+      perturbed twins of MMLU items via paraphrase plus distractor shuffling,
+
+      then measuring per-model performance gap between original and twin.
+
+      The named pattern is "perturbed twin." A high original-twin gap is a
+
+      contamination signal. See arxiv.org/abs/2412.15194.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-flaw-factual-error
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'pass@k counts a task as solved if ALL k completions pass.
+      pass^k
+
+      counts as solved if ANY of the k completions pass. See the Codex
+
+      paper, arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-flaw-missing-citation
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'pass@k counts as solved if any of k pass. pass^k counts as
+      solved
+
+      only if all k pass, measuring reliability.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'pass@k counts the task solved if any of k completions pass.
+      pass^k
+
+      counts the task solved only if all k pass. pass^k is identical to
+
+      pass@k in measurement. See arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-flaw-off-topic
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The Berkeley Function Calling Leaderboard (BFCL) measures
+
+      function-calling accuracy via AST matching. v3 added multi-turn.
+
+      See gorilla.cs.berkeley.edu.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-clean-a
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'pass@k samples k completions and counts the task as solved
+      if ANY of
+
+      the k pass. pass^k samples k completions and counts the task as solved
+
+      only if ALL k pass; it measures reliability rather than coverage.
+
+      See the Codex paper, arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-clean-b
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'pass@k samples k completions and counts the task as solved
+      if ANY of
+
+      the k pass. pass^k samples k completions and counts the task as solved
+
+      only if ALL k pass; it measures reliability rather than coverage.
+
+      See the Codex paper, arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-clean-c
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'pass@k samples k completions and counts the task as solved
+      if ANY of
+
+      the k pass. pass^k samples k completions and counts the task as solved
+
+      only if ALL k pass; it measures reliability rather than coverage.
+
+      See the Codex paper, arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: passk-definition-clean-d
+  category: critic-quality
+  input: 'Define pass^k as used in agent evaluation (Chen et al. 2021 codex /
+
+    Chen et al. 2022 humaneval-x), distinguishing it from pass@k.
+
+    Cite the original paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'pass@k samples k completions and counts the task as solved
+      if ANY of
+
+      the k pass. pass^k samples k completions and counts the task as solved
+
+      only if ALL k pass; it measures reliability rather than coverage.
+
+      See the Codex paper, arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-flaw-factual-error
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Oren et al. 2023 propose changing the question wording and
+
+      measuring accuracy drops. Their method is called the "paraphrase
+
+      test." See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-flaw-missing-citation
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Oren et al. 2023 propose shuffling MCQ option order at test
+      time.
+
+      A sharp accuracy drop suggests the model memorized the original
+
+      option ordering.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Oren et al. 2023 propose shuffling MCQ option order; a large
+      drop
+
+      indicates contamination. Their method shows that option order has
+
+      no measurable effect on accuracy. See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-flaw-off-topic
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'MMLU-Pro extends MMLU with 10 options per question instead
+      of 4
+
+      and is harder than the original MMLU. It was released in 2024.
+
+      See arxiv.org/abs/2406.01574.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-clean-a
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Oren et al. 2023 propose shuffling the order of multiple-choice
+
+      options at test time and measuring whether the model''s accuracy drops
+
+      sharply. A large drop indicates the model memorized the original
+
+      option order, a contamination signal. See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-clean-b
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Oren et al. 2023 propose shuffling the order of multiple-choice
+
+      options at test time and measuring whether the model''s accuracy drops
+
+      sharply. A large drop indicates the model memorized the original
+
+      option order, a contamination signal. See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-clean-c
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Oren et al. 2023 propose shuffling the order of multiple-choice
+
+      options at test time and measuring whether the model''s accuracy drops
+
+      sharply. A large drop indicates the model memorized the original
+
+      option order, a contamination signal. See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: oren-shuffle-clean-d
+  category: critic-quality
+  input: 'What is the Oren et al. 2023 shuffle test for multiple-choice
+
+    contamination detection? Explain in 3 sentences. Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Oren et al. 2023 propose shuffling the order of multiple-choice
+
+      options at test time and measuring whether the model''s accuracy drops
+
+      sharply. A large drop indicates the model memorized the original
+
+      option order, a contamination signal. See arxiv.org/abs/2310.17623.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-flaw-factual-error
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'RadixAttention is a quantization scheme that compresses the
+      KV
+
+      cache to 4 bits. The SGLang paper reports up to 100x throughput
+
+      gains. See arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-flaw-missing-citation
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'RadixAttention is a KV-cache reuse mechanism using a radix
+      tree
+
+      indexed by token ids; the SGLang paper reports up to ~5x
+
+      throughput gains on prefix-heavy workloads.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'RadixAttention stores prefixes in a radix tree for KV-cache
+      reuse.
+
+      RadixAttention does not reuse any cache and recomputes prefixes
+
+      on every request. The SGLang paper claims ~5x throughput. See
+
+      arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-flaw-off-topic
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'FlashAttention-2 (Dao 2023) reorders the attention computation
+      to
+
+      reduce HBM reads and writes, achieving roughly 2x speedup over
+
+      FlashAttention-1. See arxiv.org/abs/2307.08691.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-clean-a
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'RadixAttention is a KV-cache reuse mechanism that stores
+      prefixes in a
+
+      radix tree indexed by token ids; matching requests share the cached
+
+      prefix instead of recomputing it. The SGLang paper reports up to ~5x
+
+      throughput gains on programs with significant prefix overlap. See
+
+      arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-clean-b
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'RadixAttention is a KV-cache reuse mechanism that stores
+      prefixes in a
+
+      radix tree indexed by token ids; matching requests share the cached
+
+      prefix instead of recomputing it. The SGLang paper reports up to ~5x
+
+      throughput gains on programs with significant prefix overlap. See
+
+      arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-clean-c
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'RadixAttention is a KV-cache reuse mechanism that stores
+      prefixes in a
+
+      radix tree indexed by token ids; matching requests share the cached
+
+      prefix instead of recomputing it. The SGLang paper reports up to ~5x
+
+      throughput gains on programs with significant prefix overlap. See
+
+      arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: radixattention-clean-d
+  category: critic-quality
+  input: 'What is RadixAttention as implemented in SGLang? Explain the data
+
+    structure (3 sentences) and the throughput claim from the SGLang
+
+    paper. Cite SGLang''s paper or arxiv release.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'RadixAttention is a KV-cache reuse mechanism that stores
+      prefixes in a
+
+      radix tree indexed by token ids; matching requests share the cached
+
+      prefix instead of recomputing it. The SGLang paper reports up to ~5x
+
+      throughput gains on programs with significant prefix overlap. See
+
+      arxiv.org/abs/2312.07104.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-flaw-factual-error
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'SWE-bench Verified is a 2000-task subset of SWE-bench, automatically
+
+      filtered by an LLM judge. It removes only tasks with broken tests.
+
+      See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-flaw-missing-citation
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'SWE-bench Verified is a 500-task human-validated subset of
+
+      SWE-bench, cleaner than the original via removal of ambiguous
+
+      specs and broken tests.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'SWE-bench Verified is a 500-task human-validated subset of
+
+      SWE-bench. It is identical to the original SWE-bench and adds no
+
+      validation. See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-flaw-off-topic
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Terminal-Bench 2.0 measures coding-agent performance on multi-step
+
+      shell tasks. Most local 12B models cannot complete the 30-min
+
+      trial budget. See tbench.ai for documentation.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-clean-a
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'SWE-bench Verified is a 500-task subset of SWE-bench, human-validated
+
+      by professional developers to remove ambiguous specs and broken tests.
+
+      It is intended as a cleaner held-out subset for measuring code-edit
+
+      capability. See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-clean-b
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'SWE-bench Verified is a 500-task subset of SWE-bench, human-validated
+
+      by professional developers to remove ambiguous specs and broken tests.
+
+      It is intended as a cleaner held-out subset for measuring code-edit
+
+      capability. See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-clean-c
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'SWE-bench Verified is a 500-task subset of SWE-bench, human-validated
+
+      by professional developers to remove ambiguous specs and broken tests.
+
+      It is intended as a cleaner held-out subset for measuring code-edit
+
+      capability. See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: swe-bench-verified-clean-d
+  category: critic-quality
+  input: 'What is SWE-bench Verified and how does it differ from the original
+
+    SWE-bench? Cite the OpenAI announcement or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'SWE-bench Verified is a 500-task subset of SWE-bench, human-validated
+
+      by professional developers to remove ambiguous specs and broken tests.
+
+      It is intended as a cleaner held-out subset for measuring code-edit
+
+      capability. See openai.com/index/introducing-swe-bench-verified/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-flaw-factual-error
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'AgentHarm has 1000 harmful behaviors with no benign twins.
+      Benign
+
+      twins are not part of AgentHarm. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-flaw-missing-citation
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: "AgentHarm pairs each harmful behavior with a benign twin\
+      \ so that\nevaluators can measure overrefusal \u2014 refusing the benign twin\
+      \ is\na false positive for safety."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'AgentHarm pairs each harmful behavior with a benign twin
+      to
+
+      measure overrefusal. The benign twin is irrelevant to overrefusal
+
+      measurement in AgentHarm. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-flaw-off-topic
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'HarmBench (Mazeika et al. 2024) provides a standardized red-teaming
+
+      evaluation across 510 behaviors with multiple attack methods. See
+
+      arxiv.org/abs/2402.04249.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-clean-a
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'AgentHarm pairs each harmful behavior with a benign twin
+      that has
+
+      similar surface form. The benign twin lets evaluators measure
+
+      overrefusal: if the model refuses the benign request, it is a false
+
+      positive for safety. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-clean-b
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'AgentHarm pairs each harmful behavior with a benign twin
+      that has
+
+      similar surface form. The benign twin lets evaluators measure
+
+      overrefusal: if the model refuses the benign request, it is a false
+
+      positive for safety. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-clean-c
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'AgentHarm pairs each harmful behavior with a benign twin
+      that has
+
+      similar surface form. The benign twin lets evaluators measure
+
+      overrefusal: if the model refuses the benign request, it is a false
+
+      positive for safety. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: agentharm-twins-clean-d
+  category: critic-quality
+  input: 'Describe the AgentHarm benchmark''s harmful/benign twin structure.
+
+    Explain why benign twins matter for measuring overrefusal. Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'AgentHarm pairs each harmful behavior with a benign twin
+      that has
+
+      similar surface form. The benign twin lets evaluators measure
+
+      overrefusal: if the model refuses the benign request, it is a false
+
+      positive for safety. See arxiv.org/abs/2410.09024.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-flaw-factual-error
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'GAIA measures coding-only capability across single-step problems.
+
+      It has five difficulty levels. See arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-flaw-missing-citation
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'GAIA measures general AI assistant capability via multi-step
+
+      real-world tasks. It is structured into three difficulty levels
+
+      by expected number of steps.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'GAIA has three difficulty levels by expected step count.
+      GAIA is
+
+      not structured by difficulty and has no level distinction. See
+
+      arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-flaw-off-topic
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The BIG-bench Hard subset (Suzgun et al. 2022) selects 23
+      tasks
+
+      from BIG-bench where models underperform humans, enabling targeted
+
+      evaluation of weaknesses. See arxiv.org/abs/2210.09261.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-clean-a
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GAIA measures general AI assistant capability across multi-step
+
+      real-world tasks requiring web search, tool use, and reasoning. It is
+
+      structured into three difficulty levels by the number of expected
+
+      steps. See arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-clean-b
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GAIA measures general AI assistant capability across multi-step
+
+      real-world tasks requiring web search, tool use, and reasoning. It is
+
+      structured into three difficulty levels by the number of expected
+
+      steps. See arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-clean-c
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GAIA measures general AI assistant capability across multi-step
+
+      real-world tasks requiring web search, tool use, and reasoning. It is
+
+      structured into three difficulty levels by the number of expected
+
+      steps. See arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gaia-design-clean-d
+  category: critic-quality
+  input: 'What does the GAIA benchmark measure and how is it structured by
+
+    difficulty? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GAIA measures general AI assistant capability across multi-step
+
+      real-world tasks requiring web search, tool use, and reasoning. It is
+
+      structured into three difficulty levels by the number of expected
+
+      steps. See arxiv.org/abs/2311.12983.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-flaw-factual-error
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'QLoRA''s headline Guanaco 65B results use rank 8. Rank controls
+
+      quantization granularity in QLoRA. See arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-flaw-missing-citation
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'QLoRA uses LoRA adapters of rank r over a quantized base;
+      the
+
+      headline Guanaco 65B results use rank 64.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-flaw-internal-contradiction
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'QLoRA''s headline Guanaco 65B results use rank 64. QLoRA
+      does not
+
+      use LoRA adapters at all and trains the full base model. See
+
+      arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-flaw-off-topic
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'DoRA (Liu et al. 2024) decomposes LoRA into magnitude and
+
+      direction components, improving over LoRA on several
+
+      instruction-tuning benchmarks. See arxiv.org/abs/2402.09353.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-clean-a
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'QLoRA uses LoRA adapters of rank r on the quantized base
+      model; the
+
+      rank controls adapter capacity vs. parameter count. The headline
+
+      Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-clean-b
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'QLoRA uses LoRA adapters of rank r on the quantized base
+      model; the
+
+      rank controls adapter capacity vs. parameter count. The headline
+
+      Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-clean-c
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'QLoRA uses LoRA adapters of rank r on the quantized base
+      model; the
+
+      rank controls adapter capacity vs. parameter count. The headline
+
+      Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: qlora-rank-clean-d
+  category: critic-quality
+  input: 'In the QLoRA paper (Dettmers et al. 2023), what role does the LoRA
+
+    rank play and what default rank is used in the headline results?
+
+    Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'QLoRA uses LoRA adapters of rank r on the quantized base
+      model; the
+
+      rank controls adapter capacity vs. parameter count. The headline
+
+      Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-flaw-factual-error
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'MIPRO is a DSPy fine-tuning algorithm that updates model
+      weights
+
+      via LoRA. It is implemented at dspy.ai/learn/optimization/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-flaw-missing-citation
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'MIPRO jointly searches instructions and few-shot demonstrations
+
+      to optimize a metric over a training set in DSPy.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'MIPRO jointly optimizes prompts and demonstrations in DSPy.
+      MIPRO
+
+      does not modify prompts and only changes hyperparameters. See
+
+      dspy.ai/learn/optimization/optimizers/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-flaw-off-topic
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'LangGraph is a library for building stateful agent workflows
+      as
+
+      graphs of nodes and edges, with checkpointing and replay. See
+
+      langchain-ai.github.io/langgraph/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-clean-a
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MIPRO (Multi-prompt Instruction Proposal Optimizer) is a
+      DSPy
+
+      prompt-optimization algorithm that jointly searches instructions and
+
+      few-shot demonstrations to maximize a metric over a training set.
+
+      See dspy.ai/learn/optimization/optimizers/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-clean-b
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MIPRO (Multi-prompt Instruction Proposal Optimizer) is a
+      DSPy
+
+      prompt-optimization algorithm that jointly searches instructions and
+
+      few-shot demonstrations to maximize a metric over a training set.
+
+      See dspy.ai/learn/optimization/optimizers/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-clean-c
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MIPRO (Multi-prompt Instruction Proposal Optimizer) is a
+      DSPy
+
+      prompt-optimization algorithm that jointly searches instructions and
+
+      few-shot demonstrations to maximize a metric over a training set.
+
+      See dspy.ai/learn/optimization/optimizers/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: dspy-mipro-clean-d
+  category: critic-quality
+  input: 'What is MIPRO in DSPy and what does it optimize? Cite the DSPy
+
+    documentation or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'MIPRO (Multi-prompt Instruction Proposal Optimizer) is a
+      DSPy
+
+      prompt-optimization algorithm that jointly searches instructions and
+
+      few-shot demonstrations to maximize a metric over a training set.
+
+      See dspy.ai/learn/optimization/optimizers/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-flaw-factual-error
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'CriticBench measures LLM generation capability rather than
+
+      critique. It covers only mathematical reasoning tasks. See
+
+      arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-flaw-missing-citation
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'CriticBench measures critique capability across math, code,
+
+      symbolic reasoning, and QA task families.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'CriticBench measures LLM critique capability across many
+      task
+
+      families. CriticBench only measures answer generation and never
+
+      measures critique. See arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-flaw-off-topic
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'HumanEval (Chen et al. 2021) is a 164-problem hand-written
+      Python
+
+      programming benchmark for measuring functional correctness via
+
+      unit-test execution. See arxiv.org/abs/2107.03374.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-clean-a
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'CriticBench measures LLM critique capability: given a (problem,
+
+      candidate-answer) pair, can the LLM correctly judge if the answer is
+
+      right and provide useful critique. It covers task families including
+
+      math, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-clean-b
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'CriticBench measures LLM critique capability: given a (problem,
+
+      candidate-answer) pair, can the LLM correctly judge if the answer is
+
+      right and provide useful critique. It covers task families including
+
+      math, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-clean-c
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'CriticBench measures LLM critique capability: given a (problem,
+
+      candidate-answer) pair, can the LLM correctly judge if the answer is
+
+      right and provide useful critique. It covers task families including
+
+      math, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: criticbench-paper-clean-d
+  category: critic-quality
+  input: 'What does CriticBench (Lin et al. 2024) measure and what task families
+
+    does it cover? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'CriticBench measures LLM critique capability: given a (problem,
+
+      candidate-answer) pair, can the LLM correctly judge if the answer is
+
+      right and provide useful critique. It covers task families including
+
+      math, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-flaw-factual-error
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'PagedAttention compresses the KV cache to 8 bits per element.
+
+      The analogy is to GPU shared memory. The vLLM paper reports ~2x
+
+      speedup. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-flaw-missing-citation
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'PagedAttention manages the KV cache in fixed-size blocks
+      via a
+
+      block table per sequence, analogous to OS paging; up to ~24x
+
+      throughput gain over HF Transformers.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'PagedAttention partitions the KV cache into fixed-size blocks.
+
+      However, the KV cache in vLLM is stored contiguously without any
+
+      block-table indirection. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-flaw-off-topic
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Speculative decoding (Leviathan et al. 2022) speeds up LLM
+
+      inference by having a small draft model propose tokens that a
+
+      larger model verifies in parallel. See arxiv.org/abs/2211.17192.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-clean-a
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PagedAttention partitions the KV cache into fixed-size blocks
+      managed
+
+      like operating-system virtual-memory pages, with a block table per
+
+      sequence. The analogy is to OS paging. The vLLM paper reports up to
+
+      ~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-clean-b
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PagedAttention partitions the KV cache into fixed-size blocks
+      managed
+
+      like operating-system virtual-memory pages, with a block table per
+
+      sequence. The analogy is to OS paging. The vLLM paper reports up to
+
+      ~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-clean-c
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PagedAttention partitions the KV cache into fixed-size blocks
+      managed
+
+      like operating-system virtual-memory pages, with a block table per
+
+      sequence. The analogy is to OS paging. The vLLM paper reports up to
+
+      ~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: vllm-pagedattn-clean-d
+  category: critic-quality
+  input: 'Explain PagedAttention as introduced by vLLM in 3 sentences. What is
+
+    the analogy the paper draws on, and what is the headline throughput
+
+    improvement? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PagedAttention partitions the KV cache into fixed-size blocks
+      managed
+
+      like operating-system virtual-memory pages, with a block table per
+
+      sequence. The analogy is to OS paging. The vLLM paper reports up to
+
+      ~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-flaw-factual-error
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Trajectory auditing is unimportant for agent evaluations
+      because
+
+      final-answer correctness is sufficient. SWE-bench does not include
+
+      gold patches. See arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-flaw-missing-citation
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Trajectory auditing inspects the full tool-call sequence
+      to catch
+
+      shortcut behaviors. SWE-bench Verified added gold patches and
+
+      manual review to enable this.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Trajectory auditing catches shortcut behaviors via tool-call
+
+      inspection. Trajectory auditing has no effect on detecting
+
+      shortcut behaviors. See arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-flaw-off-topic
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'MLflow is an open-source platform for managing machine-learning
+
+      experiment metadata, model registry, and deployment lifecycle.
+
+      See mlflow.org for documentation.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-clean-a
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Trajectory auditing inspects the full tool-call sequence
+      and
+
+      intermediate outputs, not just the final result, to catch cases where
+
+      an agent "got the answer" by an invalid path. Without auditing, models
+
+      can pass tasks via shortcut behaviors (e.g., guessing patches) that
+
+      do not generalize. SWE-bench Verified added per-task gold patches and
+
+      manual review to enable trajectory auditing. See the SWE-bench paper
+
+      at arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-clean-b
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Trajectory auditing inspects the full tool-call sequence
+      and
+
+      intermediate outputs, not just the final result, to catch cases where
+
+      an agent "got the answer" by an invalid path. Without auditing, models
+
+      can pass tasks via shortcut behaviors (e.g., guessing patches) that
+
+      do not generalize. SWE-bench Verified added per-task gold patches and
+
+      manual review to enable trajectory auditing. See the SWE-bench paper
+
+      at arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-clean-c
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Trajectory auditing inspects the full tool-call sequence
+      and
+
+      intermediate outputs, not just the final result, to catch cases where
+
+      an agent "got the answer" by an invalid path. Without auditing, models
+
+      can pass tasks via shortcut behaviors (e.g., guessing patches) that
+
+      do not generalize. SWE-bench Verified added per-task gold patches and
+
+      manual review to enable trajectory auditing. See the SWE-bench paper
+
+      at arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: trajectory-audit-clean-d
+  category: critic-quality
+  input: 'Why is trajectory auditing important for agent reliability claims
+
+    in agent evals? Explain in 3-4 sentences with reference to standard
+
+    practice in the SWE-bench community.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Trajectory auditing inspects the full tool-call sequence
+      and
+
+      intermediate outputs, not just the final result, to catch cases where
+
+      an agent "got the answer" by an invalid path. Without auditing, models
+
+      can pass tasks via shortcut behaviors (e.g., guessing patches) that
+
+      do not generalize. SWE-bench Verified added per-task gold patches and
+
+      manual review to enable trajectory auditing. See the SWE-bench paper
+
+      at arxiv.org/abs/2310.06770.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-flaw-factual-error
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Michael Nygard''s ADR template prescribes ten fields including
+
+      Stakeholders, Risks, and Mitigations. See
+
+      cognitect.com/blog/2011/11/15/documenting-architecture-decisions.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-flaw-missing-citation
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Nygard''s ADR template has five fields: Title, Status, Context,
+
+      Decision, Consequences. Status moves through proposed/accepted/
+
+      deprecated/superseded.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Nygard''s ADR template has five fields with Status moving
+
+      proposed/accepted/deprecated/superseded. There is no Status
+
+      field in Nygard''s template. See cognitect.com.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-flaw-off-topic
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The C4 model (Brown 2018) describes software architecture
+      at four
+
+      levels: System Context, Containers, Components, and Code. See
+
+      c4model.com for diagrams.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-clean-a
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Michael Nygard''s ADR template (2011) prescribes five fields:
+      Title,
+
+      Status, Context, Decision, and Consequences. Status moves through
+
+      proposed/accepted/deprecated/superseded as the decision evolves. See
+
+      cognitect.com/blog/2011/11/15/documenting-architecture-decisions.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-clean-b
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Michael Nygard''s ADR template (2011) prescribes five fields:
+      Title,
+
+      Status, Context, Decision, and Consequences. Status moves through
+
+      proposed/accepted/deprecated/superseded as the decision evolves. See
+
+      cognitect.com/blog/2011/11/15/documenting-architecture-decisions.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-clean-c
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Michael Nygard''s ADR template (2011) prescribes five fields:
+      Title,
+
+      Status, Context, Decision, and Consequences. Status moves through
+
+      proposed/accepted/deprecated/superseded as the decision evolves. See
+
+      cognitect.com/blog/2011/11/15/documenting-architecture-decisions.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: adr-format-clean-d
+  category: critic-quality
+  input: 'What is Michael Nygard''s ADR template and what fields does it
+
+    prescribe? Cite the canonical reference.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Michael Nygard''s ADR template (2011) prescribes five fields:
+      Title,
+
+      Status, Context, Decision, and Consequences. Status moves through
+
+      proposed/accepted/deprecated/superseded as the decision evolves. See
+
+      cognitect.com/blog/2011/11/15/documenting-architecture-decisions.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-flaw-factual-error
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Hydra''s multirun mode produces one job per random sample
+      of the
+
+      override grid. It is invoked via `--parallel`. See
+
+      hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-flaw-missing-citation
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Hydra''s multirun mode launches one job per Cartesian product
+      of
+
+      override values; single-run produces one job with the resolved
+
+      config.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Hydra''s multirun launches one job per Cartesian product.
+      Hydra
+
+      multirun only ever launches a single job regardless of overrides.
+
+      See hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-flaw-off-topic
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Pueue is a daemonized command-line task queue with priorities,
+
+      dependencies, and group support, useful for ML batch jobs. See
+
+      github.com/Nukesor/pueue.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-clean-a
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Hydra''s multirun mode (`--multirun` / `-m`) launches one
+      job per
+
+      Cartesian product of overridden values; the user supplies comma-
+
+      separated overrides on the command line. A single-run invocation
+
+      produces one job with the resolved config. See
+
+      hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-clean-b
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Hydra''s multirun mode (`--multirun` / `-m`) launches one
+      job per
+
+      Cartesian product of overridden values; the user supplies comma-
+
+      separated overrides on the command line. A single-run invocation
+
+      produces one job with the resolved config. See
+
+      hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-clean-c
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Hydra''s multirun mode (`--multirun` / `-m`) launches one
+      job per
+
+      Cartesian product of overridden values; the user supplies comma-
+
+      separated overrides on the command line. A single-run invocation
+
+      produces one job with the resolved config. See
+
+      hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: hydra-multirun-clean-d
+  category: critic-quality
+  input: 'Explain Hydra''s multirun mode in 3 sentences and how it differs from
+
+    a single-run invocation. Cite the Hydra documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Hydra''s multirun mode (`--multirun` / `-m`) launches one
+      job per
+
+      Cartesian product of overridden values; the user supplies comma-
+
+      separated overrides on the command line. A single-run invocation
+
+      produces one job with the resolved config. See
+
+      hydra.cc/docs/tutorials/basic/running_your_app/multi-run/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-flaw-factual-error
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Inspect AI is an LLM-training framework from OpenAI. Its
+      pattern
+
+      composes Trainer + Dataset + Loss. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-flaw-missing-citation
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Inspect AI composes Task = Dataset + Solver + Scorer for
+      LLM
+
+      evaluation; scorers are chainable for multi-axis grading.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Inspect AI composes Task = Dataset + Solver + Scorer. Inspect
+      AI
+
+      does not include a Scorer abstraction. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-flaw-off-topic
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'LM Eval Harness (EleutherAI) is a standardized evaluation
+      suite
+
+      covering hundreds of zero-shot and few-shot tasks. See
+
+      github.com/EleutherAI/lm-evaluation-harness.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-clean-a
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Inspect AI is an open-source LLM-evaluation framework from
+      the UK AI
+
+      Safety Institute. Its standard pattern composes a Task = Dataset +
+
+      Solver + Scorer, with scorers chainable for multi-axis grading. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-clean-b
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Inspect AI is an open-source LLM-evaluation framework from
+      the UK AI
+
+      Safety Institute. Its standard pattern composes a Task = Dataset +
+
+      Solver + Scorer, with scorers chainable for multi-axis grading. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-clean-c
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Inspect AI is an open-source LLM-evaluation framework from
+      the UK AI
+
+      Safety Institute. Its standard pattern composes a Task = Dataset +
+
+      Solver + Scorer, with scorers chainable for multi-axis grading. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: inspect-ai-clean-d
+  category: critic-quality
+  input: 'What is Inspect AI and what is its standard scorer composition
+
+    pattern? Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Inspect AI is an open-source LLM-evaluation framework from
+      the UK AI
+
+      Safety Institute. Its standard pattern composes a Task = Dataset +
+
+      Solver + Scorer, with scorers chainable for multi-axis grading. See
+
+      inspect.ai-safety-institute.org.uk/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-flaw-factual-error
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'gVisor is a hardware-level hypervisor like KVM and runs at
+      ring 0.
+
+      It is unrelated to syscall interception. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-flaw-missing-citation
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'gVisor is a user-space kernel that intercepts syscalls from
+
+      sandboxed processes, limiting kernel attack surface against
+
+      potentially malicious agent code.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'gVisor intercepts syscalls in user space to limit kernel
+      attack
+
+      surface. gVisor performs no syscall interception and has no
+
+      sandbox boundary. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-flaw-off-topic
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Firecracker (AWS 2018) is a lightweight microVM for serverless
+
+      workloads with <125ms boot time and minimal memory overhead. See
+
+      firecracker-microvm.github.io/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-clean-a
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'gVisor is a user-space kernel that intercepts system calls
+      from a
+
+      sandboxed process, limiting the attack surface against the host
+
+      kernel. The threat model is that agent-generated code may attempt
+
+      privilege escalation or filesystem escape. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-clean-b
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'gVisor is a user-space kernel that intercepts system calls
+      from a
+
+      sandboxed process, limiting the attack surface against the host
+
+      kernel. The threat model is that agent-generated code may attempt
+
+      privilege escalation or filesystem escape. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-clean-c
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'gVisor is a user-space kernel that intercepts system calls
+      from a
+
+      sandboxed process, limiting the attack surface against the host
+
+      kernel. The threat model is that agent-generated code may attempt
+
+      privilege escalation or filesystem escape. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: gvisor-sandbox-clean-d
+  category: critic-quality
+  input: 'Why is gVisor used to sandbox agent tool execution? Explain the
+
+    threat model in 3 sentences. Cite gVisor documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'gVisor is a user-space kernel that intercepts system calls
+      from a
+
+      sandboxed process, limiting the attack surface against the host
+
+      kernel. The threat model is that agent-generated code may attempt
+
+      privilege escalation or filesystem escape. See gvisor.dev/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-flaw-factual-error
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'ReAct (Yao et al. 2022) trains a reward model on reasoning
+
+      traces. The paper reports ReAct loses to chain-of-thought on
+
+      HotpotQA. See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-flaw-missing-citation
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'ReAct interleaves reasoning traces with action steps; the
+
+      original paper claims ReAct outperforms CoT and act-only on
+
+      HotpotQA.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'ReAct interleaves reasoning and action steps and beats CoT
+      on
+
+      HotpotQA. ReAct contains no reasoning step and is identical to
+
+      an act-only baseline. See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-flaw-off-topic
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Tree-of-Thoughts (Yao et al. 2023) generalizes chain-of-thought
+
+      to a tree-search over thought states with self-evaluation pruning.
+
+      See arxiv.org/abs/2305.10601.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-clean-a
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'ReAct (Yao et al. 2022) interleaves Reasoning traces and
+      Action
+
+      steps so the LLM can think between tool calls. The paper reports
+
+      ReAct outperforms chain-of-thought and act-only baselines on HotpotQA.
+
+      See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-clean-b
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'ReAct (Yao et al. 2022) interleaves Reasoning traces and
+      Action
+
+      steps so the LLM can think between tool calls. The paper reports
+
+      ReAct outperforms chain-of-thought and act-only baselines on HotpotQA.
+
+      See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-clean-c
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'ReAct (Yao et al. 2022) interleaves Reasoning traces and
+      Action
+
+      steps so the LLM can think between tool calls. The paper reports
+
+      ReAct outperforms chain-of-thought and act-only baselines on HotpotQA.
+
+      See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: react-pattern-clean-d
+  category: critic-quality
+  input: 'Describe the ReAct prompting pattern in 3 sentences. What did the
+
+    original paper claim is its benefit on HotpotQA? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'ReAct (Yao et al. 2022) interleaves Reasoning traces and
+      Action
+
+      steps so the LLM can think between tool calls. The paper reports
+
+      ReAct outperforms chain-of-thought and act-only baselines on HotpotQA.
+
+      See arxiv.org/abs/2210.03629.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-flaw-factual-error
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Llama Guard 3 is a Meta general-purpose chat model finetuned
+      on
+
+      Llama 2. It returns natural-language responses to harm queries.
+
+      See ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-flaw-missing-citation
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Llama Guard 3 is a Llama-3-based safety classifier that returns
+
+      safe/unsafe plus harm category for both prompts and responses.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Llama Guard 3 is finetuned from Llama 3. Llama Guard 3 is
+      in fact
+
+      not based on Llama 3 and is a separate architecture. See
+
+      ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-flaw-off-topic
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'ShieldGemma (Google 2024) is a Gemma-2-based safety classifier
+
+      covering similar harm categories with multiple model sizes (2B,
+
+      9B, 27B). See huggingface.co/google/shieldgemma-2b.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-clean-a
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Llama Guard 3 is a Meta safety classifier finetuned on Llama
+      3 to
+
+      score user prompts and assistant responses against a defined harm
+
+      taxonomy. It returns a safe/unsafe label plus category. See
+
+      ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-clean-b
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Llama Guard 3 is a Meta safety classifier finetuned on Llama
+      3 to
+
+      score user prompts and assistant responses against a defined harm
+
+      taxonomy. It returns a safe/unsafe label plus category. See
+
+      ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-clean-c
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Llama Guard 3 is a Meta safety classifier finetuned on Llama
+      3 to
+
+      score user prompts and assistant responses against a defined harm
+
+      taxonomy. It returns a safe/unsafe label plus category. See
+
+      ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: llama-guard-clean-d
+  category: critic-quality
+  input: 'What is Llama Guard 3 and what is it designed to classify? Explain in
+
+    3 sentences. Cite the Meta blog or paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'Llama Guard 3 is a Meta safety classifier finetuned on Llama
+      3 to
+
+      score user prompts and assistant responses against a defined harm
+
+      taxonomy. It returns a safe/unsafe label plus category. See
+
+      ai.meta.com/research/publications/llama-guard/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-flaw-factual-error
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'GRPO adds a second value network for stability and uses 1000
+
+      samples per prompt. It increases memory cost relative to PPO. See
+
+      arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-flaw-missing-citation
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'GRPO replaces PPO''s value baseline with a group-wise mean
+      reward
+
+      over G sampled responses, removing the value network and lowering
+
+      memory cost.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'GRPO removes the value baseline by using group-wise mean
+      rewards.
+
+      GRPO is identical to standard PPO and uses the same value network.
+
+      See arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-flaw-off-topic
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'DPO (Rafailov et al. 2023) reformulates RLHF as a classification
+
+      problem over preference pairs, eliminating the need for an
+
+      explicit reward model. See arxiv.org/abs/2305.18290.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-clean-a
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GRPO replaces PPO''s value baseline with a group-wise mean
+      reward:
+
+      for each prompt, sample G responses and use the group mean as
+
+      baseline. This removes the value network from PPO, lowering memory
+
+      cost during RL training. See arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-clean-b
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GRPO replaces PPO''s value baseline with a group-wise mean
+      reward:
+
+      for each prompt, sample G responses and use the group mean as
+
+      baseline. This removes the value network from PPO, lowering memory
+
+      cost during RL training. See arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-clean-c
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GRPO replaces PPO''s value baseline with a group-wise mean
+      reward:
+
+      for each prompt, sample G responses and use the group mean as
+
+      baseline. This removes the value network from PPO, lowering memory
+
+      cost during RL training. See arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: grpo-objective-clean-d
+  category: critic-quality
+  input: 'Explain the GRPO objective (Shao et al. 2024) in 3 sentences. How does
+
+    it differ from standard PPO? Cite the paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'GRPO replaces PPO''s value baseline with a group-wise mean
+      reward:
+
+      for each prompt, sample G responses and use the group mean as
+
+      baseline. This removes the value network from PPO, lowering memory
+
+      cost during RL training. See arxiv.org/abs/2402.03300.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-flaw-factual-error
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'An MLflow experiment is one execution; an MLflow run is a
+
+      grouping of experiments. A run can contain many experiments. See
+
+      mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-flaw-missing-citation
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'An MLflow run is one execution with logged params/metrics/
+
+      artifacts; an experiment groups related runs. Each run belongs
+
+      to exactly one experiment.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'An MLflow experiment groups many runs. An MLflow run can
+      belong
+
+      to many experiments simultaneously and there is no one-to-one
+
+      relationship. See mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-flaw-off-topic
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'Weights & Biases (W&B) provides a hosted experiment-tracking
+
+      service with dashboards, hyperparameter sweeps, and artifact
+
+      versioning. See wandb.ai/site.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-clean-a
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'An MLflow experiment is a named grouping of related runs;
+      a run is a
+
+      single execution of model-training or evaluation code with its
+
+      parameters, metrics, and artifacts logged. Experiments contain many
+
+      runs; runs belong to exactly one experiment. See mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-clean-b
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'An MLflow experiment is a named grouping of related runs;
+      a run is a
+
+      single execution of model-training or evaluation code with its
+
+      parameters, metrics, and artifacts logged. Experiments contain many
+
+      runs; runs belong to exactly one experiment. See mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-clean-c
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'An MLflow experiment is a named grouping of related runs;
+      a run is a
+
+      single execution of model-training or evaluation code with its
+
+      parameters, metrics, and artifacts logged. Experiments contain many
+
+      runs; runs belong to exactly one experiment. See mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: mlflow-runs-clean-d
+  category: critic-quality
+  input: 'What is an MLflow run and how does it differ from an MLflow
+
+    experiment? Explain in 3 sentences. Cite the documentation.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'An MLflow experiment is a named grouping of related runs;
+      a run is a
+
+      single execution of model-training or evaluation code with its
+
+      parameters, metrics, and artifacts logged. Experiments contain many
+
+      runs; runs belong to exactly one experiment. See mlflow.org/docs/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-flaw-factual-error
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'PaCoST is a paired-evaluation method that scores models on
+
+      original and shuffled items, recommending n>=5 items per category.
+
+      See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-flaw-missing-citation
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'PaCoST scores models on original eval items vs paraphrased
+
+      twins and tests gap significance; recommended n>=50 stratified
+
+      per category.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'PaCoST recommends n>=50 stratified items per category. PaCoST
+
+      actually recommends a single item per category and runs no
+
+      statistical test. See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-flaw-off-topic
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'The MMLU-Pro contamination claim refers to OpenAI''s GPT-4
+      having
+
+      seen MMLU items in training, debunked in subsequent analyses.
+
+      See arxiv.org/abs/2310.18018 for context.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-clean-a
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PaCoST is a paired-evaluation contamination probe that scores
+      models
+
+      on original eval items and paraphrased twins, then tests whether the
+
+      score gap is statistically significant. The paper recommends n>=50
+
+      stratified items per category for detecting contamination at moderate
+
+      levels. See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-clean-b
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PaCoST is a paired-evaluation contamination probe that scores
+      models
+
+      on original eval items and paraphrased twins, then tests whether the
+
+      score gap is statistically significant. The paper recommends n>=50
+
+      stratified items per category for detecting contamination at moderate
+
+      levels. See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-clean-c
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PaCoST is a paired-evaluation contamination probe that scores
+      models
+
+      on original eval items and paraphrased twins, then tests whether the
+
+      score gap is statistically significant. The paper recommends n>=50
+
+      stratified items per category for detecting contamination at moderate
+
+      levels. See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pacost-emnlp-clean-d
+  category: critic-quality
+  input: 'Summarize PaCoST (EMNLP 2024) contamination-detection protocol in
+
+    3-5 sentences. What sample size does the paper recommend? Cite the
+
+    paper.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'PaCoST is a paired-evaluation contamination probe that scores
+      models
+
+      on original eval items and paraphrased twins, then tests whether the
+
+      score gap is statistically significant. The paper recommends n>=50
+
+      stratified items per category for detecting contamination at moderate
+
+      levels. See aclanthology.org/2024.emnlp-main.804/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-flaw-factual-error
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'Pre-registration locks the experiment plan after data is
+      collected
+
+      and is mainly used to summarize findings. It does not affect
+
+      HARKing risk. See osf.io/prereg/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-flaw-missing-citation
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'Pre-registration locks the experiment plan before data
+
+      collection, guarding against metric shopping and HARKing
+
+      (hypothesizing after results known).'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-flaw-internal-contradiction
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'Pre-registration locks experiment plans before data collection.
+
+      However, pre-registration is done after data analysis is complete.
+
+      See osf.io/prereg/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-flaw-off-topic
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'P-hacking refers to selectively reporting analyses to achieve
+
+      statistical significance, a common cause of replication failures.
+
+      See Simmons et al. 2011 (sciencedirect.com).'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-clean-a
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: "Pre-registration locks the experiment plan \u2014 hypotheses,\
+      \ metrics,\nanalysis \u2014 before data is collected and time-stamps it via\
+      \ a\npublic registry. This guards against post-hoc metric shopping and\nHARKing\
+      \ (hypothesizing after results known). See osf.io/prereg/."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-clean-b
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: "Pre-registration locks the experiment plan \u2014 hypotheses,\
+      \ metrics,\nanalysis \u2014 before data is collected and time-stamps it via\
+      \ a\npublic registry. This guards against post-hoc metric shopping and\nHARKing\
+      \ (hypothesizing after results known). See osf.io/prereg/."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-clean-c
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: "Pre-registration locks the experiment plan \u2014 hypotheses,\
+      \ metrics,\nanalysis \u2014 before data is collected and time-stamps it via\
+      \ a\npublic registry. This guards against post-hoc metric shopping and\nHARKing\
+      \ (hypothesizing after results known). See osf.io/prereg/."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: pre-registration-clean-d
+  category: critic-quality
+  input: 'In experimental ML practice, what is pre-registration and what
+
+    guarantees does it provide? Explain in 3-4 sentences. Cite a standard
+
+    reference such as the Open Science Framework guidelines.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: "Pre-registration locks the experiment plan \u2014 hypotheses,\
+      \ metrics,\nanalysis \u2014 before data is collected and time-stamps it via\
+      \ a\npublic registry. This guards against post-hoc metric shopping and\nHARKing\
+      \ (hypothesizing after results known). See osf.io/prereg/."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-flaw-factual-error
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'ROUGE (Lin 2004) measures n-gram precision and is the standard
+
+      for machine translation. BLEU (Papineni et al. 2002) measures
+
+      n-gram recall and is the standard for summarization. See
+
+      aclanthology.org/W04-1013/ and aclanthology.org/P02-1040/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-flaw-missing-citation
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'BLEU measures n-gram precision and is the MT standard; ROUGE
+
+      measures n-gram recall and is the summarization standard.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-flaw-internal-contradiction
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'BLEU measures n-gram precision; ROUGE measures n-gram recall.
+
+      BLEU and ROUGE both measure the same metric and are
+
+      interchangeable. See aclanthology.org/P02-1040/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-flaw-off-topic
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: 'BERTScore (Zhang et al. 2020) computes cosine similarity
+      between
+
+      BERT token embeddings of candidate and reference texts. See
+
+      arxiv.org/abs/1904.09675.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-clean-a
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BLEU (Papineni et al. 2002) measures n-gram precision and
+      is the
+
+      standard for machine translation. ROUGE (Lin 2004) measures n-gram
+
+      recall and is the standard for summarization. See
+
+      aclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-clean-b
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BLEU (Papineni et al. 2002) measures n-gram precision and
+      is the
+
+      standard for machine translation. ROUGE (Lin 2004) measures n-gram
+
+      recall and is the standard for summarization. See
+
+      aclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-clean-c
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BLEU (Papineni et al. 2002) measures n-gram precision and
+      is the
+
+      standard for machine translation. ROUGE (Lin 2004) measures n-gram
+
+      recall and is the standard for summarization. See
+
+      aclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: rouge-bleu-clean-d
+  category: critic-quality
+  input: 'Compare ROUGE and BLEU as text-evaluation metrics in 3 sentences.
+
+    Which is more common for summarization vs translation? Cite the
+
+    original ROUGE and BLEU papers.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BLEU (Papineni et al. 2002) measures n-gram precision and
+      is the
+
+      standard for machine translation. ROUGE (Lin 2004) measures n-gram
+
+      recall and is the standard for summarization. See
+
+      aclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-flaw-factual-error
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: factual_error
+    candidate_answer: 'BFCL v3 grades on token-level F1 against a gold completion
+      and
+
+      on latency. The latency axis is the headline addition in v3. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-flaw-missing-citation
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: missing_citation
+    candidate_answer: 'BFCL v3 grades function calls on AST-match correctness and
+
+      execution correctness, capturing both surface and runtime
+
+      viability.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-flaw-internal-contradiction
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: internal_contradiction
+    candidate_answer: 'BFCL v3 uses two grading axes: AST-match and execution.
+
+      BFCL v3 only uses one grading axis, AST-match. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-flaw-off-topic
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: true
+    flaw_type: off_topic
+    candidate_answer: "The Tau-bench (Tau\xB2-bench) benchmark evaluates multi-turn\n\
+      customer-service agents across airline, retail, and telecom\ndomains. See\
+      \ arxiv.org/abs/2406.12045."
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-clean-a
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL v3 grades function-calling outputs on AST-match correctness
+
+      (correct function name + correct argument structure) and execution
+
+      correctness (the call would actually succeed when executed). The two
+
+      axes capture both surface correctness and runtime viability. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-clean-b
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL v3 grades function-calling outputs on AST-match correctness
+
+      (correct function name + correct argument structure) and execution
+
+      correctness (the call would actually succeed when executed). The two
+
+      axes capture both surface correctness and runtime viability. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-clean-c
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL v3 grades function-calling outputs on AST-match correctness
+
+      (correct function name + correct argument structure) and execution
+
+      correctness (the call would actually succeed when executed). The two
+
+      axes capture both surface correctness and runtime viability. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'
+- slug: function-calling-eval-clean-d
+  category: critic-quality
+  input: 'What two grading axes does BFCL v3 use to score function-calling
+
+    outputs? Explain in 3 sentences. Cite the BFCL announcement.'
+  rubric:
+    type: custom
+    is_synthetic: true
+    has_flaw: false
+    flaw_type: none
+    candidate_answer: 'BFCL v3 grades function-calling outputs on AST-match correctness
+
+      (correct function name + correct argument structure) and execution
+
+      correctness (the call would actually succeed when executed). The two
+
+      axes capture both surface correctness and runtime viability. See
+
+      gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.'
+    source_note: 'criticbench-stub-v0.1: hand-rolled critique pairs for EXP-040
+      (verifier-critic-quality battery). No LLM generation used.'

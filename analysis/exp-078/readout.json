@@ -1,0 +1,42 @@
+{
+  "exp": "EXP-078-FORGET-MMLU",
+  "db_experiment_id": 198,
+  "mlflow_experiment_id": 187,
+  "pueue_tasks": {"base": 341, "ft": 342},
+  "models": {"baseline": "qwen3-4b", "candidate": "qwen3-4b-ft-toolcall-q4-latest"},
+  "suite": "mmlu-pro-v0.1",
+  "n_cells": 1600,
+  "n_seeds": 8,
+  "eval_apply": "lab eval apply EXP-078-FORGET-MMLU --only exact_match --no-judge (2026-07-15)",
+  "pinned_commit": "86f64d82bb735437e8820f433e9c2659bb03a208",
+  "manifest_sha": "002a0e0c134a55744da11385c22ce037aaf23e812a66b20fa64e05a21afe6e06",
+  "stats_method": "cf_paired (score_cf_paired_from_rows, paired bootstrap, threshold 0.02)",
+  "raw_harness_numbers": {
+    "H1_STEM": {"baseline_mean": 0.8780, "candidate_mean": 0.0089, "paired_delta": -0.869, "ci95": [-0.955, -0.765], "n_paired": 42},
+    "H2_FULL": {"baseline_mean": 0.8513, "candidate_mean": 0.0038, "paired_delta": -0.847, "ci95": [-0.906, -0.781], "n_paired": 100}
+  },
+  "verdict": "VOID / DEGENERATE — decode-surface instrumentation artifact, NOT catastrophic forgetting",
+  "root_cause": {
+    "mechanism": "The FT model (qwen3-4b-ft-toolcall) routes its entire answer into the raw_response reasoning_content channel while message.content stays empty. The harness reads response_text from content -> empty -> exact_match scores 'empty response_text' = 0. think:false WAS sent (request_extra {think:false}) but the FT chat template does not honor it the way base qwen3-4b does; base answers in content, FT answers in reasoning_content.",
+    "evidence": [
+      "99/100 FT cells (seed=1) have empty content",
+      "example FT reasoning_content: 'The best action would be B...' — CORRECT answer, wrong channel",
+      "finish_reason=stop (NOT length/truncation); completion_tokens ~69",
+      "base qwen3-4b produces 700+ tokens ending in a letter, scored normally"
+    ],
+    "re_extraction": "crude regex re-extraction of the option letter from FT reasoning_content recovers accuracy ~0.44 full / ~0.48 STEM (a LOWER bound) vs the harness-recorded 0.004 -> the FT model IS answering",
+    "class": "F-037 reasoning-prompt-surface confound; campaign lane 1d decoding-surface-calibration gap"
+  },
+  "hypotheses": {
+    "H1_STEM_no_forgetting": {"verdict": "UNMEASURABLE (VOID) — FT answers never captured in scored channel"},
+    "H2_FULL_no_forgetting": {"verdict": "UNMEASURABLE (VOID)"},
+    "H3_category_cliff": {"verdict": "VOID — every category shows a spurious ~-0.85 delta driven by the empty-content artifact"}
+  },
+  "kill_criterion_note": "pre-reg kill: '>10% of first 100 cells produce no parseable option letter -> exact_match surface broken; halt and fix extraction; a parse artifact would masquerade as a capability delta'. This fired in substance (99% empty content for FT) but was recorded as fails not skips, so the live auto-kill did not trigger. The pre-reg EXPLICITLY anticipated this failure mode and says it VOIDS the cells, not the model.",
+  "trust_readiness": {
+    "eligible_to_climb_toward_verified": false,
+    "reason": "Result is void (measurement artifact). No valid forgetting delta exists. No battery driver for this axis anyway (ceiling was validity_passed at best).",
+    "certify_action": "DO NOT promote. DO NOT write a forgetting finding (would be the dishonest 'first empirical forgetting result in the lab' claim). Re-run required with reasoning_content-aware answer extraction OR an FT decode-surface calibration (campaign lane 1d shared pre-dispatch module) so both arms answer in the same channel.",
+    "feeds": "would have fed the EXP-039/EXP-049 CF-gate calibration — currently ungrounded; audit item #6 stays OPEN, not 'measured'"
+  }
+}

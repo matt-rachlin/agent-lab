@@ -1,0 +1,94 @@
+# EXP-029c — cap re-tuning subset (resolves F-026's max_turns confound).
+#
+# F-026 v2 showed 50% non-convergence at max_turns=8 across all 5
+# candidate models on the react+tools scaffold. The 4-agent literature
+# survey done 2026-06-16 surfaced that this is consistent with the
+# compounding-error tight bound (1-(1-ε)^n for ε≈0.08 at n=8) and that
+# SWE-bench / OpenHands / SWE-agent reproductions use turn caps in the
+# 50-300 range. F-026's "tier-1 cloud open-weights can't do
+# research-grounded tasks" claim is therefore confounded.
+#
+# This sweep scans max_turns ∈ {8, 16, 30, 60} on the top-2 v2 models
+# (gpt-oss-120b, minimax-m3 — the only two above 0.04 mean_research
+# on v2). 4 caps × 2 models × 8 seeds × 4 tasks = 256 cells. Sized to
+# fit in <4h wall-clock at the v2 effective rate (~270 cells/h
+# serial); v2c showed concurrency=3 was silently disabled for cloud
+# cells, so plan accordingly.
+#
+# Same actor (bakeoff-tier1) so the $20/day cap survives. Re-arm if
+# rolled over before dispatch.
+#
+# Subset of 4 tasks (one per category from pbs-comp-research-v0.1):
+#   research-mlevalh-bfcl-versions, research-systems-radixattention,
+#   research-stat-wilson-interval, research-history-imagenet-2012.
+# Picked for stable required_citation_domains coverage; this is
+# a diagnostic, not a coverage-complete bake-off.
+
+experiment:
+  slug: BAKEOFF-TIER1-001
+  title: "Cloud-model tier-1 bake-off v3 (cap-scan to resolve F-026 max_turns confound)"
+  hypothesis: >
+    H1c: convergence rate (fraction of cells with non-empty
+    final_assistant) is monotone increasing in max_turns.
+    H2c: at max_turns=30, top-model mean_research > 0.10 on
+    pbs-comp-research-v0.1; at max_turns=60, > 0.20.
+    H3c: per-cell cost ≤ $0.25 even at max_turns=60 (proxy rates).
+    H4c: at max_turns ∈ {8, 16, 30, 60}, the slope of mean_research
+    vs max_turns has a sign and is statistically separable from 0
+    on a bootstrap test (this is the real question — does adding
+    turns help, plateau, or even hurt?).
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-mlevalh-bfcl-versions
+    - research-systems-radixattention
+    - research-stat-wilson-interval
+    - research-history-imagenet-2012
+
+models:
+  - gpt-oss-120b-cloud
+  - minimax-m3-cloud
+
+# Four config rows, one per max_turns value. config_hash will
+# distinguish them within the same experiment slug.
+configs:
+  - name: react-researcher-cap08
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      task_max_turns_override: 8
+      task_tool_budget_override: 12
+
+  - name: react-researcher-cap16
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      task_max_turns_override: 16
+      task_tool_budget_override: 20
+
+  - name: react-researcher-cap30
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      task_max_turns_override: 30
+      task_tool_budget_override: 40
+
+  - name: react-researcher-cap60
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      task_max_turns_override: 60
+      task_tool_budget_override: 80
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3
+request_timeout_sec: 3600  # generous since cap60 cells can run 5-10 min each

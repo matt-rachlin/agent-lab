@@ -1,0 +1,265 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-038 — budget-matched MAS gauntlet.
+#
+# Resolves F-031 honestly: at three matched token budgets
+# (8k / 32k / 128k), do any of the four MAS scaffolds the lab ships
+# (research_pipeline, chain_of_agents, mixture_of_agents,
+# iterated_debate) beat single-model CoT by ≥5pp absolute pass^8 on
+# GAIA-lite + SWE-bench-Verified-lite, with the 95% paired-bootstrap CI
+# excluding 0?
+#
+# Pre-registration: docs/exp/EXP-038-budget-matched-mas-gauntlet.md
+# (commit SHA of file's first landing is the pre-reg record per ADR-004).
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. docs/exp/_data/gaia-lite-v0.1.yaml          (50 stratified GAIA L1)
+#   2. docs/exp/_data/swe-bench-verified-v1.0.yaml  (50 stratified;
+#      reconciled 2026-06-18 — see Amendment in EXP-038 doc. The pre-reg's
+#      original `*-lite-v0.1` slug was renamed to `*-v1.0` on first-vendor
+#      pass and DB-registered under that name; the sweep references the
+#      slug that the DB actually serves, not the pre-reg's working name.)
+#   3. scripts/gaia_perturbed_twin.py              (contamination probe)
+#   4. scripts/swe_bench_perturbed_twin.py         (contamination probe)
+#   5. Contamination probe RESULTS for the driver model:
+#        |Δ(orig − perturbed)| ≤ 0.05 absolute, n=400 paired stratified
+#        (200 GAIA + 200 SWE-bench) per 2026-06-17 amendment.
+#   6. EXP-029 cloud-winner pin recorded in the run metadata.
+#   7. ADR-026 actor `mas-gauntlet` provisioned with per-day cap $80
+#      and end-to-end hard cap $300.
+#
+# Cell count: 5 arms × 3 budgets × 100 tasks × 8 seeds = 12,000 cells.
+# Largest sweep the lab has run. Wall-time projection 4-7 days at
+# max_concurrency=3 against the tier-1 endpoint.
+
+experiment:
+  slug: MAS-GAUNTLET-001
+  title: "EXP-038 — budget-matched MAS gauntlet at B ∈ {8k, 32k, 128k}"
+  hypothesis: >
+    H1 (no MAS wins at budget): at every budget B in {8k, 32k, 128k}, no
+    MAS arm beats arm-cot by >=5pp absolute pass^8 on the joint
+    (GAIA-lite + SWE-bench-Verified-lite) score, with the 95% paired-
+    bootstrap CI lower bound strictly above 0. Per-suite split (H3) and
+    pass^k stability (H4) are reported alongside.
+    H2 (budget elasticity): pass^8 monotonically non-decreasing with B
+    per arm (paired-Wilcoxon p < 0.05 floor).
+    H5 (budget-exhaustion penalty): cells with budget_exhausted=True
+    are scored as-is; per-arm exhaustion rate per B reported.
+  plan_path: docs/exp/EXP-038-budget-matched-mas-gauntlet.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  # Joint suite — the sweep runner concatenates the two task lists; the
+  # analysis script in analysis/exp-038/ slices by suite for H3.
+  suites:
+    - gaia-lite-v0.1
+    - swe-bench-verified-v1.0
+
+# Single driver model pinned at dispatch from EXP-029's tier-1 winner.
+# Placeholder here; the dispatcher replaces this with the recorded
+# winner and writes it to the run metadata before launch.
+models:
+  - kimi-k2.6-cloud   # F-026 cap-scan tier-1 winner (EXP-029)
+
+# Five shape × three budget = 15 configs. Each config caps total tokens
+# across every model call the body issues (stage calls, tool descriptions,
+# system prompts, reducer step, debate turns). budget_exhausted=True is
+# recorded on cells that hit the cap.
+configs:
+  # --- arm-cot --------------------------------------------------------
+  - name: arm-cot-b8k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: cot_react
+    extra:
+      arm: cot
+      budget_tokens: 8000
+      max_turns: 12
+      tool_budget: 8
+  - name: arm-cot-b32k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: cot_react
+    extra:
+      arm: cot
+      budget_tokens: 32000
+      max_turns: 12
+      tool_budget: 16
+  - name: arm-cot-b128k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: cot_react
+    extra:
+      arm: cot
+      budget_tokens: 128000
+      max_turns: 24
+      tool_budget: 32
+
+  # --- arm-research-pipeline (EXP-030 v4 verifier-surface-fixed) ------
+  - name: arm-research-pipeline-b8k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: research_pipeline
+      budget_tokens: 8000
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 8
+      verifier_max_tool_calls: 4
+      stage_timeout_sec: 240
+  - name: arm-research-pipeline-b32k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: research_pipeline
+      budget_tokens: 32000
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 32
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240
+  - name: arm-research-pipeline-b128k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: research_pipeline
+      budget_tokens: 128000
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 60
+      verifier_max_tool_calls: 16
+      stage_timeout_sec: 240
+
+  # --- arm-chain-of-agents -------------------------------------------
+  - name: arm-chain-of-agents-b8k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: chain_of_agents
+    extra:
+      arm: chain_of_agents
+      budget_tokens: 8000
+      n_chain_stages: 3
+      stage_timeout_sec: 180
+  - name: arm-chain-of-agents-b32k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: chain_of_agents
+    extra:
+      arm: chain_of_agents
+      budget_tokens: 32000
+      n_chain_stages: 4
+      stage_timeout_sec: 240
+  - name: arm-chain-of-agents-b128k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: chain_of_agents
+    extra:
+      arm: chain_of_agents
+      budget_tokens: 128000
+      n_chain_stages: 6
+      stage_timeout_sec: 240
+
+  # --- arm-mixture-of-agents -----------------------------------------
+  - name: arm-mixture-of-agents-b8k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: mixture_of_agents
+    extra:
+      arm: mixture_of_agents
+      budget_tokens: 8000
+      n_proposers: 2
+      n_aggregator_rounds: 1
+      stage_timeout_sec: 180
+  - name: arm-mixture-of-agents-b32k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: mixture_of_agents
+    extra:
+      arm: mixture_of_agents
+      budget_tokens: 32000
+      n_proposers: 3
+      n_aggregator_rounds: 1
+      stage_timeout_sec: 240
+  - name: arm-mixture-of-agents-b128k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: mixture_of_agents
+    extra:
+      arm: mixture_of_agents
+      budget_tokens: 128000
+      n_proposers: 4
+      n_aggregator_rounds: 2
+      stage_timeout_sec: 240
+
+  # --- arm-iterated-debate -------------------------------------------
+  - name: arm-iterated-debate-b8k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: iterated_debate
+    extra:
+      arm: iterated_debate
+      budget_tokens: 8000
+      n_debate_rounds: 1
+      stage_timeout_sec: 180
+  - name: arm-iterated-debate-b32k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: iterated_debate
+    extra:
+      arm: iterated_debate
+      budget_tokens: 32000
+      n_debate_rounds: 2
+      stage_timeout_sec: 240
+  - name: arm-iterated-debate-b128k
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: iterated_debate
+    extra:
+      arm: iterated_debate
+      budget_tokens: 128000
+      n_debate_rounds: 3
+      stage_timeout_sec: 240
+
+# N=8 seeds per ADR-004; analyzed via pass^k (k ∈ {1, 4, 8}) with
+# paired-bootstrap 95% CIs in analysis/exp-038/.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 3
+request_timeout_sec: 300
+
+# Importance 7 if H1 refuted (headline arm beats CoT) → contamination
+# probe is the dispatch gate. Importance 6 if H1 confirmed (no arm
+# wins) — still a headline finding but at lower importance per ADR-021.
+target_importance: 7
+
+# Analysis: pass^k bootstrap CIs declared.
+analysis:
+  metrics:
+    - pass_at_k
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_task_and_seed: true
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 400
+    probe_strata:
+      - gaia-lite-v0.1
+      - swe-bench-verified-v1.0
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5

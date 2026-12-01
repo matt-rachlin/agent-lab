@@ -1,0 +1,13 @@
+[Unit]
+Description=Fire lab steward daily at 07:55 local
+
+[Timer]
+OnCalendar=*-*-* 07:55:00
+# After missed boots / suspends, fire as soon as practical so the brief still
+# lands the day it should.
+Persistent=true
+# Tiny jitter so we don't spike the queue with several timers at once.
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

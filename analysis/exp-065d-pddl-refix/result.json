@@ -1,0 +1,17 @@
+{
+  "errors": 1,
+  "exp": "EXP-065d",
+  "n_cells": 3,
+  "per_body": {
+    "pddl_planner": {
+      "container_spec": "conf/agents/text-only-litellm-with-lab.yaml",
+      "n_pass": 0,
+      "n_seeds": 3,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

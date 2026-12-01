@@ -1,0 +1,118 @@
+{
+  "errors": 4,
+  "exp": "EXP-065c",
+  "n_cells": 42,
+  "per_body": {
+    "critic": {
+      "llm_backed": true,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_case": {
+        "correct_well_cited": [
+          3,
+          3
+        ],
+        "fabricated_claim": [
+          3,
+          3
+        ],
+        "wrong_fact": [
+          3,
+          3
+        ]
+      }
+    },
+    "debugger": {
+      "llm_backed": false,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_case": {
+        "auth_error": [
+          3,
+          3
+        ],
+        "generic_import_error_negative_control": [
+          3,
+          3
+        ],
+        "read_timeout": [
+          3,
+          3
+        ],
+        "suite_not_registered": [
+          3,
+          3
+        ]
+      }
+    },
+    "diff_reviewer": {
+      "llm_backed": true,
+      "pass_at_1": 0.6667,
+      "pass_at_1_ci95": [
+        0.3333,
+        1.0
+      ],
+      "pass_hat_k_at_n": 0.0,
+      "per_case": {
+        "clean_typed_helper": [
+          2,
+          3
+        ],
+        "hardcoded_secret_and_removed_none_check": [
+          2,
+          3
+        ]
+      }
+    },
+    "judge_ensemble": {
+      "llm_backed": false,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_case": {
+        "majority_pass_split": [
+          3,
+          3
+        ],
+        "unanimous_fail": [
+          3,
+          3
+        ],
+        "unanimous_pass": [
+          3,
+          3
+        ]
+      }
+    },
+    "verifier": {
+      "llm_backed": true,
+      "pass_at_1": 0.6667,
+      "pass_at_1_ci95": [
+        0.3333,
+        1.0
+      ],
+      "pass_hat_k_at_n": 0.5,
+      "per_case": {
+        "contradicted_claim": [
+          3,
+          3
+        ],
+        "supported_claim": [
+          1,
+          3
+        ]
+      }
+    }
+  }
+}

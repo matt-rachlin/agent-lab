@@ -1,0 +1,61 @@
+{
+  "bootstrap_B": 5000,
+  "clean_logit_diff": {
+    "ci_hi": 4.015253255764644,
+    "ci_lo": 3.515539367993673,
+    "mean": 3.762633870045344
+  },
+  "control_heads": [
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "delta_ctrl": {
+    "ci_hi": 0.1400820016860962,
+    "ci_lo": 0.016891896724700928,
+    "mean": 0.07839049895604451
+  },
+  "delta_nm": {
+    "ci_hi": 0.3686431050300598,
+    "ci_lo": -0.007749438285827637,
+    "mean": 0.18351234992345175
+  },
+  "delta_nm_minus_ctrl": {
+    "ci_hi": 0.27428552508354187,
+    "ci_lo": -0.0675018032391866,
+    "mean": 0.10512185096740723
+  },
+  "h0_model_does_ioi": true,
+  "h1_name_mover_ablation_verdict": "INCONCLUSIVE",
+  "h2_specificity_verdict": "INCONCLUSIVE",
+  "model": "gpt2",
+  "n_prompts": 96,
+  "name_mover_heads": [
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      0
+    ]
+  ],
+  "overall_verdict": "FAIL",
+  "pre_reg": "docs/exp/EXP-063-ioi-name-mover-causal-repro.md",
+  "run_id": "b0ef3846cfd2",
+  "trace_path": "/data/lab/code/analysis/exp-063/trace-b0ef3846cfd2.jsonl",
+  "wall_seconds": 33.20202144602081
+}

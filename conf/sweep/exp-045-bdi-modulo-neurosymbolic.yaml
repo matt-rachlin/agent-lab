@@ -1,0 +1,180 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-045 — BDI-Modulo neurosymbolic.
+#
+# BDI v2 (commit 27e8fc0) wrapping pddl_planner (commit d3b4d13) +
+# STAGE_REGISTRY.verifier_stage (commit 34a96f0, used as the LLM-Modulo
+# sound oracle) vs plan_then_execute baseline on ALFWorld +
+# TravelPlanner subset.
+#
+# Pre-registration: docs/exp/EXP-045-bdi-modulo-neurosymbolic.md
+# (commit SHA of file's first landing is the pre-reg record per ADR-004).
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. ALFWorld vendored + docs/exp/_data/alfworld-v0.1.yaml (50 tasks).
+#      NOT YET LANDED.
+#   2. TravelPlanner subset vendored +
+#      docs/exp/_data/travelplanner-subset-v0.1.yaml (50 tasks). NOT YET
+#      LANDED.
+#   3. Fast Downward binary installed + SHA-pinned in
+#      conf/runtime/planners.yaml. NOT YET INSTALLED.
+#   4. packages/lab-platform/src/lab/platform/verifier_backends/pddl_check.py
+#      — verifier_stage PDDL-satisfaction backend. NOT YET SHIPPED.
+#   5. scripts/alfworld_perturbed_twin.py + scripts/travelplanner_perturbed_twin.py
+#      — contamination probes. NOT YET SHIPPED.
+#   6. Contamination probe RESULTS (n=100 paired stratified;
+#      |Δ| ≤ 0.05 absolute on pass^8 for both arm-bdi-modulo and
+#      arm-pte-baseline per 2026-06-17 amendment). Hard gate.
+#   7. EXP-029 cloud-winner pin recorded in run metadata.
+#   8. ADR-026 actor `bdi-modulo-eval` provisioned (per-day cap $20,
+#      end-to-end hard cap $80).
+#   9. Smoke run (1 task × 1 seed × 4 arms) returns non-null verdicts
+#      on every cell.
+#
+# Cell count: 4 arms × 100 tasks × 8 seeds = 3,200 cells.
+
+experiment:
+  slug: EXP-045
+  title: "EXP-045: BDI-Modulo neurosymbolic — BDI v2 + pddl_planner + verifier_stage vs plan_then_execute"
+  hypothesis: >
+    H1 (BDI-Modulo lift): mean pass^8 on the joint ALFWorld +
+    TravelPlanner-subset for arm-bdi-modulo >= arm-pte-baseline +
+    0.15 absolute, 95% paired-bootstrap CI lower bound > 0.
+    H2 (contamination): |Δ(orig - perturbed)| <= 0.05 absolute on
+    pass^8 for arm-bdi-modulo at n=100 paired stratified.
+    H3 (per-suite split): H1 holds within each suite at the 0.10
+    absolute per-suite gate.
+    H4 (verifier contribution): arm-bdi-modulo >= arm-bdi-no-verifier
+    + 0.05 absolute on pass^8.
+    H5 (BDI contribution): arm-bdi-modulo >= arm-pddl-only + 0.05
+    absolute on pass^8.
+    H6 (reconsider rate): mean intention_reconsideration fires per
+    task in arm-bdi-modulo within [0.5, 2.5].
+  plan_path: docs/exp/EXP-045-bdi-modulo-neurosymbolic.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  # Joint suite — the sweep runner concatenates both task lists;
+  # analysis script slices by suite for H3.
+  suites:
+    - alfworld-v0.1
+    - travelplanner-subset-v0.1
+
+# Single driver model pinned at dispatch from EXP-029's tier-1 winner.
+models:
+  - PIN_AT_DISPATCH_FROM_EXP029_WINNER
+
+configs:
+  # --- arm-pte-baseline ----------------------------------------------
+  - name: arm-pte-baseline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: pte_baseline
+      stages: ["coder", "debugger", "diff_reviewer"]
+      max_tool_calls: 32
+      stage_timeout_sec: 240
+
+  # --- arm-bdi-modulo (headline) -------------------------------------
+  - name: arm-bdi-modulo
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: bdi
+    extra:
+      arm: bdi_modulo
+      bdi_version: v2
+      bdi_commit: 27e8fc0
+      inner_pipeline: ["pddl_planner", "verifier_stage"]
+      pddl_planner_commit: d3b4d13
+      verifier_stage_commit: 34a96f0
+      verifier_backend: pddl_satisfaction_check
+      planner_backend: fast_downward
+      planner_binary_sha: PIN_AT_DISPATCH_FROM_PLANNERS_YAML
+      max_reconsider_iterations: 4
+      stage_timeout_sec: 240
+
+  # --- arm-bdi-no-verifier (ablation: isolates verifier_stage) -------
+  - name: arm-bdi-no-verifier
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: bdi
+    extra:
+      arm: bdi_no_verifier
+      bdi_version: v2
+      bdi_commit: 27e8fc0
+      inner_pipeline: ["pddl_planner"]
+      pddl_planner_commit: d3b4d13
+      planner_backend: fast_downward
+      planner_binary_sha: PIN_AT_DISPATCH_FROM_PLANNERS_YAML
+      max_reconsider_iterations: 4
+      stage_timeout_sec: 240
+
+  # --- arm-pddl-only (ablation: isolates BDI wrapper) ----------------
+  - name: arm-pddl-only
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: single_turn
+    extra:
+      arm: pddl_only
+      pddl_planner_commit: d3b4d13
+      planner_backend: fast_downward
+      planner_binary_sha: PIN_AT_DISPATCH_FROM_PLANNERS_YAML
+      stage_timeout_sec: 240
+
+# N=8 seeds per ADR-004; analyzed via pass^k (k ∈ {1, 4, 8}) with
+# paired-bootstrap 95% CIs in analysis/exp-045/.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 300
+
+# Importance 7 if H1 + H2 confirm with H3 + H4 + H5 holding (deployable
+# neurosymbolic composition). H2 failure caps to 5 with memorization
+# caveat per ADR-021 + 2026-06-17 amendment.
+target_importance: 7
+
+analysis:
+  metrics:
+    - pass_at_k
+    - reconsider_rate_per_task            # H6
+    - pddl_translator_parse_rate          # kill criterion guard
+    - verifier_stage_backend_error_rate   # kill criterion guard
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_task_and_seed: true
+  per_suite_thresholds:
+    H3_alfworld_min_lift_abs: 0.10
+    H3_travelplanner_min_lift_abs: 0.10
+  ablation_thresholds:
+    H4_verifier_contribution_min_abs: 0.05  # bdi-modulo vs bdi-no-verifier
+    H5_bdi_contribution_min_abs: 0.05       # bdi-modulo vs pddl-only
+  reconsider_rate_bounds:
+    H6_min: 0.5
+    H6_max: 2.5
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata:
+      - alfworld-v0.1
+      - travelplanner-subset-v0.1
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+    probed_arms:
+      - arm-bdi-modulo
+      - arm-pte-baseline
+  notes:
+    planner_completeness_caveat: >
+      Fast Downward is sound (no false plans) but not complete under
+      timeouts. The analysis reports planner-timeout rate as a
+      separate gap metric, NOT as task failure for the arm.
+    bdi_iteration_telemetry: >
+      Per-cell trajectory log records the sequence of
+      (intention, plan, verifier_verdict) tuples per iteration; the
+      reconsider-rate distribution + verifier-rejection rate are
+      mechanism-level evidence for H4.

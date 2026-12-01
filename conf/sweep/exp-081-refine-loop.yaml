@@ -1,0 +1,31 @@
+# EXP-081 — VLM-critique refine loop vs compute-matched best-of-N
+# Pre-reg: docs/exp/EXP-081-vlm-critique-refine-loop.md
+# 2 arms × 48 prompts (geneval-compositional-v1) × 8 seeds = 768 loop-runs
+# (up to 3 generations each → up to 2,304 generations).
+# Driver: scripts/exp081_refine_loop.py (under .venv-diffusion, detached systemd-run).
+#
+# Both arms drive the SAME generator (SDXL-base, EXP-080 frozen config) with the same
+# per-cell generation budget — the compute-matched control. The critic is the on-box
+# Qwen2.5-VL-7B via the LiteLLM proxy alias (the module default `qwen2.5-vl-3b-local`
+# is NOT served on this box; the -7b-local alias is pinned here to avoid a 404).
+
+experiment:
+  slug: EXP-081-REFINE-LOOP
+  title: "Does the VLM-critique refinement loop pay? (SDXL-base + Qwen2.5-VL-7B)"
+  plan_path: docs/exp/EXP-081-vlm-critique-refine-loop.md
+
+suite: geneval-compositional-v1
+generator: sdxl-base
+steps: 25                       # SDXL-base frozen decode surface (EXP-080)
+critic_model: qwen2.5-vl-7b-local
+resolution: [1024, 1024]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+
+budget: 3                       # generations per (prompt, seed) per arm (compute-matched)
+tau: 0.5                        # per-element vqascore gate midpoint (pinned)
+gate_threshold: 0.8             # refine stop threshold on the vqascore verifier
+
+metrics:
+  headline: geneval-all-correct # vqascore per-element gate over the Expectation
+  alignment: vqascore
+  preference: hpsv2             # reward-hacking guard (H2)

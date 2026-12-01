@@ -1,0 +1,24 @@
+{
+  "backends": {
+    "qwen3-8b": {
+      "failed_metrics": [],
+      "preflight": "PASS",
+      "probe_rates": {
+        "emission_rate": 1.0,
+        "infra_error_rate": 0.0,
+        "name_match_rate": 1.0,
+        "parallel_adequacy": 0.9
+      },
+      "tool_choice": "auto"
+    }
+  },
+  "bfcl_dataset_revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "config_hash": "54bed77a53f966bba7bc4add6aa8a7a6eda83c7226386102eb369b9b5f369479",
+  "container_digest": "bc8bb1d31e5af499042005e71851be06021ac674f60879fd97330b2b3f27830d",
+  "experiment_slug": "EXP-076-BFCL-AST-LOCAL",
+  "model_digests": {
+    "qwen3-8b": null
+  },
+  "pinned_commit": "86f64d82bb735437e8820f433e9c2659bb03a208",
+  "preflight_actor": "exp076-preflight"
+}

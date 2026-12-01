@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.hypothesis/
+
+# Project
+.env
+.env.local
+*.duckdb
+*.duckdb.wal
+*.db
+mlruns/
+mlartifacts/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+
+# Docs build output
+site/
+
+# Claude Code: per-repo slash commands (Phase 13.6). Override global
+# .claude/ ignore so the lab's /new-exp, /run-sweep, etc. are versioned.
+!.claude/
+!.claude/commands/
+!.claude/commands/*.md
+
+# Backups (must not enter the tree; use git stash or branches)
+.env.bak*
+*.bak-*
+**/*.py.bak
+**/*.yaml.bak*
+
+# Unsloth trainer compile cache (transient, regenerated)
+unsloth_compiled_cache/
+# large aggregates / per-cell ExpRun outputs — regenerable from sweep config + seed
+analysis/exp-*/sweep-v1.json
+analysis/exp-046c/probe-result.json
+analysis/exp-*/checkpoint-*.json
+analysis/exp-*/trace-*.jsonl
+analysis/exp-*/**/checkpoint-*.json
+analysis/exp-*/**/trace-*.jsonl
+.venv-interp/
+.venv-guardrails/
+analysis/exp-067/checkouts/
+analysis/exp-067/official/
+
+# Per-cert verdict cache written on every `lab cert` execute() — ephemeral
+# (carries a machine-specific ran_at). scoreboard.json is the tracked snapshot.
+analysis/certs/*.json
+!analysis/certs/scoreboard.json
+
+# EXP dirs use uppercase EXP-NNN (interp track); mirror the lowercase rules
+analysis/EXP-*/checkpoint-*.json
+analysis/EXP-*/trace-*.jsonl
+analysis/EXP-*/**/checkpoint-*.json
+analysis/EXP-*/**/trace-*.jsonl

@@ -1,0 +1,122 @@
+# lab-agent-sandbox — base image for per-cell agent execution under gVisor.
+#
+# Runs as a non-root user (agent / uid 10001) with /workspace as cwd.
+# Designed to be invoked from `lab.agent.sandbox.Sandbox` with
+# `--runtime=runsc --security-opt label=disable --runtime-flag=ignore-cgroups`.
+#
+# Keep this image small: gVisor cold-start cost scales with image complexity,
+# and each cell creates a fresh container.
+
+# Digest-pinned 2026-07-10 (Deps finding 6) to the base the current
+# lab-agent-sandbox:0.1 image was built against, so a rebuild is reproducible.
+# Repin: podman pull registry.fedoraproject.org/fedora-minimal:43 &&
+#   podman images --digests | grep fedora-minimal
+FROM registry.fedoraproject.org/fedora-minimal:43@sha256:14b2f79257223ed5560162d14a53214e087108104e379e941990361f29a350a7
+
+# Core agent userland: python3.12, uv (for tool-server installs), ripgrep
+# (fs_grep), curl/bash/coreutils (shell_exec), ca-certs (http_fetch).
+# Note: coreutils + curl + bash + ca-certificates + shadow-utils are already in
+# fedora-minimal:43; only ask for the extras explicitly.
+#
+# Python 3.12 (2026-07-10 review, Dependencies finding 5): the workspace pins
+# `requires-python = ">=3.12,<3.13"`, so the in-sandbox lab.* copies must run
+# on 3.12 too — running them on 3.13 (the previous pin) executed agent tool
+# code on an interpreter the host gates explicitly exclude.
+RUN microdnf install -y \
+        python3.12 \
+        python3-pip \
+        ripgrep \
+        tar \
+        gzip \
+    && microdnf clean all \
+    && rm -rf /var/cache/dnf /var/cache/yum /var/log/dnf*
+
+# Symlink python3 -> python3.12 for tool-call ergonomics.
+RUN ln -sf /usr/bin/python3.12 /usr/local/bin/python3 \
+    && ln -sf /usr/bin/python3.12 /usr/local/bin/python
+
+# Install uv via the standalone installer (faster than pip's resolver, used by
+# python_eval / pyproject-style tool snippets).
+RUN curl -fsSL https://astral.sh/uv/install.sh \
+        | env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh
+
+# MCP client/server + httpx + pydantic for the in-sandbox tool servers
+# (`lab.agent.tools.*`). Installed into the 3.12 site-packages explicitly:
+# Fedora 43's default `python3` is 3.14, but we want the 3.12 we explicitly
+# pinned above (matching the host workspace). Bootstrap pip into 3.12 via
+# `ensurepip` and install from there, so `python -m lab.agent.tools.*` and the
+# deps resolve against the same interpreter.
+#
+# `pydantic-settings`, `ruamel.yaml`, `ollama`, `lancedb`, `pyarrow`,
+# `rank-bm25`, and `tenacity` are pulled in for the kb_query tool — which
+# loads lab.rag + lab.settings to query a host-mounted KB. They're heavy,
+# but the alternative (host-side retrieval bridged in) breaks the per-call
+# sandboxed pattern the rest of the tool surface uses.
+#
+# `redis` is needed for the Phase 8 two-tier Valkey cache (embedding +
+# rerank result tiers).
+#
+# `httpx` (already required by MCP) doubles as the transport for
+# lab.rag.rerank_client — the Phase 7.1 HTTP shim that posts to the
+# host-side rerank server (LAB_RAG_RERANKER_URL). This is why
+# `sentence-transformers` and `torch` are NOT in this list any more:
+# reranking now happens host-side over loopback (via
+# `host.containers.internal:8401`). See `src/lab/rag/rerank_server.py`
+# and the systemd unit at `/data/lab/services/rerank.service`.
+#
+# The pin block below is GENERATED from uv.lock by
+# `scripts/gen_container_pins.py` — previously floor-only (`mcp>=1.27` …),
+# which made rebuilds non-reproducible (2026-07-10 review, Dependencies
+# findings 5-6). Do not hand-edit the versions; run
+# `python scripts/gen_container_pins.py --write` after a `uv lock`.
+# >>> gen_container_pins:agent-sandbox >>>
+RUN python3.12 -m ensurepip --upgrade \
+    && python3.12 -m pip install --no-cache-dir \
+        mcp==1.27.1 \
+        httpx==0.28.1 \
+        pydantic==2.13.4 \
+        pydantic-settings==2.14.1 \
+        ruamel.yaml==0.19.1 \
+        ollama==0.5.4 \
+        lancedb==0.19.0 \
+        pyarrow==19.0.1 \
+        rank-bm25==0.2.2 \
+        tenacity==9.1.4 \
+        redis==7.4.0 \
+        trafilatura==2.0.0 \
+    && rm -rf /root/.cache
+# <<< gen_container_pins:agent-sandbox <<<
+
+# Copy the lab subpackages the in-sandbox tools need. Path layout updated
+# 2026-06-16 for the Phase 15.1 workspace split — each lab.* namespace
+# now lives under `packages/lab-<name>/src/lab/<name>/`:
+#   * `lab.agent`         — every tool server lives here (lab-agent)
+#   * `lab.rag`           — vendored kb-builder modules used by kb_query
+#                           (lab-rag)
+#   * `lab.core`          — settings + manifest helpers used by lab.rag
+#                           (lab-core)
+#   * `lab.observability` — logging + tracing used by tool_pool
+#                           (lab-observability)
+# Nothing else from packages/ is safe to include here (it'd drag in
+# psycopg, boto3, mlflow, etc); the host-side `lab.cli` keeps that
+# surface.
+COPY packages/lab-agent/src/lab/agent /usr/lib/python3.12/site-packages/lab/agent
+COPY packages/lab-rag/src/lab/rag /usr/lib/python3.12/site-packages/lab/rag
+COPY packages/lab-core/src/lab/core /usr/lib/python3.12/site-packages/lab/core
+COPY packages/lab-observability/src/lab/observability /usr/lib/python3.12/site-packages/lab/observability
+RUN install -m 0644 /dev/null /usr/lib/python3.12/site-packages/lab/__init__.py \
+    && find /usr/lib/python3.12/site-packages/lab -name __pycache__ -exec rm -rf {} + \
+    && find /usr/lib/python3.12/site-packages/lab -type d -exec chmod 0755 {} + \
+    && find /usr/lib/python3.12/site-packages/lab -type f -exec chmod 0644 {} +
+
+# Non-root execution user. uid/gid 10001 keeps us well clear of host users.
+RUN groupadd -g 10001 agent \
+    && useradd -m -u 10001 -g 10001 -s /bin/bash agent \
+    && mkdir -p /workspace \
+    && chown agent:agent /workspace
+
+USER agent
+WORKDIR /workspace
+
+# Default to a friendly shell; Sandbox.exec overrides with explicit cmd.
+CMD ["/bin/bash"]

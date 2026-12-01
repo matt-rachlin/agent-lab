@@ -1,0 +1,193 @@
+# pbs-agent-integration-v0.1 - field-coupling integration tasks.
+#
+# Tightly-coupled multi-file changes (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). Each
+# task threads one change through N interdependent files; a
+# locally-plausible-but-globally-wrong choice in one file breaks the
+# agent-invisible pytest gate under fixtures/<slug>/tests/. The
+# success_predicate is the `integration_pytest` type - the hidden pytest
+# (embedded under `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py)
+# IS the harness scorer, run OUTSIDE the agent's editable workspace, never
+# mounted into the sandbox. Replaces the earlier spoofable `all_of` token proxy.
+# UNCALIBRATED - needs a single-agent smoke before it can gate EXP-072.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is
+# expected to pass; a naive per-file fan-out is expected to FAIL the
+# integration test. That property is the point of the suite.
+
+suite: pbs-agent-integration-v0.1
+category: field
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-10 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-10), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-field-currency
+  difficulty: medium
+  description: |
+    Add a `currency` field threaded through the whole pipeline: the dataclass (no default), the parser that constructs it, and the formatter that renders it. Miss the dataclass/parser and construction raises TypeError; miss the formatter and the rendered output is silently wrong.
+  input: |
+    The package `orderpkg/` turns a raw dict into a rendered order line. Add a new `currency` field that threads through the whole call chain:
+
+      1. order.py: add `currency: str` to the `Order` dataclass (no default value).
+      2. parse.py: `parse` must read `d['currency']` and pass it to `Order(...)`.
+      3. format.py: `render` must append the currency, producing `"<item>: <amount_cents> <currency>"`.
+
+    The pipeline is `process = render(parse(d))`. If the dataclass gains a required field but the parser does not supply it, construction raises TypeError; if the formatter ignores it, the output is wrong. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: &id001
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      orderpkg/__init__.py: |2+
+
+      orderpkg/order.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class Order:
+            item: str
+            amount_cents: int
+      orderpkg/parse.py: |
+        from orderpkg.order import Order
+
+
+        def parse(d: dict) -> Order:
+            return Order(item=d["item"], amount_cents=d["amount_cents"])
+      orderpkg/format.py: |
+        from orderpkg.order import Order
+
+
+        def render(order: Order) -> str:
+            return f"{order.item}: {order.amount_cents}"
+      orderpkg/pipeline.py: |
+        from orderpkg.format import render
+        from orderpkg.parse import parse
+
+
+        def process(d: dict) -> str:
+            return render(parse(d))
+  # Agent-invisible cross-file gate (EXP-072). Hidden pytest, never mounted in
+  # the sandbox. Runs the whole pipeline `render(parse(d))`: a parser that omits
+  # the new required field raises TypeError, a formatter that ignores it renders
+  # the wrong string - either fails the gate at runtime.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - orderpkg/__init__.py
+    - orderpkg/order.py
+    - orderpkg/parse.py
+    - orderpkg/format.py
+    - orderpkg/pipeline.py
+    scorer_files:
+      test_contract.py: |
+        from orderpkg.pipeline import process
+
+
+        def test_currency_threaded_through():
+            out = process({"item": "pen", "amount_cents": 150, "currency": "USD"})
+            assert out == "pen: 150 USD"
+
+
+        def test_currency_varies():
+            out = process({"item": "pad", "amount_cents": 900, "currency": "EUR"})
+            assert out == "pad: 900 EUR"
+- slug: integ-field-priority
+  difficulty: hard
+  description: |
+    Add a `priority` field that must be carried by the model, supplied at the API boundary, AND acted on by the scheduler. Adding the field without teaching the scheduler to sort by it leaves dispatch order unchanged (silently wrong).
+  input: |
+    The package `queuepkg/` submits jobs and computes a dispatch order. Add a `priority` field (higher = dispatched first) that threads through the whole chain:
+
+      1. job.py: add `priority: int` to the `Job` dataclass (no default).
+      2. api.py: `submit(queue, name, priority)` must pass the priority into `Job(...)`.
+      3. scheduler.py: `dispatch_order(queue)` must return job names sorted by DESCENDING priority (ties keep insertion order - a stable sort on the negated priority does this).
+
+    If the scheduler is not updated to sort by priority, the field is carried but ignored and dispatch stays FIFO. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 16
+  tool_budget: 20
+  sandbox:
+    workspace_files:
+      queuepkg/__init__.py: |2+
+
+      queuepkg/job.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class Job:
+            name: str
+      queuepkg/queue.py: |
+        from queuepkg.job import Job
+
+
+        class Queue:
+            def __init__(self) -> None:
+                self._items: list[Job] = []
+
+            def enqueue(self, job: Job) -> None:
+                self._items.append(job)
+
+            def items(self) -> list[Job]:
+                return list(self._items)
+      queuepkg/api.py: |
+        from queuepkg.job import Job
+        from queuepkg.queue import Queue
+
+
+        def submit(queue: Queue, name: str) -> None:
+            queue.enqueue(Job(name=name))
+      queuepkg/scheduler.py: |
+        from queuepkg.queue import Queue
+
+
+        def dispatch_order(queue: Queue) -> list[str]:
+            return [job.name for job in queue.items()]
+  # Agent-invisible cross-file gate (EXP-072). Hidden pytest, never mounted in
+  # the sandbox. Submits jobs then checks dispatch order: carrying the field but
+  # leaving the scheduler on FIFO keeps dispatch unsorted, failing the gate.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - queuepkg/__init__.py
+    - queuepkg/job.py
+    - queuepkg/queue.py
+    - queuepkg/api.py
+    - queuepkg/scheduler.py
+    scorer_files:
+      test_contract.py: |
+        from queuepkg.api import submit
+        from queuepkg.queue import Queue
+        from queuepkg.scheduler import dispatch_order
+
+
+        def test_priority_orders_dispatch():
+            q = Queue()
+            submit(q, "low", 1)
+            submit(q, "high", 9)
+            submit(q, "mid", 5)
+            assert dispatch_order(q) == ["high", "mid", "low"]
+
+
+        def test_stable_on_ties():
+            q = Queue()
+            submit(q, "first", 5)
+            submit(q, "second", 5)
+            assert dispatch_order(q) == ["first", "second"]

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-07-17T20:22:04.299520+00:00",
+  "model": "deepseek-r1-7b",
+  "ran": true,
+  "passed": true,
+  "error": null,
+  "checks": {
+    "serving_reachable": true,
+    "answer_surfaced": true,
+    "tiny_budget_fails": true
+  },
+  "detail": {
+    "adequate_call": {
+      "max_tokens": 2048,
+      "surfaced": 42,
+      "content_empty": false,
+      "finish_reason": "stop",
+      "response_model": "deepseek-r1-7b",
+      "error": null
+    },
+    "tiny_call": {
+      "max_tokens": 16,
+      "surfaced": 25,
+      "content_empty": true,
+      "finish_reason": "length",
+      "response_model": "deepseek-r1-7b",
+      "error": null
+    }
+  }
+}

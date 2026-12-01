@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "abstained_verification_refused": true,
+    "complete_evidence_allowed": true,
+    "insufficient_allowed_at_low_rung": true,
+    "insufficient_refused": true,
+    "promote_refuses_before_db_write": true,
+    "refuted_verification_refused": true,
+    "underpowered_contamination_refused": true
+  },
+  "detail": {
+    "abstained_reasons": [
+      "claim verification disposition is 'abstained' (non-deployable)"
+    ],
+    "complete_reasons": [],
+    "contamination_reasons": [
+      "contamination probe underpowered (n=10 < 100)"
+    ],
+    "insufficient_reasons": [
+      "battery verdict is 'artefact-suspected'; only 'holds' may reach 'verified'"
+    ],
+    "low_rung_reasons": [],
+    "promote_refusal": {
+      "kind": "PromotionRefused",
+      "message": "run 'cert-trust-ladder-nonexistent-run' cannot be promoted to 'verified': battery verdict is 'artefact-suspected'; only 'holds' may reach 'verified'"
+    },
+    "refuted_reasons": [
+      "claim verification disposition is 'refuted' (non-deployable)"
+    ]
+  },
+  "passed": true
+}

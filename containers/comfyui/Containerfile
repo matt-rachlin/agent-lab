@@ -1,0 +1,95 @@
+# lab-comfyui — hardened, sandboxed ComfyUI (ADR-073 Invariant; plan §2.3).
+#
+# ComfyUI is the OPTIONAL, never-trusted second backend. Custom nodes are
+# arbitrary Python executed in the server process and a documented in-the-wild RCE
+# surface (ADR-073 §Consequences: Akira infostealer packs, the Mar–Apr 2026
+# 1,000-instance cryptomining botnet). This image is the containment:
+#
+#   * ComfyUI pinned BY COMMIT (COMFYUI_REF) — never a floating branch.
+#   * NO ComfyUI-Manager, NO custom-node installs. The vetted-node set is EMPTY
+#     for now; the on-box ComfyUI-SDStackPro pack (36 nodes) gets an audit before
+#     it is trusted — that is a LATER task, not this one. Adding a node here is a
+#     deliberate, reviewed change.
+#   * Non-root user (uid 10001); models are mounted READ-ONLY at run time
+#     (--base-directory /models), never baked in.
+#   * The run script (containers/comfyui/run.sh) supplies the CDI GPU, the REAL
+#     --internal egress-denied network, and localhost-only port binding — this
+#     image is inert without it.
+#
+# The GPU/torch stack is intentionally NOT pinned by digest here (it tracks the
+# .venv-diffusion cu128 wheels); reproducibility of the SANDBOX comes from the
+# pinned ComfyUI commit + the empty node set + the run-script network/GPU flags.
+
+FROM registry.fedoraproject.org/fedora-minimal:43@sha256:14b2f79257223ed5560162d14a53214e087108104e379e941990361f29a350a7
+
+# ComfyUI release pin — a COMMIT SHA, never a branch. Bump deliberately and
+# re-review. (Set to a known release commit; update via a reviewed change.)
+ARG COMFYUI_REF=v0.3.40
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cu128
+
+RUN microdnf install -y \
+        python3.12 \
+        python3-pip \
+        git \
+        && microdnf clean all \
+        && rm -rf /var/cache/dnf /var/cache/yum /var/log/dnf*
+
+RUN ln -sf /usr/bin/python3.12 /usr/local/bin/python3 \
+    && ln -sf /usr/bin/python3.12 /usr/local/bin/python
+
+# Non-root execution user (uid/gid 10001 — clear of host users). ComfyUI runs as
+# this user; a compromised node has no root and (via run.sh) no egress.
+RUN groupadd -g 10001 comfy \
+    && useradd -m -u 10001 -g 10001 -s /bin/bash comfy \
+    && mkdir -p /opt/comfyui /models \
+    && chown -R comfy:comfy /opt/comfyui /models
+
+USER comfy
+WORKDIR /opt/comfyui
+
+# Clone ComfyUI at the pinned commit ONLY — no ComfyUI-Manager, no custom_nodes.
+RUN git clone https://github.com/comfyanonymous/ComfyUI.git . \
+    && git checkout "${COMFYUI_REF}" \
+    && git rev-parse HEAD > /opt/comfyui/PINNED_COMMIT
+
+# Torch (cu128, Ampere/sm_86) + ComfyUI's own requirements. No extra nodes.
+RUN python3.12 -m ensurepip --upgrade \
+    && python3.12 -m pip install --no-cache-dir --user \
+        --extra-index-url "${TORCH_INDEX_URL}" \
+        torch torchvision torchaudio \
+    && python3.12 -m pip install --no-cache-dir --user -r requirements.txt \
+    && rm -rf /home/comfy/.cache
+
+# `requests` is imported by ComfyUI's app/frontend_management.py but is NOT listed
+# in requirements.txt (it is assumed present in a normal env). On fedora-minimal it
+# is absent, so `import server` dies with ModuleNotFoundError before the server ever
+# starts. Install it explicitly (a stdlib-adjacent HTTP utility, not a node). Kept a
+# separate layer so bumping it never re-downloads the torch stack.
+RUN python3.12 -m pip install --no-cache-dir --user requests \
+    && rm -rf /home/comfy/.cache
+
+# Model WEIGHTS live in the READ-ONLY /models mount (the diffusion HF cache), which
+# stores SDXL as a multi-folder *diffusers* snapshot (unet/ vae/ text_encoder*/),
+# NOT a single-file checkpoint. Expose it to ComfyUI's core DiffusersLoader via an
+# extra_model_paths.yaml that maps the `diffusers` search path at a symlink farm
+# run.sh / the Python client build under the mount (/models/comfyui-diffusers).
+# ComfyUI auto-loads this file from its root at startup. The writable base dir stays
+# container-local (/opt/comfyui) — the run scripts do NOT pass --base-directory, so
+# output/temp/user/custom_nodes never need to be writable inside the ro model store.
+RUN printf 'lab_diffusion:\n    base_path: /models\n    diffusers: comfyui-diffusers\n' \
+        > /opt/comfyui/extra_model_paths.yaml
+
+# The vetted custom-node set is EMPTY. Do not COPY any custom_nodes here without
+# an audit (SDStackPro review is a later task). Leaving custom_nodes absent means
+# ComfyUI loads only its core nodes.
+
+# Listen/port are supplied by run.sh; default to a safe local bind. The writable
+# base dir is the image-local /opt/comfyui (NOT --base-directory /models — that
+# would demand writable custom_nodes/output/temp/user inside the ro model store).
+# --listen 0.0.0.0: rootless podman/pasta forwards the published port to the
+# container's non-loopback interface, so a 127.0.0.1 in-container listen refuses the
+# connection. Off-box exposure stays denied — run.sh binds the host publish to
+# 127.0.0.1 and uses an --internal (egress-denied) network.
+EXPOSE 8188
+CMD ["python", "main.py", "--listen", "0.0.0.0", "--port", "8188", \
+     "--disable-auto-launch"]

@@ -1,0 +1,13 @@
+[Unit]
+Description=MiniCheck verification sidecar (Flan-T5-Large) on 0.0.0.0:8765
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/data/lab/code/scripts/minicheck-service.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,52 @@
+# Lean tactics retrieval index — sibling of mathlib4 KB.
+#
+# Mathlib4 KB indexes declaration *signatures* (theorems / lemmas / defs)
+# — the right shape for "find a lemma that fires my goal". This KB
+# indexes tactic *documentation* — the `/-! ... -/` module docstrings
+# and `/-- ... -/` declaration docstrings under Mathlib/Tactic/. The
+# right shape for "I'm stuck, what tactic should I reach for / what
+# does this tactic actually do".
+#
+# Same embedder as mathlib4 so cross-KB ensembling at query time is
+# parameter-compatible (no re-pin needed for the cohort).
+
+embedder:
+  model_id: Qwen/Qwen3-Embedding-0.6B
+  revision: HEAD
+  dimensions: 1024
+  local_dir: /data/lab/models/qwen3-embedding-0.6b
+
+kb:
+  name: lean-tactics
+  root: ~/db/kb/lean-tactics
+  format_version: 1
+  chunk_format_version: 3
+
+source:
+  local_clone: /data/lab/datasets/mathlib4
+  pinned_sha: 3685731497f316bb1b3ecbfa8282eca31494b20b
+  # Tactic docs live under Mathlib/Tactic/ — 349 .lean files at this SHA.
+  # Smoke takes the top-level files only (~60); full descends.
+  tactic_root: Mathlib/Tactic
+  smoke_files_max: 60
+  full_recurse: true
+
+chunking:
+  # Each chunk is one /-! ... -/ section docstring OR one /-- ... -/
+  # declaration docstring (when attached to a tactic-defining decl).
+  # The actual Lean code isn't indexed — we want the human-readable
+  # explanation, not the implementation.
+  unit: docstring
+  max_chars_per_chunk: 4000
+  # Drop docstrings shorter than this; mostly copyright headers + one-liners.
+  min_chars_per_chunk: 60
+
+build:
+  budget:
+    smoke_max_chunks: 800
+    full_max_chunks: 50000
+  smoke_kb_path: ~/db/kb/lean-tactics-smoke
+  full_kb_path: ~/db/kb/lean-tactics
+
+reranker:
+  enabled: false

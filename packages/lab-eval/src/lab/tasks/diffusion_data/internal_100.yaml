@@ -1,0 +1,126 @@
+suite: lab-internal-100-v1
+# Lab-authored 100-prompt internal evaluation set. Spans the six GenEval skills
+# plus attribute binding, scene, and style. Machine-checkable `expect` blocks are
+# attached wherever the prompt admits an objective check (objects / counts /
+# colors / attributes / relation / text); scene/style prompts that are inherently
+# subjective carry only the objects they must contain, or no expect at all (graded
+# by the learned alignment + preference metrics). Deterministic content-stable ids.
+
+tasks:
+  # ── single object (12) ────────────────────────────────────────────────────
+  - {category: single_object, prompt: "a photo of a red bicycle leaning on a wall", expect: {objects: [bicycle], colors: {bicycle: red}}}
+  - {category: single_object, prompt: "a photo of a ceramic teapot", expect: {objects: [teapot]}}
+  - {category: single_object, prompt: "a photo of a golden retriever puppy", expect: {objects: [dog]}}
+  - {category: single_object, prompt: "a photo of a vintage typewriter", expect: {objects: [typewriter]}}
+  - {category: single_object, prompt: "a photo of a snow-capped mountain", expect: {objects: [mountain]}}
+  - {category: single_object, prompt: "a photo of a single sunflower", expect: {objects: [sunflower], counts: {sunflower: 1}}}
+  - {category: single_object, prompt: "a photo of an acoustic guitar", expect: {objects: [guitar]}}
+  - {category: single_object, prompt: "a photo of a hot air balloon", expect: {objects: [hot air balloon]}}
+  - {category: single_object, prompt: "a photo of a lighthouse", expect: {objects: [lighthouse]}}
+  - {category: single_object, prompt: "a photo of a chess board", expect: {objects: [chess board]}}
+  - {category: single_object, prompt: "a photo of a cactus in a clay pot", expect: {objects: [cactus, pot]}}
+  - {category: single_object, prompt: "a photo of a wristwatch on a table", expect: {objects: [watch]}}
+
+  # ── two-object composition (14) ───────────────────────────────────────────
+  - {category: two_object, prompt: "a cat sitting next to a laptop", expect: {objects: [cat, laptop]}}
+  - {category: two_object, prompt: "a bicycle parked beside a bench", expect: {objects: [bicycle, bench]}}
+  - {category: two_object, prompt: "a slice of pizza and a glass of soda", expect: {objects: [pizza, cup]}}
+  - {category: two_object, prompt: "a dog carrying a frisbee", expect: {objects: [dog, frisbee]}}
+  - {category: two_object, prompt: "a violin resting on a chair", expect: {objects: [violin, chair]}}
+  - {category: two_object, prompt: "a lamp and a stack of books on a desk", expect: {objects: [lamp, book]}}
+  - {category: two_object, prompt: "a surfer holding a surfboard on a beach", expect: {objects: [person, surfboard]}}
+  - {category: two_object, prompt: "a bird perched on a mailbox", expect: {objects: [bird, mailbox]}}
+  - {category: two_object, prompt: "a coffee cup beside a croissant", expect: {objects: [cup, croissant]}}
+  - {category: two_object, prompt: "a kite flying above a sailboat", expect: {objects: [kite, boat]}}
+  - {category: two_object, prompt: "a horse grazing near a fence", expect: {objects: [horse, fence]}}
+  - {category: two_object, prompt: "a camera and a map on a wooden table", expect: {objects: [camera, map]}}
+  - {category: two_object, prompt: "a robot handing a flower to a child", expect: {objects: [robot, person]}}
+  - {category: two_object, prompt: "an owl and a lantern on a tree branch", expect: {objects: [owl, lantern]}}
+
+  # ── counting (12) ─────────────────────────────────────────────────────────
+  - {category: counting, prompt: "a photo of two red balloons", expect: {objects: [balloon], counts: {balloon: 2}, colors: {balloon: red}}}
+  - {category: counting, prompt: "a photo of three coffee mugs in a row", expect: {objects: [cup], counts: {cup: 3}}}
+  - {category: counting, prompt: "a photo of four ducks swimming", expect: {objects: [duck], counts: {duck: 4}}}
+  - {category: counting, prompt: "a photo of five candles on a cake", expect: {objects: [candle, cake], counts: {candle: 5}}}
+  - {category: counting, prompt: "a photo of six oranges in a basket", expect: {objects: [orange], counts: {orange: 6}}}
+  - {category: counting, prompt: "a photo of two bicycles side by side", expect: {objects: [bicycle], counts: {bicycle: 2}}}
+  - {category: counting, prompt: "a photo of three penguins on ice", expect: {objects: [penguin], counts: {penguin: 3}}}
+  - {category: counting, prompt: "a photo of four wine bottles", expect: {objects: [bottle], counts: {bottle: 4}}}
+  - {category: counting, prompt: "a photo of two chairs at a table", expect: {objects: [chair], counts: {chair: 2}}}
+  - {category: counting, prompt: "a photo of three kites in the sky", expect: {objects: [kite], counts: {kite: 3}}}
+  - {category: counting, prompt: "a photo of a single lit lamp in a dark room", expect: {objects: [lamp], counts: {lamp: 1}}}
+  - {category: counting, prompt: "a photo of four sailboats on the horizon", expect: {objects: [boat], counts: {boat: 4}}}
+
+  # ── color binding (14) ────────────────────────────────────────────────────
+  - {category: color_binding, prompt: "a red backpack next to a blue skateboard", expect: {objects: [backpack, skateboard], colors: {backpack: red, skateboard: blue}}}
+  - {category: color_binding, prompt: "a green teapot beside a yellow mug", expect: {objects: [teapot, cup], colors: {teapot: green, cup: yellow}}}
+  - {category: color_binding, prompt: "a black cat on a white couch", expect: {objects: [cat, couch], colors: {cat: black, couch: white}}}
+  - {category: color_binding, prompt: "a purple umbrella over an orange chair", expect: {objects: [umbrella, chair], colors: {umbrella: purple, chair: orange}}}
+  - {category: color_binding, prompt: "a pink bicycle with a brown basket", expect: {objects: [bicycle, basket], colors: {bicycle: pink, basket: brown}}}
+  - {category: color_binding, prompt: "a blue bird on a red branch", expect: {objects: [bird], colors: {bird: blue}}}
+  - {category: color_binding, prompt: "a yellow taxi behind a green bus", expect: {objects: [car, bus], colors: {car: yellow, bus: green}}}
+  - {category: color_binding, prompt: "a white horse beside a black fence", expect: {objects: [horse, fence], colors: {horse: white, fence: black}}}
+  - {category: color_binding, prompt: "an orange life vest on a gray kayak", expect: {objects: [life vest, kayak], colors: {life vest: orange, kayak: gray}}}
+  - {category: color_binding, prompt: "a red apple beside a green pear", expect: {objects: [apple, pear], colors: {apple: red, pear: green}}}
+  - {category: color_binding, prompt: "a blue kite above a red tent", expect: {objects: [kite, tent], colors: {kite: blue, tent: red}}}
+  - {category: color_binding, prompt: "a golden lamp on a dark blue rug", expect: {objects: [lamp, rug], colors: {lamp: gold, rug: blue}}}
+  - {category: color_binding, prompt: "a pink donut with white frosting", expect: {objects: [donut], colors: {donut: pink}}}
+  - {category: color_binding, prompt: "a green frog on a brown log", expect: {objects: [frog, log], colors: {frog: green, log: brown}}}
+
+  # ── spatial relation (12) ─────────────────────────────────────────────────
+  - {category: spatial_relation, prompt: "a mug to the left of a laptop", expect: {objects: [cup, laptop], relation: left_of, relation_args: [cup, laptop]}}
+  - {category: spatial_relation, prompt: "a cat above a bookshelf", expect: {objects: [cat, bookshelf], relation: above, relation_args: [cat, bookshelf]}}
+  - {category: spatial_relation, prompt: "a dog below a picnic table", expect: {objects: [dog, table], relation: below, relation_args: [dog, table]}}
+  - {category: spatial_relation, prompt: "a lamp to the right of a bed", expect: {objects: [lamp, bed], relation: right_of, relation_args: [lamp, bed]}}
+  - {category: spatial_relation, prompt: "a boat to the left of a lighthouse", expect: {objects: [boat, lighthouse], relation: left_of, relation_args: [boat, lighthouse]}}
+  - {category: spatial_relation, prompt: "a bird above a scarecrow", expect: {objects: [bird, scarecrow], relation: above, relation_args: [bird, scarecrow]}}
+  - {category: spatial_relation, prompt: "a bicycle to the right of a car", expect: {objects: [bicycle, car], relation: right_of, relation_args: [bicycle, car]}}
+  - {category: spatial_relation, prompt: "a plant below a hanging painting", expect: {objects: [potted plant, painting], relation: below, relation_args: [potted plant, painting]}}
+  - {category: spatial_relation, prompt: "a cup to the left of a plate of food", expect: {objects: [cup, plate], relation: left_of, relation_args: [cup, plate]}}
+  - {category: spatial_relation, prompt: "a kite above a beach umbrella", expect: {objects: [kite, umbrella], relation: above, relation_args: [kite, umbrella]}}
+  - {category: spatial_relation, prompt: "a cat to the right of a dog on a sofa", expect: {objects: [cat, dog], relation: right_of, relation_args: [cat, dog]}}
+  - {category: spatial_relation, prompt: "a ball below a basketball hoop", expect: {objects: [ball, hoop], relation: below, relation_args: [ball, hoop]}}
+
+  # ── text in image (12) ────────────────────────────────────────────────────
+  - {category: text_in_image, prompt: 'a bakery window with a sign reading "FRESH BREAD"', expect: {text: "FRESH BREAD"}}
+  - {category: text_in_image, prompt: 'a laptop sticker that says "BUILD"', expect: {text: "BUILD"}}
+  - {category: text_in_image, prompt: 'a license plate reading "LAB 2026"', expect: {text: "LAB 2026"}}
+  - {category: text_in_image, prompt: 'a birthday banner spelling "HAPPY"', expect: {text: "HAPPY"}}
+  - {category: text_in_image, prompt: 'a coffee bag labeled "DARK ROAST"', expect: {text: "DARK ROAST"}}
+  - {category: text_in_image, prompt: 'a scoreboard displaying "3 - 1"', expect: {text: "3 - 1"}}
+  - {category: text_in_image, prompt: 'a jar with a handwritten label "SUGAR"', expect: {text: "SUGAR"}}
+  - {category: text_in_image, prompt: 'a subway sign reading "EXIT"', expect: {text: "EXIT"}}
+  - {category: text_in_image, prompt: 'a whiteboard with the equation "E=mc2"', expect: {text: "E=mc2"}}
+  - {category: text_in_image, prompt: 'a movie marquee spelling "TONIGHT"', expect: {text: "TONIGHT"}}
+  - {category: text_in_image, prompt: 'a delivery box stamped "FRAGILE"', expect: {text: "FRAGILE"}}
+  - {category: text_in_image, prompt: 'a keyboard key engraved with "ENTER"', expect: {text: "ENTER"}}
+
+  # ── attribute binding (8) ─────────────────────────────────────────────────
+  - {category: attribute_binding, prompt: "a wooden chair and a metal table", expect: {objects: [chair, table], attributes: {chair: wooden, table: metal}}}
+  - {category: attribute_binding, prompt: "a glass vase and a plastic cup", expect: {objects: [vase, cup], attributes: {vase: glass, cup: plastic}}}
+  - {category: attribute_binding, prompt: "a leather sofa beside a marble lamp", expect: {objects: [couch, lamp], attributes: {couch: leather, lamp: marble}}}
+  - {category: attribute_binding, prompt: "a spherical balloon next to a cubic box", expect: {objects: [balloon, box], attributes: {balloon: round, box: cubic}}}
+  - {category: attribute_binding, prompt: "a striped shirt and a polka-dot tie", expect: {objects: [shirt, tie], attributes: {shirt: striped, tie: "polka-dot"}}}
+  - {category: attribute_binding, prompt: "a rusty bicycle and a shiny new car", expect: {objects: [bicycle, car], attributes: {bicycle: rusty, car: shiny}}}
+  - {category: attribute_binding, prompt: "a fluffy cat on a smooth stone floor", expect: {objects: [cat, floor], attributes: {cat: fluffy, floor: smooth}}}
+  - {category: attribute_binding, prompt: "a transparent bottle and an opaque jar", expect: {objects: [bottle, jar], attributes: {bottle: transparent, jar: opaque}}}
+
+  # ── scene (8) ─────────────────────────────────────────────────────────────
+  - {category: scene, prompt: "a bustling night market with food stalls and string lights"}
+  - {category: scene, prompt: "a quiet library reading room with tall wooden shelves", expect: {objects: [bookshelf]}}
+  - {category: scene, prompt: "a foggy harbor at dawn with docked fishing boats", expect: {objects: [boat]}}
+  - {category: scene, prompt: "a cozy mountain cabin interior with a fireplace", expect: {objects: [fireplace]}}
+  - {category: scene, prompt: "a busy city crosswalk in the rain with umbrellas", expect: {objects: [umbrella]}}
+  - {category: scene, prompt: "a desert highway stretching toward distant mesas"}
+  - {category: scene, prompt: "an autumn park path covered in fallen leaves with a bench", expect: {objects: [bench]}}
+  - {category: scene, prompt: "a spaceship cockpit overlooking a ringed planet"}
+
+  # ── style (8) ─────────────────────────────────────────────────────────────
+  - {category: style, prompt: "a watercolor painting of a lighthouse at sunset", expect: {objects: [lighthouse]}}
+  - {category: style, prompt: "a pixel-art scene of a knight in a forest", expect: {objects: [knight]}}
+  - {category: style, prompt: "an art-deco travel poster of a mountain railway"}
+  - {category: style, prompt: "a charcoal sketch portrait of an elderly fisherman", expect: {objects: [person]}}
+  - {category: style, prompt: "a low-poly 3D render of a red sports car", expect: {objects: [car], colors: {car: red}}}
+  - {category: style, prompt: "a Ukiyo-e woodblock print of a wave and Mount Fuji", expect: {objects: [mountain]}}
+  - {category: style, prompt: "a cyberpunk neon street scene with flying cars"}
+  - {category: style, prompt: "an oil painting still life of fruit in a bowl", expect: {objects: [bowl]}}

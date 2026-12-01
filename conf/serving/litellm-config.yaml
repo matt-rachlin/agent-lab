@@ -1,0 +1,587 @@
+# LiteLLM proxy config.
+#
+# Routing matrix (Phase 19b):
+#   * Phase 19a big-model lanes (qwen3-30b-a3b-moe, gpt-oss-20b-local,
+#     phi-4-reasoning-14b, …) -> llama-swap on host port 8080. llama-swap
+#     owns the matrix-group / TTL eviction logic; clients MUST send
+#     keep_alive=0 (see docs/runbooks/llama-swap-runbook.md).
+#   * Pre-existing local Ollama models (qwen3-14b-q4, llama3.1-8b-q4, …)
+#     still route directly to Ollama on 11434 — they are fast to load and
+#     don't benefit from llama-swap's grouping.
+#   * Ollama Cloud models (gpt-oss-120b-cloud, glm-5.1-cloud, …) keep
+#     their direct routes; cloud isn't VRAM-bound.
+
+model_list:
+  # EXP-071 substrate note (2026-07-10): the four Arm-A lanes above are
+  # temporarily repointed at the RunPod 2x4090 (ollama PINNED 0.30.7 for
+  # renderer parity with the pre-reg; same weights). Q6+4B -> pod GPU0
+  # (:11435), Q4-lane+qwen3-14b -> pod GPU1 (:11436). Restore :11434 at
+  # pod teardown.
+
+  # ---- Phase 19a local big models (routed through llama-swap) ----
+  #
+  # PERF #4 (2026-07-10 review): these llama-swap-backed lanes are VRAM-bound
+  # and cold-load a fresh llama.cpp process on a TTL miss. The global
+  # num_retries:3 amplified that cold-load into up to 3 back-to-back swap
+  # attempts (VRAM thrash) for one logical request. Prefer ONE attempt with a
+  # generous timeout over multi-retry: per-deployment `num_retries: 1` +
+  # `timeout: 900` here. Cloud lanes keep the global num_retries:3 (they have
+  # fallbacks and aren't VRAM-bound). NOTE: the global router_settings
+  # retry_policy (InternalServerErrorRetries/TimeoutErrorRetries) is
+  # error-class-specific and left as-is so it stays uniform across cloud lanes.
+  - model_name: qwen3-30b-a3b-moe
+    litellm_params:
+      model: openai/qwen3-30b-a3b-moe
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 900
+      num_retries: 1
+
+  - model_name: gpt-oss-20b-local
+    litellm_params:
+      model: openai/gpt-oss-20b-local
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 900
+      num_retries: 1
+
+  - model_name: phi-4-reasoning-14b
+    litellm_params:
+      model: openai/phi-4-reasoning-14b
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 900
+      num_retries: 1
+
+  # Nemotron Nano 2 9B (hybrid Mamba-Transformer) -> llama-swap medium-llm group.
+  # Reasoning ON (model default) — required for native tool calls on this path.
+  - model_name: nemotron-nano-9b-v2
+    litellm_params:
+      model: openai/nemotron-nano-9b-v2
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 900
+      num_retries: 1
+
+  # Ollama-served nemotron variants. Unlike the llama-server (--jinja) path above,
+  # Ollama's nemotron-3-nano renderer/parser handles PARALLEL tool calls, so these
+  # are the lanes used for BFCL (the llama-server path caps at ~57% on parallel).
+  - model_name: nemotron-nano-9b-v2-ollama
+    litellm_params:
+      model: ollama_chat/nemotron-nano-9b-v2
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+  - model_name: nemotron-3-nano-4b
+    litellm_params:
+      model: ollama_chat/nemotron-3-nano:4b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+  # Official NVIDIA 4B GGUF (pulled 2026-07-08) — agentic-trained
+  # (Nemotron-Agentic-v1 + RL-Agentic-Conversational-Tool-Use); NVIDIA's own
+  # embedded template, distinct from the older `nemotron-3-nano:4b` ollama tag.
+  - model_name: nemotron-3-nano-4b-official
+    litellm_params:
+      model: ollama_chat/hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+  # Nemotron-Nano-9B-v2 at Q6_K (bartowski, pulled 2026-07-08) — the flagship
+  # local tool-caller (BFCL v3 66.9 published). Fresh quant on ollama 0.30.7
+  # (post llama.cpp #20268/PR#20270 fix); Ollama renderer handles parallel
+  # tool calls (the llama-swap --jinja lane caps ~57% on parallel). EXP-071.
+  - model_name: nemotron-nano-9b-v2-q6-ollama
+    litellm_params:
+      model: ollama_chat/hf.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF:Q6_K
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+
+  # qwen3-30b-a3b via Ollama — true (parallel-capable) number vs the llama-server
+  # lane's ~57% ceiling. 18GB MoE, CPU-offloaded on the 12GB card (slow). think:false
+  # set per-sweep (model_defaults) per F-009.
+  - model_name: qwen3-30b-a3b-ollama
+    litellm_params:
+      model: ollama_chat/qwen3-30b-a3b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+
+  - model_name: hermes-4.3-36b
+    litellm_params:
+      model: openai/hermes-4.3-36b
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 900
+      num_retries: 1
+
+  # SGLang Phase 1: AWQ-W4A16 Qwen3-4B (throughput tier) -> llama-swap proxy
+  # (port 8080), which launches the SGLang container. OpenAI-compatible route,
+  # mirroring the qwen3-30b-a3b-moe llama-swap lane. Not an ollama_chat/ route,
+  # so it skips the ollama keep_alive preflight.
+  - model_name: qwen3-4b-awq
+    litellm_params:
+      model: openai/qwen3-4b-awq
+      api_base: http://100.64.0.10:8080/v1
+      api_key: dummy
+      timeout: 600
+    model_info:
+      # SGLang shares the llama-swap :8080 port, so the engine cannot be
+      # derived structurally — declare it. lab_certified:false marks this lane
+      # UNVALIDATED per ADR-015 (corrected --tool-call-parser qwen never got its
+      # N>=8 BFCL rerun); the route policy refuses certified/quality-sensitive
+      # traffic to it until that revalidation lands (EXEC-04).
+      lab_engine: sglang
+      lab_certified: false
+
+  # ---- Phase 19e quality-ceiling lane (routed through llama-swap) ----
+  # llama-3.3-70b-q4-local removed 2026-07-09 (disk trim; GGUF deleted,
+  # re-downloadable: bartowski/Llama-3.3-70B-Instruct-GGUF Q4_K_M).
+
+  # ---- local Ollama models (12GB-fitting) ----
+  - model_name: qwen3-14b-q4
+    litellm_params:
+      model: ollama_chat/qwen3:14b-q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen3-8b-q5
+    litellm_params:
+      # audit D8/X-8: q5_K_M tag never existed in ollama (route 404'd at dispatch);
+      # repointed to the present qwen3:8b tag. NOTE: quant differs (was q5_K_M, now
+      # the default q4_K_M) — do NOT compare old sweep numbers keyed on this route
+      # across the quant change.
+      model: ollama_chat/qwen3:8b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: llama3.1-8b-q4
+    litellm_params:
+      model: ollama_chat/llama3.1:8b-instruct-q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # EXP-059 (iterated_debate) debater roster — pre-reg-pinned aliases.
+  # Both full-precision Ollama tags pulled 2026-06-25.
+  - model_name: llama3.1-8b
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen2.5-7b-instruct
+    litellm_params:
+      model: ollama_chat/qwen2.5:7b-instruct
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # Vision critic for the diffusion refine loop (EXP-081 hard dependency;
+  # only on-box Qwen2.5-VL is the ollama 7B — pinned 2026-07-15).
+  - model_name: qwen2.5-vl-7b-local
+    litellm_params:
+      model: ollama_chat/qwen2.5vl:7b
+      api_base: http://100.64.0.10:11434
+      # keep_alive: 0 — the critic MUST release VRAM after each call. On the
+      # 12 GB card a resident 7B VLM (~6.8 GB) + the vqascore scorer's own
+      # Qwen2.5-VL-3B = CUDA OOM (EXP-081 smoke, 2026-07-15). ADR-076
+      # single-model-resident applies to our own critic too; ollama does not
+      # honour gpu_lease, so the unload has to be requested here.
+      keep_alive: 0
+
+  - model_name: phi-4-q4
+    litellm_params:
+      # audit D8/X-8: the phi-4:14b-q4_K_M tag never existed in ollama (route
+      # 404'd at dispatch); repointed to the present phi4:latest. NOTE: phi4:latest
+      # is itself a q4_K_M build, so behaviour should match — but verify the tag's
+      # quant if a sweep depends on it.
+      model: ollama_chat/phi4:latest
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: gemma3-12b-q4
+    litellm_params:
+      model: ollama_chat/gemma3:12b-it-q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: gemma4-12b
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: granite4-tiny-h
+    litellm_params:
+      model: ollama_chat/granite4:tiny-h
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen3-coder-30b
+    litellm_params:
+      model: ollama_chat/qwen3-coder:30b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen2.5-coder-32b-q4_k_m
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:32b-instruct-q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: devstral-24b
+    litellm_params:
+      model: ollama_chat/devstral:24b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen3-8b
+    litellm_params:
+      model: ollama_chat/qwen3:8b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: phi4
+    litellm_params:
+      model: ollama_chat/phi4:latest
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen2.5-coder-7b-q8
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:7b-instruct-q8_0
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # ---- Math-reasoning models (Wave 1 from plan-master-2026-06-17) ----
+  # Three 7B-class math specialists for the stats_consultant body
+  # (see runbook-math-reasoning-agent-shape):
+  #   * mathstral-7b — single-shot CoT, no tools (cheap verifier).
+  #   * qwen2-math-7b — TIR (tool-integrated reasoning); switches modes
+  #     natively. Fallback for Qwen2.5-Math (unavailable on ollama:library).
+  #   * deepseek-r1-7b — chain-of-thought reasoning distillation; broad
+  #     reasoning lane (math + general reasoning).
+  - model_name: mathstral-7b
+    litellm_params:
+      model: ollama_chat/mathstral:7b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: qwen2-math-7b
+    litellm_params:
+      model: ollama_chat/qwen2-math:7b-instruct
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: deepseek-r1-7b
+    litellm_params:
+      model: ollama_chat/deepseek-r1:7b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # qwen2.5-math-7b — HF GGUF via bartowski's mirror. The bartowski Modelfile
+  # ships the upstream Qwen2.5 chat_template (which embeds <tool_call> blocks
+  # in the system prompt) so unlike the mathstral / qwen2-math / deepseek-r1
+  # lanes above, Ollama does NOT 500 with "does not support tools" — it
+  # accepts the schema. But empirically the 7B Math model does not emit
+  # parseable <tool_call> XML reliably; it free-forms the schema back into
+  # prose. Used in practice by stats_consultant via the prompt-parsing TIR
+  # fallback (consult mode="prompt"), which is robust to non-tool models.
+  - model_name: qwen2.5-math-7b
+    litellm_params:
+      model: ollama_chat/hf.co/bartowski/Qwen2.5-Math-7B-Instruct-GGUF:Q4_K_M
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # ---- Ollama Cloud models (proxied transparently by local daemon) ----
+  - model_name: gpt-oss-20b-cloud
+    litellm_params:
+      model: ollama_chat/gpt-oss:20b-cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 600
+
+  - model_name: gpt-oss-120b-cloud
+    litellm_params:
+      model: ollama_chat/gpt-oss:120b-cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 600
+    model_info:
+      input_cost_per_token: 0.0000002  # $0.20/M (proxy — see F-026)
+      output_cost_per_token: 0.0000008  # $0.80/M (proxy)
+
+  - model_name: glm-5.1-cloud
+    litellm_params:
+      model: ollama_chat/glm-5.1:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 600
+    model_info:
+      input_cost_per_token: 0.0000002  # $0.20/M (proxy — see F-026)
+      output_cost_per_token: 0.0000008  # $0.80/M (proxy)
+
+  # GLM-5.2 (Z.ai) — 756B params, ~976K usable context, reasoning_effort
+  # knob ("high" / "max" per Ollama card). Added 2026-06-28 as the first
+  # per-model harness target (see packages/lab-platform/.../model_harness/).
+  # glm-5.1-cloud remains the eval-substrate default (judge, contamination
+  # probe, trajectory grading) until per-model harness validation lands.
+  - model_name: glm-5.2-cloud
+    litellm_params:
+      model: ollama_chat/glm-5.2:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      input_cost_per_token: 0.0000002  # $0.20/M (proxy estimate — pending Z.ai pricing)
+      output_cost_per_token: 0.0000008  # $0.80/M (proxy estimate)
+
+  # Devstral 24B (Mistral) — local via Ollama. 2026-06-28: added as
+  # the third harness target (after glm-5.2-cloud + gpt-oss-120b-cloud)
+  # to stress-test the model_harness abstraction with a *non-reasoning*
+  # local model. Distinct surface: no native thinking, code-specialized,
+  # OpenAI-format tool calls via Ollama's renderer. Local hosting fills
+  # the third corner of the (cloud/local) × (reasoning/none) matrix.
+  - model_name: devstral-24b-local
+    litellm_params:
+      model: ollama_chat/devstral:24b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 600
+
+  - model_name: qwen3-coder-480b-cloud
+    litellm_params:
+      model: ollama_chat/qwen3-coder:480b-cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+
+  - model_name: deepseek-v31-671b-cloud
+    litellm_params:
+      model: ollama_chat/deepseek-v3.1:671b-cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      # Legacy route (superseded by deepseek-v4-pro-cloud) but still active +
+      # callable. Proxy-estimate cost so the serving catalog's fail-closed
+      # paid-route price check passes and a call is never logged as $0 (EXEC-07).
+      input_cost_per_token: 0.0000002  # $0.20/M (proxy)
+      output_cost_per_token: 0.0000008  # $0.80/M (proxy)
+
+  # kimi-k2-thinking-cloud route removed 2026-07-09 — no ollama manifest backed it (dead route).
+
+  - model_name: qwen3-vl-235b-cloud
+    litellm_params:
+      model: ollama_chat/qwen3-vl:235b-cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+
+  # --------------------------------------------------------------------------
+  # 2026-06-16 ADR-026 tier-1 bake-off candidates (EXP-029).
+  # Each routes through the local Ollama daemon, which proxies to Ollama Cloud
+  # when given a *-cloud-suffixed tag. The runtime classifies these as tier=1
+  # via the `*-cloud` model-name suffix (lab.platform.model_tier).
+  # Apply by restarting litellm AFTER pueue gpu drains:
+  #   cd /data/lab/services && podman-compose up -d --force-recreate litellm
+  # --------------------------------------------------------------------------
+
+  # ---- EXP-029 bake-off cloud models ----
+  #
+  # 2026-06-16 F-026 followup: Ollama Cloud actual billing is per-quota,
+  # not per-token at the LiteLLM seam — every call previously logged
+  # cost_usd=$0, leaving ADR-026's spend ledger blind to tier-1 usage.
+  # The model_info input/output rates below are TOKEN-VOLUME PROXIES,
+  # not authoritative dollar amounts: they exist so the spend cap arms
+  # and per-model spend is monotone. Calibration baseline is the
+  # community-reported $0.20/M input + $0.80/M output for similar-class
+  # open-weight providers (Together, Fireworks, DeepInfra Q3 2026).
+  # Treat dollar totals on actor_spend as *upper-bound estimates*.
+  # If Ollama Cloud publishes real per-token pricing, update here AND
+  # log the rate-change in CHANGELOG.
+  - model_name: minimax-m3-cloud
+    litellm_params:
+      model: ollama_chat/minimax-m3:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      input_cost_per_token: 0.0000002  # $0.20/M (proxy)
+      output_cost_per_token: 0.0000008  # $0.80/M (proxy)
+
+  - model_name: kimi-k2.6-cloud
+    litellm_params:
+      model: ollama_chat/kimi-k2.6:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      input_cost_per_token: 0.0000002
+      output_cost_per_token: 0.0000008
+
+  # kimi-k2.7-code-cloud added 2026-07-22 for the deployable-agent verified-cert
+  # run (coder-tuned kimi, Ollama Cloud tag kimi-k2.7-code). Registry row already
+  # existed (models.litellm_id) but the route was never wired here.
+  - model_name: kimi-k2.7-code-cloud
+    litellm_params:
+      model: ollama_chat/kimi-k2.7-code:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      input_cost_per_token: 0.0000002
+      output_cost_per_token: 0.0000008
+
+  - model_name: deepseek-v4-pro-cloud
+    litellm_params:
+      model: ollama_chat/deepseek-v4-pro:cloud
+      api_base: http://100.64.0.10:11434
+      max_tokens: 16384
+      timeout: 900
+    model_info:
+      input_cost_per_token: 0.0000002
+      output_cost_per_token: 0.0000008
+
+  # 2026-06-16: qwen3.6-27b-cloud row removed — Ollama Cloud catalog does
+  # not expose that tag (qwen3.6:27b is local-only at the time of writing).
+  # EXP-029 substitutes gpt-oss-120b-cloud (already wired above) so the
+  # bake-off has 5 distinct families: glm, kimi, deepseek, minimax,
+  # gpt-oss.
+
+  - model_name: qwen3-4b-ft-toolcall-q4-latest
+    litellm_params:
+      model: ollama_chat/qwen3-4b-ft-toolcall-q4:latest
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  # 2026-06-15: route to the INSTRUCT variant. The bare `qwen3:4b` tag in
+  # ollama has rolled over to Qwen3-4B-Thinking-2507 (general.finetune=Thinking),
+  # whose template unconditionally prefills <think>, causing every BFCL cell
+  # to burn 1024 tokens on content-channel reasoning and never emit tool_calls.
+  # The Instruct-2507 variant is the correct base for tool-call eval.
+  - model_name: qwen3-4b
+    litellm_params:
+      model: ollama_chat/qwen3:4b-instruct
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+
+  - model_name: gpt-oss-20b-ollama
+    litellm_params:
+      model: ollama_chat/gpt-oss:20b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 900
+
+  # Phase 1 D (ADR-027) — Llama-Guard-3-8B safety classifier.
+  # Routed under the guard/* virtual-model namespace so guard.py + EXP-048
+  # can opt in without colliding with the rest of the model_list. Ollama
+  # backend: `ollama pull llama-guard3:8b` landed 2026-06-18.
+  - model_name: guard/llama-guard-3-8b
+    litellm_params:
+      model: ollama_chat/llama-guard3:8b
+      api_base: http://100.64.0.10:11434
+      keep_alive: 5m
+      timeout: 120
+
+  # --------------------------------------------------------------------------
+  # ---- OpenRouter (DORMANT until payment is set up) — council R16, R18 ----
+  # No payment method is configured on the OpenRouter account yet, so these
+  # rows are commented and NO registry card (conf/council/registry.yaml)
+  # references a *-openrouter route. Zero traffic, zero cost.
+  #
+  # Activation path (one step once payment exists):
+  #   (a) uncomment the rows below;
+  #   (b) restart litellm with the key injected via cs (never in a file/argv):
+  #       cd /data/lab/services && cs use OPENROUTER_API_KEY -- podman-compose up -d --force-recreate litellm
+  #       (compose passes OPENROUTER_API_KEY through to the container env);
+  #   (c) point the relevant cloud cards' `litellm_route` in
+  #       conf/council/registry.yaml at the *-openrouter rows.
+  # Key already lives in the cs store as OPENROUTER_API_KEY (libsecret,
+  # persisted; see ~/docs/registries/secrets/index.md). The council virtual
+  # key's max_budget covers these rows automatically once activated (R17).
+  #
+  # - model_name: kimi-k2.6-openrouter
+  #   litellm_params:
+  #     model: openrouter/moonshotai/kimi-k2.6
+  #     api_key: os.environ/OPENROUTER_API_KEY
+  #     max_tokens: 16384
+  #     timeout: 900
+  #
+  # - model_name: glm-5.2-openrouter
+  #   litellm_params:
+  #     model: openrouter/z-ai/glm-5.2
+  #     api_key: os.environ/OPENROUTER_API_KEY
+  #     max_tokens: 16384
+  #     timeout: 900
+  #
+  # - model_name: deepseek-v4-pro-openrouter
+  #   litellm_params:
+  #     model: openrouter/deepseek/deepseek-v4-pro
+  #     api_key: os.environ/OPENROUTER_API_KEY
+  #     max_tokens: 16384
+  #     timeout: 900
+  # --------------------------------------------------------------------------
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false
+  request_timeout: 600
+  num_retries: 3
+  # ADR-018: fallbacks are cloud-tier only and never cross size/tier regime —
+  # a request must not silently change tier, privacy location, or the system
+  # under test. The old gpt-oss-120b-cloud fallback ended at the LOCAL
+  # qwen3-14b-q4 (tier 0), which would drop a tier-1 request onto the box
+  # mid-flight and invalidate both policy and experimental comparability
+  # (EXEC-02). Fallbacks are now tier-preserving (all peers are tier-1 cloud);
+  # tests/unit/platform/test_serving_catalog.py asserts this invariant.
+  fallbacks:
+    - gpt-oss-120b-cloud: ["gpt-oss-20b-cloud"]
+    - qwen3-coder-480b-cloud: ["gpt-oss-120b-cloud"]
+    - deepseek-v31-671b-cloud: ["gpt-oss-120b-cloud"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  store_model_in_db: true
+
+router_settings:
+  routing_strategy: simple-shuffle
+  # Cooldown was 30s; bumped to 60s so a transient cold-load 502 from
+  # llama-swap doesn't drop a model out of the routing pool for too long,
+  # but is still long enough to dodge a hot crash-loop. (Phase 19e #74.)
+  cooldown_time: 60
+  # Issue #74: cold-load 502 from llama-swap.
+  # When the big-model lane (qwen3-30b-a3b-moe,
+  # gpt-oss-20b-local, phi-4-reasoning-14b) has TTL'd out, the next call
+  # forces a fresh llama.cpp process to spawn. The first 1-2s of that
+  # spawn occasionally exits prematurely (upstream process supervisor
+  # race) and llama-swap returns HTTP 502 "upstream command exited
+  # prematurely but successfully". A retry usually succeeds because the
+  # second attempt gets the now-warm process.
+  # `num_retries: 3` above counts overall attempts; `InternalServerError-
+  # Retries: 2` ensures 5xx responses (including 502 BadGateway from
+  # llama-swap) are explicitly retried before falling back. Other error
+  # classes default to LiteLLM's normal behavior.
+  retry_policy:
+    InternalServerErrorRetries: 2
+    TimeoutErrorRetries: 2
+    RateLimitErrorRetries: 2
+    AuthenticationErrorRetries: 0
+    BadRequestErrorRetries: 0
+    ContentPolicyViolationErrorRetries: 0
+  # Don't let a single 502 cool down a llama-swap-backed model immediately
+  # (it'd fall back to a smaller model and lose the experiment cell's
+  # apples-to-apples comparison). Three consecutive 5xx in a minute is
+  # still a real outage and should trip cooldown.
+  allowed_fails_policy:
+    InternalServerErrorAllowedFails: 3
+    TimeoutErrorAllowedFails: 3
+    # SGLang Phase 1 Stage B: the qwen3-4b-awq arm is a SINGLE deployment with
+    # no fallback peer, so a transient upstream 429 (KV pressure on a hot
+    # continuous-batching burst) must NOT cooldown the deployment — that turns
+    # one 429 into a 60s blackout that cascades the whole concurrent sweep
+    # (observed: 501/512 cells failed). High threshold = rely on retries
+    # (RateLimitErrorRetries above) + SGLang's own queue to absorb bursts;
+    # the deployment only cools down on a genuine sustained rate-limit storm.
+    RateLimitErrorAllowedFails: 1000

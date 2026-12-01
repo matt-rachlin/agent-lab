@@ -1,0 +1,3275 @@
+:root {
+  /* base — system #121212 lightened + navy-shifted toward Turbo low end #30123b */
+  --bg: #0c0d16; /* app background */
+  --bg-2: #101223; /* rail + ribbon + status bar (the chrome) */
+  --panel: #14162a; /* cards, table header, elevated surfaces */
+  --panel-2: #1b1e38; /* hover / selected / inputs */
+  --border: #262b4d; /* hairlines (navy-shifted from system #3a3a3a) */
+  --border-2: #39417033; /* faint */
+  --fg: #d7dbe8; /* text (≈ system #d4d4d4) */
+  --fg-dim: #8b93b4;
+  --fg-faint: #5b6488;
+
+  /* Turbo colormap ramp (sampled) */
+  --t-navy: #3a2f8f;
+  --t-blue: #4562e0;
+  --t-azure: #3aa0fb;
+  --t-cyan: #1fd0d5;
+  --t-teal: #22e0a8;
+  --t-green: #35e05a;
+  --t-lime: #8ff03a;
+  --t-yellow: #ecd53a;
+  --t-amber: #f7b32b;
+  --t-orange: #fb8b24;
+  --t-red: #f0531c;
+  --t-crimson: #d21f3c;
+
+  /* semantic mapping — use these everywhere */
+  --accent: #1fd0d5; /* brand, links, focus, active rail (Turbo cyan) */
+  --accent-dim: #159ba0;
+  --ok: #35e05a; /* done / up / success */
+  --info: #3aa0fb; /* running / sweeping / info */
+  --warn: #f7b32b; /* warning / degraded / paused */
+  --err: #f0531c; /* error / down / denied / failed */
+  --crit: #d21f3c; /* critical / killed */
+  --purple: #8a6cf0; /* ≈ system violet #7B5EA7 */
+  font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 13px;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 40px 1fr 26px;
+  height: 100vh;
+}
+.ribbon {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+.ribbon .brand {
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+.ribbon .chip {
+  color: var(--fg-dim);
+}
+.ribbon .chip b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.ribbon .chip.warn b {
+  color: var(--warn);
+}
+.ribbon .spacer {
+  flex: 1;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.dot.live {
+  background: var(--ok);
+}
+.dot.durable-only {
+  background: var(--accent);
+}
+.dot.stale {
+  background: var(--warn);
+}
+.dot.unreachable,
+.dot.unknown {
+  background: var(--err);
+}
+.dot.off {
+  background: var(--fg-dim);
+}
+
+.rail {
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  padding: 8px 0;
+}
+.rail a {
+  display: block;
+  padding: 7px 16px;
+  color: var(--fg-dim);
+  text-decoration: none;
+  cursor: pointer;
+}
+.rail a.active {
+  color: var(--fg);
+  background: var(--panel-2);
+  border-left: 2px solid var(--accent);
+}
+.rail a:hover {
+  color: var(--fg);
+}
+.rail .count {
+  float: right;
+  color: var(--fg-dim);
+}
+
+.stage {
+  overflow: auto;
+  padding: 14px 18px;
+}
+.stage h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.stage .sub {
+  color: var(--fg-dim);
+  margin-bottom: 14px;
+}
+
+.statusbar {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--fg-dim);
+}
+.statusbar .src {
+  white-space: nowrap;
+}
+
+table.fleet {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.fleet th {
+  text-align: left;
+  color: var(--fg-dim);
+  font-weight: 500;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+table.fleet td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--panel-2);
+}
+table.fleet tr:hover td {
+  background: var(--panel);
+}
+.kind {
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.status-pill {
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid transparent;
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+.status-pill.queued {
+  color: var(--t-blue);
+  border-color: color-mix(in srgb, var(--t-blue) 36%, transparent);
+  background: color-mix(in srgb, var(--t-blue) 14%, transparent);
+}
+.status-pill.running,
+.status-pill.sweeping {
+  color: var(--info);
+  border-color: color-mix(in srgb, var(--info) 36%, transparent);
+  background: color-mix(in srgb, var(--info) 14%, transparent);
+}
+.status-pill.errored,
+.status-pill.removed {
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 36%, transparent);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+}
+.status-pill.paused,
+.status-pill.gone {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 36%, transparent);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+.att {
+  color: var(--warn);
+  margin-left: 6px;
+}
+.att.orphan-container {
+  color: var(--crit);
+}
+.att.awaiting-confirmation {
+  color: var(--warn);
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.filters button {
+  background: var(--panel-2);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+}
+.filters button.active {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+.empty {
+  color: var(--fg-dim);
+  padding: 40px;
+  text-align: center;
+}
+.mono-dim {
+  color: var(--fg-dim);
+}
+
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40px 1fr 26px;
+  }
+  .rail {
+    display: none;
+  }
+}
+
+/* ── Phase 1 views (RunCockpit / ApprovalInbox / ChatSwitchboard) ───────────── */
+
+/* App shell: rail entries and ribbon chips are now <button>; strip the default
+   button chrome so they read identically to the former <a>/.brand/.chip. */
+.rail button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 16px;
+  color: var(--fg-dim);
+  background: none;
+  border: 0;
+  border-left: 2px solid transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.rail button.active {
+  color: var(--fg);
+  background: var(--panel-2);
+  border-left-color: var(--accent);
+}
+.rail button:hover {
+  color: var(--fg);
+}
+
+.ribbon .brand {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+.chip.clickable,
+.chip button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.chip.clickable:hover,
+.chip button:hover {
+  color: var(--fg);
+}
+
+/* Awaiting-confirmation banner — a run is blocked on a human decision. */
+.banner-confirm {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  color: var(--warn);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Steer button bar. */
+.steerbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.steer {
+  background: var(--panel-2);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  padding: 3px 12px;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.steer:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--fg-dim);
+}
+.steer:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.steer.confirm {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.steer.confirm:hover:not(:disabled) {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* published → observed-fact receipt (one-liner). */
+.receipt {
+  margin: 4px 0 10px;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+
+/* Two-column cockpit: timeline left, conversation right. */
+.cockpit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 8px;
+  align-items: start;
+}
+.timeline,
+.convo {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 8px 10px;
+  max-height: calc(100vh - 240px);
+  overflow: auto;
+}
+.pane-title {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--fg-dim);
+  margin-bottom: 6px;
+  position: sticky;
+  top: -8px;
+  background: var(--panel);
+  padding-bottom: 4px;
+}
+
+/* One event row. */
+.ev {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--panel-2);
+}
+.ev:last-child {
+  border-bottom: 0;
+}
+.ev-seq {
+  color: var(--fg-dim);
+  min-width: 34px;
+  text-align: right;
+}
+.ev-type {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ev-src {
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+.ev-fid {
+  color: var(--purple);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.ev-sum {
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* Chat bubbles. */
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.msg.user {
+  border-left: 2px solid var(--accent);
+}
+.msg.assistant {
+  border-left: 2px solid var(--ok);
+}
+.msg.system {
+  border-left: 2px solid var(--fg-dim);
+}
+.msg.steering {
+  border-left: 2px solid var(--warn);
+}
+.msg-role {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+}
+.msg-text {
+  color: var(--fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Approval Inbox ─────────────────────────────────────────────────────────── */
+
+.lane-title {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--fg-dim);
+  margin: 16px 0 8px;
+}
+.approval {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.approval-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.approval-head b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Risk pill — colored by declared side-effect. */
+.side-effect {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--panel-2);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+}
+.side-effect.read {
+  color: var(--fg-dim);
+}
+.side-effect.external_read {
+  color: var(--t-azure);
+  border-color: color-mix(in srgb, var(--t-azure) 36%, transparent);
+  background: color-mix(in srgb, var(--t-azure) 14%, transparent);
+}
+.side-effect.write_local {
+  color: var(--t-yellow);
+  border-color: color-mix(in srgb, var(--t-yellow) 36%, transparent);
+  background: color-mix(in srgb, var(--t-yellow) 14%, transparent);
+}
+.side-effect.irreversible {
+  color: var(--crit);
+  border-color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 14%, transparent);
+}
+
+.approval-args {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  max-height: 200px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 12px;
+  white-space: pre;
+}
+.approval-prompt {
+  margin: 8px 0 0;
+  color: var(--fg);
+}
+.approval-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+/* Plain-English explanation of what an approval actually grants. */
+.approval-what {
+  margin: 6px 0 2px;
+  color: var(--fg);
+  line-height: 1.45;
+}
+.approval-what b {
+  color: var(--fg);
+}
+.approval-grant {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--fg-dim);
+}
+.approval-grant .grant-yes {
+  color: var(--t-azure);
+}
+.approval-grant .grant-no {
+  color: var(--fg-dim);
+}
+/* Collapsible raw payload — available but not shouting over the summary. */
+.approval-details {
+  margin-top: 8px;
+}
+.approval-details > summary {
+  cursor: pointer;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+
+/* Trust ledger — per-actor rollup chips (collapse the automated wall of rows). */
+.trust-actor-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.trust-actor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--fg-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.trust-actor-chip:hover {
+  color: var(--fg);
+}
+.trust-actor-chip.active {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.trust-actor-name {
+  font-family: var(--mono, monospace);
+}
+.trust-actor-count {
+  padding-left: 2px;
+}
+
+/* A button styled as an inline accent link. */
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ── Chat Switchboard ───────────────────────────────────────────────────────── */
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+.chat-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+.chat-form select,
+.chat-form textarea {
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.chat-form select:focus,
+.chat-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.chat-form textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.spec-detail {
+  font-size: 12px;
+}
+.chat-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.stub-toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .cockpit {
+    grid-template-columns: 1fr;
+  }
+  .timeline,
+  .convo {
+    max-height: none;
+  }
+}
+
+/* ── Dispatch Console (spec §5 D6) — dry-run / gate preview ──────────────────── */
+
+.dispatch-input {
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.dispatch-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.dispatch-result {
+  margin-top: 16px;
+  max-width: 100%;
+}
+.dispatch-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--panel-2);
+}
+.dispatch-row > .mono-dim:first-child {
+  min-width: 110px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.mono-path {
+  color: var(--fg);
+  word-break: break-all;
+}
+.ok-text {
+  color: var(--ok);
+}
+.err-text {
+  color: var(--err);
+}
+.warn-text {
+  color: var(--warn);
+}
+
+/* ADR-039 verdict pill — prominent pass/fail/unknown. */
+.gate-pill {
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.gate-pill.pass {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+.gate-pill.fail {
+  color: var(--err);
+  border-color: var(--err);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+}
+.gate-pill.unknown {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+
+/* Gate-failure / unknown detail block. */
+.dispatch-detail {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dispatch-detail.err {
+  color: var(--err);
+  border-color: var(--err);
+}
+.dispatch-detail.warn {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+/* podman argv preview — wide, scrolls inside its own container. */
+.dispatch-argv {
+  margin-top: 12px;
+}
+.argv-pre {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  white-space: pre;
+}
+
+/* ── Queues & Budgets (spec §5 D7) — queue + spend + kill switch ─────────────── */
+
+/* Kill-switch + budget banner. */
+.budget-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 4px 0 16px;
+}
+.budget-total {
+  font-size: 14px;
+}
+.budget-total b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.kill-clear {
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+.kill-engaged {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--crit);
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Pueue terminal states on the shared .status-pill. */
+.status-pill.success {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 36%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+.status-pill.failed {
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 36%, transparent);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+}
+.status-pill.killed {
+  color: var(--crit);
+  border-color: color-mix(in srgb, var(--crit) 36%, transparent);
+  background: color-mix(in srgb, var(--crit) 14%, transparent);
+}
+
+/* Per-actor spend-vs-cap usage bar. */
+.spend-bar {
+  width: 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.spend-bar .fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.spend-bar .fill.amber {
+  background: var(--warn);
+}
+.spend-bar .fill.hot {
+  background: var(--err);
+}
+
+/* ── Trajectory Viewer (spec §5 B2) — unified step-through ───────────────────── */
+
+.status-pill.substrate {
+  color: var(--accent);
+}
+.status-pill.exprun-trace {
+  color: var(--purple);
+}
+
+/* Experiment lifecycle states (Sweep Matrix) — done is the plain success rung;
+   written_up is done-and-documented, tinted purple to stand apart. */
+.status-pill.done {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 36%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+.status-pill.written_up {
+  color: var(--purple);
+  border-color: color-mix(in srgb, var(--purple) 36%, transparent);
+  background: color-mix(in srgb, var(--purple) 14%, transparent);
+}
+.traj-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.traj-link:hover {
+  text-decoration: underline;
+}
+.traj-list {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.traj-step {
+  border-bottom: 1px solid var(--panel-2);
+}
+.traj-step:last-child {
+  border-bottom: 0;
+}
+.traj-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  padding: 4px 10px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+.traj-head:hover {
+  background: var(--panel-2);
+}
+.traj-caret {
+  color: var(--fg-dim);
+  min-width: 10px;
+}
+.traj-seq {
+  color: var(--fg-dim);
+  min-width: 30px;
+  text-align: right;
+}
+.traj-type {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.traj-src {
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+.traj-sum {
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.traj-json {
+  margin: 0;
+  padding: 10px 12px 12px 32px;
+  max-height: 360px;
+  overflow: auto;
+  background: var(--bg);
+  border-top: 1px solid var(--panel-2);
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  white-space: pre;
+}
+
+/* ── Sweep Matrix (spec §5 B1) — experiment list + cell grid ─────────────────── */
+
+/* Experiment-list progress cell: a thin bar + the done/run/total readout. */
+.progline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progbar {
+  width: 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  overflow: hidden;
+  flex: none;
+}
+.progbar-fill {
+  height: 100%;
+  background: var(--ok);
+}
+.prog-err {
+  color: var(--err);
+}
+
+.backlink {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* Per-model summary rows (also the whole view when tasks > 30). */
+.msum {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 14px;
+}
+.msum-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--panel-2);
+}
+.msum-name {
+  min-width: 220px;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.passbar {
+  width: 160px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  overflow: hidden;
+  flex: none;
+}
+.passbar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+.msum-stats {
+  font-size: 12px;
+}
+
+/* Grid legend swatches. */
+.grid-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+  font-size: 11px;
+}
+
+/* The model × task heatmap; scrolls inside its own container. */
+.grid-wrap {
+  overflow: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 300px);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+table.cellgrid {
+  border-collapse: collapse;
+}
+table.cellgrid th {
+  color: var(--fg-dim);
+  font-weight: 500;
+  font-size: 10px;
+  padding: 3px 4px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+}
+table.cellgrid th.rowhead {
+  text-align: right;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+table.cellgrid th.corner {
+  left: 0;
+  z-index: 2;
+}
+table.cellgrid td {
+  padding: 1px;
+}
+
+/* One colored cell — a small square button; the legend reuses the same class. */
+.gc {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--panel-2);
+  color: var(--bg);
+  font: inherit;
+  font-size: 9px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.gc.done {
+  background: var(--ok);
+}
+.gc.error {
+  background: var(--err);
+}
+.gc.running {
+  background: var(--info);
+}
+.gc.other {
+  background: var(--fg-dim);
+}
+.gc.empty-cell {
+  background: var(--panel);
+  cursor: default;
+}
+button.gc:hover {
+  outline: 1px solid var(--fg);
+}
+
+/* ── GPU & Models (spec §5 D5) — live GPU meter + model inventory ────────────── */
+
+/* Prominent VRAM meter. */
+.gpu-meter {
+  margin: 4px 0 12px;
+}
+.gpu-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.gpu-meter-num {
+  color: var(--fg);
+  font-size: 14px;
+}
+.vram-bar {
+  width: 100%;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.vram-fill {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s ease;
+}
+.vram-fill.amber {
+  background: var(--warn);
+}
+.vram-fill.hot {
+  background: var(--err);
+}
+
+/* Stat tiles — util / temp / power / free. */
+.stat-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.stat-tile {
+  flex: 1;
+  min-width: 90px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 8px 12px;
+}
+.stat-value {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 600;
+}
+.stat-label {
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* GPU lease line. */
+.gpu-lease {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.lease-held {
+  color: var(--warn);
+}
+.lease-held b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.lease-busy {
+  color: var(--fg-dim);
+}
+
+/* Resident-model pills. */
+.pill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.model-pill {
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+}
+.vram-pressure {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+/* Three-column model catalog; each column scrolls inside itself. */
+.catalog-search {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 10px;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.catalog-col {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 8px 10px;
+  max-height: calc(100vh - 380px);
+  overflow: auto;
+}
+.model-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.model-item {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--panel-2);
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-item:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .catalog-col {
+    max-height: none;
+  }
+}
+
+/* ── Service Health + Network (spec §5 D8 + D3) ──────────────────────────────── */
+
+/* Service status grid — one row per core service: dot + name + kind + detail. */
+.svc-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.svc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--panel-2);
+}
+.svc-row:last-child {
+  border-bottom: 0;
+}
+.svc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  align-self: center;
+  background: var(--fg-dim);
+}
+.svc-dot.up {
+  background: var(--ok);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ok) 60%, transparent);
+}
+.svc-dot.degraded {
+  background: var(--warn);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--warn) 60%, transparent);
+}
+.svc-dot.down {
+  background: var(--err);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--err) 60%, transparent);
+}
+.svc-dot.unknown {
+  background: var(--fg-dim);
+}
+.svc-name {
+  color: var(--fg);
+  min-width: 160px;
+}
+.svc-kind {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  min-width: 56px;
+}
+.svc-detail {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Egress-topology explainer — the ADR-052 boundary in prose. */
+.net-explain {
+  margin-top: 4px;
+  max-width: 680px;
+}
+.net-explain b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* One topology block (networks / forwarders / egress proxy). */
+.net-block {
+  margin-bottom: 14px;
+}
+.net-sub {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.net-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+/* Podman network row — internal-deny networks are highlighted distinctly. */
+.net-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--panel-2);
+}
+.net-item:last-child {
+  border-bottom: 0;
+}
+.net-item.internal {
+  background: color-mix(in srgb, var(--purple) 10%, transparent);
+  border-left: 2px solid var(--purple);
+}
+.net-name {
+  color: var(--fg);
+  min-width: 200px;
+}
+.net-driver {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  flex: 1;
+}
+.net-badge {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--fg-dim);
+}
+.net-badge.deny {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.net-badge.open {
+  color: var(--fg-dim);
+}
+
+/* socat forwarder row — name → target. */
+.fwd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--panel-2);
+}
+.fwd-row:last-child {
+  border-bottom: 0;
+}
+.fwd-name {
+  color: var(--fg);
+  min-width: 200px;
+}
+.fwd-arrow {
+  flex: none;
+}
+.fwd-target {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Egress proxy note. */
+.egress-note {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--fg);
+}
+
+/* ── Container Fleet (spec §5 D1) — podman fleet list + detail drill-in ──────── */
+
+/* Clickable fleet rows (shared with FleetBoard's list); .selected marks the drill. */
+.clickable-row {
+  cursor: pointer;
+}
+.clickable-row.selected td {
+  background: var(--panel-2);
+}
+
+/* Container lifecycle pills beyond the shared run/queue states. */
+.status-pill.exited {
+  color: var(--warn);
+}
+.status-pill.created {
+  color: var(--fg-dim);
+}
+.status-pill.dead {
+  color: var(--err);
+}
+
+/* Drill-in detail panel. */
+.cf-detail {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+.cf-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cf-section {
+  margin-top: 14px;
+}
+
+/* Orphan warning — critical-weighted, carries the Stop affordance. */
+.banner-orphan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--crit);
+  background: color-mix(in srgb, var(--crit) 12%, transparent);
+  color: var(--crit);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.cf-stop {
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit);
+  border: 1px solid var(--crit);
+  padding: 3px 14px;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cf-stop:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--crit) 28%, transparent);
+}
+.cf-stop:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Key/value meta rows. */
+.cf-meta {
+  margin: 8px 0 4px;
+}
+.cf-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--panel-2);
+}
+.cf-key {
+  min-width: 90px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+}
+.cf-none {
+  padding: 4px 0 2px;
+}
+
+/* Env NAME chips (presence only — values never wired). */
+.cf-env {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+.cf-env-name {
+  padding: 1px 8px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+.cf-note {
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+
+/* Logs — scroll inside their own container, never the page body. */
+.cf-logs {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  white-space: pre;
+}
+
+/* ── Attention Inbox (spec §5 G2) — human-triage queue ──────────────────────── */
+.att-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.att-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--fg-dim);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.att-card.low {
+  border-left-color: var(--t-blue);
+  opacity: 0.85;
+}
+.att-card.med {
+  border-left-color: var(--warn);
+}
+.att-card.high {
+  border-left-color: var(--t-orange);
+}
+.att-card.critical {
+  border-color: var(--crit);
+  border-left-color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 8%, transparent);
+}
+.att-urgency {
+  flex: 0 0 auto;
+  min-width: 62px;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--t-blue);
+}
+.att-urgency.med {
+  color: var(--warn);
+}
+.att-urgency.high {
+  color: var(--t-orange);
+}
+.att-urgency.critical {
+  color: var(--bg);
+  background: var(--crit);
+  font-weight: 600;
+}
+.att-kind {
+  flex: 0 0 auto;
+  min-width: 120px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+}
+.att-card.critical .att-kind {
+  color: var(--crit);
+}
+.att-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.att-go {
+  flex: 0 0 auto;
+}
+.att-nolink {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Calm, intentional empty state — reads as "clear", not "broken". */
+.att-calm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.att-calm-mark {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ok);
+}
+.att-calm-title {
+  font-size: 14px;
+  color: var(--fg);
+}
+.att-calm-note {
+  font-size: 12px;
+  max-width: 420px;
+}
+
+/* ── Knowledge Navigator (spec §5 E1 + E3) — findings ledger + scoreboard ────── */
+
+/* Superseded findings are dimmed but still legible (they remain citable history). */
+.kn-superseded {
+  opacity: 0.5;
+}
+
+/* Claim cell — truncates to one line; the full text lives in the title attr. */
+.kn-claim {
+  max-width: 620px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Trust-ladder distribution: one horizontal bar per rung, in ladder order. */
+.kn-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 14px;
+  max-width: 560px;
+}
+.kn-rung {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kn-rung-label {
+  min-width: 170px;
+  color: var(--fg-dim);
+  font-size: 12px;
+  text-align: right;
+}
+.kn-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.kn-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.kn-bar-fill.deployable {
+  background: var(--ok);
+}
+.kn-rung-count {
+  min-width: 28px;
+  text-align: right;
+  font-size: 12px;
+}
+
+/* ── Trust Ledger + Action-Log Audit (spec §5 E2 + E4) ───────────────────────── */
+
+/* Ladder legend — raw → … → finding, each rung colored by position. */
+.trust-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 10px;
+}
+.trust-legend-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.trust-arrow {
+  color: var(--fg-dim);
+}
+
+/* Trust-level pill, colored by ladder position (dim raw → green finding). */
+.trust-lvl {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.trust-lvl.lvl-raw {
+  color: var(--fg-dim);
+}
+.trust-lvl.lvl-lo {
+  color: var(--t-blue);
+  border-color: var(--t-blue);
+}
+.trust-lvl.lvl-mid {
+  color: var(--t-azure);
+  border-color: var(--t-azure);
+}
+.trust-lvl.lvl-hi {
+  color: var(--t-teal);
+  border-color: var(--t-teal);
+}
+.trust-lvl.lvl-top {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+/* from → to cell. */
+.trust-transition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Human-minted transition rows are the trust anchors — tint them. */
+table.fleet tr.human td {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* Anchor badges. */
+.badge-human {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  margin-right: 5px;
+}
+.badge-signed {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+}
+
+/* Reason cell — one line, full text in the title attr. */
+.trust-reason {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-dim);
+}
+
+/* Fixed-width mono link (run ids). */
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Action-audit filter inputs. */
+.audit-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.audit-filters .dispatch-input {
+  min-width: 220px;
+}
+
+/* Outcome pill — denied red, dry_run amber, else dim. */
+.outcome {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+}
+.outcome.denied {
+  color: var(--err);
+  border: 1px solid var(--err);
+}
+.outcome.dry_run {
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+.outcome.dim {
+  color: var(--fg-dim);
+}
+
+/* ── Agent Studio (spec §5 C1) — body catalog + spawnable-spec inspector ─────── */
+
+/* Verification-posture pill: required=amber (must verify), optional=accent
+   (caller-elected), none=dim (no claims). */
+.posture-pill {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+}
+.posture-pill.required {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.posture-pill.optional {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.posture-pill.none {
+  color: var(--fg-dim);
+}
+
+/* Verifier-stage flag chip. */
+.verifier-flag {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--purple);
+  border: 1px solid var(--purple);
+}
+
+/* Selected-body rationale panel. */
+.body-detail {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.body-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.body-detail-head b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.body-detail-note {
+  margin: 8px 0;
+  color: var(--fg);
+  max-width: 760px;
+}
+.body-detail-meta {
+  color: var(--fg);
+  font-size: 12px;
+}
+
+/* Spawnable-spec cards — responsive grid; each card scrolls its own tool list. */
+.spec-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+.spec-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.spec-card-head b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.spec-default {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+}
+.spec-meta {
+  font-size: 12px;
+  color: var(--fg);
+}
+.spec-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tool-chip {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+}
+.tool-chip.confirm {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.spec-testdrive {
+  align-self: flex-start;
+  margin-top: 2px;
+  background: var(--panel-2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 12px;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.spec-testdrive:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--fg);
+}
+
+/* ── Pipeline Builder (spec §5 C2) — ADR-065 headless pipeline catalog ───────── */
+
+/* How-pipelines-run explainer: the stdin → workflow → stdout headless contract. */
+.pl-explain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 4px 0 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.pl-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pl-flow-node {
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 12px;
+}
+.pl-explain-note {
+  font-size: 12px;
+}
+
+/* Pipeline catalog grid — responsive cards. */
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.pl-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 10px 12px;
+}
+.pl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.pl-name {
+  color: var(--fg);
+  font-weight: 600;
+}
+.pl-badge {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--purple);
+  border: 1px solid var(--purple);
+  background: var(--panel-2);
+  white-space: nowrap;
+}
+.pl-desc {
+  color: var(--fg-dim);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+/* Stage chain — a horizontal chain of stages, scrolls inside its own container. */
+.pl-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+}
+.pl-chain-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pl-stage {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pl-arrow {
+  flex: none;
+}
+.pl-nostages {
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ── ToolCatalog (spec §5 C4 + C3) ─────────────────────────────────────────── */
+/* exec class was missing from the risk pills — code runs in the sandbox (warn). */
+.side-effect.exec {
+  color: var(--t-orange);
+  border-color: color-mix(in srgb, var(--t-orange) 36%, transparent);
+  background: color-mix(in srgb, var(--t-orange) 14%, transparent);
+}
+/* Wide inventory tables scroll inside their own box, never the page body. */
+.tc-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.tc-scroll table.fleet {
+  margin: 0;
+}
+/* The security callout above the tool table. */
+.tc-security-note {
+  margin-bottom: 10px;
+}
+/* Loud banner when the catalog contains any irreversible-class tool. */
+.tc-danger-banner {
+  margin: 8px 0;
+  padding: 7px 11px;
+  border: 1px solid var(--crit);
+  border-left: 3px solid var(--crit);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--crit) 10%, transparent);
+  color: var(--crit);
+  font-size: 12px;
+}
+/* Irreversible-tool rows are tinted + red-barred so they cannot be overlooked. */
+tr.tc-irreversible td {
+  background: color-mix(in srgb, var(--crit) 12%, transparent);
+}
+tr.tc-irreversible td:first-child {
+  border-left: 3px solid var(--crit);
+}
+.tc-tool-name {
+  font-weight: 600;
+}
+
+/* ── Behavioral Comparator (spec §5 F2) — empirical per-actor profile ────────── */
+
+/* The actor picker is a wrapping chip row; let it breathe above the table. */
+.bc-picker {
+  margin-bottom: 8px;
+}
+.bc-compare-note {
+  margin: 0 0 10px;
+}
+/* Numeric columns read as right-aligned tabular figures. */
+.bc-num {
+  text-align: right;
+}
+.bc-actor {
+  font-weight: 600;
+}
+/* Denial-rate cell: the shared .spend-bar plus a small percent readout. */
+.bc-rate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bc-rate-pct {
+  font-size: 11px;
+  color: var(--fg-dim);
+  font-variant-numeric: tabular-nums;
+}
+.bc-rate-pct.hot {
+  color: var(--err);
+}
+/* Actors denied above the 5% threshold get a faint red tint + left bar. */
+tr.bc-hot td {
+  background: color-mix(in srgb, var(--err) 10%, transparent);
+}
+tr.bc-hot td:first-child {
+  border-left: 3px solid var(--err);
+}
+
+/* ── FailureBoard (spec §5 B6 + F4) — clustering + corpus miner ──────────────── */
+
+/* Stacked-section header spacing (matches the cf-section pattern). */
+.fb-section {
+  margin-top: 22px;
+}
+
+/* Healthy empty state — the intentional "no clustered failures" note, green. */
+.empty.healthy {
+  color: var(--ok);
+}
+.fb-healthy-mark {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+/* Ranked cluster list. */
+.fb-clusters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fb-cluster {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.fb-cluster-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.fb-count {
+  min-width: 40px;
+  padding: 1px 8px;
+  border-radius: 3px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel-2);
+}
+.fb-count.err {
+  color: var(--err);
+}
+.fb-count.warn {
+  color: var(--warn);
+}
+.fb-count.info {
+  color: var(--purple);
+}
+.fb-sig {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Severity-colored count bar; width is set inline from count/max. */
+.fb-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--panel-2);
+  margin: 7px 0;
+  overflow: hidden;
+}
+.fb-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+.fb-bar-fill.err {
+  background: var(--err);
+}
+.fb-bar-fill.warn {
+  background: var(--warn);
+}
+.fb-bar-fill.info {
+  background: var(--purple);
+}
+
+/* Representative example line. */
+.fb-example {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.fb-ex-actor {
+  color: var(--fg-dim);
+}
+.fb-ex-action {
+  color: var(--accent);
+}
+
+/* Corpus miner. */
+.fb-search {
+  min-width: 340px;
+}
+.fb-query {
+  color: var(--accent);
+}
+.fb-corpus-scroll {
+  max-height: 46vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ── Run Diff + Fork / Intervention (spec §5 B4 + F1) ───────────────────────── */
+/* Two stacked panels: diff two runs, and fork a run at a seq. */
+.diff-panel {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+/* Input row: run-id fields + action button on one line, wrapping on narrow. */
+.diff-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.diff-inputs .dispatch-input {
+  min-width: 240px;
+  flex: 1 1 240px;
+}
+.diff-seq-input {
+  min-width: 90px;
+  max-width: 120px;
+  flex: 0 0 auto;
+}
+.diff-vs {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+.diff-result {
+  margin-top: 12px;
+}
+/* Run id captions above the summary. */
+.diff-heads {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.diff-head-a {
+  color: var(--accent);
+}
+.diff-head-b {
+  color: var(--purple);
+}
+/* Summary bar — one colored chip per class + divergence + token delta. */
+.diff-summary {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.diff-chip {
+  padding: 2px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.diff-chip.same {
+  color: var(--fg-dim);
+}
+.diff-chip.changed {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.diff-chip.only_in_a,
+.diff-chip.only_in_b {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.diff-chip.divergence {
+  color: var(--fg);
+  border-color: var(--fg-dim);
+}
+.diff-chip.tokens {
+  color: var(--fg-dim);
+}
+.diff-chip.tokens.nonzero {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+/* Aligned entry list — scrolls inside its own box, never the page body. */
+.diff-list {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+.diff-entry {
+  display: grid;
+  grid-template-columns: 40px 34px 92px 210px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--panel);
+  font-size: 12px;
+}
+.diff-entry:last-child {
+  border-bottom: none;
+}
+/* The divergence point is highlighted — the first place the runs disagree. */
+.diff-entry.diverged {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-left: 3px solid var(--warn);
+  padding-left: 5px;
+}
+.diff-idx {
+  text-align: right;
+}
+.diff-class {
+  font-weight: 600;
+  text-align: center;
+}
+.diff-class.same {
+  color: var(--fg-dim);
+}
+.diff-class.changed {
+  color: var(--warn);
+}
+.diff-class.only_in_a,
+.diff-class.only_in_b {
+  color: var(--accent);
+}
+.diff-seqs {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.diff-type {
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.diff-snippet {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Fork success block. */
+.fork-result {
+  margin-top: 12px;
+}
+.banner-confirm.fork-ok {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  color: var(--ok);
+}
+.fork-note {
+  font-size: 12px;
+  margin: 8px 0;
+  max-width: 640px;
+}
+.fork-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Fleet Board (route #/fleet) — scoped polish ─────────────────────────────
+   `.fleet` (table), `.filters`, `.att`, `.status-pill`, `.empty` are shared
+   classes reused by many other pages — every rule below is scoped under the
+   `.fleet-page` wrapper (FleetBoard's root <div>) so no other view is touched. */
+
+.fleet-page .sub {
+  margin-bottom: 16px;
+}
+
+/* Filter chips: make the active selection unmistakable (border-only was too
+   subtle), and separate the "needs attention" toggle from the kind-select
+   group — it's a different kind of control (on/off), not one-of-many. */
+.fleet-page .filters {
+  align-items: center;
+  row-gap: 8px;
+}
+.fleet-page .filters button.active {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel-2));
+}
+.fleet-page .filters .attn-toggle {
+  margin-left: auto;
+  color: var(--fg-dim);
+}
+.fleet-page .filters .attn-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg-dim);
+}
+.fleet-page .filters .attn-toggle.active {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, var(--panel-2));
+  font-weight: 600;
+}
+
+/* Table: sunken header (matches the "panel = elevated surface" convention
+   used everywhere else), a touch more row breathing room, and a hairline
+   left rule on the header so the kind/label/status/age columns read as
+   distinct lanes at a glance. */
+.fleet-page table.fleet th {
+  background: var(--panel);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  padding: 7px 10px;
+}
+.fleet-page table.fleet td {
+  padding: 7px 10px;
+}
+.fleet-page table.fleet td:first-child {
+  min-width: 76px;
+}
+
+/* Zebra: a very faint alternation so a dense, fast-scrolling table (900+
+   rows) stays scannable row-to-row. Excludes .human (Trust Ledger reuses
+   this same table skin elsewhere via .human tint — kept future-proof). */
+.fleet-page table.fleet tbody tr:not(.human):nth-child(even) td {
+  background: var(--border-2);
+}
+.fleet-page table.fleet tbody tr:not(.human):hover td {
+  background: var(--panel-2);
+}
+.fleet-page table.fleet tbody tr:not(.clickable-row) {
+  cursor: default;
+}
+
+/* Clickable (run) rows get a permanent, faint cyan rule on the left edge —
+   a persistent "this opens something" affordance, not just a hover surprise
+   — that solidifies into the full accent + a tinted row on hover/focus. */
+.fleet-page table.fleet tbody tr.clickable-row td:first-child {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.fleet-page table.fleet tbody tr.clickable-row:hover td,
+.fleet-page table.fleet tbody tr.clickable-row:focus-visible td {
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel-2));
+}
+.fleet-page table.fleet tbody tr.clickable-row:hover td:first-child,
+.fleet-page table.fleet tbody tr.clickable-row:focus-visible td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.fleet-page table.fleet tbody tr.clickable-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Status pills: fixed minimum width so the ragged word-lengths (queued /
+   running / errored…) still line up into a clean column, plus a touch more
+   weight for legibility at 11px. */
+.fleet-page .status-pill {
+  display: inline-block;
+  min-width: 60px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Attention flags: promote from bare colored text to a small tinted pill —
+   consistent with every other status/risk pill in the app, and easier to
+   spot scanning down the label column. */
+.fleet-page .att {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 36%, transparent);
+}
+.fleet-page .att.orphan-container {
+  color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 14%, transparent);
+  border-color: color-mix(in srgb, var(--crit) 36%, transparent);
+}
+.fleet-page .att.awaiting-confirmation {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 36%, transparent);
+}
+
+/* Empty state: a quiet bordered card instead of bare floating text, matching
+   the "calm" empty-state treatment used on the Attention Inbox. */
+.fleet-page .empty {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 48px 24px;
+}
+
+/* ── Diffusion domain (plan §5) — Gallery / DiffModels / GenQueue ───────────── */
+
+/* Shared modality tag — a small tinted pill colored by modality. */
+.modality-tag {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+}
+.modality-tag.image {
+  color: var(--t-cyan);
+  border-color: color-mix(in srgb, var(--t-cyan) 36%, transparent);
+}
+.modality-tag.video {
+  color: var(--t-azure);
+  border-color: color-mix(in srgb, var(--t-azure) 36%, transparent);
+}
+.modality-tag.audio {
+  color: var(--t-teal);
+  border-color: color-mix(in srgb, var(--t-teal) 36%, transparent);
+}
+.modality-tag[class~="3d"] {
+  color: var(--t-lime);
+  border-color: color-mix(in srgb, var(--t-lime) 36%, transparent);
+}
+
+/* Score pill — a metric→value chip (Gallery tile + detail). */
+.score-pill {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.score-pill b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.score-pill.sm {
+  font-size: 10px;
+  padding: 0 5px;
+}
+
+/* ── Gallery ─────────────────────────────────────────────────────────────── */
+
+/* Two-pane layout: masonry grid + a sticky detail aside when a tile is picked. */
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.gallery-layout.with-detail {
+  grid-template-columns: 1fr 340px;
+}
+
+/* Masonry via CSS columns — thumbnails flow and pack by height. */
+.gallery-grid {
+  column-count: 4;
+  column-gap: 10px;
+}
+@media (max-width: 1400px) {
+  .gallery-grid {
+    column-count: 3;
+  }
+}
+@media (max-width: 1000px) {
+  .gallery-grid {
+    column-count: 2;
+  }
+  .gallery-layout.with-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery-cell {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel);
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+}
+.gallery-cell:hover {
+  border-color: var(--fg-dim);
+}
+.gallery-cell.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  background: var(--panel-2);
+}
+.gallery-cell-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-top: 1px solid var(--panel-2);
+}
+.c2pa-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--ok) 60%, transparent);
+}
+
+/* Detail aside. */
+.gallery-detail {
+  position: sticky;
+  top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 10px 12px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+.gd-image {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg);
+  margin-bottom: 10px;
+}
+.gd-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Video/audio artifacts play in the detail pane (the /image route serves real
+   bytes with a true content-type + accept-ranges). */
+.gd-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* An <audio> element has no intrinsic aspect ratio, so `height: auto` collapses
+   its native controls to an invisible strip — it needs an explicit height. */
+.gd-audio {
+  height: 54px;
+  padding: 10px 8px;
+  box-sizing: content-box;
+}
+.gd-image-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 200px;
+}
+.gd-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.gd-model {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+.c2pa-badge {
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+.c2pa-badge.unsigned {
+  color: var(--fg-dim);
+  border-color: var(--border);
+  background: var(--panel-2);
+  font-weight: 400;
+}
+.gd-field {
+  margin-bottom: 10px;
+}
+.gd-label {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  margin-bottom: 4px;
+}
+.gd-prompt {
+  color: var(--fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+}
+.gd-meta {
+  margin-bottom: 10px;
+}
+.gd-row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--panel-2);
+  font-size: 12px;
+}
+.gd-key {
+  min-width: 66px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+}
+.gd-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gd-traj {
+  margin-top: 4px;
+}
+.gd-lineage-note {
+  font-size: 12px;
+}
+
+/* Lineage chain — reuses the pipeline-chain step/arrow rhythm; nodes are thumbs. */
+.lineage-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lineage-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+.lineage-node.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.lineage-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lineage-ph {
+  font-size: 9px;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+}
+
+/* ── DiffModels ──────────────────────────────────────────────────────────── */
+
+/* License badge — the policy-visible column. Green commercial / amber community
+   / red non-commercial (ADR-D3). */
+.lic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.lic-badge b {
+  color: var(--fg);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.lic-badge.commercial {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+.lic-badge.community {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+.lic-badge.non-commercial {
+  color: var(--err);
+  border-color: var(--err);
+  background: color-mix(in srgb, var(--err) 12%, transparent);
+}
+.lic-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+}
+.lic-tally {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 14px;
+}
+.vram-class {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--t-azure);
+}
+.fmt-chip {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--fg-dim);
+}
+.lic-cell {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lic-flag {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--t-amber, var(--fg-dim));
+}
+
+/* Pager shared by Gallery + GenQueue — sits inside a .filters row. */
+.gallery-pager {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.filters button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── GenQueue ────────────────────────────────────────────────────────────── */
+
+.gen-form {
+  max-width: 900px;
+  margin-bottom: 8px;
+}
+.gen-form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gen-form-row label {
+  flex: 1;
+  min-width: 140px;
+}
+.gen-form input,
+.gen-form select {
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.gen-form input:focus,
+.gen-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Optimistic (not-yet-visible) rows read as tentative until the poll confirms. */
+tr.gen-optimistic td {
+  opacity: 0.72;
+  font-style: italic;
+}
+.gen-pending {
+  font-size: 11px;
+}
+.gen-err {
+  display: inline-block;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  margin-left: 6px;
+  font-size: 11px;
+}
+tr.gen-errored td:first-child {
+  border-left: 3px solid var(--err);
+}
+.gen-cost {
+  color: var(--t-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Fleet Ops (Wave-4 deployed-agent operations) ──────────────────────────
+   Reuses .stage / .fleet / .status-pill / .att / .banner-confirm / .receipt /
+   .steer / .cf-detail / .empty; the additions below are the ops-only chrome. */
+.fo-banner {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+.fo-deadman-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+.fo-deadman-off {
+  color: var(--fg-faint);
+}
+.banner-confirm.fo-deadman-lapsed {
+  border-color: var(--crit);
+  color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+}
+
+/* Kill-switch control — the gated fleet emergency stop. */
+.fo-killswitch {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--err);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--err) 6%, transparent);
+}
+.fo-ks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.fo-ks-title {
+  color: var(--err);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.fo-ks-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fo-input {
+  flex: 1 1 240px;
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 8px;
+  font: inherit;
+}
+.fo-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.fo-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+.fo-btn {
+  background: var(--panel-2);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.fo-btn:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--fg-dim);
+}
+.fo-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fo-btn.danger {
+  color: var(--err);
+  border-color: var(--err);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.fo-btn.danger:hover:not(:disabled) {
+  color: #fff;
+  background: var(--err);
+}
+.fo-error {
+  margin-top: 6px;
+  color: var(--err);
+  font-size: 12px;
+}
+.fo-ks-report {
+  margin-top: 8px;
+}
+
+/* Quality pill (tripped/ok/warming). */
+.fo-qual {
+  display: inline-block;
+  margin: 0 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fo-qual.tripped {
+  color: var(--crit);
+  font-weight: 600;
+}
+.fo-qual.ok {
+  color: var(--ok);
+}
+.fo-qual.warming {
+  color: var(--fg-dim);
+}
+
+/* Tabs + chips inside the drill-in. */
+.fo-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.fo-tab,
+.fo-chip {
+  background: transparent;
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  padding: 2px 12px;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.fo-tab.active,
+.fo-chip.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.fo-tab:hover:not(.active),
+.fo-chip:hover:not(.active) {
+  color: var(--fg);
+}
+.fo-tabbody {
+  margin-top: 6px;
+}
+
+/* Per-run steer bar in the drill-in. */
+.fo-steer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.fo-inline-receipt {
+  margin: 0;
+}
+
+/* Interaction-trace expand panel. */
+.fo-itx-detail {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.fo-pre {
+  margin: 4px 0 10px;
+  padding: 6px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--fg);
+}
+.fleet.fo-compact td,
+.fleet.fo-compact th {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Audit timeline. */
+.fo-audit {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  max-height: 460px;
+  overflow: auto;
+}
+.fo-aud-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.fo-aud-row:last-child {
+  border-bottom: none;
+}
+.fo-aud-row.err {
+  background: color-mix(in srgb, var(--err) 8%, transparent);
+}
+.fo-aud-row.side {
+  border-left: 3px solid var(--warn);
+}
+.fo-aud-time {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.fo-aud-kind {
+  flex: 0 0 auto;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--fg-faint);
+  min-width: 92px;
+}
+.fo-aud-kind.tool_call {
+  color: var(--t-azure);
+}
+.fo-aud-kind.llm_call {
+  color: var(--t-teal);
+}
+.fo-aud-kind.error {
+  color: var(--err);
+}
+.fo-aud-kind.decision {
+  color: var(--purple);
+}
+.fo-aud-sum {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.fo-aud-cost {
+  flex: 0 0 auto;
+  color: var(--t-amber);
+}
+.att.side-effect-flag {
+  flex: 0 0 auto;
+}

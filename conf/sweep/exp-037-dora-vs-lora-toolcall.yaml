@@ -1,0 +1,104 @@
+# EXP-037 — DoRA vs LoRA A/B on qwen3-4b tool-call SFT.
+#
+# DISPATCH GATED. Do not run before:
+#   1. Both arms have trained (16 runs total, see EXP-037 §Reproduction).
+#   2. Merged-GGUF artifacts are registered in lab.models as
+#      `qwen3-4b-ft-toolcall-exp037-lora-s{N}` and
+#      `qwen3-4b-ft-toolcall-exp037-dora-s{N}` (N ∈ 1..8).
+#   3. Contamination probe results land per the 2026-06-17 amendment
+#      (paired orig/perturbed BFCL n=100 stratified by category).
+#
+# This YAML covers the POST-TRAIN evaluation only — the training is
+# kicked off via /data/lab/ft/train_toolcall_qlora.py with --use-dora
+# flipped for the DoRA arm. The training script's flag toggle is
+# pinned by tests/unit/ft/test_dora_flag.py; this YAML's two-arm shape
+# is pinned by the same test.
+#
+# Pre-registration: docs/exp/EXP-037-dora-vs-lora-toolcall.md (commit SHA
+# of the file's first landing is the pre-reg record per ADR-004).
+
+experiment:
+  slug: EXP-037
+  title: "EXP-037: DoRA vs LoRA on qwen3-4b tool-call SFT"
+  hypothesis: "DoRA mean BFCL pass-rate >= LoRA mean + 0.02 with paired-bootstrap 95% CI lower bound > 0."
+  plan_path: docs/exp/EXP-037-dora-vs-lora-toolcall.md
+
+tasks:
+  suite: bfcl-v3-ast
+
+# Two arms — paired by seed. Each model is a merged-GGUF artifact from
+# /data/lab/ft/out/exp037/{lora,dora}-s{N}; registration happens at
+# dispatch time, NOT here. The smoke test asserts both arm prefixes
+# resolve to 8 seed-keyed model ids each.
+models:
+  - qwen3-4b-ft-toolcall-exp037-lora-s1
+  - qwen3-4b-ft-toolcall-exp037-lora-s2
+  - qwen3-4b-ft-toolcall-exp037-lora-s3
+  - qwen3-4b-ft-toolcall-exp037-lora-s4
+  - qwen3-4b-ft-toolcall-exp037-lora-s5
+  - qwen3-4b-ft-toolcall-exp037-lora-s6
+  - qwen3-4b-ft-toolcall-exp037-lora-s7
+  - qwen3-4b-ft-toolcall-exp037-lora-s8
+  - qwen3-4b-ft-toolcall-exp037-dora-s1
+  - qwen3-4b-ft-toolcall-exp037-dora-s2
+  - qwen3-4b-ft-toolcall-exp037-dora-s3
+  - qwen3-4b-ft-toolcall-exp037-dora-s4
+  - qwen3-4b-ft-toolcall-exp037-dora-s5
+  - qwen3-4b-ft-toolcall-exp037-dora-s6
+  - qwen3-4b-ft-toolcall-exp037-dora-s7
+  - qwen3-4b-ft-toolcall-exp037-dora-s8
+
+# Two configs — the named arms. The `arm` and `use_dora` keys in
+# extra are descriptive (RunConfig extra='allow'); the actual recipe
+# knob lives in the training script's --use-dora flag, which the
+# build_peft_kwargs helper materializes into LoraConfig(use_dora=...).
+configs:
+  - name: lora-greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: lora
+      use_dora: false
+  - name: dora-greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: dora
+      use_dora: true
+
+# Disable qwen3 reasoning for both arms (matches FT-EVAL-BFCL-001-N8 +
+# the qwen3-4b-ft-toolcall-q4-latest deployment convention).
+model_defaults:
+  qwen3-4b-ft-toolcall-exp037-lora-s1: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s2: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s3: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s4: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s5: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s6: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s7: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-lora-s8: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s1: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s2: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s3: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s4: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s5: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s6: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s7: {extra: {think: false}}
+  qwen3-4b-ft-toolcall-exp037-dora-s8: {extra: {think: false}}
+
+# N=8 paired seeds — eval-time RNG draws from serving non-determinism
+# (greedy + temp=0, so this is the OLLAMA_NUM_PARALLEL=4 batching jitter
+# captured per ADR-004). Training-time seed is encoded in the model id
+# suffix (-s1..-s8); paired comparison is by matching seed across arms.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 600
+
+# Target importance < 7 — this is a recipe-knob A/B, not a scoreboard
+# gate; prompt-variant gate (importance ≥7) does not fire.
+target_importance: 6

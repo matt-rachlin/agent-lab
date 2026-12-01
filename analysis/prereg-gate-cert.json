@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "grandfathered_not_enforced": true,
+    "hook_accepts_valid": true,
+    "hook_rejects_underpowered": true,
+    "missing_multiplicity_refused": true,
+    "underpowered_refused": true,
+    "valid_accepted": true
+  },
+  "detail": {
+    "grandfathered_enforced": false,
+    "hook_rc": {
+      "underpowered": 1,
+      "valid": 0
+    },
+    "nomultiplicity_issues": [
+      "plan makes a statistical-significance claim across 2 hypotheses but names no multiple-comparison control \u2014 declare BH / Benjamini-Hochberg / FDR / Bonferroni / multiplicity handling (ADR-004)"
+    ],
+    "underpowered_issues": [
+      "declared seed count N=1 is below the ADR-004 N\u22658 floor and no written single-seed justification is present"
+    ],
+    "valid_issues": []
+  },
+  "passed": true
+}

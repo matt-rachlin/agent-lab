@@ -1,0 +1,37 @@
+# SDXL ControlNet-Union Promax — one model, 12 conditions + 5 edit modes.
+# Grounding: image-control-editing.md — "xinsir/controlnet-union-sdxl-1.0 and
+# the Promax upgrade (brad-twinkl/controlnet-union-sdxl-1.0-promax) consolidate
+# 10-12 control types into one ~2.5 GB model ... This is the single most
+# useful ControlNet asset for this lab." Plan §1.1 ADOPT-NOW, §3 image core.
+#
+# License verification (2026-07-15, direct HF check): cardData license:
+# apache-2.0, confirmed via the HF models API on
+# brad-twinkl/controlnet-union-sdxl-1.0-promax. brad-twinkl is the original
+# creator/maintainer of the Promax enhancement (not a re-host of someone
+# else's asset), so provenance_source is hf-canonical here — same standard
+# applied to the other original-research-author repos in this batch (DMD2,
+# Hyper-SD, ACE-Step, etc.), consistent with ADR-074 rule 3's target being
+# untrusted THIRD-PARTY re-hosts (Civitai foremost), not every non-vendor HF
+# account. Standalone Apache-2.0 (own, not derivative) — a ControlNet is a
+# separately-trained conditioning network, not a modification of the SDXL
+# base's weights, so base_model is left null; it doesn't need SDXL's license
+# to cover it and SDXL's own license is commercial-clean anyway.
+id: controlnet-union-sdxl-promax
+family: sdxl
+modality: image
+params: unspecified-small (~2.5GB fp16 adapter; official card publishes no exact param count)
+quant: fp16
+path: brad-twinkl/controlnet-union-sdxl-1.0-promax
+vram_class: 12gb-native-plus-2.5gb-overhead
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

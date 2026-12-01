@@ -1,0 +1,28 @@
+[Unit]
+Description=lab-vision perception sidecar (zero idle VRAM, UDS)
+Documentation=file:///data/lab/code/packages/lab-vision/README.md
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/lab/code
+# lab.vision / lab.core / lab.platform are supplied at runtime via PYTHONPATH
+# (workspace srcs) — the vision venv intentionally does not install them
+# (see scripts/provision-vision-venv.sh).
+Environment=PYTHONPATH=packages/lab-vision/src:packages/lab-core/src:packages/lab-platform/src
+# The 12 GiB cgroup cap sidecar_main._require_memory_cap() refuses to start without.
+# MemoryMax=12G sets memory.max = 12*1024^3 exactly (the check is `> 12 GiB`), and
+# MemorySwapMax=0 sets memory.swap.max = 0 (also required).
+MemoryMax=12G
+MemorySwapMax=0
+ExecStart=/data/lab/code/.venv-vision/bin/python -m lab.vision.sidecar_main
+Restart=on-failure
+RestartSec=5
+# The parent is a torch-less uvicorn; the GPU child is spawned lazily on the first
+# request and evicted after the idle timeout, so this service holds ~0 VRAM while
+# idle — always-on is cheap (parent ~50 MB RAM, 0 VRAM).
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

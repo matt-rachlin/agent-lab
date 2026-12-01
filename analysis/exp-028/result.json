@@ -1,0 +1,17 @@
+{
+  "deferred_axes": {
+    "H2": "authoritative gate is `m docs lint` over recorded drafts",
+    "H4": "HUMAN-GATED acceptance edit-count labeling vs gold"
+  },
+  "errors": 0,
+  "exp": "EXP-028",
+  "h1_pass_at_1": 1.0,
+  "h1_pass_at_1_ci95": [
+    1.0,
+    1.0
+  ],
+  "h1_read_only_violations": 0,
+  "h5_collision_cells": 0,
+  "latency_max_s": 94.6,
+  "n_cells": 64
+}

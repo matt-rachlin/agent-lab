@@ -1,0 +1,36 @@
+# D5 REBASELINE (stratified) — gemma4-12b BFCL v3 capability, N=16.
+#
+# Pre-reg: docs/exp/EXP-D5-rebaseline-2026-06.md (audit P7.12 / A2 §F9).
+# NEW config; does NOT overwrite conf/sweep/d5-gemma-cap.yaml, which documents
+# the executed D5-BASELINE-BFCL-GEMMA4-001 (sequential-by-id) sweep. This sweep
+# supplies the H2 (preservation) datapoint: whether gemma4-12b still clears the
+# corrected stratified floor at ≥85%.
+#
+# Task list provenance: identical stratified list as the paired qwen3-4b sweep
+# (d5-rebaseline-bfcl-strat.yaml) — verbatim output of
+#   lab.sweep.samplers.stratified_per_category(slugs_by_category, per_category=8, seed=7)
+# over the LIVE bfcl-v3-ast registry. Generated 2026-07-08. Both models MUST run
+# the SAME task list for the per-category diff to be valid. Do NOT hand-edit.
+# Per-category count: 8/8/8/8 = 32 tasks.
+experiment:
+  slug: D5-REBASELINE-GEMMA-CAP-001
+  title: "D5 rebaseline (stratified): gemma4-12b BFCL v3 capability (N=16)"
+  hypothesis: "gemma4-12b clears the stratified-corrected D5 floor at ≥85% (H2 preservation); pairs with the qwen3-4b stratified capability rebaseline."
+  plan_path: docs/exp/EXP-D5-rebaseline-2026-06.md
+tasks:
+  suite: bfcl-v3-ast
+  # !stratified output — stratified_per_category(per_category=8, seed=7).
+  slugs: ["multiple_95","multiple_31","multiple_177","multiple_93","multiple_82","multiple_131","multiple_126","multiple_68","parallel_103","parallel_12","parallel_183","parallel_144","parallel_178","parallel_142","parallel_5","parallel_78","parallel_multiple_102","parallel_multiple_167","parallel_multiple_147","parallel_multiple_22","parallel_multiple_72","parallel_multiple_104","parallel_multiple_31","parallel_multiple_85","simple_383","simple_184","simple_93","simple_34","simple_254","simple_179","simple_122","simple_249"]
+models:
+  - gemma4-12b
+configs:
+  - name: greedy
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: single_turn
+    extra:
+      think: false
+seeds: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+max_concurrency: 1
+request_timeout_sec: 600

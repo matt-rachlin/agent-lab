@@ -1,0 +1,37 @@
+[project]
+name = "lab-bodies"
+version = "0.0.1"
+description = "Lab body agents (scout, analyst, maintainer, comms, ops, synthesizer) — ADR-016 / ADR-022."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+dependencies = [
+    "lab-core",
+    "lab-platform",
+    # kept per ADR-022 §"Decision" — lab-bodies contract declares lab-observability
+    # and lab-agent; not yet imported by current bodies but pre-staged for the
+    # sandbox tool backend integration described in ADR-022.
+    "lab-observability",
+    "lab-agent",
+    # media_generator body (Phase 4, 2026-07-15): out-of-process media worker
+    # + lazy scorer access
+    "lab-diffusion",
+    "lab-eval",
+    "httpx>=0.27.0",
+    "psycopg[binary,pool]>=3.2.0",
+]
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+lab-platform = { workspace = true }
+lab-observability = { workspace = true }
+lab-agent = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab"]

@@ -1,0 +1,28 @@
+# swe-bench-mini-v0.1 — first coder-body sweep.
+#
+# DO NOT DISPATCH YET. Gated on the patch/scoring harness landing in a later
+# wave. This config is pre-registered alongside the task suite + body so the
+# triple (suite, body, sweep) is reviewable as a unit.
+#
+# Shape: 1 model × 1 config × 3 seeds × 6 tasks = 18 cells. max_concurrency=1
+# keeps the run trivially serial — the harness lands first, scale comes later.
+experiment:
+  slug: SWE-BENCH-MINI-001
+  title: "First coder-body sweep: react scaffold against swe-bench-mini-v0.1 (6 tasks × 3 seeds)"
+  hypothesis: "Smoke-test the coder body's tool-use loop end-to-end on a curated micro-suite. Pre-reg gate before any deployable claim."
+tasks:
+  suite: swe-bench-mini-v0.1
+models:
+  - qwen3-14b-q4
+configs:
+  - name: react-coder-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      body: coder
+      tools: ["fs_grep", "fs_read", "git_diff", "repo_map_query", "propose_patch"]
+seeds: [1, 2, 3]
+max_concurrency: 1
+request_timeout_sec: 1800

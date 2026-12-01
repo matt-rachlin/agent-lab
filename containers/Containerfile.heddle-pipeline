@@ -1,0 +1,30 @@
+# Per-pipeline image — FROM the heddle runtime, pinned to ONE pipeline so the
+# container is a single deployable headless automator (ADR-065 §"Container
+# packaging"). The default pipeline is baked as an env DEFAULT only; the recipe,
+# agents, and model routes come from the pinned spec inside the image, and all
+# secrets/config are injected at run (never baked).
+#
+#   podman build -f containers/Containerfile.heddle-pipeline \
+#     --build-arg HEDDLE_PIPELINE=context-package-gen \
+#     -t heddle-pipeline-context-package-gen:dev .
+#
+# Then a headless job is stdin -> stdout:
+#   echo '{"question":"...","n_subdomains":2}' \
+#     | podman run -i --env-file containers/heddle.env \
+#         -v ~/outputs/heddle:/outputs:z \
+#         heddle-pipeline-context-package-gen:dev
+
+ARG HEDDLE_RUNTIME_IMAGE=heddle-runtime:dev
+FROM ${HEDDLE_RUNTIME_IMAGE}
+
+# Which pipeline this image runs. Baked as the default target; overridable at
+# run by passing a different name as the first CMD arg.
+ARG HEDDLE_PIPELINE=context-package-gen
+ENV HEDDLE_PIPELINE=${HEDDLE_PIPELINE}
+
+# Entrypoint: run the pinned pipeline headless, reading the job JSON from stdin
+# and writing the result JSON to stdout (diagnostics go to stderr). Extra args
+# passed to `podman run <image> ...` (e.g. --stub, --version X) are appended.
+# `exec` so the heddle process is PID 1 and receives signals directly.
+ENTRYPOINT ["/bin/sh", "-c", "exec heddle pipeline run \"$HEDDLE_PIPELINE\" \"$@\"", "heddle-pipeline"]
+CMD []

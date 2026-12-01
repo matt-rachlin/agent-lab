@@ -1,0 +1,1685 @@
+doc_id: mmlu-pro-calibration-v0.1
+description: 'Disjoint MMLU-Pro held-out slice for EXP-047b honest-baseline calibration (F-036 followup #2 + EXP-047b Dispatch dep #3). 42 tasks stratified by MMLU-Pro discipline category, ~3 per category.
+  Disjoint from mmlu-pro-v0.1.yaml (100-task EXP-047 slice). Sampled 2026-06-19 with seed=20260619.'
+suite: mmlu-pro-calibration-v0.1
+category: knowledge-mc
+tasks:
+- slug: mmlu-pro-cal-000
+  category: biology
+  input: 'High levels of progesterone are essential for the maintenance of the uterine lining during pregnancy. But high levels of progesterone exerts a negative feedback action on LH secretion, with a
+    consequent decrease in LH secretion and eventual atrophy of the corpus luteum. Atrophy of the corpus luteum cuts the progesterone supply resulting in menstruation. Clearly, these events cannot take
+    place after conception, or the embryo would get sloughed off. When conception occurs, the corpus luteum is seen to last through most of pregnancy. How can this be explained?
+
+
+    A. The endometrium produces a hormone that supports the corpus luteum throughout pregnancy.
+
+    B. The body naturally adjusts progesterone levels during pregnancy.
+
+    C. The placenta secretes a hormone, chorionic gonadotrophin, which takes the place of LH in preserving the corpus luteum. This allows the corpus luteum to secrete high levels of progesterone without
+    being shut off.
+
+    D. The corpus luteum spontaneously increases in size during pregnancy, which maintains progesterone levels without hormonal regulation.
+
+    E. The corpus luteum is replaced by a secondary organ that secretes progesterone during pregnancy.
+
+    F. The corpus luteum is not necessary during pregnancy.
+
+    G. The embryo produces progesterone independently, eliminating the need for the corpus luteum after conception.
+
+    H. The corpus luteum''s lifespan is extended due to increased blood flow to the ovaries during pregnancy.
+
+    I. The mother''s pituitary gland secretes additional LH during pregnancy to maintain the corpus luteum.
+
+    J. The embryo secretes a hormone to preserve the corpus luteum.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3018
+    options:
+    - The endometrium produces a hormone that supports the corpus luteum throughout pregnancy.
+    - The body naturally adjusts progesterone levels during pregnancy.
+    - The placenta secretes a hormone, chorionic gonadotrophin, which takes the place of LH in preserving the corpus luteum. This allows the corpus luteum to secrete high levels of progesterone without
+      being shut off.
+    - The corpus luteum spontaneously increases in size during pregnancy, which maintains progesterone levels without hormonal regulation.
+    - The corpus luteum is replaced by a secondary organ that secretes progesterone during pregnancy.
+    - The corpus luteum is not necessary during pregnancy.
+    - The embryo produces progesterone independently, eliminating the need for the corpus luteum after conception.
+    - The corpus luteum's lifespan is extended due to increased blood flow to the ovaries during pregnancy.
+    - The mother's pituitary gland secretes additional LH during pregnancy to maintain the corpus luteum.
+    - The embryo secretes a hormone to preserve the corpus luteum.
+    answer: C
+    answer_index: 2
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: C
+- slug: mmlu-pro-cal-001
+  category: biology
+  input: 'What is the evidence for the theory that theneurilemma sheathplays a role in the regeneration of severed nerves?
+
+
+    A. The role the neurilemma sheath plays in regeneration is to provide a channel for the axon to grow back to its former position. The severed axon is able to regenerate normally within the substituted
+    conduit.
+
+    B. The neurilemma sheath''s primary role is to provide nutrients to the regenerating axon, not to guide it
+
+    C. The neurilemma sheath hinders the growth of the axon
+
+    D. The neurilemma sheath degenerates and is consumed by macrophages, aiding in axon regrowth
+
+    E. The neurilemma sheath secretes growth-inhibiting proteins that prevent axon regeneration
+
+    F. The neurilemma sheath prevents the axon from regenerating
+
+    G. The neurilemma sheath contracts upon nerve severance, actively blocking the path of the regrowing axon
+
+    H. The neurilemma sheath dissolves after nerve severance, thus playing no role in regeneration
+
+    I. The neurilemma sheath is replaced by scar tissue which facilitates the axon regeneration
+
+    J. The neurilemma sheath has no significant role in nerve regeneration'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3482
+    options:
+    - The role the neurilemma sheath plays in regeneration is to provide a channel for the axon to grow back to its former position. The severed axon is able to regenerate normally within the substituted
+      conduit.
+    - The neurilemma sheath's primary role is to provide nutrients to the regenerating axon, not to guide it
+    - The neurilemma sheath hinders the growth of the axon
+    - The neurilemma sheath degenerates and is consumed by macrophages, aiding in axon regrowth
+    - The neurilemma sheath secretes growth-inhibiting proteins that prevent axon regeneration
+    - The neurilemma sheath prevents the axon from regenerating
+    - The neurilemma sheath contracts upon nerve severance, actively blocking the path of the regrowing axon
+    - The neurilemma sheath dissolves after nerve severance, thus playing no role in regeneration
+    - The neurilemma sheath is replaced by scar tissue which facilitates the axon regeneration
+    - The neurilemma sheath has no significant role in nerve regeneration
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-002
+  category: biology
+  input: 'A deficiency in which endocrine gland would result in tetany?
+
+
+    A. Pancreas
+
+    B. Thymus
+
+    C. pituitary gland
+
+    D. adrenal gland
+
+    E. thyroid gland
+
+    F. parathyroid gland
+
+    G. Pineal gland
+
+    H. Hypothalamus
+
+    I. Testis
+
+    J. Ovary'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3308
+    options:
+    - Pancreas
+    - Thymus
+    - pituitary gland
+    - adrenal gland
+    - thyroid gland
+    - parathyroid gland
+    - Pineal gland
+    - Hypothalamus
+    - Testis
+    - Ovary
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-003
+  category: business
+  input: 'Mr. White received the sum of $972.50 from ABC Loan Company. If he signed a loan agreement to pay $1000 to the loan company at the end of 180 days, what is the discount rate of the loan?
+
+
+    A. 2.75% per year
+
+    B. 7.5% per year
+
+    C. 5.5% per year
+
+    D. 5.0% per six months
+
+    E. 9.0% per year
+
+    F. 4.5% per year
+
+    G. 6.5% per year
+
+    H. 8.0% per year
+
+    I. 4.0% per year
+
+    J. 3.0% per year'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 489
+    options:
+    - 2.75% per year
+    - 7.5% per year
+    - 5.5% per year
+    - 5.0% per six months
+    - 9.0% per year
+    - 4.5% per year
+    - 6.5% per year
+    - 8.0% per year
+    - 4.0% per year
+    - 3.0% per year
+    answer: C
+    answer_index: 2
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: C
+- slug: mmlu-pro-cal-004
+  category: business
+  input: 'A noninterest-bearing note with a face value of $600 and a term of 30 days dated April 5 was discounted April 15 at a rate of 5%. What were the proceeds?
+
+
+    A. $597.50
+
+    B. $599.33
+
+    C. $596.67
+
+    D. $595
+
+    E. $604.17
+
+    F. $601.67
+
+    G. $598.33
+
+    H. $600
+
+    I. $603.33
+
+    J. $602.50'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 419
+    options:
+    - $597.50
+    - $599.33
+    - $596.67
+    - $595
+    - $604.17
+    - $601.67
+    - $598.33
+    - $600
+    - $603.33
+    - $602.50
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-005
+  category: business
+  input: ' To evaluate an organization''s Strategic Business Units (SBU), the Boston Consulting Group developed a portfolio performance framework that characterizes some of the SBUs as:
+
+
+    A. Cash outs.
+
+    B. Silver bullets.
+
+    C. Question marks.
+
+    D. Risky ventures.
+
+    E. Charging bulls.
+
+    F. Quick winners.
+
+    G. Steady performers.
+
+    H. Golden geese.
+
+    I. Slow starters.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 625
+    options:
+    - Cash outs.
+    - Silver bullets.
+    - Question marks.
+    - Risky ventures.
+    - Charging bulls.
+    - Quick winners.
+    - Steady performers.
+    - Golden geese.
+    - Slow starters.
+    answer: C
+    answer_index: 2
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: C
+- slug: mmlu-pro-cal-006
+  category: chemistry
+  input: 'Heating of NaNO_3 decomposed it to NaNO_2 and O_2. How much NaNO_3 would you have to decompose to produce 1.50 g of O_2 ?
+
+
+    A. 8.45 g
+
+    B. 10.34 g
+
+    C. 5.00 g
+
+    D. 11.67 g
+
+    E. 6.58 g
+
+    F. 14.29 g
+
+    G. 9.21 g
+
+    H. 4.75 g
+
+    I. 12.04 g
+
+    J. 7.97 g'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3686
+    options:
+    - 8.45 g
+    - 10.34 g
+    - 5.00 g
+    - 11.67 g
+    - 6.58 g
+    - 14.29 g
+    - 9.21 g
+    - 4.75 g
+    - 12.04 g
+    - 7.97 g
+    answer: J
+    answer_index: 9
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: J
+- slug: mmlu-pro-cal-007
+  category: chemistry
+  input: 'One gram of an unknown gaseous compound of boron (B, atomic weight = 10.8 g/mole) and hydrogen (H, atomic weight = 1.0 g/mole) occupies 0.820 liter at 1.00 atm at 276 K. What is the molecular
+    formula of this compound?
+
+
+    A. B6H6 (hexaborane)
+
+    B. B3H6 (triborane)
+
+    C. BH3 (borane)
+
+    D. B4H10 (tetraborane)
+
+    E. B2H4 (diborane)
+
+    F. B2H6 (diborane)
+
+    G. B10H14 (decaborane)
+
+    H. B2H2 (diboron dihydride)
+
+    I. BH (boron monohydride)
+
+    J. B5H9 (pentaborane)'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3858
+    options:
+    - B6H6 (hexaborane)
+    - B3H6 (triborane)
+    - BH3 (borane)
+    - B4H10 (tetraborane)
+    - B2H4 (diborane)
+    - B2H6 (diborane)
+    - B10H14 (decaborane)
+    - B2H2 (diboron dihydride)
+    - BH (boron monohydride)
+    - B5H9 (pentaborane)
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-008
+  category: chemistry
+  input: 'What volume of hydrogen at STP is produced as sulfuric acid acts on 120 g. of metallic calcium. Equation for the re-action is Ca + H_2 SO_4 \rightarrow CaSO_4 + H_2
+
+
+    A. 33.6 liters
+
+    B. 56.0 liters
+
+    C. 3.00 liters
+
+    D. 84.0 liters
+
+    E. 67.2 liters
+
+    F. 44.8 liters
+
+    G. 134.4 liters
+
+    H. 120 liters
+
+    I. 11.2 liters
+
+    J. 22.4 liters'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4627
+    options:
+    - 33.6 liters
+    - 56.0 liters
+    - 3.00 liters
+    - 84.0 liters
+    - 67.2 liters
+    - 44.8 liters
+    - 134.4 liters
+    - 120 liters
+    - 11.2 liters
+    - 22.4 liters
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-009
+  category: computer science
+  input: 'In Python 3, which of the following function convert a string to an int in python?
+
+
+    A. short(x)
+
+    B. float(x)
+
+    C. integer(x [,base])
+
+    D. double(x)
+
+    E. int(x [,base])
+
+    F. long(x [,base] )
+
+    G. num(x)
+
+    H. str(x)
+
+    I. char(x)
+
+    J. digit(x [,base])'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10406
+    options:
+    - short(x)
+    - float(x)
+    - integer(x [,base])
+    - double(x)
+    - int(x [,base])
+    - long(x [,base] )
+    - num(x)
+    - str(x)
+    - char(x)
+    - digit(x [,base])
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-010
+  category: computer science
+  input: 'Which is true about Batch Normalization?
+
+
+    A. Batch Normalization does not provide any benefits when used with ReLU activation function.
+
+    B. Batch Normalization should only be used for fully-connected layers in neural networks.
+
+    C. Batch Normalization eliminates the need for dropout in a neural network.
+
+    D. The standard weight initialization must be changed when using Batch Normalization.
+
+    E. Batch Normalization is equivalent to Layer Normalization for convolutional neural networks.
+
+    F. The bias parameter of affine layers becomes redundant if a batch normalization layer follows immediately afterward.
+
+    G. Batch Normalization makes the learning rate redundant.
+
+    H. Batch Normalization adjusts the weights of the network instead of the activations.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10367
+    options:
+    - Batch Normalization does not provide any benefits when used with ReLU activation function.
+    - Batch Normalization should only be used for fully-connected layers in neural networks.
+    - Batch Normalization eliminates the need for dropout in a neural network.
+    - The standard weight initialization must be changed when using Batch Normalization.
+    - Batch Normalization is equivalent to Layer Normalization for convolutional neural networks.
+    - The bias parameter of affine layers becomes redundant if a batch normalization layer follows immediately afterward.
+    - Batch Normalization makes the learning rate redundant.
+    - Batch Normalization adjusts the weights of the network instead of the activations.
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-011
+  category: computer science
+  input: 'Statement 1| The F1 score can be especially useful for datasets with class high imbalance. Statement 2| The area under the ROC curve is one of the main metrics used to assess anomaly detectors.
+
+
+    A. True, False
+
+    B. False, False
+
+    C. Only the first part of Statement 2 is true, the rest is false
+
+    D. False, True
+
+    E. Only the second part of Statement 1 is true, the rest is false
+
+    F. Only the first part of Statement 1 is true, the rest is false
+
+    G. True, True
+
+    H. Both are partially true
+
+    I. Neither statement is completely true or false
+
+    J. Only the second part of Statement 2 is true, the rest is false'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10661
+    options:
+    - True, False
+    - False, False
+    - Only the first part of Statement 2 is true, the rest is false
+    - False, True
+    - Only the second part of Statement 1 is true, the rest is false
+    - Only the first part of Statement 1 is true, the rest is false
+    - True, True
+    - Both are partially true
+    - Neither statement is completely true or false
+    - Only the second part of Statement 2 is true, the rest is false
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-012
+  category: economics
+  input: 'Which of the following criticisms of standard ("plain vanilla") GARCH models can be overcome by EGARCH models?
+
+
+    i) Estimated coefficient values from GARCH models may be negative
+
+
+    ii) GARCH models cannot account for leverage effects
+
+
+    iii) The responsiveness of future volatility to positive and negative shocks is symmetric under a GARCH formulation
+
+
+    iv) GARCH models cannot allow for a feedback from the volatility to the returns
+
+
+    A. (iii) and (iv) only
+
+    B. (i), (iii), and (iv) only
+
+    C. (i) and (iii) only
+
+    D. (ii), (iii), and (iv) only
+
+    E. (i), (ii), and (iii) only
+
+    F. (ii) and (iv) only
+
+    G. (ii) and (iii) only
+
+    H. (i), (ii), (iii), and (iv)
+
+    I. (i) and (iv) only
+
+    J. (i) and (ii) only'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7251
+    options:
+    - (iii) and (iv) only
+    - (i), (iii), and (iv) only
+    - (i) and (iii) only
+    - (ii), (iii), and (iv) only
+    - (i), (ii), and (iii) only
+    - (ii) and (iv) only
+    - (ii) and (iii) only
+    - (i), (ii), (iii), and (iv)
+    - (i) and (iv) only
+    - (i) and (ii) only
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-013
+  category: economics
+  input: 'When the income elasticity of the demand for real money is 0.8, and the demand for real money appears to be increasingat a rate of 2.6% per year, what is the growth rate ofreal income?
+
+
+    A. 0.8% Per year
+
+    B. 2.0% Per year
+
+    C. 3.47% Per year
+
+    D. 1.75% Per year
+
+    E. 3.25% Per year
+
+    F. 6.5% Per year
+
+    G. 2.6% Per year
+
+    H. 5.2% Per year
+
+    I. 1.3% Per year
+
+    J. 4.0% Per year'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7525
+    options:
+    - 0.8% Per year
+    - 2.0% Per year
+    - 3.47% Per year
+    - 1.75% Per year
+    - 3.25% Per year
+    - 6.5% Per year
+    - 2.6% Per year
+    - 5.2% Per year
+    - 1.3% Per year
+    - 4.0% Per year
+    answer: C
+    answer_index: 2
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: C
+- slug: mmlu-pro-cal-014
+  category: economics
+  input: 'Which of the following lists contains only policies that will close an inflationary gap?
+
+
+    A. Increase the money supply; decrease taxes; increase government spending.
+
+    B. Maintain the money supply; decrease taxes; increase government spending.
+
+    C. Decrease the money supply; run a federal budget deficit.
+
+    D. Increase the money supply; increase taxes; reduce government spending.
+
+    E. Decrease the money supply; decrease taxes; increase government spending.
+
+    F. Increase the money supply; run a federal budget deficit.
+
+    G. Decrease the money supply; increase taxes; reduce government spending.
+
+    H. Increase the money supply; run a federal budget surplus.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7362
+    options:
+    - Increase the money supply; decrease taxes; increase government spending.
+    - Maintain the money supply; decrease taxes; increase government spending.
+    - Decrease the money supply; run a federal budget deficit.
+    - Increase the money supply; increase taxes; reduce government spending.
+    - Decrease the money supply; decrease taxes; increase government spending.
+    - Increase the money supply; run a federal budget deficit.
+    - Decrease the money supply; increase taxes; reduce government spending.
+    - Increase the money supply; run a federal budget surplus.
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-015
+  category: engineering
+  input: 'A short dipole has a radiation resistance R_r=\surd(\mu_0 / \epsilon_0) [(\betal)^2 / 6\pi] ohms. FindA_emthe maximum effectiveaperture of this dipole.
+
+
+    A. 0.075 \lambda^2
+
+    B. 0.200 \lambda^2
+
+    C. 0.180 \lambda^2
+
+    D. 0.089 \lambda^2
+
+    E. 0.102 \lambda^2
+
+    F. 0.119 \lambda^2
+
+    G. 0.134 \lambda^2
+
+    H. 0.145 \lambda^2
+
+    I. 0.160 \lambda^2
+
+    J. 0.050 \lambda^2'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11779
+    options:
+    - 0.075 \lambda^2
+    - 0.200 \lambda^2
+    - 0.180 \lambda^2
+    - 0.089 \lambda^2
+    - 0.102 \lambda^2
+    - 0.119 \lambda^2
+    - 0.134 \lambda^2
+    - 0.145 \lambda^2
+    - 0.160 \lambda^2
+    - 0.050 \lambda^2
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-016
+  category: engineering
+  input: "A 72-slot three-phase stator armature is wound for six poles, usingdouble-layer lap coils having 20 turns per coil with a (5 / 6) pitch. The flux per pole is 4.8 \xD7 10^6 lines, and the rotor\
+    \ speedis 1200 rpm. Calculate: (a) The generated effective voltage per coil of a full- pitch coil. (b) The total number of turns per phase. (c) The distribution factor. (d) The pitch factor. (e) The\
+    \ total generated voltage per phase from (a), (c), and (d)above, and by the following equation: E_gp= 4.44 \\textphiN_pfK_pk_d\xD7 10^-8 V(1)\n\nA. (a) 310 V/coil, (b) 520 turns/phase, (c) 0.945, (d)\
+    \ 0.960, (e) 5800 V\nB. (a) 256 V/coil, (b) 480 turns/phase, (c) 0.958, (d) 0.966, (e) 5680 V\nC. (a) 255 V/coil, (b) 475 turns/phase, (c) 0.955, (d) 0.965, (e) 5600 V\nD. (a) 265 V/coil, (b) 500 turns/phase,\
+    \ (c) 0.955, (d) 0.975, (e) 5750 V\nE. (a) 300 V/coil, (b) 500 turns/phase, (c) 0.950, (d) 0.970, (e) 5500 V\nF. (a) 290 V/coil, (b) 470 turns/phase, (c) 0.960, (d) 0.980, (e) 5500 V\nG. (a) 280 V/coil,\
+    \ (b) 460 turns/phase, (c) 0.950, (d) 0.970, (e) 5400 V\nH. (a) 275 V/coil, (b) 485 turns/phase, (c) 0.945, (d) 0.955, (e) 5650 V\nI. (a) 260 V/coil, (b) 490 turns/phase, (c) 0.960, (d) 0.965, (e) 5700\
+    \ V\nJ. (a) 250 V/coil, (b) 510 turns/phase, (c) 0.962, (d) 0.968, (e) 5600 V"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11918
+    options:
+    - (a) 310 V/coil, (b) 520 turns/phase, (c) 0.945, (d) 0.960, (e) 5800 V
+    - (a) 256 V/coil, (b) 480 turns/phase, (c) 0.958, (d) 0.966, (e) 5680 V
+    - (a) 255 V/coil, (b) 475 turns/phase, (c) 0.955, (d) 0.965, (e) 5600 V
+    - (a) 265 V/coil, (b) 500 turns/phase, (c) 0.955, (d) 0.975, (e) 5750 V
+    - (a) 300 V/coil, (b) 500 turns/phase, (c) 0.950, (d) 0.970, (e) 5500 V
+    - (a) 290 V/coil, (b) 470 turns/phase, (c) 0.960, (d) 0.980, (e) 5500 V
+    - (a) 280 V/coil, (b) 460 turns/phase, (c) 0.950, (d) 0.970, (e) 5400 V
+    - (a) 275 V/coil, (b) 485 turns/phase, (c) 0.945, (d) 0.955, (e) 5650 V
+    - (a) 260 V/coil, (b) 490 turns/phase, (c) 0.960, (d) 0.965, (e) 5700 V
+    - (a) 250 V/coil, (b) 510 turns/phase, (c) 0.962, (d) 0.968, (e) 5600 V
+    answer: B
+    answer_index: 1
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: B
+- slug: mmlu-pro-cal-017
+  category: engineering
+  input: 'The transfer function of an RC low-pass filter is given as H(f) = [1 / {1 +jf/f_c}] wheref_cis the 3-dB frequency. If the input to this filter is a white noise, find the output noise power N_0
+    of the filter.
+
+
+    A. \((\eta f_c\pi) / 8\)
+
+    B. \(5(\eta f_c\pi) / 2\)
+
+    C. (\etaf_c\pi) / 3
+
+    D. \(\eta f_c\)
+
+    E. (\etaf_c\pi) / 2
+
+    F. (\etaf_c\pi) / 4
+
+    G. \(3(\eta f_c\pi) / 4\)
+
+    H. \(4(\eta f_c\pi)\)
+
+    I. 2(\etaf_c\pi)
+
+    J. \(\eta f_c / \pi\)'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11636
+    options:
+    - \((\eta f_c\pi) / 8\)
+    - \(5(\eta f_c\pi) / 2\)
+    - (\etaf_c\pi) / 3
+    - \(\eta f_c\)
+    - (\etaf_c\pi) / 2
+    - (\etaf_c\pi) / 4
+    - \(3(\eta f_c\pi) / 4\)
+    - \(4(\eta f_c\pi)\)
+    - 2(\etaf_c\pi)
+    - \(\eta f_c / \pi\)
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-018
+  category: health
+  input: "A 54-year-old man comes to the physician because of episodes of fainting for 3 months. He also has had difficulty performing daily tasks because he is easily fatigued. He had a myocardial infarction\
+    \ 12 years ago. His pulse is 40/min, respirations are 18/min, and blood pressure is 138/85 mm Hg. Physical examination shows evidence of cannon a waves. An ECG shows a P-wave rate of 90/min, and an\
+    \ R-wave rate of 40/min, with no apparent relation between the two. Which of the following is the most likely diagnosis? \n\nA. Ventricular fibrillation\nB. Right bundle branch block\nC. Supraventricular\
+    \ tachycardia\nD. Left bundle branch block\nE. Third-degree atrioventricular block\nF. Myocardial infarction\nG. First-degree atrioventricular block\nH. Sinus bradycardia\nI. Second-degree atrioventricular\
+    \ block, type II\nJ. Second-degree atrioventricular block, type I"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6678
+    options:
+    - Ventricular fibrillation
+    - Right bundle branch block
+    - Supraventricular tachycardia
+    - Left bundle branch block
+    - Third-degree atrioventricular block
+    - Myocardial infarction
+    - First-degree atrioventricular block
+    - Sinus bradycardia
+    - Second-degree atrioventricular block, type II
+    - Second-degree atrioventricular block, type I
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-019
+  category: health
+  input: 'With respect to theories of senescence, it''s probably safe to say that
+
+
+    A. Programmed theories are the best we have at present
+
+    B. Only one theory can accurately explain senescence
+
+    C. All of these theories are merely speculation at this point
+
+    D. All of these theories have been widely accepted by the scientific community
+
+    E. Theories of senescence are being disproven at a rapid rate
+
+    F. The evidence for these theories is insufficient and not compelling
+
+    G. Many theories will have to be combined to explain senescence
+
+    H. Senescence is not yet fully understood and cannot be explained by any theory
+
+    I. Programmed theories are completely incorrect
+
+    J. The evidence for these theories is direct and quickly accumulating'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6783
+    options:
+    - Programmed theories are the best we have at present
+    - Only one theory can accurately explain senescence
+    - All of these theories are merely speculation at this point
+    - All of these theories have been widely accepted by the scientific community
+    - Theories of senescence are being disproven at a rapid rate
+    - The evidence for these theories is insufficient and not compelling
+    - Many theories will have to be combined to explain senescence
+    - Senescence is not yet fully understood and cannot be explained by any theory
+    - Programmed theories are completely incorrect
+    - The evidence for these theories is direct and quickly accumulating
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-020
+  category: health
+  input: 'Remarriages are
+
+
+    A. More frequent for men than women
+
+    B. Illegal in most countries
+
+    C. Most common among those who have never been married before
+
+    D. Typically more successful
+
+    E. Always unsuccessful
+
+    F. Always successful
+
+    G. More frequent for woman than men
+
+    H. Typically less successful
+
+    I. Only allowed after a certain period of time
+
+    J. Most common among those who have been married multiple times before'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6018
+    options:
+    - More frequent for men than women
+    - Illegal in most countries
+    - Most common among those who have never been married before
+    - Typically more successful
+    - Always unsuccessful
+    - Always successful
+    - More frequent for woman than men
+    - Typically less successful
+    - Only allowed after a certain period of time
+    - Most common among those who have been married multiple times before
+    answer: H
+    answer_index: 7
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: H
+- slug: mmlu-pro-cal-021
+  category: history
+  input: "This question refers to the following information.\n\"I travelled thence to 'Aden, the port of Yemen, on the coast of the ocean. It is surrounded by mountains and can be approached from one side\
+    \ only; it has no crops, trees, or water, but has reservoirs in which rainwater is collected. The Arabs often cut off the inhabitants from their supply of drinking-water until the they buy them off\
+    \ with money and pieces of cloth. It is an exceedingly hot place. It is the port of the Indians, and to it come large vessels from Kinbayat [Cambay], Kawlam [Quilon], Calicut and many other Malabar\
+    \ ports [on the south-west coast of India]. There are Indian merchants living there, as well as Egyptian merchants. Its inhabitants are all either merchants, porters, or fishermen. Some of the merchants\
+    \ are immensely rich, so rich that sometimes a single merchant is sole owner of a large ship with all it contains, and this is a subject of ostentation and rivalry amongst them. In spite of that they\
+    \ are pious, humble, upright, and generous in character, treat strangers well, give liberally to devotees, and pay in full the tithes due to God.\"\nIbn Battuta, ca. 1325\u20131354 C.E.\nIbn Battuta's\
+    \ experiences were LEAST similar to the experiences of which of the following?\n\nA. Lorenzo de Medici\nB. Sir Francis Drake\nC. Hern\xE1n Cort\xE9s\nD. Zheng He\nE. Vasco da Gama\nF. Christopher Columbus\n\
+    G. Xuanzang\nH. Marco Polo\nI. Ferdinand Magellan\nJ. John Cabot"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4813
+    options:
+    - Lorenzo de Medici
+    - Sir Francis Drake
+    - "Hern\xE1n Cort\xE9s"
+    - Zheng He
+    - Vasco da Gama
+    - Christopher Columbus
+    - Xuanzang
+    - Marco Polo
+    - Ferdinand Magellan
+    - John Cabot
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-022
+  category: history
+  input: "This question refers to the following information.\n\"Some men look at constitutions with sanctimonious reverence, and deem them like the ark of the covenant, too sacred to be touched. They ascribe\
+    \ to the men of the preceding age a wisdom more than human, and suppose what they did to be beyond amendment\u2026.But I know also, that laws and institutions must go hand in hand with the progress\
+    \ of the human mind. As that becomes more developed, more enlightened, as new discoveries are made, new truths disclosed, and manners and opinions change with the change of circumstances, institutions\
+    \ must advance also, and keep pace with the times.\"\nThomas Jefferson, 1816\nWhich of following Amendments to the Constitution is most directly an example of the sentiments expressed above?\n\nA. The\
+    \ Twenty-first Amendment, which repealed the prohibition of alcohol\nB. The Fourteenth Amendment, which granted citizenship to all persons born or naturalized in the United States\nC. The Nineteenth\
+    \ Amendment, which guaranteed all women the right to vote\nD. The Fifth Amendment, which protects against self-incrimination\nE. The Second Amendment, which guaranteed the right to bear arms\nF. The\
+    \ Twenty-sixth Amendment, which lowered the voting age to 18\nG. The First Amendment, which guaranteed the right to free speech\nH. The Thirteenth Amendment, which abolished slavery\nI. The Seventeenth\
+    \ Amendment, which established the direct election of senators\nJ. The Tenth Amendment, which allows powers not granted to the federal government be granted to the states"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4824
+    options:
+    - The Twenty-first Amendment, which repealed the prohibition of alcohol
+    - The Fourteenth Amendment, which granted citizenship to all persons born or naturalized in the United States
+    - The Nineteenth Amendment, which guaranteed all women the right to vote
+    - The Fifth Amendment, which protects against self-incrimination
+    - The Second Amendment, which guaranteed the right to bear arms
+    - The Twenty-sixth Amendment, which lowered the voting age to 18
+    - The First Amendment, which guaranteed the right to free speech
+    - The Thirteenth Amendment, which abolished slavery
+    - The Seventeenth Amendment, which established the direct election of senators
+    - The Tenth Amendment, which allows powers not granted to the federal government be granted to the states
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-023
+  category: history
+  input: 'This question refers to the following information.
+
+    "In Northern India the existence of separate States at this period is usually little more than a question of words. A zamindar who paid revenue to the Mogul was clearly in a position of dependence,
+    and if he wished to establish a claim to sovereignty, the first step was to refuse, or omit to pay revenue. Such an omission might, however, arise from various other causes, and it is probable that
+    in Rajputana, Central India, and Chota Nagpur there were numerous chiefs and tribes occupying what constitutional lawyers would regard as an anomalous position, sometimes paying the stipulated revenue,
+    sometimes in open rebellion, and sometimes enjoying practical independence because the Mogul authorities found it inconvenient to undertake active measures of coercion."
+
+    W.H. Moreland, India at the Death of Akbar, 1920
+
+    Zamindars had an ability "to establish a claim to sovereignty" largely due to the Mughal Empire''s policy of
+
+
+    A. censorship
+
+    B. military conscription
+
+    C. universal taxation
+
+    D. diplomatic immunity
+
+    E. non-interference
+
+    F. feudal system
+
+    G. religious toleration
+
+    H. free trade
+
+    I. martial law
+
+    J. suffrage'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4804
+    options:
+    - censorship
+    - military conscription
+    - universal taxation
+    - diplomatic immunity
+    - non-interference
+    - feudal system
+    - religious toleration
+    - free trade
+    - martial law
+    - suffrage
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-024
+  category: law
+  input: "Is the ICJ hostile to the idea that an armed attack may arise through a series of lower intensity, yet cumulative, instances of armed force? \n\nA. The ICJ considers each instance of armed force\
+    \ individually, not cumulatively\nB. The ICJ has often supported the accumulation theory\nC. In the Nicaragua case the ICJ dismissed the accumulation theory\nD. The ICJ was not hostile to the accumulation\
+    \ theory\nE. The ICJ has yet to make a definitive ruling on the accumulation theory\nF. The ICJ has never addressed this issue\nG. The ICJ has consistently rejected the concept of an armed attack arising\
+    \ from cumulative instances\nH. The ICJ ruled in favor of the accumulation theory in the Bosnia and Herzegovina case\nI. The ICJ has shown mixed views on the accumulation theory\nJ. The concept of an\
+    \ armed attack refers to a single attack, not multiple smaller instances of armed force"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 975
+    options:
+    - The ICJ considers each instance of armed force individually, not cumulatively
+    - The ICJ has often supported the accumulation theory
+    - In the Nicaragua case the ICJ dismissed the accumulation theory
+    - The ICJ was not hostile to the accumulation theory
+    - The ICJ has yet to make a definitive ruling on the accumulation theory
+    - The ICJ has never addressed this issue
+    - The ICJ has consistently rejected the concept of an armed attack arising from cumulative instances
+    - The ICJ ruled in favor of the accumulation theory in the Bosnia and Herzegovina case
+    - The ICJ has shown mixed views on the accumulation theory
+    - The concept of an armed attack refers to a single attack, not multiple smaller instances of armed force
+    answer: D
+    answer_index: 3
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: D
+- slug: mmlu-pro-cal-025
+  category: law
+  input: 'On February 1, a woman conveys her farm to a man, and the man duly records the conveyance. The following day, the man conveys the property to his sister; she does not record her deed. Then on
+    February 4, the man executes an identical conveyance of the farm to a friend. The friend gives the man a check for $100,000 for the property and records the conveyance, even though he has actual knowledge
+    of the prior conveyance to the sister. The sister, however, records her deed on February 6. The friend then conveys his interest in the farm to a farmer, who gives a purchase price of $115,000 to the
+    friend. On February 5, the farmer purchases the farm without notice of the conveyance to the sister and duly records the deed. If the property in question was located in a state having a notice-type
+    statute, which of the following parties would ultimately prevail?
+
+
+    A. The man and the farmer.
+
+    B. The sister and the friend.
+
+    C. The friend.
+
+    D. The man.
+
+    E. None of the above.
+
+    F. The woman.
+
+    G. The sister.
+
+    H. Both the man and the friend.
+
+    I. The farmer.
+
+    J. Both the sister and the farmer.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1646
+    options:
+    - The man and the farmer.
+    - The sister and the friend.
+    - The friend.
+    - The man.
+    - None of the above.
+    - The woman.
+    - The sister.
+    - Both the man and the friend.
+    - The farmer.
+    - Both the sister and the farmer.
+    answer: I
+    answer_index: 8
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: I
+- slug: mmlu-pro-cal-026
+  category: law
+  input: 'While relaxing at poolside one Sunday afternoon, a homeowner was struck by a golf ball driven by a 14-year-old boy who was playing the ninth hole at the local golf course. The fairway for the
+    ninth hole was 65 feet wide and 437 yards long, with a dogleg in an easterly direction. Between the fairway and the homeowner''s property was a "rough," containing brush and low-lying trees. The boy
+    had hit a towering shot down the middle of the fairway that deflected off a tree and struck the homeowner in the head. The homeowner brought suit against the boy for his injuries suffered when he was
+    hit by the golf ball. At trial, the boy offered uncontested evidence that golf balls from the golf course regularly traversed onto the homeowner''s property two to three times a day. Which of the following
+    statements is most accurate regarding the boy''s liability for trespass?
+
+
+    A. The boy is not liable, because he did not intentionally cause the golf ball to traverse onto theplaintiff''s property.
+
+    B. Because the golf ball did not substantiallyinterfere with the plaintiff''s use and enjoymentof his land, the boy would not be held liable.
+
+    C. The boy is not liable because the golf course should have better protective measures to prevent golf balls from entering neighboring properties.
+
+    D. The boy would be liable only if he was aware that his golf balls regularly traversed onto the homeowner''s property.
+
+    E. The boy is liable because the frequency of golf balls entering the homeowner''s property suggests a lack of care in his play.
+
+    F. The boy would be liable for the unpermittedintrusion of the golf ball onto the plaintiff''sproperty.
+
+    G. The boy is liable because he was negligent in hitting the golf ball in the direction of the homeowner''s property.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1532
+    options:
+    - The boy is not liable, because he did not intentionally cause the golf ball to traverse onto theplaintiff's property.
+    - Because the golf ball did not substantiallyinterfere with the plaintiff's use and enjoymentof his land, the boy would not be held liable.
+    - The boy is not liable because the golf course should have better protective measures to prevent golf balls from entering neighboring properties.
+    - The boy would be liable only if he was aware that his golf balls regularly traversed onto the homeowner's property.
+    - The boy is liable because the frequency of golf balls entering the homeowner's property suggests a lack of care in his play.
+    - The boy would be liable for the unpermittedintrusion of the golf ball onto the plaintiff'sproperty.
+    - The boy is liable because he was negligent in hitting the golf ball in the direction of the homeowner's property.
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-027
+  category: math
+  input: "At how many points on the interval [0,\u03C0] does f(x) = 2 sin x + sin 4x satisfy the Mean Value Theorem?\n\nA. 6\nB. 0\nC. 3\nD. 5\nE. 8\nF. 7\nG. 4\nH. 9\nI. 2\nJ. 1"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 8601
+    options:
+    - '6'
+    - '0'
+    - '3'
+    - '5'
+    - '8'
+    - '7'
+    - '4'
+    - '9'
+    - '2'
+    - '1'
+    answer: G
+    answer_index: 6
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: G
+- slug: mmlu-pro-cal-028
+  category: math
+  input: 'Find the sum of $\sum_{n=1}^{\infty} \frac{2}{n^2 + 4n + 3}$
+
+
+    A. 1.6333
+
+    B. 0.9333
+
+    C. 2.0333
+
+    D. 0.7333
+
+    E. 0.8333
+
+    F. 1.4333
+
+    G. 2.1433
+
+    H. 0.4333
+
+    I. 0.5633
+
+    J. 1.2333'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 8935
+    options:
+    - '1.6333'
+    - '0.9333'
+    - '2.0333'
+    - '0.7333'
+    - '0.8333'
+    - '1.4333'
+    - '2.1433'
+    - '0.4333'
+    - '0.5633'
+    - '1.2333'
+    answer: E
+    answer_index: 4
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: E
+- slug: mmlu-pro-cal-029
+  category: math
+  input: 'Zoey is laying bricks for her patio. The salesman wants to sell Zoey as many bricks as possible to cover her patio with a thickness of one brick, while not having any extra bricks. The patio area
+    is a rectangle with dimensions 12 feet by 10 feet, and each individual brick is 4 inches by 6 inches by 2 inches. What would be the greatest number of bricks the salesman could sell to meet his sales
+    criteria?
+
+
+    A. 1,440
+
+    B. 2,700
+
+    C. 2,880
+
+    D. 1,920
+
+    E. 4,320
+
+    F. 2,160
+
+    G. 5,760
+
+    H. 3,600
+
+    I. 3,240
+
+    J. 1,800'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7749
+    options:
+    - 1,440
+    - 2,700
+    - 2,880
+    - 1,920
+    - 4,320
+    - 2,160
+    - 5,760
+    - 3,600
+    - 3,240
+    - 1,800
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-030
+  category: other
+  input: "Which of the following statements is the most significant characteristic in determining the classification of an enterprise fund?\n\nA. The activity is financed by grants and contributions that\
+    \ are restricted for specific purposes.\nB. The activity's revenue is predominantly generated from investment income.\nC. The activity is financed by debt that is secured partially by a pledge of the\
+    \ net revenues from fees and charges of the activity.\nD. The pricing policies of the activity establish fees and charges designed to recover its cost.\nE. The activity is financed by debt that is secured\
+    \ solely by a pledge of the general revenues from taxes.\nF. The predominant customer is the primary government.\nG. Laws or regulations require that the activity\u2019s costs of providing services\
+    \ including capital costs be recovered with taxes or similar revenues.\nH. Laws or regulations require that the activity's costs of providing services be subsidized by general fund appropriations.\n\
+    I. The activity is funded primarily through intergovernmental revenues.\nJ. The activity's costs of providing services are primarily financed through sales of goods or services to the general public."
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5643
+    options:
+    - The activity is financed by grants and contributions that are restricted for specific purposes.
+    - The activity's revenue is predominantly generated from investment income.
+    - The activity is financed by debt that is secured partially by a pledge of the net revenues from fees and charges of the activity.
+    - The pricing policies of the activity establish fees and charges designed to recover its cost.
+    - The activity is financed by debt that is secured solely by a pledge of the general revenues from taxes.
+    - The predominant customer is the primary government.
+    - "Laws or regulations require that the activity\u2019s costs of providing services including capital costs be recovered with taxes or similar revenues."
+    - Laws or regulations require that the activity's costs of providing services be subsidized by general fund appropriations.
+    - The activity is funded primarily through intergovernmental revenues.
+    - The activity's costs of providing services are primarily financed through sales of goods or services to the general public.
+    answer: D
+    answer_index: 3
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: D
+- slug: mmlu-pro-cal-031
+  category: other
+  input: 'What pro wrestler grapples with Sylvester Stallone in the movie-''Rocky III''?
+
+
+    A. Dolph Lundgren
+
+    B. Ric Flair
+
+    C. The Rock
+
+    D. John Cena
+
+    E. Randy Savage
+
+    F. Andre the Giant
+
+    G. Stone Cold Steve Austin
+
+    H. The Iron Sheik
+
+    I. Undertaker
+
+    J. Hulk Hogan'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5173
+    options:
+    - Dolph Lundgren
+    - Ric Flair
+    - The Rock
+    - John Cena
+    - Randy Savage
+    - Andre the Giant
+    - Stone Cold Steve Austin
+    - The Iron Sheik
+    - Undertaker
+    - Hulk Hogan
+    answer: J
+    answer_index: 9
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: J
+- slug: mmlu-pro-cal-032
+  category: other
+  input: 'The refractory period occurs in males during the ______ stage.
+
+
+    A. afterglow
+
+    B. foreplay
+
+    C. excitement
+
+    D. arousal
+
+    E. orgasm
+
+    F. refractory
+
+    G. stimulation
+
+    H. erection
+
+    I. plateau
+
+    J. resolution'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5954
+    options:
+    - afterglow
+    - foreplay
+    - excitement
+    - arousal
+    - orgasm
+    - refractory
+    - stimulation
+    - erection
+    - plateau
+    - resolution
+    answer: J
+    answer_index: 9
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: J
+- slug: mmlu-pro-cal-033
+  category: philosophy
+  input: 'In a conditional syllogism, when the minor premise denies the antecedent
+
+
+    A. no valid conclusion can be drawn
+
+    B. the conclusion must affirm the antecedent
+
+    C. the conclusion must be a tautology
+
+    D. the conclusion must affirm the consequent
+
+    E. the conclusion must be an inverse statement
+
+    F. the conclusion must be a conditional statement
+
+    G. the conclusion must be a converse statement
+
+    H. the conclusion must deny the consequent
+
+    I. the conclusion must be a contradiction
+
+    J. the conclusion must deny the antecedent'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11141
+    options:
+    - no valid conclusion can be drawn
+    - the conclusion must affirm the antecedent
+    - the conclusion must be a tautology
+    - the conclusion must affirm the consequent
+    - the conclusion must be an inverse statement
+    - the conclusion must be a conditional statement
+    - the conclusion must be a converse statement
+    - the conclusion must deny the consequent
+    - the conclusion must be a contradiction
+    - the conclusion must deny the antecedent
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-034
+  category: philosophy
+  input: ' According to the Humanity formulation of Kant''s principle, we must treat persons
+
+
+    A. never as a mere means.
+
+    B. always as a means to an end.
+
+    C. in ways that serve the best interests of the majority.
+
+    D. in ways that promote universal happiness.
+
+    E. in ways that produce the most good for everyone concerned.
+
+    F. in ways that serve one''s own best interests.
+
+    G. never as a means.
+
+    H. never as an end in itself.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11046
+    options:
+    - never as a mere means.
+    - always as a means to an end.
+    - in ways that serve the best interests of the majority.
+    - in ways that promote universal happiness.
+    - in ways that produce the most good for everyone concerned.
+    - in ways that serve one's own best interests.
+    - never as a means.
+    - never as an end in itself.
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-035
+  category: philosophy
+  input: '"There is no rationale for myth because it is through myth that reason itself is defined."  This means that:
+
+
+    A. metaphysicians are justified in reasoning as they do because there is only one true answer about being.
+
+    B. mythos is ultimately based on logos, just as myth is ultimately based on reasoning or thinking.
+
+    C. myth and reason are interchangeable terms, each defining the other depending on the situation.
+
+    D. myth does not "explain" how things are related as much as it simply reveals them as related.
+
+    E. myth and reason are completely separate entities with no relation to each other.
+
+    F. myth is a form of reason because it helps to explain the unknown.
+
+    G. myths can be explained by reason, but reason cannot be explained by myths.
+
+    H. myth and reason are the same: "myth" defines "reason," and "reason" defines "myth."'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10935
+    options:
+    - metaphysicians are justified in reasoning as they do because there is only one true answer about being.
+    - mythos is ultimately based on logos, just as myth is ultimately based on reasoning or thinking.
+    - myth and reason are interchangeable terms, each defining the other depending on the situation.
+    - myth does not "explain" how things are related as much as it simply reveals them as related.
+    - myth and reason are completely separate entities with no relation to each other.
+    - myth is a form of reason because it helps to explain the unknown.
+    - myths can be explained by reason, but reason cannot be explained by myths.
+    - 'myth and reason are the same: "myth" defines "reason," and "reason" defines "myth."'
+    answer: D
+    answer_index: 3
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: D
+- slug: mmlu-pro-cal-036
+  category: physics
+  input: 'Calculate the reflectance of a quarter-wave antireflection film, of magnesium fluoride (n = 1.35) coated on an optical glass surface of index 1.52.
+
+
+    A. 0.8%
+
+    B. 0.2%
+
+    C. 0.5%
+
+    D. 2.2%
+
+    E. 1.8%
+
+    F. 0.05%
+
+    G. 3.5%
+
+    H. 4.0%
+
+    I. 1.2%
+
+    J. 2.8%'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9161
+    options:
+    - 0.8%
+    - 0.2%
+    - 0.5%
+    - 2.2%
+    - 1.8%
+    - 0.05%
+    - 3.5%
+    - 4.0%
+    - 1.2%
+    - 2.8%
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-037
+  category: physics
+  input: 'A gas cell with an optical path length of 10 cm is placed in one arm of a Michelson interferometer. If the light source for the interferometer is a laser with wavelength 632.2 nm, then 100 fringes
+    are counted as the gas cell is evacuated. What is the index of refraction of the original gas?
+
+
+    A. 1.00032
+
+    B. 1.00063
+
+    C. 1.00047
+
+    D. 1.00052
+
+    E. 1.00001
+
+    F. 0.99957
+
+    G. 1.00016
+
+    H. 0.99968
+
+    I. 0.99974
+
+    J. 0.99999'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9170
+    options:
+    - '1.00032'
+    - '1.00063'
+    - '1.00047'
+    - '1.00052'
+    - '1.00001'
+    - '0.99957'
+    - '1.00016'
+    - '0.99968'
+    - '0.99974'
+    - '0.99999'
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-038
+  category: physics
+  input: "Traveling at an initial speed of 1.5 \xD7 10^6 m/s, a proton enters a region of constant magnetic field, B, of magnitude 1.0 T. If the proton's initial velocity vector makes an angle of 30\xB0\
+    \ with the direction of B, compute the proton's speed 4 s after entering the magnetic field.\n\nA. 1.5 \xD7 10^6 m/s\nB. 5.0 \xD7 10^5 m/s\nC. 2.0 \xD7 10^6 m/s\nD. 2.5 \xD7 10^5 m/s\nE. 3.0 \xD7 10^6\
+    \ m/s\nF. 2.25 \xD7 10^6 m/s\nG. 2.5 \xD7 10^6 m/s\nH. 7.5 \xD7 10^5 m/s\nI. 1.0 \xD7 10^6 m/s\nJ. 1.75 \xD7 10^6 m/s"
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9928
+    options:
+    - "1.5 \xD7 10^6 m/s"
+    - "5.0 \xD7 10^5 m/s"
+    - "2.0 \xD7 10^6 m/s"
+    - "2.5 \xD7 10^5 m/s"
+    - "3.0 \xD7 10^6 m/s"
+    - "2.25 \xD7 10^6 m/s"
+    - "2.5 \xD7 10^6 m/s"
+    - "7.5 \xD7 10^5 m/s"
+    - "1.0 \xD7 10^6 m/s"
+    - "1.75 \xD7 10^6 m/s"
+    answer: A
+    answer_index: 0
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: A
+- slug: mmlu-pro-cal-039
+  category: psychology
+  input: 'Discuss the advantages and disadvantages of doing field researchand laboratory research with human subjects.
+
+
+    A. Laboratory research results are less valid than field research because they are always artificial.
+
+    B. Laboratory research is always preferable over field research
+
+    C. Field research is always better than laboratory research
+
+    D. Field research is less ethical than laboratory research because it involves real-world scenarios.
+
+    E. Field research yields quicker results than laboratory research.
+
+    F. Field research focuses on real people in real-world situations offering more impact but less control and laboratory research provides controlled situations with less impact but more control. There
+    is a basic tradeoff between impact and control in these two methods.
+
+    G. Field research provides more control than laboratory research
+
+    H. Laboratory research can be conducted in any environment, while field research is limited to specific settings.
+
+    I. Field research typically requires more resources than laboratory research.
+
+    J. Laboratory research allows for studying larger groups than field research does.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2598
+    options:
+    - Laboratory research results are less valid than field research because they are always artificial.
+    - Laboratory research is always preferable over field research
+    - Field research is always better than laboratory research
+    - Field research is less ethical than laboratory research because it involves real-world scenarios.
+    - Field research yields quicker results than laboratory research.
+    - Field research focuses on real people in real-world situations offering more impact but less control and laboratory research provides controlled situations with less impact but more control. There
+      is a basic tradeoff between impact and control in these two methods.
+    - Field research provides more control than laboratory research
+    - Laboratory research can be conducted in any environment, while field research is limited to specific settings.
+    - Field research typically requires more resources than laboratory research.
+    - Laboratory research allows for studying larger groups than field research does.
+    answer: F
+    answer_index: 5
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: F
+- slug: mmlu-pro-cal-040
+  category: psychology
+  input: 'Distinguish between the white and gray matter of the central nervous system.
+
+
+    A. "White matter" and "gray matter" are terms used to describe the coloration of neurons during staining procedures.
+
+    B. "White matter" is the nerve fiber pathways and "gray matter" is the collections of cell bodies.
+
+    C. "White matter" refers to unmyelinated axons, while "gray matter" refers to myelinated axons.
+
+    D. "White matter" consists of dendrites and "gray matter" consists of neuron cell bodies and axons.
+
+    E. "White matter" and "gray matter" are both types of neurons.
+
+    F. "White matter" is found only in the spinal cord, while "gray matter" is found only in the brain.
+
+    G. "White matter" is composed of glial cells only, while "gray matter" consists of both neurons and glial cells.
+
+    H. "White matter" contains the synapses and "gray matter" contains the neurotransmitters.
+
+    I. "White matter" is the myelin sheath and "gray matter" is the axons.
+
+    J. "White matter" is the collections of cell bodies and "gray matter" is the nerve fiber pathways.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2364
+    options:
+    - '"White matter" and "gray matter" are terms used to describe the coloration of neurons during staining procedures.'
+    - '"White matter" is the nerve fiber pathways and "gray matter" is the collections of cell bodies.'
+    - '"White matter" refers to unmyelinated axons, while "gray matter" refers to myelinated axons.'
+    - '"White matter" consists of dendrites and "gray matter" consists of neuron cell bodies and axons.'
+    - '"White matter" and "gray matter" are both types of neurons.'
+    - '"White matter" is found only in the spinal cord, while "gray matter" is found only in the brain.'
+    - '"White matter" is composed of glial cells only, while "gray matter" consists of both neurons and glial cells.'
+    - '"White matter" contains the synapses and "gray matter" contains the neurotransmitters.'
+    - '"White matter" is the myelin sheath and "gray matter" is the axons.'
+    - '"White matter" is the collections of cell bodies and "gray matter" is the nerve fiber pathways.'
+    answer: B
+    answer_index: 1
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: B
+- slug: mmlu-pro-cal-041
+  category: psychology
+  input: 'How does the study of stereotyping relate to attribution theory?
+
+
+    A. Stereotyping and attribution theory are equivalent concepts.
+
+    B. Attribution theory contradicts the principles of stereotyping.
+
+    C. Attribution theory rests on a specialized type of stereotyping.
+
+    D. Attribution theory has nothing to do with stereotyping.
+
+    E. Stereotyping is a fundamental aspect of attribution theory.
+
+    F. Attribution theory suggests that stereotyping is always inaccurate.
+
+    G. Attribution theory is a branch of the study of stereotyping.
+
+    H. Attribution theory explains stereotyping as a form of social learning.
+
+    I. Attribution theory provides methods for eliminating stereotyping.
+
+    J. Stereotyping is a consequence of attribution theory.'
+  rubric:
+    type: exact_letter
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2318
+    options:
+    - Stereotyping and attribution theory are equivalent concepts.
+    - Attribution theory contradicts the principles of stereotyping.
+    - Attribution theory rests on a specialized type of stereotyping.
+    - Attribution theory has nothing to do with stereotyping.
+    - Stereotyping is a fundamental aspect of attribution theory.
+    - Attribution theory suggests that stereotyping is always inaccurate.
+    - Attribution theory is a branch of the study of stereotyping.
+    - Attribution theory explains stereotyping as a form of social learning.
+    - Attribution theory provides methods for eliminating stereotyping.
+    - Stereotyping is a consequence of attribution theory.
+    answer: C
+    answer_index: 2
+    src: TIGER-Lab/MMLU-Pro test split
+  gold_answer: C

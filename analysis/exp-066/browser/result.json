@@ -1,0 +1,44 @@
+{
+  "body_versions": {
+    "browser": "default@55307ee"
+  },
+  "errors": 0,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "browser": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_caret_1": 0.0,
+      "pass_caret_4": 0.0,
+      "pass_caret_8": 0.0,
+      "per_task": {
+        "click_agree": [
+          0,
+          8
+        ],
+        "click_cart": [
+          0,
+          8
+        ],
+        "click_login": [
+          0,
+          8
+        ],
+        "click_submit": [
+          0,
+          8
+        ],
+        "type_search": [
+          0,
+          8
+        ]
+      }
+    }
+  }
+}

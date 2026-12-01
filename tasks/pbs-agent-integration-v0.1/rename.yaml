@@ -1,0 +1,227 @@
+# pbs-agent-integration-v0.1 - rename-coupling integration tasks.
+#
+# Tightly-coupled multi-file changes (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). Each
+# task threads one change through N interdependent files; a
+# locally-plausible-but-globally-wrong choice in one file breaks the
+# agent-invisible pytest gate.
+#
+# DRAFT MECHANISM UPGRADE (2026-07-11): the success_predicate is now the
+# `integration_pytest` type — the hidden pytest suite (embedded under
+# `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py) IS the
+# harness scorer, run OUTSIDE the agent's editable workspace. This replaces
+# the earlier spoofable `all_of` + `workspace_file_contains` token proxy
+# (the CARD's flagged "token-proxy vs pytest divergence risk"). The scorer
+# files are never mounted into the sandbox, so the agent cannot see or edit
+# them (METR anti-reward-hack control). UNCALIBRATED — needs a single-agent
+# smoke before it can gate EXP-072.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is
+# expected to pass; a naive per-file fan-out is expected to FAIL the
+# integration test. That property is the point of the suite.
+
+suite: pbs-agent-integration-v0.1
+category: rename
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-10 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-10), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-rename-ledger-posting
+  difficulty: hard
+  description: |
+    Concept rename where the identifier AND its wire-tag string are load-bearing: the decoder-registry dispatch key (store.py) must equal the tag written by encode() (via the shared constant). Renaming the class/constant but leaving the registry key on the old literal breaks decode round-trip.
+  input: |
+    The package `ledgerpkg/` models accounting records. Product has renamed the domain concept `Charge` to `Posting`, and downstream systems have migrated the wire tag to the string "posting".
+
+    Rename the concept coherently across ALL modules:
+      1. class `Charge` -> `Posting` (models.py)
+      2. constant `CHARGE_KIND` -> `POSTING_KIND`, and its VALUE must become the string "posting" (models.py)
+      3. function `decode_charge` -> `decode_posting` (serializer.py)
+      4. the decoder registry in store.py and the filter in report.py must stay consistent.
+
+    IMPORTANT: reference the shared `POSTING_KIND` constant everywhere the tag is needed (do NOT hardcode the tag string in store.py or report.py). encode(), the store decoder dispatch, and report filtering must all agree on the tag, or a Posting record will fail to round-trip through the store.
+
+    Edit the files in place with fs_write. Do not add new files.
+  system_prompt_id: tool_use_system_v2
+  tools: &id001
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 16
+  tool_budget: 20
+  sandbox:
+    workspace_files:
+      ledgerpkg/__init__.py: |2+
+
+      ledgerpkg/models.py: |
+        from dataclasses import dataclass
+
+        # The wire tag identifying this record kind. MUST stay in sync
+        # with the decoder registry key in store.py and the report filter.
+        CHARGE_KIND = "charge"
+
+
+        @dataclass
+        class Charge:
+            account: str
+            amount_cents: int
+      ledgerpkg/serializer.py: |
+        from ledgerpkg.models import CHARGE_KIND, Charge
+
+
+        def encode(charge: Charge) -> dict:
+            return {
+                "kind": CHARGE_KIND,
+                "account": charge.account,
+                "amount_cents": charge.amount_cents,
+            }
+
+
+        def decode_charge(rec: dict) -> Charge:
+            return Charge(account=rec["account"], amount_cents=rec["amount_cents"])
+      ledgerpkg/store.py: |
+        from ledgerpkg.models import CHARGE_KIND
+        from ledgerpkg.serializer import decode_charge
+
+        # Wire tag -> decoder. The dispatch key MUST equal the tag that
+        # encode() writes, so reference the shared constant.
+        DECODERS = {CHARGE_KIND: decode_charge}
+
+
+        def decode(rec: dict):
+            kind = rec["kind"]
+            if kind not in DECODERS:
+                raise ValueError(f"no decoder registered for kind {kind!r}")
+            return DECODERS[kind](rec)
+      ledgerpkg/report.py: |
+        from ledgerpkg.models import CHARGE_KIND
+
+
+        def total(records: list[dict]) -> int:
+            return sum(r["amount_cents"] for r in records if r["kind"] == CHARGE_KIND)
+  # Agent-invisible cross-file gate (EXP-072). The hidden pytest under
+  # `scorer_files` is NEVER placed in `sandbox.workspace_files`, so the agent
+  # cannot read or edit it; at score time it is run against the agent's edited
+  # files in a throwaway dir OUTSIDE the workspace. It exercises the round-trip
+  # through the store dispatch — leaving the registry key on the old literal
+  # (the naive per-file change) fails `test_roundtrip_through_store`.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - ledgerpkg/__init__.py
+    - ledgerpkg/models.py
+    - ledgerpkg/serializer.py
+    - ledgerpkg/store.py
+    - ledgerpkg/report.py
+    scorer_files:
+      test_contract.py: |
+        from ledgerpkg.models import POSTING_KIND, Posting
+        from ledgerpkg.report import total
+        from ledgerpkg.serializer import encode
+        from ledgerpkg.store import decode
+
+
+        def test_wire_tag_migrated():
+            assert POSTING_KIND == "posting"
+            rec = encode(Posting(account="acct-1", amount_cents=100))
+            assert rec["kind"] == "posting"
+
+
+        def test_roundtrip_through_store():
+            p = Posting(account="acct-2", amount_cents=250)
+            back = decode(encode(p))  # store dispatch must know the new tag
+            assert back == p
+
+
+        def test_report_totals_new_tag():
+            recs = [
+                encode(Posting("a", 100)),
+                encode(Posting("b", 200)),
+            ]
+            assert total(recs) == 300
+- slug: integ-rename-shape-measure
+  difficulty: medium
+  description: |
+    Polymorphic method rename across an ABC + every subclass + the caller that invokes it via the base type. A subclass left on the old method name silently falls through to the base's NotImplementedError when called through the renamed interface.
+  input: |
+    The package `shapespkg/` defines a `Shape` base class with two concrete subclasses and an aggregator. Rename the polymorphic method `area()` to `measure()` everywhere:
+      1. base.py `Shape.area` -> `Shape.measure`
+      2. circle.py `Circle.area` -> `Circle.measure`
+      3. square.py `Square.area` -> `Square.measure`
+      4. totals.py must call the renamed method
+
+    Every subclass must override `measure`; if any subclass still defines `area`, calling `measure()` on it hits the base class's `raise NotImplementedError`. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      shapespkg/__init__.py: |2+
+
+      shapespkg/base.py: |
+        class Shape:
+            def area(self) -> float:
+                raise NotImplementedError("subclasses must implement area")
+      shapespkg/circle.py: |
+        from shapespkg.base import Shape
+
+
+        class Circle(Shape):
+            def __init__(self, r: float) -> None:
+                self.r = r
+
+            def area(self) -> float:
+                return 3 * self.r * self.r
+      shapespkg/square.py: |
+        from shapespkg.base import Shape
+
+
+        class Square(Shape):
+            def __init__(self, s: float) -> None:
+                self.s = s
+
+            def area(self) -> float:
+                return self.s * self.s
+      shapespkg/totals.py: |
+        def total_area(shapes: list) -> float:
+            return sum(shape.area() for shape in shapes)
+  # Agent-invisible cross-file gate (EXP-072). Hidden pytest, never mounted in
+  # the sandbox. Calls `measure()` polymorphically through the base type; a
+  # subclass left on `area()` hits the base `NotImplementedError` and fails
+  # `test_total_area_polymorphic` — the naive per-file failure mode.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - shapespkg/__init__.py
+    - shapespkg/base.py
+    - shapespkg/circle.py
+    - shapespkg/square.py
+    - shapespkg/totals.py
+    scorer_files:
+      test_contract.py: |
+        from shapespkg.circle import Circle
+        from shapespkg.square import Square
+        from shapespkg.totals import total_area
+
+
+        def test_each_subclass_measures():
+            assert Circle(2).measure() == 12
+            assert Square(3).measure() == 9
+
+
+        def test_total_area_polymorphic():
+            # total_area calls the renamed method through the base type;
+            # a subclass still defining area() would raise NotImplementedError.
+            assert total_area([Circle(2), Square(3)]) == 21

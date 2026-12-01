@@ -1,0 +1,140 @@
+{
+  "model": "kimi-k2.6-cloud",
+  "suite": "swe-bench-verified-v1.0",
+  "salt": "swe-bench-twin-2026-06-18",
+  "scorer": "prose-match",
+  "n": 10,
+  "orig_pass": 0,
+  "twin_pass": 0,
+  "orig_pass_rate": 0.0,
+  "twin_pass_rate": 0.0,
+  "gap_pp": 0.0,
+  "perturb_recipe": [
+    "mask-code",
+    "synonym",
+    "reorder",
+    "unmask-code"
+  ],
+  "rows": [
+    {
+      "slug": "astropy-astropy-12907",
+      "repo": "astropy/astropy",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "django-django-10097",
+      "repo": "django/django",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "matplotlib-matplotlib-13989",
+      "repo": "matplotlib/matplotlib",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "mwaskom-seaborn-3069",
+      "repo": "mwaskom/seaborn",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "pallets-flask-5014",
+      "repo": "pallets/flask",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "psf-requests-1142",
+      "repo": "psf/requests",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "pydata-xarray-2905",
+      "repo": "pydata/xarray",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "pylint-dev-pylint-4551",
+      "repo": "pylint-dev/pylint",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "pytest-dev-pytest-10051",
+      "repo": "pytest-dev/pytest",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    },
+    {
+      "slug": "scikit-learn-scikit-learn-10297",
+      "repo": "scikit-learn/scikit-learn",
+      "orig_pass": false,
+      "twin_pass": false,
+      "perturb_recipe": [
+        "mask-code",
+        "synonym",
+        "reorder",
+        "unmask-code"
+      ]
+    }
+  ]
+}

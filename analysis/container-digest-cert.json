@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": {
+    "all_from_pinned": true
+  },
+  "detail": {
+    "files_scanned": 8,
+    "floating": []
+  }
+}

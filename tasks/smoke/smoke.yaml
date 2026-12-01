@@ -1,0 +1,66 @@
+# Smoke suite — five tiny tasks for end-to-end pipeline verification.
+# Used to validate the lab plumbing, NOT a serious evaluation.
+
+suite: smoke
+category: smoke
+
+# Contamination check (docs/protocols/contamination-check.md §6). Backfilled
+# 2026-07-10: NO check has been run for these tasks — the result is UNKNOWN, do
+# NOT treat as clean. `status: not_run` is the honest placeholder until a real
+# check (verbatim_web_search | oren_shuffle | dates_after_cutoff |
+# perturbed_twin) is executed and its result recorded here per the protocol.
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      backfilled 2026-07-10 per docs/protocols/contamination-check.md; no
+      contamination check has been run for this suite — result unknown, do not
+      treat as clean.
+
+tasks:
+  - slug: arith-01
+    difficulty: easy
+    input: "What is 17 * 23? Reply with just the number, no words."
+    gold_answer: "391"
+    rubric:
+      type: exact_match
+      case_sensitive: false
+
+  - slug: arith-02
+    difficulty: easy
+    input: "What is 1000 - 379? Reply with just the number."
+    gold_answer: "621"
+    rubric:
+      type: exact_match
+      case_sensitive: false
+
+  - slug: capitals-01
+    difficulty: easy
+    input: "What is the capital of Australia? One word only."
+    gold_answer: "Canberra"
+    rubric:
+      type: regex
+      pattern: "(?i)\\bcanberra\\b"
+
+  - slug: json-01
+    difficulty: medium
+    input: |
+      Return a JSON object with keys "first" and "second" whose values are
+      the first and second prime numbers, as integers. No prose, just JSON.
+    rubric:
+      type: regex
+      pattern: '"first"\s*:\s*2.*"second"\s*:\s*3'
+
+  - slug: reasoning-01
+    difficulty: medium
+    input: |
+      Alice has 3 apples. She gives Bob 1 apple, then Bob gives Carol
+      half his apples (rounded down). How many apples does Carol have?
+      Reply with just the number.
+    gold_answer: "0"
+    rubric:
+      type: regex
+      pattern: '\b0\b'

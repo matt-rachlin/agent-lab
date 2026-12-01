@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "negative_control_not_durable_without_mirror": true,
+    "real_restart_new_pid": true,
+    "recovered_across_restart": true,
+    "session_key_has_bounded_ttl": true,
+    "statuses_preserved": true,
+    "ttl_survived_restart": true
+  },
+  "detail": {
+    "down_confirmed_between_restart": true,
+    "pid_after": 1675481,
+    "pid_before": 1675350,
+    "port": 37655,
+    "ttl_after": 86395,
+    "ttl_before": 86400
+  },
+  "passed": true,
+  "ran": true,
+  "session_ttl_seconds": 86400
+}

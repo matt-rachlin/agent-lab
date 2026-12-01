@@ -1,0 +1,55 @@
+{
+  "h1_loc_frac": {
+    "ci_hi": 0.4816084221679102,
+    "ci_lo": 0.4816084221679102,
+    "mean": 0.4816084221679102,
+    "pass": false
+  },
+  "h2_mlp_share": {
+    "ci_hi": 0.6332010186419719,
+    "ci_lo": 0.6332010186419719,
+    "mean": 0.6332010186419719,
+    "verdict": "CONFIRMED"
+  },
+  "h3_rho": {
+    "ci_hi": 0.9862925562607657,
+    "ci_lo": 0.9862925562607657,
+    "mean": 0.9862925562607657,
+    "pass": true
+  },
+  "h4_specificity": {
+    "gap_nontool_ci_hi": 13.15873553417623,
+    "gap_nontool_ci_lo": 4.881148537620902,
+    "margin": 0.1,
+    "pass": false
+  },
+  "n_pairs_used": 8,
+  "outcome": "INCONCLUSIVE",
+  "overall_verdict": "FAIL",
+  "per_seed": {
+    "gap_nontool_ci_hi": [
+      13.15873553417623
+    ],
+    "gap_nontool_ci_lo": [
+      4.881148537620902
+    ],
+    "loc_frac": [
+      0.4816084221679102
+    ],
+    "mlp_share": [
+      0.6332010186419719
+    ],
+    "rho": [
+      0.9862925562607657
+    ]
+  },
+  "pre_reg": "docs/exp/EXP-074-toolcall-ft-mech-diff.md",
+  "run_id": "ba8f4fcaa74c",
+  "seeds": [
+    0
+  ],
+  "t_nl": 785,
+  "t_tc": 151657,
+  "trace_path": "/data/lab/code/analysis/EXP-074/trace-ba8f4fcaa74c.jsonl",
+  "wall_seconds": 14788.051682107965
+}

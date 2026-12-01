@@ -1,0 +1,39 @@
+# D5 REBASELINE (stratified) — qwen3-4b-ft-toolcall BFCL v3, N=16.
+#
+# Pre-reg: docs/exp/EXP-D5-rebaseline-2026-06.md (audit P7.12 / A2 §F9).
+# This is a NEW config; it does NOT overwrite conf/sweep/d5-baseline-bfcl.yaml,
+# which documents the already-executed D5-BASELINE-BFCL-001 (sequential-by-id)
+# sweep. The two coexist so the diff table in the finding can compare
+# stratified vs sequential-by-id floors.
+#
+# Task list provenance: the `slugs:` block below is the verbatim output of
+#   lab.sweep.samplers.stratified_per_category(slugs_by_category, per_category=8, seed=7)
+# where slugs_by_category enumerates the LIVE bfcl-v3-ast registry
+# (lab.eval.external.bfcl.fetch_category over DEFAULT_CATEGORIES:
+# simple/multiple/parallel/parallel_multiple; 400/200/200/200 slugs available).
+# Generated 2026-07-08. Ordering is the sampler's own: categories alphabetical
+# (multiple, parallel, parallel_multiple, simple), sha256(seed||cat||slug)
+# shuffle within each. Do NOT hand-edit — regenerate with seed=7 to reproduce.
+# Per-category count: 8/8/8/8 = 32 tasks (matches the original D5 balance).
+experiment:
+  slug: D5-REBASELINE-BFCL-001
+  title: "D5 rebaseline (stratified): qwen3-4b-ft-toolcall BFCL v3 (N=16)"
+  hypothesis: "Re-record D5 BFCL floors under stratified_per_category(8, seed=7); H1 shift ≥3pp, H2 gemma preservation (measured in the paired gemma-cap sweep)."
+  plan_path: docs/exp/EXP-D5-rebaseline-2026-06.md
+tasks:
+  suite: bfcl-v3-ast
+  # !stratified output — stratified_per_category(per_category=8, seed=7).
+  slugs: ["multiple_95","multiple_31","multiple_177","multiple_93","multiple_82","multiple_131","multiple_126","multiple_68","parallel_103","parallel_12","parallel_183","parallel_144","parallel_178","parallel_142","parallel_5","parallel_78","parallel_multiple_102","parallel_multiple_167","parallel_multiple_147","parallel_multiple_22","parallel_multiple_72","parallel_multiple_104","parallel_multiple_31","parallel_multiple_85","simple_383","simple_184","simple_93","simple_34","simple_254","simple_179","simple_122","simple_249"]
+models:
+  - qwen3-4b-ft-toolcall-q4-latest
+configs:
+  - name: greedy
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: single_turn
+    extra:
+      think: false
+seeds: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+max_concurrency: 1
+request_timeout_sec: 600

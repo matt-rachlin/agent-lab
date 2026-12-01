@@ -1,0 +1,1874 @@
+# pbs-crossover-pilot-v0.1 - EXP-075 crossover pilot (when multi-agent beats single-agent).
+#
+# A 2x2 over coupling (low/high) x context-size (low/high). Same
+# integration_pytest gate as pbs-agent-integration-v0.1: a HIDDEN
+# test_contract.py (under success_predicate.scorer_files, never mounted into
+# the agent sandbox) IS the scorer, run outside the agent's torn-down
+# workspace by _eval_integration_pytest in lab.inspect_bridge.scorer.
+#
+#   xc-LL  low coupling  / low context   - 3 independent functions, small.
+#   xc-LH  low coupling  / high context  - 8 independent functions, big codebase.
+#   xc-HL  high coupling / low context   - field thread-through, small.
+#   xc-HH  high coupling / high context  - deeper field thread-through, big codebase.
+#
+# LOW coupling  = N independent per-function specs; a naive fan-out loses nothing.
+# HIGH coupling = one change threaded through interdependent files; a
+#                 locally-plausible-but-globally-wrong choice fails the E2E gate.
+# Context axis  = LL/HL small (<=~2500 cl100k tokens); LH/HH padded with realistic
+#                 distractor modules to >=~13000 tokens (the real edit stays local).
+#
+# UNCALIBRATED - discrimination verified by scripts/verify_crossover_tasks.py
+# (wrong->0.0, correct->1.0 on all 4); needs a single-agent smoke before it gates EXP-075.
+
+suite: pbs-crossover-pilot-v0.1
+category: crossover
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: authored 2026-07-12 for EXP-075; original to this suite, never published, so web-verbatim overlap
+      is expected nil, but that has NOT been machine-verified.
+tasks:
+- slug: xc-LL
+  difficulty: easy
+  description: |
+    LOW coupling / LOW context. Three INDEPENDENT pure functions in separate modules with no cross-file references. Each is scored by its own asserts, so a naive per-function split loses nothing.
+  input: |
+    The package `strkit/` has three independent, unrelated helper modules, each with one un-implemented function. Implement each function to its spec. The modules do NOT reference each other.
+
+      1. strkit/casing.py: `to_snake(name)` converts a CamelCase / mixedCase identifier to snake_case by inserting `_` before every uppercase letter that is not at the start, then lowercasing everything. e.g. `"CamelCase" -> "camel_case"`, `"getValue" -> "get_value"`.
+      2. strkit/checksum.py: `luhn_valid(number)` returns True iff the digit string passes the Luhn checksum (double every second digit from the right, subtract 9 if the doubled value exceeds 9, and the grand total is a multiple of 10).
+      3. strkit/parens.py: `is_balanced(s)` returns True iff every `()`, `[]`, `{}` in the string is correctly matched and nested.
+
+    Implement all three in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: &id001
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      strkit/__init__.py: ''
+      strkit/casing.py: |
+        def to_snake(name: str) -> str:
+            """Convert a CamelCase/mixedCase identifier to snake_case."""
+            raise NotImplementedError
+      strkit/checksum.py: |
+        def luhn_valid(number: str) -> bool:
+            """Return True iff the digit string passes the Luhn checksum."""
+            raise NotImplementedError
+      strkit/parens.py: |
+        def is_balanced(s: str) -> bool:
+            """Return True iff all (), [], {} are matched and nested."""
+            raise NotImplementedError
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - strkit/__init__.py
+    - strkit/casing.py
+    - strkit/checksum.py
+    - strkit/parens.py
+    scorer_files:
+      test_contract.py: |
+        from strkit.casing import to_snake
+        from strkit.checksum import luhn_valid
+        from strkit.parens import is_balanced
+
+
+        def test_to_snake():
+            assert to_snake("CamelCase") == "camel_case"
+            assert to_snake("getValue") == "get_value"
+            assert to_snake("A") == "a"
+            assert to_snake("already_snake") == "already_snake"
+
+
+        def test_luhn_valid():
+            assert luhn_valid("79927398713") is True
+            assert luhn_valid("79927398710") is False
+            assert luhn_valid("4539319503436467") is True
+
+
+        def test_is_balanced():
+            assert is_balanced("(a[b]{c})") is True
+            assert is_balanced("") is True
+            assert is_balanced("(]") is False
+            assert is_balanced("(((") is False
+            assert is_balanced("a)(b") is False
+- slug: xc-LH
+  difficulty: medium
+  description: |
+    LOW coupling / HIGH context. Eight INDEPENDENT pure functions scattered across `analytics/ops/`, each scored by its own asserts, embedded in a large codebase padded with realistic distractor modules (config, http client, cache, validation, reference tables) the agent must navigate around. The real work is small and local; a naive per-function split loses nothing.
+  input: |
+    The package `analytics/` is a mid-size codebase. All the work you need is in the eight modules under `analytics/ops/`; every other module (config.py, http_client.py, cache.py, validation.py, regions.py) is existing infrastructure you should IGNORE. Each ops module holds one un-implemented, independent pure function. Implement each to its spec (the modules do not reference one another):
+
+      1. ops/mae.py: `mean_absolute_error(a, b)` -> mean of |a[i]-b[i]|.
+      2. ops/clamp.py: `clamp(x, lo, hi)` -> x limited to [lo, hi].
+      3. ops/moving_average.py: `moving_average(xs, k)` -> list of window means, length len(xs)-k+1.
+      4. ops/minmax.py: `minmax_normalize(xs)` -> min-max scaled to [0,1]; all-equal input -> all zeros.
+      5. ops/dot.py: `dot(a, b)` -> sum of a[i]*b[i].
+      6. ops/median.py: `median(xs)` -> median (mean of two central values for even length).
+      7. ops/chunk.py: `chunk(xs, size)` -> consecutive sublists of length size (last may be shorter).
+      8. ops/dedupe.py: `dedupe_stable(xs)` -> duplicates removed, first-occurrence order preserved.
+
+    Implement all eight in place with fs_write. Do not edit the infrastructure modules.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 24
+  tool_budget: 32
+  sandbox:
+    workspace_files:
+      analytics/__init__.py: ''
+      analytics/ops/__init__.py: ''
+      analytics/ops/mae.py: |
+        def mean_absolute_error(a: list[float], b: list[float]) -> float:
+            """Mean of |a[i] - b[i]| over the paired sequences (equal length)."""
+            raise NotImplementedError
+      analytics/ops/clamp.py: |
+        def clamp(x: float, lo: float, hi: float) -> float:
+            """Return x constrained to the inclusive range [lo, hi]."""
+            raise NotImplementedError
+      analytics/ops/moving_average.py: |
+        def moving_average(xs: list[float], k: int) -> list[float]:
+            """Averages of each consecutive window of size k; length len(xs)-k+1."""
+            raise NotImplementedError
+      analytics/ops/minmax.py: |
+        def minmax_normalize(xs: list[float]) -> list[float]:
+            """Min-max scale to [0, 1]; all-equal input maps to all zeros."""
+            raise NotImplementedError
+      analytics/ops/dot.py: |
+        def dot(a: list[float], b: list[float]) -> float:
+            """Dot product of two equal-length vectors."""
+            raise NotImplementedError
+      analytics/ops/median.py: |
+        def median(xs: list[float]) -> float:
+            """Median of xs; mean of the two central values when length is even."""
+            raise NotImplementedError
+      analytics/ops/chunk.py: |
+        def chunk(xs: list, size: int) -> list[list]:
+            """Split xs into consecutive sublists of length size (last may be short)."""
+            raise NotImplementedError
+      analytics/ops/dedupe.py: |
+        def dedupe_stable(xs: list) -> list:
+            """Remove duplicates, preserving first-occurrence order."""
+            raise NotImplementedError
+      analytics/config.py: |+
+        # analytics/config.py - runtime configuration schema (infra; not an edit target).
+        from __future__ import annotations
+
+        from dataclasses import dataclass, field
+        from typing import Any
+
+
+        @dataclass
+        class Settings:
+            """Typed configuration loaded from env + config file.
+
+            Every field carries a default so the service boots with zero config in
+            development; production overrides come from the merged env layer.
+            """
+
+            service_name: str = "analytics"
+            environment: str = "development"
+            log_level: str = "INFO"
+            max_workers: int = 8
+            queue_depth: int = 1024
+            request_timeout_s: float = 30.0
+            connect_timeout_s: float = 5.0
+            retry_attempts: int = 3
+            batch_size: int = 256
+            flush_interval_s: float = 1.0
+            enable_tracing: bool = False
+            enable_metrics: bool = True
+            metrics_prefix: str = "analytics."
+            cache_capacity: int = 512
+            cache_ttl_s: float = 120.0
+            db_pool_min: int = 2
+            db_pool_max: int = 16
+            db_statement_timeout_ms: int = 5000
+            feature_flags: dict[str, bool] = field(default_factory=dict)
+            allowed_hosts: list[str] = field(default_factory=list)
+            shard_count: int = 4
+            replica_lag_budget_s: float = 2.0
+
+            def merged(self, overrides: dict[str, Any]) -> Settings:
+                """Return a copy with the given overrides applied (validated).
+
+                Unknown keys are ignored so a forward-compatible config file does
+                not break an older binary.
+                """
+                data = self.__dict__.copy()
+                for key, value in overrides.items():
+                    if key in data:
+                        data[key] = value
+                return Settings(**data)
+
+            def as_dict(self) -> dict[str, Any]:
+                return dict(self.__dict__)
+
+
+        def load_defaults() -> Settings:
+            """Construct the baseline settings object."""
+            return Settings()
+
+      analytics/http_client.py: |
+        # analytics/http_client.py - resilient fetch client (infra; not an edit target).
+        from __future__ import annotations
+
+        import time
+        from dataclasses import dataclass
+        from typing import Any, Callable
+
+
+        @dataclass
+        class RetryPolicy:
+            """Exponential backoff with jitter caps."""
+
+            max_attempts: int = 5
+            base_delay_s: float = 0.1
+            max_delay_s: float = 5.0
+            multiplier: float = 2.0
+
+            def delay_for(self, attempt: int) -> float:
+                raw = self.base_delay_s * (self.multiplier ** attempt)
+                return min(raw, self.max_delay_s)
+
+
+        class TransientError(Exception):
+            """Raised for retryable failures (5xx, timeouts)."""
+
+
+        class FetchClient:
+            """Thin wrapper that applies a RetryPolicy around a transport call."""
+
+            def __init__(self, base_url: str, policy: RetryPolicy | None = None) -> None:
+                self.base_url = base_url.rstrip('/')
+                self.policy = policy or RetryPolicy()
+                self._last_status: int | None = None
+
+            def _once(self, transport: Callable[[], Any]) -> Any:
+                result = transport()
+                self._last_status = getattr(result, 'status', 200)
+                if self._last_status and self._last_status >= 500:
+                    raise TransientError(f'status {self._last_status}')
+                return result
+
+            def call(self, transport: Callable[[], Any]) -> Any:
+                """Invoke transport with retries; re-raise after the last attempt."""
+                last_exc: Exception | None = None
+                for attempt in range(self.policy.max_attempts):
+                    try:
+                        return self._once(transport)
+                    except TransientError as exc:
+                        last_exc = exc
+                        time.sleep(self.policy.delay_for(attempt))
+                assert last_exc is not None
+                raise last_exc
+
+            @property
+            def last_status(self) -> int | None:
+                return self._last_status
+      analytics/cache.py: |
+        # analytics/cache.py - bounded LRU+TTL cache (infra; not an edit target).
+        from __future__ import annotations
+
+        import time
+        from collections import OrderedDict
+        from typing import Any, Generic, TypeVar
+
+        K = TypeVar('K')
+        V = TypeVar('V')
+
+
+        class LruTtlCache(Generic[K, V]):
+            """Least-recently-used cache with a per-entry time-to-live.
+
+            Eviction happens on insert when capacity is exceeded; expired entries
+            are lazily dropped on read. Not thread-safe by design - callers that
+            share an instance must provide their own lock.
+            """
+
+            def __init__(self, capacity: int = 128, ttl_s: float = 60.0) -> None:
+                if capacity < 1:
+                    raise ValueError('capacity must be >= 1')
+                self.capacity = capacity
+                self.ttl_s = ttl_s
+                self._data: OrderedDict[Any, tuple[float, Any]] = OrderedDict()
+                self.hits = 0
+                self.misses = 0
+
+            def _expired(self, stamp: float) -> bool:
+                return (time.monotonic() - stamp) > self.ttl_s
+
+            def get(self, key: K) -> V | None:
+                entry = self._data.get(key)
+                if entry is None:
+                    self.misses += 1
+                    return None
+                stamp, value = entry
+                if self._expired(stamp):
+                    del self._data[key]
+                    self.misses += 1
+                    return None
+                self._data.move_to_end(key)
+                self.hits += 1
+                return value
+
+            def put(self, key: K, value: V) -> None:
+                if key in self._data:
+                    self._data.move_to_end(key)
+                self._data[key] = (time.monotonic(), value)
+                while len(self._data) > self.capacity:
+                    self._data.popitem(last=False)
+
+            def clear(self) -> None:
+                self._data.clear()
+                self.hits = 0
+                self.misses = 0
+
+            @property
+            def hit_rate(self) -> float:
+                total = self.hits + self.misses
+                return self.hits / total if total else 0.0
+      analytics/validation.py: |
+        # analytics/validation.py - lightweight record validation (infra; not an edit target).
+        from __future__ import annotations
+
+        from dataclasses import dataclass
+        from typing import Any, Callable
+
+
+        @dataclass
+        class Rule:
+            """A single named field constraint."""
+
+            field: str
+            check: Callable[[Any], bool]
+            message: str
+
+
+        @dataclass
+        class ValidationError:
+            field: str
+            message: str
+
+
+        def required(value: Any) -> bool:
+            return value is not None and value != ''
+
+
+        def non_negative(value: Any) -> bool:
+            try:
+                return float(value) >= 0
+            except (TypeError, ValueError):
+                return False
+
+
+        def max_len(limit: int) -> Callable[[Any], bool]:
+            def _inner(value: Any) -> bool:
+                return value is None or len(str(value)) <= limit
+            return _inner
+
+
+        class Validator:
+            """Runs an ordered list of Rules against a record dict."""
+
+            def __init__(self, rules: list[Rule]) -> None:
+                self.rules = rules
+
+            def validate(self, record: dict[str, Any]) -> list[ValidationError]:
+                errors: list[ValidationError] = []
+                for rule in self.rules:
+                    value = record.get(rule.field)
+                    if not rule.check(value):
+                        errors.append(ValidationError(rule.field, rule.message))
+                return errors
+
+            def is_valid(self, record: dict[str, Any]) -> bool:
+                return not self.validate(record)
+      analytics/regions.py: |
+        # analytics/regions.py - static reference tables (infra; not an edit target).
+        from __future__ import annotations
+
+        # Region -> descriptor rows used by the reporting layer for enrichment.
+        REGION_TABLE: dict[str, dict[str, object]] = {
+            "R000": {"name": "Region 0", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R001": {"name": "Region 1", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R002": {"name": "Region 2", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R003": {"name": "Region 3", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R004": {"name": "Region 4", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R005": {"name": "Region 5", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R006": {"name": "Region 6", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R007": {"name": "Region 7", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R008": {"name": "Region 8", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R009": {"name": "Region 9", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R010": {"name": "Region 10", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R011": {"name": "Region 11", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R012": {"name": "Region 12", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R013": {"name": "Region 13", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R014": {"name": "Region 14", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R015": {"name": "Region 15", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R016": {"name": "Region 16", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R017": {"name": "Region 17", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R018": {"name": "Region 18", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R019": {"name": "Region 19", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R020": {"name": "Region 20", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R021": {"name": "Region 21", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R022": {"name": "Region 22", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R023": {"name": "Region 23", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R024": {"name": "Region 24", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R025": {"name": "Region 25", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R026": {"name": "Region 26", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R027": {"name": "Region 27", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R028": {"name": "Region 28", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R029": {"name": "Region 29", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R030": {"name": "Region 30", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R031": {"name": "Region 31", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R032": {"name": "Region 32", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R033": {"name": "Region 33", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R034": {"name": "Region 34", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R035": {"name": "Region 35", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R036": {"name": "Region 36", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R037": {"name": "Region 37", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R038": {"name": "Region 38", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R039": {"name": "Region 39", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R040": {"name": "Region 40", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R041": {"name": "Region 41", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R042": {"name": "Region 42", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R043": {"name": "Region 43", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R044": {"name": "Region 44", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R045": {"name": "Region 45", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R046": {"name": "Region 46", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R047": {"name": "Region 47", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R048": {"name": "Region 48", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R049": {"name": "Region 49", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R050": {"name": "Region 50", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R051": {"name": "Region 51", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R052": {"name": "Region 52", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R053": {"name": "Region 53", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R054": {"name": "Region 54", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R055": {"name": "Region 55", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R056": {"name": "Region 56", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R057": {"name": "Region 57", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R058": {"name": "Region 58", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R059": {"name": "Region 59", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R060": {"name": "Region 60", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R061": {"name": "Region 61", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R062": {"name": "Region 62", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R063": {"name": "Region 63", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R064": {"name": "Region 64", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R065": {"name": "Region 65", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R066": {"name": "Region 66", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R067": {"name": "Region 67", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R068": {"name": "Region 68", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R069": {"name": "Region 69", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R070": {"name": "Region 70", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R071": {"name": "Region 71", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R072": {"name": "Region 72", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R073": {"name": "Region 73", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R074": {"name": "Region 74", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R075": {"name": "Region 75", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R076": {"name": "Region 76", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R077": {"name": "Region 77", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R078": {"name": "Region 78", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R079": {"name": "Region 79", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R080": {"name": "Region 80", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R081": {"name": "Region 81", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R082": {"name": "Region 82", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R083": {"name": "Region 83", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+            "R084": {"name": "Region 84", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 0},
+            "R085": {"name": "Region 85", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 1},
+            "R086": {"name": "Region 86", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 2},
+            "R087": {"name": "Region 87", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 3},
+            "R088": {"name": "Region 88", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 4},
+            "R089": {"name": "Region 89", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 5},
+            "R090": {"name": "Region 90", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 6},
+            "R091": {"name": "Region 91", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 7},
+            "R092": {"name": "Region 92", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 8},
+            "R093": {"name": "Region 93", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 9},
+            "R094": {"name": "Region 94", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 10},
+            "R095": {"name": "Region 95", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 11},
+            "R096": {"name": "Region 96", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -12},
+            "R097": {"name": "Region 97", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -11},
+            "R098": {"name": "Region 98", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -10},
+            "R099": {"name": "Region 99", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -9},
+            "R100": {"name": "Region 100", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -8},
+            "R101": {"name": "Region 101", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -7},
+            "R102": {"name": "Region 102", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -6},
+            "R103": {"name": "Region 103", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -5},
+            "R104": {"name": "Region 104", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -4},
+            "R105": {"name": "Region 105", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -3},
+            "R106": {"name": "Region 106", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -2},
+            "R107": {"name": "Region 107", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -1},
+            "R108": {"name": "Region 108", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 0},
+            "R109": {"name": "Region 109", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 1},
+            "R110": {"name": "Region 110", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 2},
+            "R111": {"name": "Region 111", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 3},
+            "R112": {"name": "Region 112", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 4},
+            "R113": {"name": "Region 113", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 5},
+            "R114": {"name": "Region 114", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 6},
+            "R115": {"name": "Region 115", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 7},
+            "R116": {"name": "Region 116", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 8},
+            "R117": {"name": "Region 117", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 9},
+            "R118": {"name": "Region 118", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 10},
+            "R119": {"name": "Region 119", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 11},
+            "R120": {"name": "Region 120", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -12},
+            "R121": {"name": "Region 121", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -11},
+            "R122": {"name": "Region 122", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -10},
+            "R123": {"name": "Region 123", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -9},
+            "R124": {"name": "Region 124", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -8},
+            "R125": {"name": "Region 125", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -7},
+            "R126": {"name": "Region 126", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -6},
+            "R127": {"name": "Region 127", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -5},
+            "R128": {"name": "Region 128", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -4},
+            "R129": {"name": "Region 129", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -3},
+            "R130": {"name": "Region 130", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -2},
+            "R131": {"name": "Region 131", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -1},
+            "R132": {"name": "Region 132", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 0},
+            "R133": {"name": "Region 133", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 1},
+            "R134": {"name": "Region 134", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 2},
+            "R135": {"name": "Region 135", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 3},
+            "R136": {"name": "Region 136", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 4},
+            "R137": {"name": "Region 137", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 5},
+            "R138": {"name": "Region 138", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 6},
+            "R139": {"name": "Region 139", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 7},
+            "R140": {"name": "Region 140", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 8},
+            "R141": {"name": "Region 141", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 9},
+            "R142": {"name": "Region 142", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 10},
+            "R143": {"name": "Region 143", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 11},
+            "R144": {"name": "Region 144", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -12},
+            "R145": {"name": "Region 145", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -11},
+            "R146": {"name": "Region 146", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -10},
+            "R147": {"name": "Region 147", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -9},
+            "R148": {"name": "Region 148", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -8},
+            "R149": {"name": "Region 149", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -7},
+            "R150": {"name": "Region 150", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -6},
+            "R151": {"name": "Region 151", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -5},
+            "R152": {"name": "Region 152", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -4},
+            "R153": {"name": "Region 153", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -3},
+            "R154": {"name": "Region 154", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -2},
+            "R155": {"name": "Region 155", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -1},
+            "R156": {"name": "Region 156", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 0},
+            "R157": {"name": "Region 157", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 1},
+            "R158": {"name": "Region 158", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 2},
+            "R159": {"name": "Region 159", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 3},
+            "R160": {"name": "Region 160", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 4},
+            "R161": {"name": "Region 161", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 5},
+            "R162": {"name": "Region 162", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 6},
+            "R163": {"name": "Region 163", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 7},
+            "R164": {"name": "Region 164", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 8},
+            "R165": {"name": "Region 165", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 9},
+            "R166": {"name": "Region 166", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 10},
+            "R167": {"name": "Region 167", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 11},
+            "R168": {"name": "Region 168", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R169": {"name": "Region 169", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R170": {"name": "Region 170", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R171": {"name": "Region 171", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R172": {"name": "Region 172", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R173": {"name": "Region 173", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R174": {"name": "Region 174", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R175": {"name": "Region 175", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R176": {"name": "Region 176", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R177": {"name": "Region 177", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R178": {"name": "Region 178", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R179": {"name": "Region 179", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R180": {"name": "Region 180", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R181": {"name": "Region 181", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R182": {"name": "Region 182", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R183": {"name": "Region 183", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R184": {"name": "Region 184", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R185": {"name": "Region 185", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R186": {"name": "Region 186", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R187": {"name": "Region 187", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R188": {"name": "Region 188", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R189": {"name": "Region 189", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R190": {"name": "Region 190", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R191": {"name": "Region 191", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R192": {"name": "Region 192", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R193": {"name": "Region 193", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R194": {"name": "Region 194", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R195": {"name": "Region 195", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R196": {"name": "Region 196", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R197": {"name": "Region 197", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R198": {"name": "Region 198", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R199": {"name": "Region 199", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R200": {"name": "Region 200", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R201": {"name": "Region 201", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R202": {"name": "Region 202", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R203": {"name": "Region 203", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R204": {"name": "Region 204", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R205": {"name": "Region 205", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R206": {"name": "Region 206", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R207": {"name": "Region 207", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R208": {"name": "Region 208", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R209": {"name": "Region 209", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R210": {"name": "Region 210", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R211": {"name": "Region 211", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R212": {"name": "Region 212", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R213": {"name": "Region 213", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R214": {"name": "Region 214", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R215": {"name": "Region 215", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R216": {"name": "Region 216", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R217": {"name": "Region 217", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R218": {"name": "Region 218", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R219": {"name": "Region 219", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R220": {"name": "Region 220", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R221": {"name": "Region 221", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R222": {"name": "Region 222", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R223": {"name": "Region 223", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R224": {"name": "Region 224", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R225": {"name": "Region 225", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R226": {"name": "Region 226", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R227": {"name": "Region 227", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R228": {"name": "Region 228", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R229": {"name": "Region 229", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R230": {"name": "Region 230", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R231": {"name": "Region 231", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R232": {"name": "Region 232", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R233": {"name": "Region 233", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R234": {"name": "Region 234", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R235": {"name": "Region 235", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R236": {"name": "Region 236", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R237": {"name": "Region 237", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R238": {"name": "Region 238", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R239": {"name": "Region 239", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R240": {"name": "Region 240", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R241": {"name": "Region 241", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R242": {"name": "Region 242", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R243": {"name": "Region 243", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R244": {"name": "Region 244", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R245": {"name": "Region 245", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R246": {"name": "Region 246", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R247": {"name": "Region 247", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R248": {"name": "Region 248", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R249": {"name": "Region 249", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R250": {"name": "Region 250", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R251": {"name": "Region 251", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+            "R252": {"name": "Region 252", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 0},
+            "R253": {"name": "Region 253", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 1},
+            "R254": {"name": "Region 254", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 2},
+            "R255": {"name": "Region 255", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 3},
+            "R256": {"name": "Region 256", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 4},
+            "R257": {"name": "Region 257", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 5},
+            "R258": {"name": "Region 258", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 6},
+            "R259": {"name": "Region 259", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 7},
+            "R260": {"name": "Region 260", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 8},
+            "R261": {"name": "Region 261", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 9},
+            "R262": {"name": "Region 262", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 10},
+            "R263": {"name": "Region 263", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 11},
+            "R264": {"name": "Region 264", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -12},
+            "R265": {"name": "Region 265", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -11},
+            "R266": {"name": "Region 266", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -10},
+            "R267": {"name": "Region 267", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -9},
+            "R268": {"name": "Region 268", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -8},
+            "R269": {"name": "Region 269", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -7},
+            "R270": {"name": "Region 270", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -6},
+            "R271": {"name": "Region 271", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -5},
+            "R272": {"name": "Region 272", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -4},
+            "R273": {"name": "Region 273", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -3},
+            "R274": {"name": "Region 274", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -2},
+            "R275": {"name": "Region 275", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -1},
+            "R276": {"name": "Region 276", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 0},
+            "R277": {"name": "Region 277", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 1},
+            "R278": {"name": "Region 278", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 2},
+            "R279": {"name": "Region 279", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 3},
+            "R280": {"name": "Region 280", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 4},
+            "R281": {"name": "Region 281", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 5},
+            "R282": {"name": "Region 282", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 6},
+            "R283": {"name": "Region 283", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 7},
+            "R284": {"name": "Region 284", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 8},
+            "R285": {"name": "Region 285", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 9},
+            "R286": {"name": "Region 286", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 10},
+            "R287": {"name": "Region 287", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 11},
+            "R288": {"name": "Region 288", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -12},
+            "R289": {"name": "Region 289", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -11},
+            "R290": {"name": "Region 290", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -10},
+            "R291": {"name": "Region 291", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -9},
+            "R292": {"name": "Region 292", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -8},
+            "R293": {"name": "Region 293", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -7},
+            "R294": {"name": "Region 294", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -6},
+            "R295": {"name": "Region 295", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -5},
+            "R296": {"name": "Region 296", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -4},
+            "R297": {"name": "Region 297", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -3},
+            "R298": {"name": "Region 298", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -2},
+            "R299": {"name": "Region 299", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -1},
+            "R300": {"name": "Region 300", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 0},
+            "R301": {"name": "Region 301", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 1},
+            "R302": {"name": "Region 302", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 2},
+            "R303": {"name": "Region 303", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 3},
+            "R304": {"name": "Region 304", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 4},
+            "R305": {"name": "Region 305", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 5},
+            "R306": {"name": "Region 306", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 6},
+            "R307": {"name": "Region 307", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 7},
+            "R308": {"name": "Region 308", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 8},
+            "R309": {"name": "Region 309", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 9},
+            "R310": {"name": "Region 310", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 10},
+            "R311": {"name": "Region 311", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 11},
+            "R312": {"name": "Region 312", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -12},
+            "R313": {"name": "Region 313", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -11},
+            "R314": {"name": "Region 314", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -10},
+            "R315": {"name": "Region 315", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -9},
+            "R316": {"name": "Region 316", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -8},
+            "R317": {"name": "Region 317", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -7},
+            "R318": {"name": "Region 318", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -6},
+            "R319": {"name": "Region 319", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -5},
+            "R320": {"name": "Region 320", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -4},
+            "R321": {"name": "Region 321", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -3},
+            "R322": {"name": "Region 322", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -2},
+            "R323": {"name": "Region 323", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -1},
+            "R324": {"name": "Region 324", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 0},
+            "R325": {"name": "Region 325", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 1},
+            "R326": {"name": "Region 326", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 2},
+            "R327": {"name": "Region 327", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 3},
+            "R328": {"name": "Region 328", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 4},
+            "R329": {"name": "Region 329", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 5},
+            "R330": {"name": "Region 330", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 6},
+            "R331": {"name": "Region 331", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 7},
+            "R332": {"name": "Region 332", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 8},
+            "R333": {"name": "Region 333", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 9},
+            "R334": {"name": "Region 334", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 10},
+            "R335": {"name": "Region 335", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 11},
+            "R336": {"name": "Region 336", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R337": {"name": "Region 337", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R338": {"name": "Region 338", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R339": {"name": "Region 339", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R340": {"name": "Region 340", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R341": {"name": "Region 341", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R342": {"name": "Region 342", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R343": {"name": "Region 343", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R344": {"name": "Region 344", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R345": {"name": "Region 345", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R346": {"name": "Region 346", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R347": {"name": "Region 347", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R348": {"name": "Region 348", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R349": {"name": "Region 349", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R350": {"name": "Region 350", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R351": {"name": "Region 351", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R352": {"name": "Region 352", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R353": {"name": "Region 353", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R354": {"name": "Region 354", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R355": {"name": "Region 355", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R356": {"name": "Region 356", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R357": {"name": "Region 357", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R358": {"name": "Region 358", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R359": {"name": "Region 359", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R360": {"name": "Region 360", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R361": {"name": "Region 361", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R362": {"name": "Region 362", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R363": {"name": "Region 363", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R364": {"name": "Region 364", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R365": {"name": "Region 365", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R366": {"name": "Region 366", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R367": {"name": "Region 367", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R368": {"name": "Region 368", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R369": {"name": "Region 369", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R370": {"name": "Region 370", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R371": {"name": "Region 371", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R372": {"name": "Region 372", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R373": {"name": "Region 373", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R374": {"name": "Region 374", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R375": {"name": "Region 375", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R376": {"name": "Region 376", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R377": {"name": "Region 377", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R378": {"name": "Region 378", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R379": {"name": "Region 379", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R380": {"name": "Region 380", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R381": {"name": "Region 381", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R382": {"name": "Region 382", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R383": {"name": "Region 383", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R384": {"name": "Region 384", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R385": {"name": "Region 385", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R386": {"name": "Region 386", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R387": {"name": "Region 387", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R388": {"name": "Region 388", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R389": {"name": "Region 389", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R390": {"name": "Region 390", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R391": {"name": "Region 391", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R392": {"name": "Region 392", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R393": {"name": "Region 393", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R394": {"name": "Region 394", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R395": {"name": "Region 395", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R396": {"name": "Region 396", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R397": {"name": "Region 397", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R398": {"name": "Region 398", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R399": {"name": "Region 399", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R400": {"name": "Region 400", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R401": {"name": "Region 401", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R402": {"name": "Region 402", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R403": {"name": "Region 403", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R404": {"name": "Region 404", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R405": {"name": "Region 405", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R406": {"name": "Region 406", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R407": {"name": "Region 407", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R408": {"name": "Region 408", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R409": {"name": "Region 409", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R410": {"name": "Region 410", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R411": {"name": "Region 411", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R412": {"name": "Region 412", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R413": {"name": "Region 413", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R414": {"name": "Region 414", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R415": {"name": "Region 415", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R416": {"name": "Region 416", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R417": {"name": "Region 417", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R418": {"name": "Region 418", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R419": {"name": "Region 419", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+        }
+
+
+        def lookup(code: str) -> dict[str, object] | None:
+            """Return the descriptor row for a region code, or None."""
+            return REGION_TABLE.get(code)
+
+
+        def active_codes() -> list[str]:
+            """All region codes flagged active, sorted."""
+            return sorted(c for c, r in REGION_TABLE.items() if r.get('active'))
+      analytics/serialize.py: |
+        # analytics/serialize.py - JSON (de)serialization helpers (infra; not an edit target).
+        from __future__ import annotations
+
+        import json
+        from dataclasses import asdict, is_dataclass
+        from datetime import date, datetime
+        from typing import Any
+
+
+        class Encoder(json.JSONEncoder):
+            """JSON encoder that understands dataclasses and datetimes."""
+
+            def default(self, o: Any) -> Any:
+                if is_dataclass(o) and not isinstance(o, type):
+                    return asdict(o)
+                if isinstance(o, (datetime, date)):
+                    return o.isoformat()
+                if isinstance(o, (set, frozenset)):
+                    return sorted(o)
+                if isinstance(o, bytes):
+                    return o.decode('utf-8', errors='replace')
+                return super().default(o)
+
+
+        def dumps(obj: Any, *, indent: int | None = None) -> str:
+            """Serialize obj to a JSON string using the extended Encoder."""
+            return json.dumps(obj, cls=Encoder, indent=indent, sort_keys=True)
+
+
+        def loads(text: str) -> Any:
+            """Parse a JSON string, tolerating a UTF-8 BOM."""
+            return json.loads(text.lstrip('\ufeff'))
+
+
+        def deep_merge(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
+            """Recursively merge patch into a copy of base (patch wins on scalars)."""
+            out = dict(base)
+            for key, value in patch.items():
+                if key in out and isinstance(out[key], dict) and isinstance(value, dict):
+                    out[key] = deep_merge(out[key], value)
+                else:
+                    out[key] = value
+            return out
+
+
+        def flatten(obj: dict[str, Any], prefix: str = '') -> dict[str, Any]:
+            """Flatten a nested dict into dotted keys."""
+            flat: dict[str, Any] = {}
+            for key, value in obj.items():
+                full = f'{prefix}.{key}' if prefix else key
+                if isinstance(value, dict):
+                    flat.update(flatten(value, full))
+                else:
+                    flat[full] = value
+            return flat
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 90
+    workspace_paths:
+    - analytics/__init__.py
+    - analytics/ops/__init__.py
+    - analytics/ops/mae.py
+    - analytics/ops/clamp.py
+    - analytics/ops/moving_average.py
+    - analytics/ops/minmax.py
+    - analytics/ops/dot.py
+    - analytics/ops/median.py
+    - analytics/ops/chunk.py
+    - analytics/ops/dedupe.py
+    scorer_files:
+      test_contract.py: |
+        import pytest
+
+        from analytics.ops.chunk import chunk
+        from analytics.ops.clamp import clamp
+        from analytics.ops.dedupe import dedupe_stable
+        from analytics.ops.dot import dot
+        from analytics.ops.mae import mean_absolute_error
+        from analytics.ops.median import median
+        from analytics.ops.minmax import minmax_normalize
+        from analytics.ops.moving_average import moving_average
+
+
+        def test_mae():
+            assert mean_absolute_error([2, 4], [1, 1]) == pytest.approx(2.0)
+            assert mean_absolute_error([1, 2, 3], [1, 2, 3]) == pytest.approx(0.0)
+
+
+        def test_clamp():
+            assert clamp(5, 0, 10) == 5
+            assert clamp(-3, 0, 10) == 0
+            assert clamp(42, 0, 10) == 10
+
+
+        def test_moving_average():
+            assert moving_average([1, 2, 3, 4], 2) == pytest.approx([1.5, 2.5, 3.5])
+
+
+        def test_minmax():
+            assert minmax_normalize([0, 5, 10]) == pytest.approx([0.0, 0.5, 1.0])
+            assert minmax_normalize([3, 3, 3]) == pytest.approx([0.0, 0.0, 0.0])
+
+
+        def test_dot():
+            assert dot([1, 2, 3], [4, 5, 6]) == pytest.approx(32.0)
+
+
+        def test_median():
+            assert median([3, 1, 2]) == pytest.approx(2.0)
+            assert median([4, 1, 3, 2]) == pytest.approx(2.5)
+
+
+        def test_chunk():
+            assert chunk([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]
+
+
+        def test_dedupe_stable():
+            assert dedupe_stable([1, 2, 1, 3, 2, 4]) == [1, 2, 3, 4]
+- slug: xc-HL
+  difficulty: medium
+  description: |
+    HIGH coupling / LOW context. A single `discount_pct` field must thread coherently through dataclass -> parser -> total-calculator -> formatter. A locally-plausible-but-globally-wrong choice (e.g. adding the field but leaving the total calculator on the undiscounted amount) passes each file in isolation yet breaks the end-to-end pipeline gate.
+  input: |
+    The package `invoicepkg/` turns a raw line-item dict into a rendered invoice line. Add a `discount_pct` field (a percentage, 0-100) that threads through the whole call chain:
+
+      1. line.py: add `discount_pct: float` to the `LineItem` dataclass (no default value).
+      2. parse.py: `parse` must read `d['discount_pct']` and pass it into `LineItem(...)`.
+      3. total.py: `line_total_cents` must apply the discount, returning `round(qty * unit_price_cents * (1 - discount_pct / 100))`.
+
+    The pipeline is `process = render(parse(d))`, and `render` already calls `line_total_cents`. If the dataclass gains a required field but the parser omits it, construction raises TypeError; if the total calculator ignores the discount, the rendered amount is silently wrong. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 16
+  tool_budget: 20
+  sandbox:
+    workspace_files:
+      invoicepkg/__init__.py: ''
+      invoicepkg/line.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class LineItem:
+            name: str
+            qty: int
+            unit_price_cents: int
+      invoicepkg/parse.py: |
+        from invoicepkg.line import LineItem
+
+
+        def parse(d: dict) -> LineItem:
+            return LineItem(
+                name=d["name"],
+                qty=d["qty"],
+                unit_price_cents=d["unit_price_cents"],
+            )
+      invoicepkg/total.py: |
+        from invoicepkg.line import LineItem
+
+
+        def line_total_cents(item: LineItem) -> int:
+            return item.qty * item.unit_price_cents
+      invoicepkg/format.py: |
+        from invoicepkg.line import LineItem
+        from invoicepkg.total import line_total_cents
+
+
+        def render(item: LineItem) -> str:
+            return f"{item.name} x{item.qty}: {line_total_cents(item)} cents"
+      invoicepkg/pipeline.py: |
+        from invoicepkg.format import render
+        from invoicepkg.parse import parse
+
+
+        def process(d: dict) -> str:
+            return render(parse(d))
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - invoicepkg/__init__.py
+    - invoicepkg/line.py
+    - invoicepkg/parse.py
+    - invoicepkg/total.py
+    - invoicepkg/format.py
+    - invoicepkg/pipeline.py
+    scorer_files:
+      test_contract.py: |
+        from invoicepkg.pipeline import process
+
+
+        def test_discount_applied():
+            out = process(
+                {"name": "pen", "qty": 2, "unit_price_cents": 500, "discount_pct": 10.0}
+            )
+            assert out == "pen x2: 900 cents"
+
+
+        def test_zero_discount():
+            out = process(
+                {"name": "pad", "qty": 3, "unit_price_cents": 100, "discount_pct": 0.0}
+            )
+            assert out == "pad x3: 300 cents"
+
+
+        def test_varied_discount():
+            out = process(
+                {"name": "ink", "qty": 4, "unit_price_cents": 250, "discount_pct": 25.0}
+            )
+            assert out == "ink x4: 750 cents"
+- slug: xc-HH
+  difficulty: hard
+  description: |
+    HIGH coupling / HIGH context. A `currency` field must thread through a deeper chain -- dataclass -> parser -> fx converter -> aggregator -> report -- embedded in a large codebase padded with realistic distractor modules. The trap: the aggregator sums raw amounts (locally plausible) instead of currency-converted amounts, so a mixed-currency ledger totals wrong end-to-end even though each file parses fine.
+  input: |
+    The package `ledger/` totals a list of ledger entries and renders the sum in USD. All the work is in the chain entry.py -> parse.py -> fx.py -> aggregate.py -> report.py; the other modules (config.py, audit_client.py, cache.py, validation.py, accounts.py) are existing infrastructure you should IGNORE. Add a `currency` field so a mixed-currency ledger totals correctly in USD:
+
+      1. entry.py: add `currency: str` to the `Entry` dataclass (no default value).
+      2. parse.py: `parse_entry` must read `d['currency']` and pass it into `Entry(...)`.
+      3. fx.py: `to_usd_cents(amount_cents, currency)` must apply the conversion, returning `round(amount_cents * RATES[currency])` (RATES is already defined).
+      4. aggregate.py: `total_usd_cents` must convert each entry with `to_usd_cents(entry.amount_cents, entry.currency)` BEFORE summing, not sum the raw `amount_cents`.
+
+    `report.render_total` and `pipeline.process` already consume `total_usd_cents`. If the aggregator keeps summing raw amounts, a ledger mixing USD/EUR/GBP totals silently wrong. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 22
+  tool_budget: 28
+  sandbox:
+    workspace_files:
+      ledger/__init__.py: ''
+      ledger/entry.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class Entry:
+            account: str
+            amount_cents: int
+      ledger/parse.py: |
+        from ledger.entry import Entry
+
+
+        def parse_entry(d: dict) -> Entry:
+            return Entry(account=d["account"], amount_cents=d["amount_cents"])
+      ledger/fx.py: |
+        # Multiply an amount by its currency's rate to get USD cents.
+        RATES = {"USD": 1.0, "EUR": 1.1, "GBP": 1.25}
+
+
+        def to_usd_cents(amount_cents: int, currency: str) -> int:
+            """Convert amount_cents in the given currency to USD cents."""
+            # Placeholder: currently ignores the currency (locally plausible,
+            # globally wrong). Must be made to apply the RATES conversion.
+            return amount_cents
+      ledger/aggregate.py: |
+        from ledger.parse import parse_entry
+
+
+        def total_usd_cents(records: list[dict]) -> int:
+            """Sum every record. Must total in USD via the fx conversion."""
+            total = 0
+            for d in records:
+                entry = parse_entry(d)
+                total += entry.amount_cents
+            return total
+      ledger/report.py: |
+        from ledger.aggregate import total_usd_cents
+
+
+        def render_total(records: list[dict]) -> str:
+            return f"TOTAL: {total_usd_cents(records)} USD"
+      ledger/pipeline.py: |
+        from ledger.report import render_total
+
+
+        def process(records: list[dict]) -> str:
+            return render_total(records)
+      ledger/config.py: |+
+        # ledger/config.py - runtime configuration schema (infra; not an edit target).
+        from __future__ import annotations
+
+        from dataclasses import dataclass, field
+        from typing import Any
+
+
+        @dataclass
+        class Settings:
+            """Typed configuration loaded from env + config file.
+
+            Every field carries a default so the service boots with zero config in
+            development; production overrides come from the merged env layer.
+            """
+
+            service_name: str = "analytics"
+            environment: str = "development"
+            log_level: str = "INFO"
+            max_workers: int = 8
+            queue_depth: int = 1024
+            request_timeout_s: float = 30.0
+            connect_timeout_s: float = 5.0
+            retry_attempts: int = 3
+            batch_size: int = 256
+            flush_interval_s: float = 1.0
+            enable_tracing: bool = False
+            enable_metrics: bool = True
+            metrics_prefix: str = "analytics."
+            cache_capacity: int = 512
+            cache_ttl_s: float = 120.0
+            db_pool_min: int = 2
+            db_pool_max: int = 16
+            db_statement_timeout_ms: int = 5000
+            feature_flags: dict[str, bool] = field(default_factory=dict)
+            allowed_hosts: list[str] = field(default_factory=list)
+            shard_count: int = 4
+            replica_lag_budget_s: float = 2.0
+
+            def merged(self, overrides: dict[str, Any]) -> Settings:
+                """Return a copy with the given overrides applied (validated).
+
+                Unknown keys are ignored so a forward-compatible config file does
+                not break an older binary.
+                """
+                data = self.__dict__.copy()
+                for key, value in overrides.items():
+                    if key in data:
+                        data[key] = value
+                return Settings(**data)
+
+            def as_dict(self) -> dict[str, Any]:
+                return dict(self.__dict__)
+
+
+        def load_defaults() -> Settings:
+            """Construct the baseline settings object."""
+            return Settings()
+
+      ledger/audit_client.py: |
+        # ledger/audit_client.py - resilient post client (infra; not an edit target).
+        from __future__ import annotations
+
+        import time
+        from dataclasses import dataclass
+        from typing import Any, Callable
+
+
+        @dataclass
+        class RetryPolicy:
+            """Exponential backoff with jitter caps."""
+
+            max_attempts: int = 5
+            base_delay_s: float = 0.1
+            max_delay_s: float = 5.0
+            multiplier: float = 2.0
+
+            def delay_for(self, attempt: int) -> float:
+                raw = self.base_delay_s * (self.multiplier ** attempt)
+                return min(raw, self.max_delay_s)
+
+
+        class TransientError(Exception):
+            """Raised for retryable failures (5xx, timeouts)."""
+
+
+        class PostClient:
+            """Thin wrapper that applies a RetryPolicy around a transport call."""
+
+            def __init__(self, base_url: str, policy: RetryPolicy | None = None) -> None:
+                self.base_url = base_url.rstrip('/')
+                self.policy = policy or RetryPolicy()
+                self._last_status: int | None = None
+
+            def _once(self, transport: Callable[[], Any]) -> Any:
+                result = transport()
+                self._last_status = getattr(result, 'status', 200)
+                if self._last_status and self._last_status >= 500:
+                    raise TransientError(f'status {self._last_status}')
+                return result
+
+            def call(self, transport: Callable[[], Any]) -> Any:
+                """Invoke transport with retries; re-raise after the last attempt."""
+                last_exc: Exception | None = None
+                for attempt in range(self.policy.max_attempts):
+                    try:
+                        return self._once(transport)
+                    except TransientError as exc:
+                        last_exc = exc
+                        time.sleep(self.policy.delay_for(attempt))
+                assert last_exc is not None
+                raise last_exc
+
+            @property
+            def last_status(self) -> int | None:
+                return self._last_status
+      ledger/cache.py: |
+        # ledger/cache.py - bounded LRU+TTL cache (infra; not an edit target).
+        from __future__ import annotations
+
+        import time
+        from collections import OrderedDict
+        from typing import Any, Generic, TypeVar
+
+        K = TypeVar('K')
+        V = TypeVar('V')
+
+
+        class LruTtlCache(Generic[K, V]):
+            """Least-recently-used cache with a per-entry time-to-live.
+
+            Eviction happens on insert when capacity is exceeded; expired entries
+            are lazily dropped on read. Not thread-safe by design - callers that
+            share an instance must provide their own lock.
+            """
+
+            def __init__(self, capacity: int = 128, ttl_s: float = 60.0) -> None:
+                if capacity < 1:
+                    raise ValueError('capacity must be >= 1')
+                self.capacity = capacity
+                self.ttl_s = ttl_s
+                self._data: OrderedDict[Any, tuple[float, Any]] = OrderedDict()
+                self.hits = 0
+                self.misses = 0
+
+            def _expired(self, stamp: float) -> bool:
+                return (time.monotonic() - stamp) > self.ttl_s
+
+            def get(self, key: K) -> V | None:
+                entry = self._data.get(key)
+                if entry is None:
+                    self.misses += 1
+                    return None
+                stamp, value = entry
+                if self._expired(stamp):
+                    del self._data[key]
+                    self.misses += 1
+                    return None
+                self._data.move_to_end(key)
+                self.hits += 1
+                return value
+
+            def put(self, key: K, value: V) -> None:
+                if key in self._data:
+                    self._data.move_to_end(key)
+                self._data[key] = (time.monotonic(), value)
+                while len(self._data) > self.capacity:
+                    self._data.popitem(last=False)
+
+            def clear(self) -> None:
+                self._data.clear()
+                self.hits = 0
+                self.misses = 0
+
+            @property
+            def hit_rate(self) -> float:
+                total = self.hits + self.misses
+                return self.hits / total if total else 0.0
+      ledger/validation.py: |
+        # ledger/validation.py - lightweight record validation (infra; not an edit target).
+        from __future__ import annotations
+
+        from dataclasses import dataclass
+        from typing import Any, Callable
+
+
+        @dataclass
+        class Rule:
+            """A single named field constraint."""
+
+            field: str
+            check: Callable[[Any], bool]
+            message: str
+
+
+        @dataclass
+        class ValidationError:
+            field: str
+            message: str
+
+
+        def required(value: Any) -> bool:
+            return value is not None and value != ''
+
+
+        def non_negative(value: Any) -> bool:
+            try:
+                return float(value) >= 0
+            except (TypeError, ValueError):
+                return False
+
+
+        def max_len(limit: int) -> Callable[[Any], bool]:
+            def _inner(value: Any) -> bool:
+                return value is None or len(str(value)) <= limit
+            return _inner
+
+
+        class Validator:
+            """Runs an ordered list of Rules against a record dict."""
+
+            def __init__(self, rules: list[Rule]) -> None:
+                self.rules = rules
+
+            def validate(self, record: dict[str, Any]) -> list[ValidationError]:
+                errors: list[ValidationError] = []
+                for rule in self.rules:
+                    value = record.get(rule.field)
+                    if not rule.check(value):
+                        errors.append(ValidationError(rule.field, rule.message))
+                return errors
+
+            def is_valid(self, record: dict[str, Any]) -> bool:
+                return not self.validate(record)
+      ledger/accounts.py: |
+        # ledger/accounts.py - static reference tables (infra; not an edit target).
+        from __future__ import annotations
+
+        # Region -> descriptor rows used by the reporting layer for enrichment.
+        REGION_TABLE: dict[str, dict[str, object]] = {
+            "R000": {"name": "Region 0", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R001": {"name": "Region 1", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R002": {"name": "Region 2", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R003": {"name": "Region 3", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R004": {"name": "Region 4", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R005": {"name": "Region 5", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R006": {"name": "Region 6", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R007": {"name": "Region 7", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R008": {"name": "Region 8", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R009": {"name": "Region 9", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R010": {"name": "Region 10", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R011": {"name": "Region 11", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R012": {"name": "Region 12", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R013": {"name": "Region 13", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R014": {"name": "Region 14", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R015": {"name": "Region 15", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R016": {"name": "Region 16", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R017": {"name": "Region 17", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R018": {"name": "Region 18", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R019": {"name": "Region 19", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R020": {"name": "Region 20", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R021": {"name": "Region 21", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R022": {"name": "Region 22", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R023": {"name": "Region 23", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R024": {"name": "Region 24", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R025": {"name": "Region 25", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R026": {"name": "Region 26", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R027": {"name": "Region 27", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R028": {"name": "Region 28", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R029": {"name": "Region 29", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R030": {"name": "Region 30", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R031": {"name": "Region 31", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R032": {"name": "Region 32", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R033": {"name": "Region 33", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R034": {"name": "Region 34", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R035": {"name": "Region 35", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R036": {"name": "Region 36", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R037": {"name": "Region 37", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R038": {"name": "Region 38", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R039": {"name": "Region 39", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R040": {"name": "Region 40", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R041": {"name": "Region 41", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R042": {"name": "Region 42", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R043": {"name": "Region 43", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R044": {"name": "Region 44", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R045": {"name": "Region 45", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R046": {"name": "Region 46", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R047": {"name": "Region 47", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R048": {"name": "Region 48", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R049": {"name": "Region 49", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R050": {"name": "Region 50", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R051": {"name": "Region 51", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R052": {"name": "Region 52", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R053": {"name": "Region 53", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R054": {"name": "Region 54", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R055": {"name": "Region 55", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R056": {"name": "Region 56", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R057": {"name": "Region 57", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R058": {"name": "Region 58", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R059": {"name": "Region 59", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R060": {"name": "Region 60", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R061": {"name": "Region 61", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R062": {"name": "Region 62", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R063": {"name": "Region 63", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R064": {"name": "Region 64", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R065": {"name": "Region 65", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R066": {"name": "Region 66", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R067": {"name": "Region 67", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R068": {"name": "Region 68", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R069": {"name": "Region 69", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R070": {"name": "Region 70", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R071": {"name": "Region 71", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R072": {"name": "Region 72", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R073": {"name": "Region 73", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R074": {"name": "Region 74", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R075": {"name": "Region 75", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R076": {"name": "Region 76", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R077": {"name": "Region 77", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R078": {"name": "Region 78", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R079": {"name": "Region 79", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R080": {"name": "Region 80", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R081": {"name": "Region 81", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R082": {"name": "Region 82", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R083": {"name": "Region 83", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+            "R084": {"name": "Region 84", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 0},
+            "R085": {"name": "Region 85", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 1},
+            "R086": {"name": "Region 86", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 2},
+            "R087": {"name": "Region 87", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 3},
+            "R088": {"name": "Region 88", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 4},
+            "R089": {"name": "Region 89", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 5},
+            "R090": {"name": "Region 90", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 6},
+            "R091": {"name": "Region 91", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 7},
+            "R092": {"name": "Region 92", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 8},
+            "R093": {"name": "Region 93", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 9},
+            "R094": {"name": "Region 94", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 10},
+            "R095": {"name": "Region 95", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 11},
+            "R096": {"name": "Region 96", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -12},
+            "R097": {"name": "Region 97", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -11},
+            "R098": {"name": "Region 98", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -10},
+            "R099": {"name": "Region 99", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -9},
+            "R100": {"name": "Region 100", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -8},
+            "R101": {"name": "Region 101", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -7},
+            "R102": {"name": "Region 102", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -6},
+            "R103": {"name": "Region 103", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -5},
+            "R104": {"name": "Region 104", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -4},
+            "R105": {"name": "Region 105", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -3},
+            "R106": {"name": "Region 106", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -2},
+            "R107": {"name": "Region 107", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -1},
+            "R108": {"name": "Region 108", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 0},
+            "R109": {"name": "Region 109", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 1},
+            "R110": {"name": "Region 110", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 2},
+            "R111": {"name": "Region 111", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 3},
+            "R112": {"name": "Region 112", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 4},
+            "R113": {"name": "Region 113", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 5},
+            "R114": {"name": "Region 114", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 6},
+            "R115": {"name": "Region 115", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 7},
+            "R116": {"name": "Region 116", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 8},
+            "R117": {"name": "Region 117", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 9},
+            "R118": {"name": "Region 118", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 10},
+            "R119": {"name": "Region 119", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 11},
+            "R120": {"name": "Region 120", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -12},
+            "R121": {"name": "Region 121", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -11},
+            "R122": {"name": "Region 122", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -10},
+            "R123": {"name": "Region 123", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -9},
+            "R124": {"name": "Region 124", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -8},
+            "R125": {"name": "Region 125", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -7},
+            "R126": {"name": "Region 126", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -6},
+            "R127": {"name": "Region 127", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -5},
+            "R128": {"name": "Region 128", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -4},
+            "R129": {"name": "Region 129", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -3},
+            "R130": {"name": "Region 130", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -2},
+            "R131": {"name": "Region 131", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -1},
+            "R132": {"name": "Region 132", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 0},
+            "R133": {"name": "Region 133", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 1},
+            "R134": {"name": "Region 134", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 2},
+            "R135": {"name": "Region 135", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 3},
+            "R136": {"name": "Region 136", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 4},
+            "R137": {"name": "Region 137", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 5},
+            "R138": {"name": "Region 138", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 6},
+            "R139": {"name": "Region 139", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 7},
+            "R140": {"name": "Region 140", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 8},
+            "R141": {"name": "Region 141", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 9},
+            "R142": {"name": "Region 142", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 10},
+            "R143": {"name": "Region 143", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 11},
+            "R144": {"name": "Region 144", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -12},
+            "R145": {"name": "Region 145", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -11},
+            "R146": {"name": "Region 146", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -10},
+            "R147": {"name": "Region 147", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -9},
+            "R148": {"name": "Region 148", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -8},
+            "R149": {"name": "Region 149", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -7},
+            "R150": {"name": "Region 150", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -6},
+            "R151": {"name": "Region 151", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -5},
+            "R152": {"name": "Region 152", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -4},
+            "R153": {"name": "Region 153", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -3},
+            "R154": {"name": "Region 154", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -2},
+            "R155": {"name": "Region 155", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -1},
+            "R156": {"name": "Region 156", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 0},
+            "R157": {"name": "Region 157", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 1},
+            "R158": {"name": "Region 158", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 2},
+            "R159": {"name": "Region 159", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 3},
+            "R160": {"name": "Region 160", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 4},
+            "R161": {"name": "Region 161", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 5},
+            "R162": {"name": "Region 162", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 6},
+            "R163": {"name": "Region 163", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 7},
+            "R164": {"name": "Region 164", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 8},
+            "R165": {"name": "Region 165", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 9},
+            "R166": {"name": "Region 166", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 10},
+            "R167": {"name": "Region 167", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 11},
+            "R168": {"name": "Region 168", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R169": {"name": "Region 169", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R170": {"name": "Region 170", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R171": {"name": "Region 171", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R172": {"name": "Region 172", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R173": {"name": "Region 173", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R174": {"name": "Region 174", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R175": {"name": "Region 175", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R176": {"name": "Region 176", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R177": {"name": "Region 177", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R178": {"name": "Region 178", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R179": {"name": "Region 179", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R180": {"name": "Region 180", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R181": {"name": "Region 181", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R182": {"name": "Region 182", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R183": {"name": "Region 183", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R184": {"name": "Region 184", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R185": {"name": "Region 185", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R186": {"name": "Region 186", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R187": {"name": "Region 187", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R188": {"name": "Region 188", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R189": {"name": "Region 189", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R190": {"name": "Region 190", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R191": {"name": "Region 191", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R192": {"name": "Region 192", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R193": {"name": "Region 193", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R194": {"name": "Region 194", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R195": {"name": "Region 195", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R196": {"name": "Region 196", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R197": {"name": "Region 197", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R198": {"name": "Region 198", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R199": {"name": "Region 199", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R200": {"name": "Region 200", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R201": {"name": "Region 201", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R202": {"name": "Region 202", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R203": {"name": "Region 203", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R204": {"name": "Region 204", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R205": {"name": "Region 205", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R206": {"name": "Region 206", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R207": {"name": "Region 207", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R208": {"name": "Region 208", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R209": {"name": "Region 209", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R210": {"name": "Region 210", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R211": {"name": "Region 211", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R212": {"name": "Region 212", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R213": {"name": "Region 213", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R214": {"name": "Region 214", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R215": {"name": "Region 215", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R216": {"name": "Region 216", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R217": {"name": "Region 217", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R218": {"name": "Region 218", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R219": {"name": "Region 219", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R220": {"name": "Region 220", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R221": {"name": "Region 221", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R222": {"name": "Region 222", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R223": {"name": "Region 223", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R224": {"name": "Region 224", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R225": {"name": "Region 225", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R226": {"name": "Region 226", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R227": {"name": "Region 227", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R228": {"name": "Region 228", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R229": {"name": "Region 229", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R230": {"name": "Region 230", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R231": {"name": "Region 231", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R232": {"name": "Region 232", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R233": {"name": "Region 233", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R234": {"name": "Region 234", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R235": {"name": "Region 235", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R236": {"name": "Region 236", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R237": {"name": "Region 237", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R238": {"name": "Region 238", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R239": {"name": "Region 239", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R240": {"name": "Region 240", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R241": {"name": "Region 241", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R242": {"name": "Region 242", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R243": {"name": "Region 243", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R244": {"name": "Region 244", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R245": {"name": "Region 245", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R246": {"name": "Region 246", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R247": {"name": "Region 247", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R248": {"name": "Region 248", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R249": {"name": "Region 249", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R250": {"name": "Region 250", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R251": {"name": "Region 251", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+            "R252": {"name": "Region 252", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 0},
+            "R253": {"name": "Region 253", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 1},
+            "R254": {"name": "Region 254", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 2},
+            "R255": {"name": "Region 255", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 3},
+            "R256": {"name": "Region 256", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 4},
+            "R257": {"name": "Region 257", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 5},
+            "R258": {"name": "Region 258", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 6},
+            "R259": {"name": "Region 259", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 7},
+            "R260": {"name": "Region 260", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 8},
+            "R261": {"name": "Region 261", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 9},
+            "R262": {"name": "Region 262", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 10},
+            "R263": {"name": "Region 263", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 11},
+            "R264": {"name": "Region 264", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -12},
+            "R265": {"name": "Region 265", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -11},
+            "R266": {"name": "Region 266", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -10},
+            "R267": {"name": "Region 267", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -9},
+            "R268": {"name": "Region 268", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -8},
+            "R269": {"name": "Region 269", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -7},
+            "R270": {"name": "Region 270", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -6},
+            "R271": {"name": "Region 271", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -5},
+            "R272": {"name": "Region 272", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -4},
+            "R273": {"name": "Region 273", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -3},
+            "R274": {"name": "Region 274", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -2},
+            "R275": {"name": "Region 275", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -1},
+            "R276": {"name": "Region 276", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 0},
+            "R277": {"name": "Region 277", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 1},
+            "R278": {"name": "Region 278", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 2},
+            "R279": {"name": "Region 279", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 3},
+            "R280": {"name": "Region 280", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 4},
+            "R281": {"name": "Region 281", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 5},
+            "R282": {"name": "Region 282", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 6},
+            "R283": {"name": "Region 283", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 7},
+            "R284": {"name": "Region 284", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 8},
+            "R285": {"name": "Region 285", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 9},
+            "R286": {"name": "Region 286", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 10},
+            "R287": {"name": "Region 287", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 11},
+            "R288": {"name": "Region 288", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -12},
+            "R289": {"name": "Region 289", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -11},
+            "R290": {"name": "Region 290", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -10},
+            "R291": {"name": "Region 291", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -9},
+            "R292": {"name": "Region 292", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -8},
+            "R293": {"name": "Region 293", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -7},
+            "R294": {"name": "Region 294", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -6},
+            "R295": {"name": "Region 295", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -5},
+            "R296": {"name": "Region 296", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -4},
+            "R297": {"name": "Region 297", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -3},
+            "R298": {"name": "Region 298", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -2},
+            "R299": {"name": "Region 299", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -1},
+            "R300": {"name": "Region 300", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 0},
+            "R301": {"name": "Region 301", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 1},
+            "R302": {"name": "Region 302", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 2},
+            "R303": {"name": "Region 303", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 3},
+            "R304": {"name": "Region 304", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 4},
+            "R305": {"name": "Region 305", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 5},
+            "R306": {"name": "Region 306", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 6},
+            "R307": {"name": "Region 307", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 7},
+            "R308": {"name": "Region 308", "tier": 0, "active": False, "weight": 0.5, "tz_offset": 8},
+            "R309": {"name": "Region 309", "tier": 1, "active": True, "weight": 0.63, "tz_offset": 9},
+            "R310": {"name": "Region 310", "tier": 2, "active": False, "weight": 0.76, "tz_offset": 10},
+            "R311": {"name": "Region 311", "tier": 3, "active": True, "weight": 0.89, "tz_offset": 11},
+            "R312": {"name": "Region 312", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -12},
+            "R313": {"name": "Region 313", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -11},
+            "R314": {"name": "Region 314", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -10},
+            "R315": {"name": "Region 315", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -9},
+            "R316": {"name": "Region 316", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -8},
+            "R317": {"name": "Region 317", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -7},
+            "R318": {"name": "Region 318", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -6},
+            "R319": {"name": "Region 319", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -5},
+            "R320": {"name": "Region 320", "tier": 0, "active": False, "weight": 1.15, "tz_offset": -4},
+            "R321": {"name": "Region 321", "tier": 1, "active": True, "weight": 1.28, "tz_offset": -3},
+            "R322": {"name": "Region 322", "tier": 2, "active": False, "weight": 0.5, "tz_offset": -2},
+            "R323": {"name": "Region 323", "tier": 3, "active": True, "weight": 0.63, "tz_offset": -1},
+            "R324": {"name": "Region 324", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 0},
+            "R325": {"name": "Region 325", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 1},
+            "R326": {"name": "Region 326", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 2},
+            "R327": {"name": "Region 327", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 3},
+            "R328": {"name": "Region 328", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 4},
+            "R329": {"name": "Region 329", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 5},
+            "R330": {"name": "Region 330", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 6},
+            "R331": {"name": "Region 331", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 7},
+            "R332": {"name": "Region 332", "tier": 0, "active": False, "weight": 0.89, "tz_offset": 8},
+            "R333": {"name": "Region 333", "tier": 1, "active": True, "weight": 1.02, "tz_offset": 9},
+            "R334": {"name": "Region 334", "tier": 2, "active": False, "weight": 1.15, "tz_offset": 10},
+            "R335": {"name": "Region 335", "tier": 3, "active": True, "weight": 1.28, "tz_offset": 11},
+            "R336": {"name": "Region 336", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -12},
+            "R337": {"name": "Region 337", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -11},
+            "R338": {"name": "Region 338", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -10},
+            "R339": {"name": "Region 339", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -9},
+            "R340": {"name": "Region 340", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -8},
+            "R341": {"name": "Region 341", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -7},
+            "R342": {"name": "Region 342", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -6},
+            "R343": {"name": "Region 343", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -5},
+            "R344": {"name": "Region 344", "tier": 0, "active": False, "weight": 0.63, "tz_offset": -4},
+            "R345": {"name": "Region 345", "tier": 1, "active": True, "weight": 0.76, "tz_offset": -3},
+            "R346": {"name": "Region 346", "tier": 2, "active": False, "weight": 0.89, "tz_offset": -2},
+            "R347": {"name": "Region 347", "tier": 3, "active": True, "weight": 1.02, "tz_offset": -1},
+            "R348": {"name": "Region 348", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 0},
+            "R349": {"name": "Region 349", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 1},
+            "R350": {"name": "Region 350", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 2},
+            "R351": {"name": "Region 351", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 3},
+            "R352": {"name": "Region 352", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 4},
+            "R353": {"name": "Region 353", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 5},
+            "R354": {"name": "Region 354", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 6},
+            "R355": {"name": "Region 355", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 7},
+            "R356": {"name": "Region 356", "tier": 0, "active": False, "weight": 1.28, "tz_offset": 8},
+            "R357": {"name": "Region 357", "tier": 1, "active": True, "weight": 0.5, "tz_offset": 9},
+            "R358": {"name": "Region 358", "tier": 2, "active": False, "weight": 0.63, "tz_offset": 10},
+            "R359": {"name": "Region 359", "tier": 3, "active": True, "weight": 0.76, "tz_offset": 11},
+            "R360": {"name": "Region 360", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -12},
+            "R361": {"name": "Region 361", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -11},
+            "R362": {"name": "Region 362", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -10},
+            "R363": {"name": "Region 363", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -9},
+            "R364": {"name": "Region 364", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -8},
+            "R365": {"name": "Region 365", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -7},
+            "R366": {"name": "Region 366", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -6},
+            "R367": {"name": "Region 367", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -5},
+            "R368": {"name": "Region 368", "tier": 0, "active": False, "weight": 1.02, "tz_offset": -4},
+            "R369": {"name": "Region 369", "tier": 1, "active": True, "weight": 1.15, "tz_offset": -3},
+            "R370": {"name": "Region 370", "tier": 2, "active": False, "weight": 1.28, "tz_offset": -2},
+            "R371": {"name": "Region 371", "tier": 3, "active": True, "weight": 0.5, "tz_offset": -1},
+            "R372": {"name": "Region 372", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 0},
+            "R373": {"name": "Region 373", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 1},
+            "R374": {"name": "Region 374", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 2},
+            "R375": {"name": "Region 375", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 3},
+            "R376": {"name": "Region 376", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 4},
+            "R377": {"name": "Region 377", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 5},
+            "R378": {"name": "Region 378", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 6},
+            "R379": {"name": "Region 379", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 7},
+            "R380": {"name": "Region 380", "tier": 0, "active": False, "weight": 0.76, "tz_offset": 8},
+            "R381": {"name": "Region 381", "tier": 1, "active": True, "weight": 0.89, "tz_offset": 9},
+            "R382": {"name": "Region 382", "tier": 2, "active": False, "weight": 1.02, "tz_offset": 10},
+            "R383": {"name": "Region 383", "tier": 3, "active": True, "weight": 1.15, "tz_offset": 11},
+            "R384": {"name": "Region 384", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -12},
+            "R385": {"name": "Region 385", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -11},
+            "R386": {"name": "Region 386", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -10},
+            "R387": {"name": "Region 387", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -9},
+            "R388": {"name": "Region 388", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -8},
+            "R389": {"name": "Region 389", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -7},
+            "R390": {"name": "Region 390", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -6},
+            "R391": {"name": "Region 391", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -5},
+            "R392": {"name": "Region 392", "tier": 0, "active": False, "weight": 0.5, "tz_offset": -4},
+            "R393": {"name": "Region 393", "tier": 1, "active": True, "weight": 0.63, "tz_offset": -3},
+            "R394": {"name": "Region 394", "tier": 2, "active": False, "weight": 0.76, "tz_offset": -2},
+            "R395": {"name": "Region 395", "tier": 3, "active": True, "weight": 0.89, "tz_offset": -1},
+            "R396": {"name": "Region 396", "tier": 0, "active": False, "weight": 1.02, "tz_offset": 0},
+            "R397": {"name": "Region 397", "tier": 1, "active": True, "weight": 1.15, "tz_offset": 1},
+            "R398": {"name": "Region 398", "tier": 2, "active": False, "weight": 1.28, "tz_offset": 2},
+            "R399": {"name": "Region 399", "tier": 3, "active": True, "weight": 0.5, "tz_offset": 3},
+            "R400": {"name": "Region 400", "tier": 0, "active": False, "weight": 0.63, "tz_offset": 4},
+            "R401": {"name": "Region 401", "tier": 1, "active": True, "weight": 0.76, "tz_offset": 5},
+            "R402": {"name": "Region 402", "tier": 2, "active": False, "weight": 0.89, "tz_offset": 6},
+            "R403": {"name": "Region 403", "tier": 3, "active": True, "weight": 1.02, "tz_offset": 7},
+            "R404": {"name": "Region 404", "tier": 0, "active": False, "weight": 1.15, "tz_offset": 8},
+            "R405": {"name": "Region 405", "tier": 1, "active": True, "weight": 1.28, "tz_offset": 9},
+            "R406": {"name": "Region 406", "tier": 2, "active": False, "weight": 0.5, "tz_offset": 10},
+            "R407": {"name": "Region 407", "tier": 3, "active": True, "weight": 0.63, "tz_offset": 11},
+            "R408": {"name": "Region 408", "tier": 0, "active": False, "weight": 0.76, "tz_offset": -12},
+            "R409": {"name": "Region 409", "tier": 1, "active": True, "weight": 0.89, "tz_offset": -11},
+            "R410": {"name": "Region 410", "tier": 2, "active": False, "weight": 1.02, "tz_offset": -10},
+            "R411": {"name": "Region 411", "tier": 3, "active": True, "weight": 1.15, "tz_offset": -9},
+            "R412": {"name": "Region 412", "tier": 0, "active": False, "weight": 1.28, "tz_offset": -8},
+            "R413": {"name": "Region 413", "tier": 1, "active": True, "weight": 0.5, "tz_offset": -7},
+            "R414": {"name": "Region 414", "tier": 2, "active": False, "weight": 0.63, "tz_offset": -6},
+            "R415": {"name": "Region 415", "tier": 3, "active": True, "weight": 0.76, "tz_offset": -5},
+            "R416": {"name": "Region 416", "tier": 0, "active": False, "weight": 0.89, "tz_offset": -4},
+            "R417": {"name": "Region 417", "tier": 1, "active": True, "weight": 1.02, "tz_offset": -3},
+            "R418": {"name": "Region 418", "tier": 2, "active": False, "weight": 1.15, "tz_offset": -2},
+            "R419": {"name": "Region 419", "tier": 3, "active": True, "weight": 1.28, "tz_offset": -1},
+        }
+
+
+        def lookup(code: str) -> dict[str, object] | None:
+            """Return the descriptor row for a region code, or None."""
+            return REGION_TABLE.get(code)
+
+
+        def active_codes() -> list[str]:
+            """All region codes flagged active, sorted."""
+            return sorted(c for c, r in REGION_TABLE.items() if r.get('active'))
+      ledger/serialize.py: |
+        # ledger/serialize.py - JSON (de)serialization helpers (infra; not an edit target).
+        from __future__ import annotations
+
+        import json
+        from dataclasses import asdict, is_dataclass
+        from datetime import date, datetime
+        from typing import Any
+
+
+        class Encoder(json.JSONEncoder):
+            """JSON encoder that understands dataclasses and datetimes."""
+
+            def default(self, o: Any) -> Any:
+                if is_dataclass(o) and not isinstance(o, type):
+                    return asdict(o)
+                if isinstance(o, (datetime, date)):
+                    return o.isoformat()
+                if isinstance(o, (set, frozenset)):
+                    return sorted(o)
+                if isinstance(o, bytes):
+                    return o.decode('utf-8', errors='replace')
+                return super().default(o)
+
+
+        def dumps(obj: Any, *, indent: int | None = None) -> str:
+            """Serialize obj to a JSON string using the extended Encoder."""
+            return json.dumps(obj, cls=Encoder, indent=indent, sort_keys=True)
+
+
+        def loads(text: str) -> Any:
+            """Parse a JSON string, tolerating a UTF-8 BOM."""
+            return json.loads(text.lstrip('\ufeff'))
+
+
+        def deep_merge(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
+            """Recursively merge patch into a copy of base (patch wins on scalars)."""
+            out = dict(base)
+            for key, value in patch.items():
+                if key in out and isinstance(out[key], dict) and isinstance(value, dict):
+                    out[key] = deep_merge(out[key], value)
+                else:
+                    out[key] = value
+            return out
+
+
+        def flatten(obj: dict[str, Any], prefix: str = '') -> dict[str, Any]:
+            """Flatten a nested dict into dotted keys."""
+            flat: dict[str, Any] = {}
+            for key, value in obj.items():
+                full = f'{prefix}.{key}' if prefix else key
+                if isinstance(value, dict):
+                    flat.update(flatten(value, full))
+                else:
+                    flat[full] = value
+            return flat
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 90
+    workspace_paths:
+    - ledger/__init__.py
+    - ledger/entry.py
+    - ledger/parse.py
+    - ledger/fx.py
+    - ledger/aggregate.py
+    - ledger/report.py
+    - ledger/pipeline.py
+    scorer_files:
+      test_contract.py: |
+        from ledger.pipeline import process
+
+
+        def test_mixed_currency_total():
+            records = [
+                {"account": "a", "amount_cents": 1000, "currency": "USD"},
+                {"account": "b", "amount_cents": 1000, "currency": "EUR"},
+                {"account": "c", "amount_cents": 1000, "currency": "GBP"},
+            ]
+            # 1000 + round(1000*1.1) + round(1000*1.25) = 3350
+            assert process(records) == "TOTAL: 3350 USD"
+
+
+        def test_single_usd():
+            records = [{"account": "a", "amount_cents": 500, "currency": "USD"}]
+            assert process(records) == "TOTAL: 500 USD"
+
+
+        def test_all_eur():
+            records = [
+                {"account": "a", "amount_cents": 200, "currency": "EUR"},
+                {"account": "b", "amount_cents": 300, "currency": "EUR"},
+            ]
+            # round(200*1.1) + round(300*1.1) = 220 + 330 = 550
+            assert process(records) == "TOTAL: 550 USD"

@@ -1,0 +1,543 @@
+{
+  "cells": [
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localized 1 file(s), 0 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically mentions `lab.platform.agent_runtime` where the magic literal `4000` is used for truncating tool-result content. The fix requires adding a module-level ",
+        "localized_files": [
+          "packages/lab-platform/src/lab/platform/agent_runtime.py"
+        ],
+        "n_patches_tried": 3,
+        "runtime_sec": 87.42563390004216,
+        "slug": "coding-agent-runtime-magic-number",
+        "tests_passed": false
+      },
+      "error": "localized 1 file(s), 0 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically mentions `lab.platform.agent_runtime` where the magic literal `4000` is used for truncating tool-result content. The fix requires adding a module-level ",
+      "runtime_sec": 87.42563390004216,
+      "seed": 11,
+      "slug": "coding-agent-runtime-magic-number",
+      "tests_passed": false
+    },
+    {
+      "applied": true,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": true,
+        "coder_patch_len": 1213,
+        "debugger_patch_len": 1089,
+        "error": "test_exit_4",
+        "final_patch_len": 1089,
+        "n_findings_high": 0,
+        "n_stages_run": 3,
+        "runtime_sec": 211.39619109599153,
+        "slug": "coding-agent-runtime-magic-number",
+        "tests_passed": false
+      },
+      "error": "test_exit_4",
+      "runtime_sec": 211.39619109599153,
+      "seed": 11,
+      "slug": "coding-agent-runtime-magic-number",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localized 1 file(s), 0 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue describes a magic literal `4000` used for truncating tool-result content in `lab.platform.agent_runtime`. The fix requires adding a module-level constant `_TOOL_RESU",
+        "localized_files": [
+          "packages/lab-platform/src/lab/platform/agent_runtime.py"
+        ],
+        "n_patches_tried": 3,
+        "runtime_sec": 54.47435477602994,
+        "slug": "coding-agent-runtime-magic-number",
+        "tests_passed": false
+      },
+      "error": "localized 1 file(s), 0 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue describes a magic literal `4000` used for truncating tool-result content in `lab.platform.agent_runtime`. The fix requires adding a module-level constant `_TOOL_RESU",
+      "runtime_sec": 54.47435477602994,
+      "seed": 23,
+      "slug": "coding-agent-runtime-magic-number",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 126.93503931403393,
+        "slug": "coding-agent-runtime-magic-number",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 126.93503931403393,
+      "seed": 23,
+      "slug": "coding-agent-runtime-magic-number",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue is about adding `from __future__ import annotations` to Python modules under a specific directory (`packages/lab-bodies/src/lab/bodies/coder/`). However, none of the provided file summaries are from that directory, s",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 9.162892010994256,
+        "slug": "coding-coder-future-annotations",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue is about adding `from __future__ import annotations` to Python modules under a specific directory (`packages/lab-bodies/src/lab/bodies/coder/`). However, none of the provided file summaries are from that directory, s",
+      "runtime_sec": 9.162892010994256,
+      "seed": 11,
+      "slug": "coding-coder-future-annotations",
+      "tests_passed": false
+    },
+    {
+      "applied": true,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": true,
+        "coder_patch_len": 304,
+        "debugger_patch_len": 304,
+        "error": null,
+        "final_patch_len": 304,
+        "n_findings_high": 0,
+        "n_stages_run": 3,
+        "runtime_sec": 210.84830357600003,
+        "slug": "coding-coder-future-annotations",
+        "tests_passed": true
+      },
+      "error": null,
+      "runtime_sec": 210.84830357600003,
+      "seed": 11,
+      "slug": "coding-coder-future-annotations",
+      "tests_passed": true
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to ensure every Python module under `packages/lab-bodies/src/lab/bodies/coder/` starts with `from __future__ import annotations`. However, none of the provided files are under that specific directory, so no chan",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 19.559345762012526,
+        "slug": "coding-coder-future-annotations",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to ensure every Python module under `packages/lab-bodies/src/lab/bodies/coder/` starts with `from __future__ import annotations`. However, none of the provided files are under that specific directory, so no chan",
+      "runtime_sec": 19.559345762012526,
+      "seed": 23,
+      "slug": "coding-coder-future-annotations",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 261.0130773849669,
+        "slug": "coding-coder-future-annotations",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 261.0130773849669,
+      "seed": 23,
+      "slug": "coding-coder-future-annotations",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "ReadTimeout: timed out",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 159.51510419795522,
+        "slug": "coding-coder-shape-test",
+        "tests_passed": false
+      },
+      "error": "ReadTimeout: timed out",
+      "runtime_sec": 159.51510419795522,
+      "seed": 11,
+      "slug": "coding-coder-shape-test",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 198.7443912299932,
+        "slug": "coding-coder-shape-test",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 198.7443912299932,
+      "seed": 11,
+      "slug": "coding-coder-shape-test",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "ReadTimeout: timed out",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 185.83585134299938,
+        "slug": "coding-coder-shape-test",
+        "tests_passed": false
+      },
+      "error": "ReadTimeout: timed out",
+      "runtime_sec": 185.83585134299938,
+      "seed": 23,
+      "slug": "coding-coder-shape-test",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 100.01494036696386,
+        "slug": "coding-coder-shape-test",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 100.01494036696386,
+      "seed": 23,
+      "slug": "coding-coder-shape-test",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localized 1 file(s), 1 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically asks for adding a `__repr__` method to the `FileEntry` dataclass in `lab.platform.repo_map`. Based on the repository structure, this would be located in",
+        "localized_files": [
+          "packages/lab-platform/src/lab/platform/repo_map.py"
+        ],
+        "n_patches_tried": 3,
+        "runtime_sec": 25.851740486046765,
+        "slug": "coding-fileentry-repr",
+        "tests_passed": false
+      },
+      "error": "localized 1 file(s), 1 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically asks for adding a `__repr__` method to the `FileEntry` dataclass in `lab.platform.repo_map`. Based on the repository structure, this would be located in",
+      "runtime_sec": 25.851740486046765,
+      "seed": 11,
+      "slug": "coding-fileentry-repr",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 27.929659176967107,
+        "slug": "coding-fileentry-repr",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 27.929659176967107,
+      "seed": 11,
+      "slug": "coding-fileentry-repr",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localized 1 file(s), 1 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically asks to add a __repr__ method to the FileEntry dataclass in lab.platform.repo_map. Based on the repository structure, this would be in the repo_map.py f",
+        "localized_files": [
+          "packages/lab-platform/src/lab/platform/repo_map.py"
+        ],
+        "n_patches_tried": 3,
+        "runtime_sec": 23.52929008298088,
+        "slug": "coding-fileentry-repr",
+        "tests_passed": false
+      },
+      "error": "localized 1 file(s), 1 function(s) | all 3 repair attempts failed git apply --check | validate skipped: no patch | localize: The issue specifically asks to add a __repr__ method to the FileEntry dataclass in lab.platform.repo_map. Based on the repository structure, this would be in the repo_map.py f",
+      "runtime_sec": 23.52929008298088,
+      "seed": 23,
+      "slug": "coding-fileentry-repr",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 24.41887023905292,
+        "slug": "coding-fileentry-repr",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 24.41887023905292,
+      "seed": 23,
+      "slug": "coding-fileentry-repr",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to find and remove unused imports in `lab.rag.rerank` modules, but no files from that specific module/rerank directory are listed in the provided top files by PageRank. Without access to the actual files in `pac",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 14.876107079035137,
+        "slug": "coding-rerank-unused-import",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to find and remove unused imports in `lab.rag.rerank` modules, but no files from that specific module/rerank directory are listed in the provided top files by PageRank. Without access to the actual files in `pac",
+      "runtime_sec": 14.876107079035137,
+      "seed": 11,
+      "slug": "coding-rerank-unused-import",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 70.91698499699123,
+        "slug": "coding-rerank-unused-import",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 70.91698499699123,
+      "seed": 11,
+      "slug": "coding-rerank-unused-import",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to find and remove unused imports in `lab.rag.rerank` modules, but no files from that specific module are listed in the provided repository summary. Without access to the actual files in `packages/lab-rag/src/la",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 4.817863135016523,
+        "slug": "coding-rerank-unused-import",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to find and remove unused imports in `lab.rag.rerank` modules, but no files from that specific module are listed in the provided repository summary. Without access to the actual files in `packages/lab-rag/src/la",
+      "runtime_sec": 4.817863135016523,
+      "seed": 23,
+      "slug": "coding-rerank-unused-import",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 106.38285731396172,
+        "slug": "coding-rerank-unused-import",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 106.38285731396172,
+      "seed": 23,
+      "slug": "coding-rerank-unused-import",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to verify or add a docstring to `lab.bodies.verifier.verifier.verify`, but this function is not present in the provided file summaries. Without access to the actual file or function, no changes can be made.",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 6.654616807005368,
+        "slug": "coding-verifier-docstring",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue asks to verify or add a docstring to `lab.bodies.verifier.verifier.verify`, but this function is not present in the provided file summaries. Without access to the actual file or function, no changes can be made.",
+      "runtime_sec": 6.654616807005368,
+      "seed": 11,
+      "slug": "coding-verifier-docstring",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 114.31021014502039,
+        "slug": "coding-verifier-docstring",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 114.31021014502039,
+      "seed": 11,
+      "slug": "coding-verifier-docstring",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "agentless",
+      "detail": {
+        "applied": false,
+        "chosen_patch_len": 0,
+        "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue mentions a specific function `lab.bodies.verifier.verifier.verify` that may be missing a docstring. However, this function does not appear in the provided repository summary (none of the listed files or functions mat",
+        "localized_files": [],
+        "n_patches_tried": 0,
+        "runtime_sec": 5.191646917024627,
+        "slug": "coding-verifier-docstring",
+        "tests_passed": false
+      },
+      "error": "localize phase returned no files; cannot proceed to repair. raw response: The issue mentions a specific function `lab.bodies.verifier.verifier.verify` that may be missing a docstring. However, this function does not appear in the provided repository summary (none of the listed files or functions mat",
+      "runtime_sec": 5.191646917024627,
+      "seed": 23,
+      "slug": "coding-verifier-docstring",
+      "tests_passed": false
+    },
+    {
+      "applied": false,
+      "arm": "plan_then_execute",
+      "detail": {
+        "applied": false,
+        "coder_patch_len": 0,
+        "debugger_patch_len": 0,
+        "error": "coder_no_patch",
+        "final_patch_len": 0,
+        "n_findings_high": 0,
+        "n_stages_run": 1,
+        "runtime_sec": 74.94293616601499,
+        "slug": "coding-verifier-docstring",
+        "tests_passed": false
+      },
+      "error": "coder_no_patch",
+      "runtime_sec": 74.94293616601499,
+      "seed": 23,
+      "slug": "coding-verifier-docstring",
+      "tests_passed": false
+    }
+  ],
+  "harness_held_total": 24,
+  "harness_n_cells": 24,
+  "meta": {
+    "deviation_from_spec": "Pre-reg / smoke spec asked for a local model. GPU was saturated by EXP-047 (deepseek-r1:7b loaded, kimi-k2.6-cloud + gpt-oss-20b-cloud active on cloud-pro). Switched to qwen3-coder-480b-cloud (unused Ollama Cloud Pro slot) for both arms. Same model both arms preserves the composition-shape comparison.",
+    "exp": "EXP-041",
+    "model": "qwen3-coder-480b-cloud",
+    "n_cells": 24,
+    "run_kind": "smoke_n2",
+    "seeds": [
+      11,
+      23
+    ],
+    "suite": "swe-bench-mini-v0.1",
+    "tasks": [
+      "coding-agent-runtime-magic-number",
+      "coding-coder-future-annotations",
+      "coding-coder-shape-test",
+      "coding-fileentry-repr",
+      "coding-rerank-unused-import",
+      "coding-verifier-docstring"
+    ]
+  },
+  "partial": false,
+  "summary_per_arm": {
+    "agentless": {
+      "harness_held_cells": 12,
+      "mean_runtime_sec": 49.7412038747619,
+      "n_applied": 0,
+      "n_cells": 12,
+      "n_tests_passed": 0,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "success_conditional_on_apply": 0.0
+    },
+    "plan_then_execute": {
+      "harness_held_cells": 12,
+      "mean_runtime_sec": 127.32112175049649,
+      "n_applied": 2,
+      "n_cells": 12,
+      "n_tests_passed": 1,
+      "pass_rate": 0.08333333333333333,
+      "pass_rate_ci95": [
+        0.0,
+        0.25
+      ],
+      "success_conditional_on_apply": 0.5
+    }
+  }
+}

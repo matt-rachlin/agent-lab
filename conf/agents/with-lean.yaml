@@ -1,0 +1,140 @@
+# with-lean.yaml — agent profile for theorem-prover sweeps.
+#
+# Used by EXP-046. The model emits a Lean 4 proof; the container
+# verifies it via the host's Lean binary (bind-mounted ro). The lab's
+# Python deps come from the lab-experiment image; lab source comes from
+# a bind-mount.
+#
+# Per ADR-029: lean_check uses tempfile.TemporaryDirectory inside the
+# container; the temp dir is the container's tmpfs scratch, destroyed
+# on container exit.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: with-lean
+  description: |
+    Theorem-prover sweeps. Lean binary bind-mounted ro from host's elan.
+    Mathlib retrieval KB bind-mounted ro. Joins lab podman network for
+    LiteLLM + Redis access.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+# workdir at /lab/code so relative paths (e.g. --out analysis/exp-046/sweep-v1.json)
+# resolve to the bind-mounted analysis dir.
+workdir: /lab/code
+
+network:
+  # Egress contained (2026-07-13 SEC-1): internal network + socat forwarders.
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm
+    - lab-valkey
+    - lab-pg
+    - lab-mlflow
+    - lab-ollama
+
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 4096
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 1024
+    options: [nosuid, nodev]
+  # Lab repo (source + venv readonly).
+  - type: bind
+    source: /data/lab/code
+    target: /lab/code
+    readonly: true
+  # Analysis output dir — writable, distinct from /lab/code so the rest
+  # of the repo stays ro.
+  - type: bind
+    source: /data/lab/code/analysis
+    target: /lab/code/analysis
+    readonly: false
+  # Models — mounted at host's canonical path so hardcoded paths like
+  # /data/lab/models/qwen3-embedding-0.6b in exp046 driver work.
+  - type: bind
+    source: /data/lab/models
+    target: /data/lab/models
+    readonly: true
+  # KB dir (Mathlib full + smoke).
+  - type: bind
+    source: /home/user/db/kb
+    target: /db/kb
+    readonly: true
+  # Lean binary + elan dir, ro.
+  - type: bind
+    source: /home/user/.elan
+    target: /opt/elan
+    readonly: true
+  # 2026-06-20: Mathlib4 source + built oleans, ro. lean_check switches
+  # to ``lake env lean`` from this directory when LAB_MATHLIB_DIR is
+  # set, so transitive Mathlib imports resolve. Built via
+  # scripts/build_mathlib_oleans.sh.
+  - type: bind
+    source: /data/lab/datasets/mathlib4
+    target: /lab/mathlib
+    readonly: true
+
+env:
+  # PYTHONPATH: lab packages from bind-mounted source, deps from host
+  # venv's site-packages (compiled wheels for the same libc/python on
+  # host = Fedora 43, container = Fedora 43, so ABI matches).
+  PYTHONPATH: "/lab/code/packages/lab-platform/src:/lab/code/packages/lab-agent/src:/lab/code/packages/lab-core/src:/lab/code/packages/lab-rag/src:/lab/code/packages/lab-eval/src:/lab/code/packages/lab-bodies/src:/lab/code/packages/lab-sweep/src:/lab/code/packages/lab-observability/src:/lab/code/.venv/lib/python3.12/site-packages"
+  # PATH: pin the Mathlib-matching Lean toolchain first (the elan
+  # launcher at /opt/elan/bin/lean would default to host's
+  # toolchain, which may not be the version Mathlib was built with).
+  # 2026-06-20: Mathlib lean-toolchain pins v4.32.0-rc1; oleans built
+  # via scripts/build_mathlib_oleans.sh assume that version.
+  PATH: "/opt/elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin:/opt/elan/bin:/usr/local/bin:/usr/bin:/bin"
+  LABJOBS_REDIS_URL: "redis://lab-valkey:6379/0"
+  LAB_LITELLM_URL: "http://lab-litellm:4000"
+  # MLflow runs on the host (port 5050). `host.containers.internal` and
+  # `localhost` both fail from rootless-podman/pasta containers; route
+  # via the tailnet IP, same fix as the Ollama gotcha. 2026-06-22:
+  # ExpRun was logging "Connection refused" against localhost:5050 from
+  # the EXP-046c smoke. See memory feedback_pasta_host_services_via_tailnet.
+  MLFLOW_TRACKING_URI: "http://lab-mlflow:5000"
+  # ExpRun/lab.observability read LAB_MLFLOW_URL (not MLFLOW_TRACKING_URI); the
+  # dispatch injects .env's LAB_MLFLOW_URL=http://localhost:5050 which fails from
+  # a pasta container. Spec env wins over --env-from-file, so pin the tailnet IP
+  # here too or MLflow silently no-ops (found 2026-07-11, EXP-046d dispatch).
+  LAB_MLFLOW_URL: "http://lab-mlflow:5000"
+  # HOME must be /home/agent — lab-experiment image's pip user-install
+  # is at /home/agent/.local/lib/python3.12/site-packages/.
+  HOME: "/home/agent"
+  ELAN_HOME: "/opt/elan"
+  # 2026-06-20: LEAN_PATH = composed Mathlib module search path. Bare
+  # `lean` reads this and resolves `import Mathlib.*` against the
+  # built oleans bind-mounted at /lab/mathlib. We don't use
+  # `lake env lean` because lake wants to update `.lake/` state and
+  # the bind-mount is ro (intentional). The list mirrors what
+  # `lake env printenv LEAN_PATH` emitted from a Mathlib checkout.
+  LEAN_PATH: "/lab/mathlib/.lake/packages/Cli/.lake/build/lib/lean:/lab/mathlib/.lake/packages/batteries/.lake/build/lib/lean:/lab/mathlib/.lake/packages/Qq/.lake/build/lib/lean:/lab/mathlib/.lake/packages/aesop/.lake/build/lib/lean:/lab/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/lab/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:/lab/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/lab/mathlib/.lake/packages/plausible/.lake/build/lib/lean:/lab/mathlib/.lake/build/lib/lean:/opt/elan/toolchains/leanprover--lean4---v4.32.0-rc1/lib/lean"
+
+resources:
+  memory_mb: 6144
+  cpu_shares: 1024
+  pids_max: 256
+  time_limit_sec: 43200  # 12h
+
+capabilities:
+  drop: [ALL]
+  add: []

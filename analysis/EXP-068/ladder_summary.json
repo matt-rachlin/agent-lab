@@ -1,0 +1,123 @@
+{
+  "dry_run": false,
+  "exp_slug": "EXP-068",
+  "lanes": [
+    "q8_0",
+    "q4_km"
+  ],
+  "n_eval": 1272,
+  "paired_bootstrap": {
+    "B": 5000,
+    "_idx_span": [
+      0,
+      1271
+    ],
+    "h2_overall_delta": {
+      "ci95": [
+        -0.0008,
+        0.0283
+      ],
+      "gate_upper_le_0.02": false,
+      "point": 0.0134
+    },
+    "h3_icon_minus_text_delta": {
+      "ci95": [
+        -0.0158,
+        0.0449
+      ],
+      "diff_point": 0.0147,
+      "gate_lower_gt_0": false,
+      "icon_delta_point": 0.0217,
+      "text_delta_point": 0.007
+    },
+    "n_common": 1272,
+    "note": "delta = acc(Q8) - acc(Q4); positive = Q4 worse (H2 direction)"
+  },
+  "per_lane": {
+    "q4_km": {
+      "desktop/icon": 0.873,
+      "desktop/text": 0.9611,
+      "mobile/icon": 0.8325,
+      "mobile/text": 0.9612,
+      "overall": 0.8947,
+      "platform:desktop": 0.9248,
+      "platform:mobile": 0.9065,
+      "platform:web": 0.8665,
+      "type:icon": 0.8394,
+      "type:text": 0.9373,
+      "web/icon": 0.827,
+      "web/text": 0.9
+    },
+    "q8_0": {
+      "desktop/icon": 0.8571,
+      "desktop/text": 0.9611,
+      "mobile/icon": 0.8848,
+      "mobile/text": 0.969,
+      "overall": 0.908,
+      "platform:desktop": 0.9183,
+      "platform:mobile": 0.9332,
+      "platform:web": 0.8801,
+      "type:icon": 0.861,
+      "type:text": 0.9443,
+      "web/icon": 0.8439,
+      "web/text": 0.9107
+    }
+  },
+  "per_lane_bootstrap": {
+    "q4_km": {
+      "B": 5000,
+      "overall": {
+        "acc": 0.8947,
+        "ci95": [
+          0.8766,
+          0.9112
+        ],
+        "n": 1272
+      },
+      "type:icon": {
+        "acc": 0.8394,
+        "ci95": [
+          0.8087,
+          0.8682
+        ],
+        "n": 554
+      },
+      "type:text": {
+        "acc": 0.9373,
+        "ci95": [
+          0.9192,
+          0.954
+        ],
+        "n": 718
+      }
+    },
+    "q8_0": {
+      "B": 5000,
+      "overall": {
+        "acc": 0.908,
+        "ci95": [
+          0.8915,
+          0.9237
+        ],
+        "n": 1272
+      },
+      "type:icon": {
+        "acc": 0.861,
+        "ci95": [
+          0.8321,
+          0.8899
+        ],
+        "n": 554
+      },
+      "type:text": {
+        "acc": 0.9443,
+        "ci95": [
+          0.9276,
+          0.961
+        ],
+        "n": 718
+      }
+    }
+  },
+  "pre_reg": "docs/exp/EXP-068-holo2-quant-ladder-screenspot.md"
+}

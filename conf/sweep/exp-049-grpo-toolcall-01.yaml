@@ -1,0 +1,263 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-049 — GRPO-Toolcall-01.
+#
+# GRPO RL on qwen3-4b base with BFCL multi-turn as verifiable reward.
+# 3 KL-β arms × 8 seeds + base baseline. Anchors the GRPO parent for
+# EXP-039's DARE-TIES merge.
+#
+# Pre-registration: docs/exp/EXP-049-grpo-toolcall-01.md
+#
+# Slot note: renumbered from the plan's EXP-038 (taken by
+# EXP-038-budget-matched-mas-gauntlet) to the next free EXP slot 049.
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. GRPO trainer skeleton at /data/lab/ft/train_toolcall_grpo.py
+#      — verl backend + vLLM rollouts + BFCL multi-turn verifiable
+#      reward hook. NOT YET SHIPPED (Phase 1 follow-up).
+#   2. CF paired-eval scorer at
+#      packages/lab-eval/src/lab/eval/builtin/cf_paired_scorer.py.
+#      Consumes PaCoST probe output; produces Δ statistic. NOT YET
+#      SHIPPED (Phase 1 follow-up).
+#   3. PaCoST harness at scripts/pacost_probe.py (commit caa43ee) —
+#      landed. Verify importable at dispatch.
+#   4. BFCL multi-turn train/eval split audit: task-id disjoint
+#      between training pool + eval suite. Audit script + report.
+#   5. vLLM git rev + verl git rev recorded in dispatch metadata.
+#   6. Frozen unsloth/Qwen3-4B base snapshot SHA recorded; KL-to-ref
+#      uses this frozen snapshot for ALL training runs.
+#   7. q4_k_m quantization pipeline: same llama.cpp git rev as
+#      EXP-037 (so EXP-039 can merge across quant boundaries).
+#   8. 24 GRPO training runs (3 betas × 8 seeds) complete; merged
+#      checkpoints quantized + registered as
+#      qwen3-4b-grpo-toolcall-exp049-b{0.005,0.01,0.02}-s{1..8}.
+#   9. ADR-026 actor `grpo-toolcall-01` provisioned (GPU-hour cap 250,
+#      per-day 30 GPU-hours to spread across ~3 weeks).
+#  10. Future-arm flagged: gpuw cloud actor `grpo-toolcall-7b` is
+#      provisioned but NOT activated this EXP (gates the ≥7B variant
+#      EXP-049b).
+
+experiment:
+  slug: EXP-049
+  title: "EXP-049: GRPO-Toolcall-01 — qwen3-4b base GRPO on BFCL multi-turn"
+  hypothesis: >
+    H1 (BFCL multi-turn lift): mean pass^4 on BFCL multi-turn for
+    arm-grpo-beta-0.01 >= 0.55, 95% bootstrap CI lower bound >= 0.45.
+    H2 (BFCL AST no-regression): bfcl_ast_match mean for arm-grpo-
+    beta-0.01 >= arm-base - 0.05 absolute.
+    H3 (MMLU-STEM no-regression): MMLU-STEM-100 mean for arm-grpo-
+    beta-0.01 >= arm-base - 0.02 absolute.
+    H4 (PaCoST contamination): probe |Δ(orig - perturbed)| < 0.05
+    absolute on pass^4.
+    H5 (KL-β stability): pass^4 across 3 β arms varies < 0.05
+    absolute.
+    H6 (across-seed CI width): paired-bootstrap CI width on pass^4
+    <= 0.15 absolute.
+    H7 (deployable threshold): H1 + H2 + H3 + H4 all confirm.
+  plan_path: docs/exp/EXP-049-grpo-toolcall-01.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  # Three eval suites — pass^k bootstrap CIs on the primary; the
+  # other two are regression guards.
+  suites:
+    - name: bfcl-v3-multi-turn
+      scorer: bfcl_multi_pass_at_k
+      primary: true
+      pass_at_k_ks: [1, 4, 8]
+      primary_k: 4
+    - name: bfcl-v3-ast
+      scorer: bfcl_ast_match
+      regression_guard: true
+      regression_anchor: arm-base
+      max_drop_abs: 0.05
+    - name: mmlu-stem-100
+      scorer: exact_match
+      regression_guard: true
+      regression_anchor: arm-base
+      max_drop_abs: 0.02
+
+# 4 arms: 1 base baseline + 3 GRPO β arms × 8 seeds each = 25 models
+# total (1 + 24). Models registered at dispatch from the training
+# output directory.
+models:
+  - qwen3-4b-base   # arm-base baseline (served verbatim)
+  # arm-grpo-beta-0.005
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s1
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s2
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s3
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s4
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s5
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s6
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s7
+  - qwen3-4b-grpo-toolcall-exp049-b0.005-s8
+  # arm-grpo-beta-0.01 (deployable-claim arm)
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s1
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s2
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s3
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s4
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s5
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s6
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s7
+  - qwen3-4b-grpo-toolcall-exp049-b0.01-s8
+  # arm-grpo-beta-0.02
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s1
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s2
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s3
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s4
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s5
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s6
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s7
+  - qwen3-4b-grpo-toolcall-exp049-b0.02-s8
+
+configs:
+  - name: arm-base
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: base
+      kl_beta: null
+      training_steps: 0
+  - name: arm-grpo-beta-0.005
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: grpo_beta_0.005
+      kl_beta: 0.005
+      training_steps: 1000
+      rollout_batch: 256
+      grpo_clip_eps: 0.2
+      lr: 1.0e-6
+      reference: frozen_base
+      vllm_rev: PIN_AT_DISPATCH
+      verl_rev: PIN_AT_DISPATCH
+  - name: arm-grpo-beta-0.01
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: grpo_beta_0.01
+      kl_beta: 0.01
+      training_steps: 1000
+      rollout_batch: 256
+      grpo_clip_eps: 0.2
+      lr: 1.0e-6
+      reference: frozen_base
+      vllm_rev: PIN_AT_DISPATCH
+      verl_rev: PIN_AT_DISPATCH
+      deployable_claim_arm: true
+  - name: arm-grpo-beta-0.02
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+    extra:
+      arm: grpo_beta_0.02
+      kl_beta: 0.02
+      training_steps: 1000
+      rollout_batch: 256
+      grpo_clip_eps: 0.2
+      lr: 1.0e-6
+      reference: frozen_base
+      vllm_rev: PIN_AT_DISPATCH
+      verl_rev: PIN_AT_DISPATCH
+
+# qwen3 reasoning off for ALL arms — matches FT-EVAL-BFCL-001-N8 and
+# the qwen3-4b-ft-toolcall-q4-latest deployment convention. Training-
+# time think-mode is separate (set by the GRPO trainer).
+model_defaults:
+  qwen3-4b-base: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s1: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s2: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s3: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s4: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s5: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s6: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s7: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.005-s8: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s1: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s2: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s3: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s4: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s5: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s6: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s7: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.01-s8: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s1: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s2: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s3: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s4: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s5: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s6: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s7: {extra: {think: false}}
+  qwen3-4b-grpo-toolcall-exp049-b0.02-s8: {extra: {think: false}}
+
+# N=8 seeds per ADR-004. Training-time seed is encoded in the model
+# id suffix; eval-time variance comes from serving non-determinism
+# (greedy + temp=0 at OLLAMA_NUM_PARALLEL=4). Paired comparison is by
+# matching seed across arms.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 600
+
+# Importance 6 — deployable RL artifact for the toolcall pipeline.
+target_importance: 6
+
+analysis:
+  metrics:
+    - bfcl_multi_pass_at_1
+    - bfcl_multi_pass_at_4   # primary
+    - bfcl_multi_pass_at_8
+    - bfcl_ast_match_mean    # regression guard
+    - mmlu_stem_100_mean     # regression guard
+    - kl_to_ref_at_end       # from training logs
+    - rollout_reward_vs_eval_reward_gap   # reward-hack detector
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_seed_and_task: true
+    primary_metric: bfcl_multi_pass_at_4
+  thresholds:
+    H1_pass_at_4_min: 0.55
+    H1_ci_lb_min: 0.45
+    H2_bfcl_ast_max_drop_abs: 0.05
+    H3_mmlu_stem_max_drop_abs: 0.02
+    H4_pacost_delta_max_abs: 0.05
+    H5_beta_stability_max_delta_abs: 0.05
+    H6_ci_width_max_abs: 0.15
+  kl_beta_grid: [0.005, 0.01, 0.02]
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata:
+      - multi_turn_base
+      - multi_turn_long_context
+      - multi_turn_missing_func
+      - multi_turn_missing_param
+    probe_strata_per_category: 25
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+    probe_corpus: pacost_perturbed_twin
+    probe_target_arm: arm-grpo-beta-0.01
+    cf_paired_scorer: lab.eval.builtin.cf_paired_scorer    # NOT YET SHIPPED
+  future_arms_flagged:
+    - name: exp-049-7b
+      gating: requires gpuw cloud; actor grpo-toolcall-7b provisioned, not activated this EXP.
+    - name: exp-049b-sft-warm-start
+      gating: initialize GRPO from EXP-037 DoRA winning seed instead of base.
+  notes:
+    train_eval_split_audit: >
+      BFCL multi-turn train/eval split is task-id disjoint; dispatcher
+      preflight asserts the training pool task-id hash set ∩ eval
+      cell task-id hash set is empty. Sweep refuses to launch on any
+      overlap.
+    reward_integrity: >
+      BFCL multi-turn verifiable reward harness is locked at the
+      EXP-049 dispatch SHA — same harness used at training-reward
+      computation AND eval scoring.

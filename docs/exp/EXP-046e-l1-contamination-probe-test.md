@@ -1,0 +1,343 @@
+---
+doc_id: exp-046e-l1-contamination-probe-test
+title: 'EXP-046e: L1-CONTAMINATION-PROBE-TEST — does `deepseek-r1-7b +
+  lean_check` (the F-038 measured shape) hold its pass^k on perturbed
+  miniF2F-test twins within an absolute Δ < 0.10? Final refutation-
+  battery component before F-038 trust validity_passed → verified.'
+zone: lab
+kind: exp
+status: parked
+owner: m
+created: '2026-06-28'
+last_updated: '2026-06-29'
+last_verified: '2026-06-29'
+tags:
+- lab
+- exp
+- contamination-probe
+- theorem-prover
+- lean-4
+- minif2f-test
+- deepseek-r1-7b
+- l1-deployable
+- adr-004
+- adr-008
+- adr-029
+- adr-039
+- adr-035
+- follow-up-of-exp-046
+- follow-up-of-exp-046c
+- follow-up-of-exp-046d
+- supports-f-038
+- pre-registered
+- dispatch-gated
+depends_on:
+- kind: doc
+  target: exp-046-theorem-prover-001
+- kind: doc
+  target: exp-046c-l1-contamination-probe
+- kind: doc
+  target: exp-046d-l1-cross-eval-minif2f-test
+- kind: doc
+  target: f-038-exp-046-l1-theorem-prover-ceiling
+- kind: doc
+  target: adr-029-lean-4-integration
+- kind: doc
+  target: adr-004-reliability-discipline
+- kind: doc
+  target: adr-008-result-trust-lifecycle
+- kind: doc
+  target: adr-035-open-source-cloud-driven-agents
+- kind: doc
+  target: adr-039-agent-containerization-invariant
+- kind: doc
+  target: adr-009-scoreboard-objective
+- kind: code
+  target: scripts/minif2f_perturbed_twin.py
+- kind: code
+  target: scripts/exp046c_contam_probe.py
+- kind: code
+  target: docs/exp/_data/minif2f-test-v0.1.yaml
+- kind: code
+  target: conf/agents/with-lean.yaml
+---
+
+# EXP-046e: L1-CONTAMINATION-PROBE on miniF2F-test
+
+Date created: 2026-06-28
+Status: **parked 2026-06-29** — EXP-046d FAILed H1 on test
+(pass^k = 0.410 < 0.45 floor), so the test-split contamination
+question can no longer promote F-038 to `verified` trust. Parking
+rather than deleting because the scientific question (is the lower
+test-side number itself contaminated upward or downward?) remains
+interesting; un-parking would require either a new path to
+`verified` that depends on the answer, OR explicit user interest in
+the contamination signal independent of the trust ladder.
+Pre-registered: 2026-06-28 commit `728bf9f` (scaffolded with EXP-046d
+to keep the verified-trust path planned end-to-end before the
+cross-eval verdict was known).
+
+## Background
+
+EXP-046d (2026-06-28, pre-reg) provides the **class-spanning anchor**
+half of the F-038 refutation battery per ADR-008's `verified` ladder
+rung: cross-suite replication of `deepseek-r1-7b + lean_check` on the
+held-out miniF2F-test split. EXP-046c (2026-06-24, PASS) already
+provided the **perturbation arm** on miniF2F-valid.
+
+The 2026-06-17 contamination amendment requires a paired
+orig/perturbed probe at n ≥ 100 stratified on **every** FT eval suite
+whose claim grounds a finding at importance ≥ 6. EXP-046d's
+cross-suite measurement on miniF2F-test would itself become a
+claim-grounding artifact for F-038's importance-7 footprint if it
+PASSes; therefore miniF2F-test also owes a contamination probe.
+
+EXP-046e is that probe. Structurally identical to EXP-046c — same
+paired orig/perturbed design, same row-level identity, same H1
+language, same B=5000 paired bootstrap — but on the test split
+instead of valid.
+
+Together: EXP-046c (valid contamination, PASS), EXP-046d (cross-suite
+replication, TBD), EXP-046e (test contamination, TBD) form the full
+ADR-008 refutation battery for F-038. On all-PASS, F-038 promotes
+`validity_passed → verified`.
+
+## Question
+
+Does **`deepseek-r1-7b + lean_check` (the F-038 measured shape, no
+theorem_prover body wrap)** on a paired orig/perturbed twin of
+**miniF2F-test** show **|pass^k_orig − pass^k_perturbed| < 0.10
+absolute** at k=8, with 95% paired-bootstrap CI on the delta excluding
+magnitudes larger than 0.10?
+
+If yes (and EXP-046d also PASSes): F-038 promotes `validity_passed →
+verified` per ADR-008; ADR-009 `math_correctness` row clears its 5th
+gate; scoreboard occupancy lands.
+
+If no: F-038's claim is contaminated on the test split; importance-7
+status is degraded back to importance 5 with a permanent
+"test-contamination" caveat.
+
+## Method
+
+### Held fixed (mirrors EXP-046c line-by-line)
+
+- **Model**: `deepseek-r1-7b` via lab-litellm. Same weights hash as
+  F-038 + EXP-046c + EXP-046d.
+- **Tooling**: `lean_check` only. Same Mathlib SHA
+  (`3685731497f316bb1b3ecbfa8282eca31494b20b`), same Lean toolchain
+  (4.32.0-rc1), same smoke retrieval index.
+- **Container spec**: `conf/agents/with-lean.yaml`. Per ADR-039.
+- **Prompt + decoding surface**: identical to F-038.
+- **Bootstrap design**: B=5000 paired bootstrap over the (row_id,
+  seed) grid — row-level identity per the 2026-06-22 EXP-046c
+  amendment (slug-keyed aggregation collapsed paraphrase variants and
+  silently halved n; row-level keys avoid the bug).
+
+### Changed from EXP-046c (the only varying axis)
+
+- **Corpus**: paired orig/perturbed JSONL on **miniF2F-test**.
+  Generated by `scripts/minif2f_perturbed_twin.py --suite
+  docs/exp/_data/minif2f-test-v0.1.yaml --out
+  analysis/exp-046e/probe-corpus.jsonl --n 400 --stratified` (the
+  generator's `--suite` arg needs to be threaded through to make it
+  reusable; see §Open items #1).
+
+### Tier declaration (ADR-035 — REQUIRED)
+
+| field | value |
+|---|---|
+| **primary_layer** | `local` (L1) |
+| **rationale_for_not_L1** | n/a — primary_layer IS L1. EXP-046e is the test-split contamination probe for F-038's L1 measurement. |
+| **rationale_for_not_L2** | n/a |
+
+### Models
+
+| litellm_id | layer | role |
+|---|---|---|
+| `deepseek-r1-7b` | local | subject under test (proof generator) |
+| `gpt-oss-120b-cloud` | cloud | paraphrase generator for `paraphrase_informal` arm (offline corpus build only — NOT a runtime arm; matches the EXP-046c 2026-06-22 switch) |
+
+### Eval suite
+
+- **Suite**: `minif2f-test-v0.1` (244 tasks, 5 strata: competition=80,
+  algebra=70, numbertheory=60, induction=8, other=26).
+- **Corpus**: paired orig/perturbed JSONL at
+  `analysis/exp-046e/probe-corpus.jsonl`. Perturbations:
+  `variable_rename` + `paraphrase_informal` (same as EXP-046c).
+
+### Matrix
+
+- **Pairs**: n = 400 paired corpus **rows** stratified by the
+  miniF2F-test manifest. Strata distribution sampled proportional to
+  the test split (competition≈131, algebra≈115, numbertheory≈98,
+  induction≈13, other≈43 — recomputed at corpus-build).
+- **Identity**: row-level (`row_id = f"row{idx:04d}"`); slug-keyed
+  aggregation explicitly rejected per the EXP-046c 2026-06-22 audit.
+- **Seeds**: 8 (apples-to-apples with F-038, EXP-046c, EXP-046d).
+- **Cells**: 400 × 2 arms (orig, paraphrase_informal) × 8 seeds =
+  **6400 cells**.
+
+### Estimated cost
+
+- **GPU-hours**: ~6-10h on the 3080 Ti.
+- **Cloud calls (corpus-build only)**: $1-2 for 400 paraphrases via
+  gpt-oss-120b-cloud.
+- **Wall**: 8-14h sequential single-GPU; multi-restart per F-038 arc.
+
+## Hypothesis (ADR-004 reliability discipline)
+
+### H1 (contamination floor — only gate)
+
+```
+|pass^k(orig, k=8) − pass^k(perturbed, k=8)| < 0.10
+```
+
+with 95% paired-bootstrap CI_upper(|Δ|) < 0.10 over B=5000 paired
+bootstrap resamples keyed by (row_id, seed). Mirrors EXP-046c H1
+exactly.
+
+| verdict | rule | F-038 consequence (given EXP-046d also PASSes) |
+|---|---|---|
+| **PASS** | \|Δ\| < 0.10 AND CI_upper(\|Δ\|) < 0.10 | trust `validity_passed` → **`verified`** per ADR-008; ADR-009 `math_correctness` row occupied. |
+| **FAIL** | \|Δ\| ≥ 0.10 OR CI_upper(\|Δ\|) ≥ 0.10 with point ≥ 0.10 | F-038 demoted to importance 5 on the test split; permanent test-contamination caveat. |
+| **INCONCLUSIVE** | point < 0.10 but CI_upper ≥ 0.10 | n insufficient; re-dispatch at n=600+ OR accept the cap. |
+
+## Success / failure criteria
+
+H1 is the only gate. See the H1 verdict table above for the PASS / FAIL
+/ INCONCLUSIVE rules and F-038 consequences (conditional on EXP-046d
+also PASSing). No secondary criteria promote or demote.
+
+### Secondary observational reports (NOT gates)
+
+- Per-stratum delta (same shape as EXP-046c).
+- Per-perturbation-type delta (variable_rename vs paraphrase_informal
+  separately).
+- Per-seed dispersion on the delta.
+
+## Kill criteria
+
+Same as EXP-046c (lean_check soft-degrade > 10%; first 200 cells per
+arm at pass_rate 0; container start failure; corpus shape error;
+16-cell smoke must return non-null lean_check verdicts).
+
+## Confounders to control
+
+Same controls as EXP-046c — model weights hash pin, Mathlib SHA pin,
+Lean toolchain pin, retrieval-against-formal-only, paraphrase quality
+spot-check.
+
+Additional control specific to test:
+
+- **Cross-corpus contamination-level asymmetry**: miniF2F-test is more
+  heavily targeted in published prover training mixes than valid (a
+  "leaderboard pressure" effect). If H1 PASSes on test by a wider
+  margin than EXP-046c's valid PASS (|Δ| even closer to 0), report
+  that as a diagnostic — it reinforces "shape isn't memorization."
+  If H1 PASSes on test by a NARROWER margin (delta closer to
+  the 0.10 ceiling, even if still PASS), report as a soft warning.
+
+## Reproduction
+
+```bash
+# 1. Confirm test manifest is vendored (lands with EXP-046d)
+ls docs/exp/_data/minif2f-test-v0.1.yaml
+
+# 2. Build the probe corpus on test
+python scripts/minif2f_perturbed_twin.py \
+  --suite docs/exp/_data/minif2f-test-v0.1.yaml \
+  --n 400 --stratified \
+  --out analysis/exp-046e/probe-corpus.jsonl
+
+# 3. Register the plan (this file)
+lab exp register docs/exp/EXP-046e-l1-contamination-probe-test.md
+
+# 4. Smoke (16 cells)
+lab-dispatch scripts/exp046e_contam_probe.py --smoke
+
+# 5. Full dispatch
+lab-dispatch scripts/exp046e_contam_probe.py
+
+# 6. Analyze with paired bootstrap on the delta
+python scripts/exp046c_analyze.py \
+  --in-json analysis/exp-046e/probe-result.json \
+  --paired-orig-perturbed \
+  --out-json analysis/exp-046e/probe-result-analysis.json \
+  --out-md analysis/exp-046e/probe-result-analysis.md
+
+# 7. F-038 amendment on PASS:
+#    trust validity_passed -> verified per ADR-008
+#    (gated on EXP-046d also PASS).
+```
+
+## Pre-mortem
+
+Same risk profile as EXP-046c with one addition specific to the test split:
+
+- **Risk**: test split's variable_rename perturbations less effective
+  because test problems use richer notation (more bound variables not
+  matched by the 7-pair rename table). **Mitigation**: extend the
+  rename pair table only if pre-dispatch corpus spot-check shows >50%
+  of rows have no eligible rename; otherwise report
+  variable_rename-only delta as a per-perturbation observational and
+  let the paraphrase_informal arm carry H1.
+
+Other risks (paraphrase noise, GPU OOM via 12h container limit,
+checkpoint drift, retrieval-against-paraphrase confound) — see
+EXP-046c §Pre-mortem for the full battery; mitigations identical.
+
+## Out of scope
+
+- L2 cloud-tier replication.
+- Phase-2 theorem_prover body contamination.
+- Other Lean suites.
+
+## Followups gated on this result
+
+- **H1 PASS + EXP-046d PASS**: F-038 amendment lifts
+  `validity_passed → verified`. ADR-009 `math_correctness` row
+  occupied. Scoreboard amendment notes the deployable axis is
+  now anchored on a verified-trust finding.
+- **H1 FAIL**: F-038 amendment notes the test-split contamination
+  failure. Importance demoted 7 → 5 on the cross-suite reading.
+  Scoreboard `math_correctness` row stays at `validity_passed` with
+  the permanent caveat.
+- **INCONCLUSIVE**: decision point — accept the cap or re-dispatch
+  at n=600+.
+
+## Open items (must clear before dispatch)
+
+1. **Generalize `scripts/minif2f_perturbed_twin.py`**: the current
+   script hard-codes `SUITE_PATH = ... minif2f-valid-v0.1.yaml`. Add
+   a `--suite` arg so the same generator emits a test-split paired
+   corpus. Small additive change.
+2. **Runner not yet written**. `scripts/exp046e_contam_probe.py`
+   should mirror `scripts/exp046c_contam_probe.py` line-by-line,
+   changing only the corpus path and ExpRun exp_slug ("EXP-046e").
+   Reasonable alternative: parameterize `exp046c_contam_probe.py`
+   with a `--corpus` arg + `--exp-slug` arg (symmetric with the
+   EXP-046d parameterization of the F-038 runner).
+3. **EXP-046d must PASS before this dispatches**. If EXP-046d fails
+   on H1 (test-side deployable gate FAILs independently), EXP-046e
+   is moot — F-038 stays at `validity_passed` regardless of any
+   test-side contamination measurement.
+4. **F-038 promotion amendment**: text and citation lift planned but
+   not blocking dispatch; queue as a post-verdict edit.
+
+## Files
+
+- `scripts/exp046e_contam_probe.py` — TBD, the runner (§Open items
+  #2). Alternative: parameterize `exp046c_contam_probe.py`.
+- `scripts/minif2f_perturbed_twin.py` — needs `--suite` arg
+  (§Open items #1).
+- `scripts/exp046c_analyze.py` — reused for the paired-bootstrap
+  analyzer (same flag).
+- `docs/exp/_data/minif2f-test-v0.1.yaml` — vendored with EXP-046d.
+- `analysis/exp-046e/probe-corpus.jsonl` — paired test corpus.
+- `analysis/exp-046e/` — post-run analysis dir.
+- `conf/agents/with-lean.yaml` — container spec.
+
+## Amendments
+
+(none — pre-reg this commit, scaffolded alongside EXP-046d)

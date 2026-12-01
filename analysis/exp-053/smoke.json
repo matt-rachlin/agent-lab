@@ -1,0 +1,13 @@
+{
+  "arm": "arm-research-assistant",
+  "empty_claim_questions": [],
+  "exp": "EXP-053-smoke",
+  "model": "deepseek-r1-7b",
+  "n_cells": 6,
+  "reason": "PASS \u2014 non-empty claims for every question and both verified + unverified verdicts observed",
+  "smoke_pass": true,
+  "verdicts_seen": [
+    "unverified",
+    "verified"
+  ]
+}

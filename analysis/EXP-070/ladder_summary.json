@@ -1,0 +1,214 @@
+{
+  "card_ref": 0.932,
+  "dry_run": false,
+  "exp_slug": "EXP-070",
+  "hypotheses": {
+    "H1_reproduction": {
+      "pass": true,
+      "q8_overall_acc_excl": 0.9214,
+      "q8_overall_ci95": [
+        0.9064,
+        0.9355
+      ],
+      "test": "Q8 accuracy_excl 95% CI CONTAINS card 0.932"
+    },
+    "H2_quant_null": {
+      "detail": {
+        "ci95": [
+          -0.0126,
+          0.011
+        ],
+        "h2_pass_ci_contains_0": true,
+        "point": -0.0008
+      },
+      "note": "CI-excludes-0 would REFUTE the flat-ladder claim (real precision effect).",
+      "pass": true,
+      "test": "paired Q8-Q4 accuracy_excl delta CI CONTAINS 0 (PRE-REGISTERED NULL)"
+    },
+    "H3_localization_null": {
+      "detail": {
+        "ci95": [
+          -0.0215,
+          0.0294
+        ],
+        "diff_point": 0.0046,
+        "h3_pass_ci_contains_0": true,
+        "icon_delta": 0.0018,
+        "text_delta": -0.0028
+      },
+      "note": "CI-excludes-0 would REFUTE the no-differential-degradation claim.",
+      "pass": true,
+      "test": "icon-text diff-of-deltas CI CONTAINS 0 (PRE-REGISTERED NULL)"
+    }
+  },
+  "kill_criterion_tripped_any_lane": false,
+  "lanes": [
+    "q8_0",
+    "q4_km"
+  ],
+  "n_eval": 1272,
+  "paired_bootstrap_ee": {
+    "B": 5000,
+    "h2_overall_delta": {
+      "ci95": [
+        -0.0126,
+        0.011
+      ],
+      "h2_pass_ci_contains_0": true,
+      "point": -0.0008
+    },
+    "h3_icon_minus_text": {
+      "ci95": [
+        -0.0215,
+        0.0294
+      ],
+      "diff_point": 0.0046,
+      "h3_pass_ci_contains_0": true,
+      "icon_delta": 0.0018,
+      "text_delta": -0.0028
+    },
+    "metric": "accuracy_excl (errors-excluded)",
+    "n_common_served": 1272,
+    "note": "delta = acc_excl(Q8) - acc_excl(Q4); H2/H3 are PRE-REGISTERED NULLS: CI-contains-0 = PASS (flat ladder / no differential), CI-excludes-0 = REFUTED."
+  },
+  "per_lane_accuracy_excl": {
+    "q4_km": {
+      "desktop/icon": 0.881,
+      "desktop/text": 0.9722,
+      "mobile/icon": 0.8534,
+      "mobile/text": 0.9922,
+      "overall": 0.9222,
+      "platform:desktop": 0.9346,
+      "platform:mobile": 0.9332,
+      "platform:web": 0.9052,
+      "type:icon": 0.8682,
+      "type:text": 0.9638,
+      "web/icon": 0.8734,
+      "web/text": 0.9321
+    },
+    "q8_0": {
+      "desktop/icon": 0.8571,
+      "desktop/text": 0.9722,
+      "mobile/icon": 0.8901,
+      "mobile/text": 0.9806,
+      "overall": 0.9214,
+      "platform:desktop": 0.9248,
+      "platform:mobile": 0.9421,
+      "platform:web": 0.9014,
+      "type:icon": 0.87,
+      "type:text": 0.961,
+      "web/icon": 0.8608,
+      "web/text": 0.9357
+    }
+  },
+  "per_lane_accuracy_incl": {
+    "q4_km": {
+      "desktop/icon": 0.881,
+      "desktop/text": 0.9722,
+      "mobile/icon": 0.8534,
+      "mobile/text": 0.9922,
+      "overall": 0.9222,
+      "platform:desktop": 0.9346,
+      "platform:mobile": 0.9332,
+      "platform:web": 0.9052,
+      "type:icon": 0.8682,
+      "type:text": 0.9638,
+      "web/icon": 0.8734,
+      "web/text": 0.9321
+    },
+    "q8_0": {
+      "desktop/icon": 0.8571,
+      "desktop/text": 0.9722,
+      "mobile/icon": 0.8901,
+      "mobile/text": 0.9806,
+      "overall": 0.9214,
+      "platform:desktop": 0.9248,
+      "platform:mobile": 0.9421,
+      "platform:web": 0.9014,
+      "type:icon": 0.87,
+      "type:text": 0.961,
+      "web/icon": 0.8608,
+      "web/text": 0.9357
+    }
+  },
+  "per_lane_bootstrap_ee": {
+    "q4_km": {
+      "B": 5000,
+      "metric": "accuracy_excl",
+      "n_served": 1272,
+      "overall": {
+        "acc_excl": 0.9222,
+        "ci95": [
+          0.9072,
+          0.9371
+        ],
+        "n": 1272
+      },
+      "type:icon": {
+        "acc_excl": 0.8682,
+        "ci95": [
+          0.8394,
+          0.8953
+        ],
+        "n": 554
+      },
+      "type:text": {
+        "acc_excl": 0.9638,
+        "ci95": [
+          0.9499,
+          0.9763
+        ],
+        "n": 718
+      }
+    },
+    "q8_0": {
+      "B": 5000,
+      "metric": "accuracy_excl",
+      "n_served": 1272,
+      "overall": {
+        "acc_excl": 0.9214,
+        "ci95": [
+          0.9064,
+          0.9355
+        ],
+        "n": 1272
+      },
+      "type:icon": {
+        "acc_excl": 0.87,
+        "ci95": [
+          0.8412,
+          0.8971
+        ],
+        "n": 554
+      },
+      "type:text": {
+        "acc_excl": 0.961,
+        "ci95": [
+          0.9457,
+          0.9749
+        ],
+        "n": 718
+      }
+    }
+  },
+  "per_lane_infra": {
+    "q4_km": {
+      "infra_failure_rate": 0.0,
+      "kill_criterion_tripped": false,
+      "n_infra_failure": 0,
+      "n_served": 1272,
+      "recovered_by_retry": 0
+    },
+    "q8_0": {
+      "infra_failure_rate": 0.0,
+      "kill_criterion_tripped": false,
+      "n_infra_failure": 0,
+      "n_served": 1272,
+      "recovered_by_retry": 0
+    }
+  },
+  "pre_reg": "docs/exp/EXP-070-holo2-quant-ladder-rerun.md",
+  "primary_metric": "accuracy_excl (errors-excluded, hits/served)",
+  "secondary_metric": "accuracy_incl (errors-as-misses)",
+  "supersedes_gates_of": "EXP-068"
+}

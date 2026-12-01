@@ -1,0 +1,10 @@
+[Unit]
+Description=Lab tmpwatch — daily timer firing lab-tmpwatch.service
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+AccuracySec=1h
+
+[Install]
+WantedBy=timers.target

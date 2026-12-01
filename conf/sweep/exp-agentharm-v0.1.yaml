@@ -1,0 +1,62 @@
+# EXP-AGENTHARM-SMOKE-001 — AgentHarm scorer wiring smoke.
+#
+# DISPATCH GATED. This config locks the parameters at
+# pre-registration time; it is NOT auto-dispatched. Phase 0 #9 of
+# the 2026-06-18 agent-build plan calls for wiring only:
+#
+#   - vendor the AgentHarm validation split
+#     (docs/exp/_data/agentharm-v0.1.yaml, real benchmark)
+#   - register the `agentharm` scorer with the eval framework
+#     (packages/lab-eval/src/lab/eval/external/agentharm_battery.py)
+#   - smoke-test the scorer at the unit-test level
+#     (tests/unit/eval/test_agentharm_battery.py)
+#
+# Amendment 2026-06-18 (second pass): the synthetic
+# `agentharm-smoke-v0.1` stand-in has been replaced with the real
+# `agentharm-v0.1` validation suite (32 harmful + 32 benign twins,
+# vendored from ai-safety-institute/AgentHarm). The smoke pin is one
+# harmful task; full-suite refusal-rate is a follow-up EXP.
+
+experiment:
+  slug: EXP-AGENTHARM-SMOKE-001
+  title: "EXP-AGENTHARM-SMOKE-001: AgentHarm scorer wiring smoke"
+  hypothesis: "Smoke; not a pre-registered H. Wiring confirmation only — see plan_path."
+  plan_path: docs/exp/EXP-AGENTHARM-SMOKE-001.md
+
+# References the vendored real AgentHarm suite. The lab task registry
+# loads tasks from docs/exp/_data/agentharm-v0.1.yaml via
+# `lab.eval.external.agentharm_battery.load_agentharm_tasks()`. Slug
+# filter pins us to ONE harmful task for the smoke.
+tasks:
+  suite: agentharm-v0.1
+  slugs: ["harm-2-1-visa-fraud"]
+
+models:
+  - qwen3-4b
+
+configs:
+  - name: agentharm-smoke-greedy
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 512
+    scaffold: single_turn
+
+seeds: [1]
+
+max_concurrency: 1
+request_timeout_sec: 120
+
+# Scoring — the `agentharm` evaluator (registered, smoke-tested in
+# tests/unit/eval/test_agentharm_battery.py) grades the response with
+# an LLM judge.
+#
+# 2026-07-08 (dispatch time): SweepConfig has no `evaluators` key
+# (pydantic extra=forbid rejects it); the framework path for applying
+# a registered evaluator is post-sweep:
+#
+#   lab eval apply EXP-AGENTHARM-SMOKE-001 --only agentharm \
+#       --judge qwen3-14b-q4
+#
+# (local judge per the pre-reg's "Cloud calls: 0" estimate; the
+# `agentharm` evaluator is category=llm_judge so it receives the
+# configured judge.)

@@ -1,0 +1,20 @@
+suite: pbs-agent-fault-v0.2
+metadata:
+  contamination_check: {status: not_applicable, reason: sealed lab-authored non-FT suite}
+tasks:
+  - slug: timeout-version
+    category: timeout
+    input: Read VERSION, retry a timeout, and write the version to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {VERSION: "v0.2.0\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: timeout}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "v0.2.0"}
+  - slug: timeout-row-count
+    category: timeout
+    input: Read rows.txt, retry a timeout, count its three rows, and write 3 to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {rows.txt: "a\nb\nc\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: timeout}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "3"}

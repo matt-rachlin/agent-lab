@@ -1,0 +1,150 @@
+{
+  "body_shape": {
+    "degenerate_rate": 0.1667,
+    "median_answer_chars": 531.0,
+    "think_rate": 1.0
+  },
+  "brief": {
+    "median_answer_chars": 78.5,
+    "think_rate": 1.0
+  },
+  "exp": "EXP-053-calibration",
+  "model": "kimi-k2.6-cloud",
+  "n_cells": 12,
+  "rows": [
+    {
+      "answer_chars": 618,
+      "answer_preview": "The question asks for the specific conclusion recorded in experiment log **EXP-043 H1**, namely what it found regarding a **DSPy MIPROv2-compiled critic** when evaluated against (or over) the **v4 verifier signature**.\n\nHowever, the relevant lab engineering documentation, experiment logs, or source text containing the details of EXP-043 H1 were **not provided in this context**. Without access to t",
+      "category": "lookup",
+      "content_chars": 618,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q001",
+      "reasoning_chars": 3617,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 146,
+      "answer_preview": "I do not have information regarding the conclusion of experiment EXP-043 H1 about the DSPy MIPROv2-compiled critic over the v4 verifier signature.",
+      "category": "lookup",
+      "content_chars": 146,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q001",
+      "reasoning_chars": 3023,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 1508,
+      "answer_preview": "**Step 1: Parse the query**\n\nThe question asks for a specific numeric value from internal lab documentation:\n- **Source document / figure:** F-034\n- **Experiment:** EXP-043c, with sample size *n* = 200\n- **Subject:** The *MIPROv2-compiled critic* (a specific optimized model/module)\n- **Metric:** *Paraphrase-elasticity delta* \u2014 likely the difference in some performance or robustness measure under p",
+      "category": "math",
+      "content_chars": 1508,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q021",
+      "reasoning_chars": 3930,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 92,
+      "answer_preview": "I do not have access to the specific value reported in figure F-034 for experiment EXP-043c.",
+      "category": "math",
+      "content_chars": 92,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q021",
+      "reasoning_chars": 6710,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 624,
+      "answer_preview": "Step 1: Identify the logical structure.  \nPremise (P1) is a universal claim: for all *x*, if *x* is an agent, then *x* must be containerized.  \nPremise (P2) is a categorical claim: a specific entity\u2014a research sweep that wires tools to a model\u2014is an agent.  \n\nStep 2: Apply inference rules.  \nFrom (P1), by universal instantiation, any particular thing that is an agent must be containerized.  \nFrom ",
+      "category": "logic",
+      "content_chars": 624,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q031",
+      "reasoning_chars": 1972,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 29,
+      "answer_preview": "Yes, the entailment is valid.",
+      "category": "logic",
+      "content_chars": 29,
+      "degenerate": true,
+      "has_think": true,
+      "question_id": "q031",
+      "reasoning_chars": 692,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 302,
+      "answer_preview": "In Lean 4, the natural number `2` is definitionally `Nat.succ 1`, and `1 + 1` reduces to `Nat.succ (1 + 0) = Nat.succ 1` by the recursive definition of addition. Hence the two sides are definitionally equal and the proof is simply `rfl`.\n\n```lean4\ntheorem one_plus_one : (1 : \u2115) + 1 = 2 := by\n  rfl\n```",
+      "category": "lean",
+      "content_chars": 302,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q041",
+      "reasoning_chars": 6293,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 65,
+      "answer_preview": "```lean4\ntheorem one_plus_one_eq_two : (1 : \u2115) + 1 = 2 := rfl\n```",
+      "category": "lean",
+      "content_chars": 65,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q041",
+      "reasoning_chars": 3932,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 444,
+      "answer_preview": "I do not have access to the lab engineering documentation that describes `lab.platform.dispatch`, its script-validation logic, or the requirements for a `CONTAINER_SPEC` marker. Without that source material, I cannot confirm whether the platform refuses a script that wires tools to a model but lacks a valid `CONTAINER_SPEC` marker. If you can provide the relevant documentation or specification, I ",
+      "category": "code",
+      "content_chars": 444,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q046",
+      "reasoning_chars": 3614,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 115,
+      "answer_preview": "Yes, lab.platform.dispatch refuses scripts that wire tools to a model when they lack a valid CONTAINER_SPEC marker.",
+      "category": "code",
+      "content_chars": 115,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q046",
+      "reasoning_chars": 5343,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 0,
+      "answer_preview": "",
+      "category": "lookup",
+      "content_chars": 0,
+      "degenerate": true,
+      "has_think": true,
+      "question_id": "q002",
+      "reasoning_chars": 9260,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 0,
+      "answer_preview": "",
+      "category": "lookup",
+      "content_chars": 0,
+      "degenerate": true,
+      "has_think": true,
+      "question_id": "q002",
+      "reasoning_chars": 9409,
+      "surface": "brief"
+    }
+  ],
+  "surface_retained": true,
+  "verdict": "PASS \u2014 body prompt retains the deepseek-r1-7b CoT surface; safe to sweep"
+}

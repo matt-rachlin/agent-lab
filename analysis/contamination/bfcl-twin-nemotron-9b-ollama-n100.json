@@ -1,0 +1,711 @@
+{
+  "model": "nemotron-nano-9b-v2-ollama",
+  "n": 100,
+  "orig_pass": 83,
+  "twin_pass": 80,
+  "orig_pass_rate": 0.83,
+  "twin_pass_rate": 0.8,
+  "gap_pp": 3.0,
+  "rows": [
+    {
+      "slug": "simple_0",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_1",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 2
+    },
+    {
+      "slug": "simple_10",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_100",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "simple_101",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_102",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_103",
+      "category": "simple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 3
+    },
+    {
+      "slug": "simple_104",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_105",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_106",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_107",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_108",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_109",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_11",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "simple_110",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 5
+    },
+    {
+      "slug": "simple_111",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "simple_112",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_113",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_114",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_115",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_116",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_117",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_118",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_119",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "simple_12",
+      "category": "simple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "multiple_0",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 10
+    },
+    {
+      "slug": "multiple_1",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 9
+    },
+    {
+      "slug": "multiple_10",
+      "category": "multiple",
+      "orig_pass": false,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "multiple_100",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "multiple_101",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "multiple_102",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 11
+    },
+    {
+      "slug": "multiple_103",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 13
+    },
+    {
+      "slug": "multiple_104",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 14
+    },
+    {
+      "slug": "multiple_105",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 12
+    },
+    {
+      "slug": "multiple_106",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 17
+    },
+    {
+      "slug": "multiple_107",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "multiple_108",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 9
+    },
+    {
+      "slug": "multiple_109",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 11
+    },
+    {
+      "slug": "multiple_11",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 9
+    },
+    {
+      "slug": "multiple_110",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "multiple_111",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "multiple_112",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "multiple_113",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 14
+    },
+    {
+      "slug": "multiple_114",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 12
+    },
+    {
+      "slug": "multiple_115",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 17
+    },
+    {
+      "slug": "multiple_116",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "multiple_117",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 12
+    },
+    {
+      "slug": "multiple_118",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 14
+    },
+    {
+      "slug": "multiple_119",
+      "category": "multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 15
+    },
+    {
+      "slug": "multiple_12",
+      "category": "multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 11
+    },
+    {
+      "slug": "parallel_0",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_1",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_10",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_100",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_101",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_102",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_103",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_104",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 5
+    },
+    {
+      "slug": "parallel_105",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_106",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_107",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_108",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_109",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_11",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_110",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_111",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_112",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_113",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_114",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_115",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_116",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_117",
+      "category": "parallel",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 5
+    },
+    {
+      "slug": "parallel_118",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_119",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_12",
+      "category": "parallel",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 4
+    },
+    {
+      "slug": "parallel_multiple_0",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_1",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_10",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "parallel_multiple_100",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_101",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_102",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_103",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 5
+    },
+    {
+      "slug": "parallel_multiple_104",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_105",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": false,
+      "rename_count": 11
+    },
+    {
+      "slug": "parallel_multiple_106",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 10
+    },
+    {
+      "slug": "parallel_multiple_107",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_108",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": true,
+      "rename_count": 11
+    },
+    {
+      "slug": "parallel_multiple_109",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_11",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_110",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 5
+    },
+    {
+      "slug": "parallel_multiple_111",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 3
+    },
+    {
+      "slug": "parallel_multiple_112",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_113",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_114",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 7
+    },
+    {
+      "slug": "parallel_multiple_115",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 8
+    },
+    {
+      "slug": "parallel_multiple_116",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_117",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 6
+    },
+    {
+      "slug": "parallel_multiple_118",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 8
+    },
+    {
+      "slug": "parallel_multiple_119",
+      "category": "parallel_multiple",
+      "orig_pass": true,
+      "twin_pass": true,
+      "rename_count": 8
+    },
+    {
+      "slug": "parallel_multiple_12",
+      "category": "parallel_multiple",
+      "orig_pass": false,
+      "twin_pass": false,
+      "rename_count": 7
+    }
+  ]
+}

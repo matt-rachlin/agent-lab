@@ -1,0 +1,93 @@
+# EXP-033 v2 — blackboard vs supervisor vs researcher (3-arm).
+#
+# v2 supersedes v1 by re-adding the supervisor arm now that
+# composition_cell.STAGE_REGISTRY has a `supervisor` entry (single
+# hardcoded research-specialist, wave 11). researcher stays as the
+# single-agent control; blackboard + supervisor are the two
+# composition shapes head-to-head.
+#
+# This is the lab-faithful version of the ICLR'26 13-57% blackboard
+# claim: holds worker model constant, varies composition shape only.
+# Replaces v1 (which substituted researcher for the missing
+# supervisor arm). v1 YAML kept for traceability; do not dispatch.
+#
+# Cells: 16 tasks × 8 seeds × 3 arms = 384 cells. Local tier-0, so
+# no cap concern; ~30-45 min per supervisor/blackboard cell, ~3-5 min
+# per researcher cell → ~40-60 h wall-clock serial. Concurrency stays
+# at 1 (local GPU).
+
+experiment:
+  slug: COMP-BB-VS-SUP-001
+  title: "EXP-033 v2 — blackboard vs supervisor vs researcher head-to-head"
+  hypothesis: >
+    H1 (replication): blackboard pass-rate ≥ supervisor pass-rate +
+    13% (lower bound of the ICLR'26 reported 13-57%). Paired-bootstrap
+    CI excludes 0.
+    H2 (direction-only): if H1 fails magnitude but direction holds
+    (bb ≥ sup), publish as partial replication.
+    H3 (control): researcher arm should track or exceed both
+    composition arms on the lab's task suite — if it doesn't, that's
+    a non-trivial finding about composition value-add at local-tier.
+    H4 (falsification): blackboard underperforms supervisor by > 5%
+    with CI excluding 0 → publish as non-replication.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - qwen3-4b-ft-toolcall-q4-latest
+
+configs:
+  # NOTE 2026-06-19: a downstream `verifier` stage is appended to every arm
+  # to satisfy the ADR-014 amendment 2026-06-18 §2 compose-time gate (REQUIRED
+  # bodies need a downstream verifier_stage). The verifier is uniform across
+  # arms so the independent variable remains composition shape — the gate
+  # promotes all arms into the deployable-trust regime simultaneously rather
+  # than forcing a per-arm opt-out that would cap result_trust at `raw`.
+  - name: arm-researcher
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 16
+      stage_timeout_sec: 90
+  - name: arm-blackboard
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["blackboard", "verifier"]
+      max_rounds: 4
+      stage_timeout_sec: 90
+  - name: arm-supervisor
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["supervisor", "verifier"]
+      stage_timeout_sec: 90
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 1
+request_timeout_sec: 240

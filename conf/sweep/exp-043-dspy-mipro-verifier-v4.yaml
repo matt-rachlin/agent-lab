@@ -1,0 +1,132 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-043 — DSPy MIPRO compilation of verifier v4 prompt.
+#
+# Pre-registration: docs/exp/EXP-043-dspy-mipro-verifier-v4.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. **dspy-ai dep decision** (option 1: workspace optional-extra;
+#      option 2: sidecar `uv run --with dspy-ai`). Flagged TBD in the
+#      pre-reg §New deps. Sweep cannot dispatch until decided.
+#   2. docs/exp/_data/verifier-mipro-heldout-v0.1.yaml — 20% held-out
+#      split derived from analysis/exp-030-v3-attribution-v2.json
+#      (v4 labeler-tagged failure set). Split by task slug AND seed.
+#   3. scripts/build_mipro_compile_trainset.py — extracts the
+#      remaining 80% as a JSON trainset for MIPRO.
+#   4. scripts/mipro_compile_verifier.py — sidecar compile step. Emits
+#      artifacts/verifier-v4-mipro-compiled.json (the pinned compiled
+#      prompt string).
+#   5. Compile-step ran successfully + the compiled prompt artifact is
+#      checksummed into the dispatch metadata.
+#   6. scripts/verifier_held_out_perturbed_twin.py — contamination
+#      probe; n=100 stratified by error_type, |Δ| ≤ 0.05 abs on
+#      recovery rate for BOTH arms. Failure → finding cap at
+#      importance ≤ 5.
+#   7. Held-out leak audit: dispatcher's preflight asserts no held-out
+#      prompt or paraphrase appears in the compile-step trace.
+#   8. ADR-026 actor `mipro-verifier-prompt` provisioned: per-day cap
+#      $50, end-to-end hard cap $120.
+
+experiment:
+  slug: MIPRO-VERIFIER-V4-001
+  title: "EXP-043 — DSPy MIPRO-compiled verifier v4 prompt vs hand-tuned baseline"
+  hypothesis: >
+    H1 (recovery lift): mean verifier_note_overshadowed recovery rate
+    for arm-v4-mipro-compiled >= arm-v4-baseline + 0.10 absolute, 95%
+    paired-bootstrap pass^k CI lower bound > 0.
+    H2 (paraphrase-elasticity ceiling): σ of recovery rate across 5
+    paraphrase variants per held-out prompt for arm-v4-mipro-compiled
+    <= σ for arm-v4-baseline, paired by prompt × seed.
+    H3 (no quality regression): mean llm_judge_research_grounded on
+    held-out cells does NOT regress > 0.05 absolute vs v4-baseline.
+    H4 (compile-step stability): re-running MIPRO with different
+    proposer seeds yields >= 0.85 cosine on the compiled prompt
+    embeddings.
+    H5 (deployable threshold): H1 + H2 + H3 all confirm.
+  plan_path: docs/exp/EXP-043-dspy-mipro-verifier-v4.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suite: verifier-mipro-heldout-v0.1
+  # Held-out 20% split of analysis/exp-030-v3-attribution-v2.json's
+  # v4-flagged failure subset. The held-out slug list is checksummed
+  # and pinned in the dispatch metadata; the dispatcher's preflight
+  # asserts the held-out slugs are NOT in the compile-step trainset.
+  is_synthetic: true
+  split: held_out_20_percent
+  source: analysis/exp-030-v3-attribution-v2.json
+
+# Single driver model — same as EXP-030 v4 baseline + the MIPRO
+# proposer/optimizer.
+models:
+  - minimax-m3-cloud
+
+configs:
+  - name: arm-v4-baseline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: v4_baseline
+      stages: ["researcher", "verifier"]
+      verifier_prompt_artifact: as_shipped   # the verifier body's _SYSTEM verbatim
+      max_tool_calls: 60
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240
+  - name: arm-v4-mipro-compiled
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: v4_mipro_compiled
+      stages: ["researcher", "verifier"]
+      verifier_prompt_artifact: artifacts/verifier-v4-mipro-compiled.json
+      # Dispatcher loads this file's `compiled_prompt` field and
+      # overrides the verifier body's _SYSTEM for this arm only.
+      max_tool_calls: 60
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240
+
+# N=8 seeds per ADR-004; paired across the held-out 20% (~25 prompts)
+# yields ~400 cells (2 × 25 × 8). pass^k bootstrap CIs on the
+# recovery-rate metric.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 300
+
+# Importance 6 — deployable prompt variant claim.
+target_importance: 6
+
+analysis:
+  metrics:
+    - verifier_note_overshadowed_recovery_rate
+    - llm_judge_research_grounded
+    - paraphrase_elasticity_sigma
+    - compiled_prompt_cosine_stability   # from H4 re-compile
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_prompt_and_seed: true
+  paraphrase_elasticity:
+    n_variants_per_prompt: 5
+    paraphraser_model: alternate_family_judge   # from EXP-029 rotation
+    paraphraser_seed_pinned_per_prompt: true
+  compile_step_stability:
+    n_reruns: 2
+    proposer_seeds: [10001, 10002]
+    cosine_threshold: 0.85
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata: from_attribution_v2_categories   # 5 categories × 20
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+  notes:
+    selection_bias: >
+      Held-out 20% is drawn from v4's labeler-tagged failure set, not
+      from v4's full cell distribution. H1 claim is therefore
+      "recovery WITHIN the v4-failure subset" — verdict text must
+      not generalize.

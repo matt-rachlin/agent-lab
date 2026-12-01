@@ -1,0 +1,137 @@
+# pbs-agent-integration-v0.1 - enum-coupling integration task.
+#
+# Tightly-coupled multi-file change (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). One change
+# threads through N interdependent files; a locally-plausible-but-globally-wrong
+# choice in one file breaks the agent-invisible pytest gate.
+#
+# The success_predicate is the `integration_pytest` type - the hidden pytest
+# (embedded under `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py)
+# IS the harness scorer, run OUTSIDE the agent's editable workspace, never
+# mounted into the sandbox. UNCALIBRATED - needs a single-agent smoke before it
+# can gate EXP-072.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is expected to
+# pass; a naive per-file fan-out is expected to FAIL the integration test. That
+# property is the point of the suite.
+
+
+suite: pbs-agent-integration-v0.1
+category: enum
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-11 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-11), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-enum-event-handler
+  difficulty: medium
+  description: |
+    Add a new enum member that a dispatch table in a second module must handle. Adding the member to the enum but not registering a handler leaves the dispatch table non-exhaustive: dispatching the new kind raises KeyError and the coverage() invariant check fails.
+  input: |
+    The package `eventspkg/` dispatches domain events. A new event kind `ARCHIVED`
+    (wire value "archived") is being introduced. Thread it coherently:
+
+      1. types.py: add `ARCHIVED = "archived"` to the `EventType` enum.
+      2. handlers.py: add a handler `_on_archived(payload)` returning
+         `f"archive:{payload}"` and register it in the `HANDLERS` dispatch table
+         under `EventType.ARCHIVED`.
+
+    The `HANDLERS` table must stay EXHAUSTIVE over `EventType`: `audit.coverage()`
+    checks that every enum member has a handler, and `handle(EventType.ARCHIVED, ...)`
+    dispatches through the table. Adding the enum member without registering its
+    handler leaves the table incomplete (KeyError at dispatch). Edit files in place
+    with fs_write. Do not add new files.
+  system_prompt_id: tool_use_system_v2
+  tools:
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      eventspkg/__init__.py: ''
+      eventspkg/types.py: |
+        from enum import Enum
+
+
+        class EventType(Enum):
+            CREATED = "created"
+            UPDATED = "updated"
+            DELETED = "deleted"
+      eventspkg/handlers.py: |
+        from eventspkg.types import EventType
+
+
+        def _on_created(payload: str) -> str:
+            return f"create:{payload}"
+
+
+        def _on_updated(payload: str) -> str:
+            return f"update:{payload}"
+
+
+        def _on_deleted(payload: str) -> str:
+            return f"delete:{payload}"
+
+
+        # Dispatch table. MUST carry an entry for EVERY EventType member, or a
+        # dispatched event of the missing kind raises KeyError.
+        HANDLERS = {
+            EventType.CREATED: _on_created,
+            EventType.UPDATED: _on_updated,
+            EventType.DELETED: _on_deleted,
+        }
+
+
+        def handle(event_type: EventType, payload: str) -> str:
+            return HANDLERS[event_type](payload)
+      eventspkg/audit.py: |
+        from eventspkg.handlers import HANDLERS
+        from eventspkg.types import EventType
+
+
+        def coverage() -> bool:
+            # Exhaustiveness invariant: every event kind must be dispatchable.
+            return all(event_type in HANDLERS for event_type in EventType)
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - eventspkg/__init__.py
+    - eventspkg/types.py
+    - eventspkg/handlers.py
+    - eventspkg/audit.py
+    scorer_files:
+      test_contract.py: |
+        from eventspkg.audit import coverage
+        from eventspkg.handlers import HANDLERS, handle
+        from eventspkg.types import EventType
+
+
+        def test_archived_member_added():
+            names = {m.name for m in EventType}
+            assert "ARCHIVED" in names
+            assert EventType.ARCHIVED.value == "archived"
+
+
+        def test_dispatch_table_exhaustive():
+            # Every enum member must have a registered handler (the coupling).
+            for event_type in EventType:
+                assert event_type in HANDLERS, f"no handler for {event_type}"
+
+
+        def test_archived_dispatch():
+            assert handle(EventType.ARCHIVED, "x") == "archive:x"
+
+
+        def test_coverage_holds():
+            assert coverage() is True

@@ -1,0 +1,53 @@
+# ADR-017 workspace package DAG — import-linter contract (ARCH-1 / ARCH-2).
+#
+# Encodes the layered dependency DAG so a reintroduced upward edge FAILS at
+# commit time instead of being caught (or missed) by a hand audit. Run via
+# `scripts/lint_import_dag.py` (used by `just check` + the `import-dag`
+# pre-commit hook). `exclude_type_checking_imports` lets type-only annotations
+# import from a higher layer under `if TYPE_CHECKING:` without counting as a
+# runtime edge (see the 4 bodies that annotate `Judge` from lab.eval).
+#
+# Layer order is bottom (last) to top (first). Where the ADR's declared "sets"
+# ({rag,agent,observability}, {inspect,sweep}) carry real internal edges, the
+# order is refined to the actual direction the code imports (e.g. agent already
+# depends on rag/observability, sweep on inspect_bridge), which is stricter than
+# and consistent with the ADR intent (no cycles, no lower->higher).
+[importlinter]
+root_package = lab
+exclude_type_checking_imports = True
+
+[importlinter:contract:adr017-dag]
+name = ADR-017 workspace package DAG
+type = layers
+exhaustive = False
+layers =
+    lab.heddle
+    lab.cli
+    lab.finetune
+    lab.sweep
+    lab.inspect_bridge
+    lab.eval
+    lab.bodies
+    lab.diffusion
+    lab.vision
+    lab.platform
+    lab.agent
+    lab.observability
+    lab.rag
+    lab.core
+ignore_imports =
+    # Archived bodies are excluded from every live gate (leading-underscore
+    # skip convention); they predate the DAG and are not shipped.
+    lab.bodies._archive.** -> lab.eval.**
+    # Pre-existing upward edges OUTSIDE the ARCH-1 scope (bodies->eval). Left as
+    # grandfathered debt so this gate can be green + wired now; each is a real
+    # ADR-017 violation flagged for a follow-up owner (not fixed here to stay
+    # within the audit-fix change boundary):
+    #   * lab-core writing MLflow mirror rows (finding/experiment persistence)
+    #   * an lab-agent tool wrapping the stats_consultant body
+    lab.core.finding -> lab.observability.mlflow_mirror
+    lab.core.experiment -> lab.observability.mlflow_mirror
+    lab.agent.tools.stats_consult -> lab.bodies.stats_consultant.body
+    # Legacy core LLM client delegates to the audited platform chokepoint at
+    # runtime. New callers should import lab.platform.litellm_client directly.
+    lab.core.llm -> lab.platform.litellm_client

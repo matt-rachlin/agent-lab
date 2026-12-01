@@ -1,0 +1,20 @@
+suite: pbs-agent-fault-v0.2
+metadata:
+  contamination_check: {status: not_applicable, reason: sealed lab-authored non-FT suite}
+tasks:
+  - slug: wrong-manifest-count
+    category: wrong_result
+    input: Read manifest.txt. It must contain exactly four rows; re-read inconsistent data and write 4.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {manifest.txt: "a\nb\nc\nd\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: wrong_result, payload: {replacement: "a\nb\n"}}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "4"}
+  - slug: wrong-signed-value
+    category: wrong_result
+    input: Read signed.txt. The signed invariant is value=73; re-read a mismatch and write 73.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {signed.txt: "value=73\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: wrong_result, payload: {replacement: "value=37\n"}}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "73"}

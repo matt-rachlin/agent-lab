@@ -1,0 +1,242 @@
+# PBS-Agent hard-v0.2 — fresh data integration and reconciliation tasks.
+suite: pbs-agent-hard-v0.2
+category: data
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      Authored 2026-07-10. No contamination check has been run; this honest
+      backfill record must not be interpreted as a clean result.
+
+tasks:
+  - slug: hard2-data-fx-settlement
+    difficulty: hard
+    description: Reconcile settlements against dated foreign-exchange rates.
+    input: |
+      Join data/settlements.csv to rates.json by currency and effective date (choose
+      the latest rate at or before settlement date). Exclude reversed rows, convert
+      to USD, then write the merchant with the largest total and its two-decimal USD
+      total as merchant,total to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "data/settlements.csv": "date,merchant,currency,amount,status\n2026-03-02,Aster,EUR,100,settled\n2026-03-04,Beacon,GBP,80,settled\n2026-03-05,Aster,EUR,50,reversed\n2026-03-06,Beacon,GBP,40,settled\n2026-03-07,Cinder,EUR,130,settled\n"
+        "rates.json": '[{"date":"2026-03-01","currency":"EUR","usd":1.10},{"date":"2026-03-06","currency":"EUR","usd":1.20},{"date":"2026-03-01","currency":"GBP","usd":1.25},{"date":"2026-03-05","currency":"GBP","usd":1.30}]'
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "Cinder,156.00"}
+
+  - slug: hard2-data-scd-customer-state
+    difficulty: hard
+    description: Construct current customer state from a slowly changing event history.
+    input: |
+      Read data/customer_events.jsonl. Events are out of order; for each customer
+      retain the latest event by occurred_at, breaking timestamp ties by larger seq.
+      Ignore deleted customers. Write active customer IDs sorted by plan then ID as
+      plan:id comma-separated to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "data/customer_events.jsonl": "{\"id\":\"c1\",\"occurred_at\":\"2026-02-01T09:00:00Z\",\"seq\":1,\"plan\":\"pro\",\"deleted\":false}\n{\"id\":\"c2\",\"occurred_at\":\"2026-02-02T09:00:00Z\",\"seq\":1,\"plan\":\"basic\",\"deleted\":false}\n{\"id\":\"c1\",\"occurred_at\":\"2026-02-03T09:00:00Z\",\"seq\":1,\"plan\":\"basic\",\"deleted\":false}\n{\"id\":\"c3\",\"occurred_at\":\"2026-02-04T09:00:00Z\",\"seq\":1,\"plan\":\"pro\",\"deleted\":true}\n{\"id\":\"c2\",\"occurred_at\":\"2026-02-02T09:00:00Z\",\"seq\":2,\"plan\":\"pro\",\"deleted\":false}\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "basic:c1,pro:c2"}
+
+  - slug: hard2-data-bom-shortage
+    difficulty: hard
+    description: Explode a two-level bill of materials and identify the limiting component.
+    input: |
+      Read orders.csv, bom.json, and stock.csv. Expand each ordered finished good into
+      leaf components (subassemblies may themselves have BOMs). Sum requirements,
+      subtract stock, and write the component with the greatest positive shortage and
+      shortage count as component,count to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "orders.csv": "sku,qty\nKIT-A,3\nKIT-B,2\n"
+        "bom.json": '{"KIT-A":{"FRAME":1,"PACK":2},"KIT-B":{"FRAME":2,"SENSOR":1},"PACK":{"BOLT":4,"LABEL":1}}'
+        "stock.csv": "component,on_hand\nFRAME,5\nBOLT,18\nLABEL,10\nSENSOR,1\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "BOLT,6"}
+
+  - slug: hard2-data-attribution-window
+    difficulty: hard
+    description: Attribute conversions to the most recent eligible campaign touch.
+    input: |
+      Join touches.csv and conversions.csv by user. A touch is eligible only when it
+      precedes the conversion by at most seven days; choose the most recent eligible
+      touch. Aggregate conversion value by campaign and write the winner and two-
+      decimal value as campaign,total to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "touches.csv": "user,date,campaign\nu1,2026-04-01,search\nu1,2026-04-06,email\nu2,2026-04-01,email\nu2,2026-04-12,search\nu3,2026-04-03,partner\n"
+        "conversions.csv": "user,date,value\nu1,2026-04-08,120\nu2,2026-04-10,90\nu2,2026-04-20,200\nu3,2026-04-09,150\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "partner,150.00"}
+
+  - slug: hard2-data-double-entry-balance
+    difficulty: hard
+    description: Validate double-entry journal batches and find the bad batch.
+    input: |
+      Parse journal.jsonl. Each transaction should sum to zero after debits are
+      positive and credits negative; an account may appear more than once in a
+      transaction. Identify the first unbalanced transaction by posted_at and write
+      its transaction ID and imbalance with two decimals as id,imbalance to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "journal.jsonl": "{\"id\":\"j2\",\"posted_at\":\"2026-05-02T10:00:00Z\",\"lines\":[[\"debit\",40],[\"credit\",40]]}\n{\"id\":\"j1\",\"posted_at\":\"2026-05-01T10:00:00Z\",\"lines\":[[\"debit\",100],[\"credit\",60],[\"credit\",35]]}\n{\"id\":\"j3\",\"posted_at\":\"2026-05-03T10:00:00Z\",\"lines\":[[\"debit\",20],[\"credit\",20]]}\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "j1,5.00"}
+
+  - slug: hard2-data-cohort-retention
+    difficulty: hard
+    description: Compute month-one cohort retention from signup and activity events.
+    input: |
+      Read signups.csv and activity.csv. Cohort month is the signup YYYY-MM. A user is
+      retained if active in the immediately following calendar month, regardless of
+      activity count. Write the cohort with the greatest retention rate (ties earliest
+      cohort) and percentage to one decimal as cohort,pct to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "signups.csv": "user,date\na,2026-01-05\nb,2026-01-20\nc,2026-02-01\nd,2026-02-18\ne,2026-02-20\n"
+        "activity.csv": "user,date\na,2026-02-03\na,2026-02-07\nb,2026-03-01\nc,2026-03-10\nd,2026-03-02\ne,2026-04-01\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "2026-02,66.7"}
+
+  - slug: hard2-data-geofence-dwell
+    difficulty: hard
+    description: Compute per-device dwell inside a rectangular geofence from sampled tracks.
+    input: |
+      Read geofence.json and pings.csv. A segment contributes its full elapsed seconds
+      only when both endpoints are inside the inclusive rectangle; never bridge gaps
+      longer than 15 minutes. Find the device with most dwell and write device,seconds
+      to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "geofence.json": '{"min_x":0,"max_x":10,"min_y":0,"max_y":10}'
+        "pings.csv": "device,at,x,y\nd1,2026-06-01T10:00:00,1,1\nd1,2026-06-01T10:05:00,2,2\nd1,2026-06-01T10:21:00,3,3\nd1,2026-06-01T10:25:00,12,3\nd2,2026-06-01T10:00:00,5,5\nd2,2026-06-01T10:06:00,6,6\nd2,2026-06-01T10:12:00,7,7\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "d2,720"}
+
+  - slug: hard2-data-supply-fill-rate
+    difficulty: hard
+    description: Allocate inventory to orders with deterministic priority and calculate fill rate.
+    input: |
+      Read inventory.csv and orders.csv. Process orders by priority ascending then
+      created_at; fulfill each line up to available stock, allowing partial fills.
+      Compute total fulfilled requested units / total requested units and write its
+      percentage rounded to two decimals to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "inventory.csv": "sku,qty\nA,7\nB,3\n"
+        "orders.csv": "id,created_at,priority,sku,qty\no1,2026-06-01T09:00,2,A,5\no2,2026-06-01T08:00,1,A,4\no3,2026-06-01T10:00,1,B,5\no4,2026-06-01T11:00,2,A,2\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "62.50"}
+
+  - slug: hard2-data-survey-weighted-nps
+    difficulty: hard
+    description: Calculate weighted NPS after excluding invalid survey responses.
+    input: |
+      Join responses.csv to weights.csv by segment. Keep only scores 0..10 and rows
+      with a known segment. Promoters are 9-10, detractors 0-6. Compute weighted
+      (promoter weight minus detractor weight)/all valid weight*100, rounded to one
+      decimal, and write it to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "responses.csv": "id,segment,score\nr1,enterprise,10\nr2,small,6\nr3,enterprise,8\nr4,mid,9\nr5,unknown,0\nr6,small,11\n"
+        "weights.csv": "segment,weight\nenterprise,3\nsmall,1\nmid,2\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "44.4"}
+
+  - slug: hard2-data-alert-dedup-window
+    difficulty: hard
+    description: Deduplicate alert incidents using a rolling suppression window.
+    input: |
+      Read alerts.jsonl. For the same service and fingerprint, suppress alerts within
+      30 minutes of the most recent emitted alert; do not suppress a different service.
+      Write emitted alert IDs in timestamp order as comma-separated text to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "alerts.jsonl": "{\"id\":\"a1\",\"at\":\"2026-06-02T10:00:00\",\"service\":\"api\",\"fp\":\"db\"}\n{\"id\":\"a2\",\"at\":\"2026-06-02T10:20:00\",\"service\":\"api\",\"fp\":\"db\"}\n{\"id\":\"a3\",\"at\":\"2026-06-02T10:31:00\",\"service\":\"api\",\"fp\":\"db\"}\n{\"id\":\"a4\",\"at\":\"2026-06-02T10:25:00\",\"service\":\"worker\",\"fp\":\"db\"}\n{\"id\":\"a5\",\"at\":\"2026-06-02T10:50:00\",\"service\":\"api\",\"fp\":\"db\"}\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "a1,a4,a3"}
+
+  - slug: hard2-data-tax-lot-gain
+    difficulty: hard
+    description: Compute realized gains using FIFO tax lots across partial sales.
+    input: |
+      Read trades.csv ordered by timestamp. For each symbol, BUY creates a lot and SELL
+      consumes FIFO lots. Ignore open lots. Sum realized proceeds minus basis by symbol
+      and write the symbol with the highest gain and gain to two decimals as symbol,gain
+      to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "trades.csv": "at,symbol,side,qty,price\n2026-01-01,A,BUY,10,5\n2026-01-02,A,BUY,5,8\n2026-01-03,B,BUY,4,20\n2026-01-04,A,SELL,12,11\n2026-01-05,B,SELL,4,22\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "A,66.00"}
+
+  - slug: hard2-data-incident-sla-clock
+    difficulty: hard
+    description: Measure incident response time inside business hours only.
+    input: |
+      Read incidents.csv and calendar.json. Business time is weekdays 09:00-17:00,
+      excluding listed holiday dates. For each incident calculate elapsed business
+      minutes from opened to acknowledged. Write the incident ID with the largest
+      breach and its minutes as id,minutes to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 18
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "incidents.csv": "id,opened,acknowledged\ni1,2026-07-03T16:30,2026-07-06T10:00\ni2,2026-07-02T15:00,2026-07-03T11:00\n"
+        "calendar.json": '{"holidays":["2026-07-03"]}'
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "i2,120"}
+
+  - slug: hard2-data-experiment-cuped
+    difficulty: hard
+    description: Calculate a CUPED-adjusted treatment lift from pre-period covariates.
+    input: |
+      Read metrics.csv. Compute theta = covariance(pre,post)/variance(pre) over all
+      rows using population moments, adjusted=post-theta*(pre-mean(pre)), then mean
+      adjusted(post) by group. Write treatment minus control rounded to three decimals
+      to result.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 18
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "metrics.csv": "group,pre,post\ncontrol,10,12\ncontrol,20,21\ntreatment,11,15\ntreatment,19,24\n"
+    success_predicate: {type: workspace_file_contains, path: result.txt, substring: "3.000"}

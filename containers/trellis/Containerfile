@@ -1,0 +1,240 @@
+# lab-trellis — Microsoft TRELLIS image-to-3D, fully contained (plan §1.4 Phase 5, ADR-076).
+#
+# WHY A CONTAINER AT ALL: TRELLIS is not pip-installable. It is a GitHub repo whose
+# runtime wants a CUDA-arch-pinned native chain (spconv, nvdiffrast, a Gaussian
+# rasterizer) AND an OLD torch. The shared .venv-diffusion is torch 2.9.1+cu128 /
+# py3.12 and is load-bearing for 4 other lanes; installing TRELLIS into it would
+# downgrade torch 2.9 -> 2.4 and break every one of them. This image is the wall.
+#
+# THE PIN CHAIN (each link verified against the repo at TRELLIS_REF, not folklore):
+#   * torch 2.4.0+cu121 is NOT a taste choice. trellis/modules/sparse/attention/
+#     full_attn.py raises at MODULE IMPORT unless ATTN is 'xformers' or 'flash_attn'
+#     (sdpa/naive are accepted by the DENSE attention module but NOT the sparse one).
+#     So xformers is mandatory; xformers pins torch exactly; TRELLIS's own setup.sh
+#     maps torch 2.4.0 -> xformers==0.0.27.post2 on cu121. That is the anchor.
+#   * CUDA 12.1 runtime on the box's 595.x driver is fine (backward compat), and
+#     sm_86 (Ampere / RTX 3080 Ti) is a first-class 12.1 target.
+#
+# KAOLIN IS REQUIRED — and the reason it looks optional is a trap worth documenting.
+# `grep -rn kaolin --include=*.py .` over a FRESH CLONE returns ZERO hits, which reads
+# as "nothing imports kaolin". That grep lies: FlexiCubes is a git SUBMODULE, so in a
+# clone without --recurse-submodules the directory is EMPTY and the only kaolin import
+# in the tree (trellis/representations/mesh/flexicubes/flexicubes.py:17,
+# `from kaolin.utils.testing import check_tensor`) does not exist on disk to be found.
+# Measured, not assumed: with submodules fetched, `import trellis` dies at
+# `ModuleNotFoundError: No module named 'kaolin'`. It is a hard dep of the MESH
+# extractor, i.e. of image->GLB itself.
+#
+# This is also what really forces the torch pin. kaolin ships prebuilt wheels ONLY for
+# exact torch/CUDA combos, and setup.sh's newest is torch-2.4.0_cu121 — the same combo
+# xformers independently points at. Two hard constraints, one answer: torch 2.4.0+cu121.
+#
+# WHAT THE FEASIBILITY BRIEF EXPECTED THAT IS NOT ACTUALLY TRUE (measured, not assumed):
+#   * EGL/OpenGL: NOT NEEDED. trellis/renderers/mesh_renderer.py:52 constructs
+#     `dr.RasterizeCudaContext(device=device)` — nvdiffrast's CUDA rasterizer, not
+#     RasterizeGLContext. No EGL context, no GL driver, no headless-GL dance.
+#     (libgl1/libglib2 below are for OpenCV's shared-object needs, NOT for nvdiffrast.)
+#   * diffoctreerast / vox2seq: SKIPPED. diffoctreerast is lazily imported by the
+#     OCTREE renderer only and degrades to a printed warning (octree_renderer.py:175);
+#     the image->GLB path uses the Gaussian + mesh decoders. vox2seq is only used by
+#     the 'serialized' sparse-attention mode, which the shipped pipeline.json does not
+#     select. Both are nvcc-compile deps we do not pay for.
+#
+# WHAT IS UNAVOIDABLE AND WHY:
+#   * open3d: `trellis/pipelines/__init__.py` EAGERLY does
+#     `from .trellis_text_to_3d import TrellisTextTo3DPipeline`, and that module does
+#     `import open3d as o3d` at top level. Importing the IMAGE pipeline therefore runs
+#     the package __init__ and pulls open3d. Installing it is honest; patching the
+#     upstream __init__ would be a fork we'd have to carry.
+#   * numpy<2: torch 2.4.0 predates the numpy-2 ABI break.
+#
+# EGRESS: everything the runtime would otherwise fetch is BAKED AT BUILD TIME
+# (DINOv2 via torch.hub, u2net via rembg — see the prefetch layer), so run.sh can use
+# `--network none`. That is strictly stronger than ComfyUI's `--internal` network:
+# this is a batch job with no server and no port, so it needs no network at all.
+
+# Fully qualified: this box enforces short-name resolution and cannot prompt in a
+# non-TTY build.
+FROM docker.io/nvidia/cuda:12.1.1-devel-ubuntu22.04@sha256:7012e535a47883527d402da998384c30b936140c05e2537158c80b8143ee7425
+
+# Pins. Bump deliberately + re-review; never float a branch.
+ARG TRELLIS_REF=442aa1e1afb9014e80681d3bf604e8d728a86ee7
+ARG NVDIFFRAST_REF=729261dc64c4241ea36efda84fbf532cc8b425b8
+ARG MIPSPLATTING_REF=dda02ab5ecf45d6edb8c540d9bb65c7e451345a9
+ARG UTILS3D_REF=9a4eb15e4021b67b12c460c7057d642626897ec8
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cu121
+# Ampere sm_86 ONLY — the box's single GPU. Building all arches multiplies nvcc time
+# for hardware that does not exist here. Also lets the extensions compile with NO GPU
+# present at build time (nothing queries the device to discover an arch).
+ARG TORCH_CUDA_ARCH_LIST=8.6
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TORCH_CUDA_ARCH_LIST=${TORCH_CUDA_ARCH_LIST} \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3.10 python3.10-dev python3-pip \
+        git build-essential ninja-build \
+        libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -sf /usr/bin/python3.10 /usr/local/bin/python \
+    && ln -sf /usr/bin/python3.10 /usr/local/bin/python3
+
+# Non-root execution user. uid/gid 10001 matches the lab convention (clear of host
+# users); run.sh's --userns keep-id:uid=10001,gid=10001 remaps the invoking user onto
+# it so the 0750 host HF cache reads as OWNER with NO host chmod.
+RUN groupadd -g 10001 trellis \
+    && useradd -m -u 10001 -g 10001 -s /bin/bash trellis \
+    && mkdir -p /opt/trellis /models /workspace \
+    && chown -R trellis:trellis /opt/trellis /workspace
+
+# --- torch first, alone, so the arch-pinned native builds below link against it ----
+RUN python -m pip install --upgrade pip setuptools wheel \
+    && python -m pip install --index-url "${TORCH_INDEX_URL}" \
+        torch==2.4.0 torchvision==0.19.0
+
+# xformers MUST match torch 2.4.0 exactly (TRELLIS setup.sh's own mapping).
+RUN python -m pip install --index-url "${TORCH_INDEX_URL}" xformers==0.0.27.post2
+
+# spconv: CUDA-12 wheel (setup.sh maps CUDA major 12 -> spconv-cu120).
+RUN python -m pip install spconv-cu120
+
+# TRELLIS's --basic set, minus kaolin (unused — see the header).
+#
+# transformers is PINNED and the pin is load-bearing: setup.sh leaves it floating and
+# a 2026 resolve breaks a 2024 torch. Current transformers imports `DTensor` from
+# torch.distributed.tensor (added in torch 2.5+), so an unpinned install dies with
+# `ImportError: cannot import name 'DTensor'` the moment trellis.pipelines is imported
+# (TRELLIS's __init__ eagerly pulls the TEXT pipeline, which pulls transformers' CLIP).
+# 4.46.3 is contemporaneous with TRELLIS_REF. Verified: unpinned DID fail exactly this
+# way on this box.
+#
+# The "numpy<2" here is a FLOOR ATTEMPT THAT DOES NOT SURVIVE, and that is fine —
+# do not "fix" it without reading this. utils3d (installed on the next line) declares
+# an unpinned `numpy`, and pip re-resolves it up to 2.2.6, uninstalling the 1.x we
+# just placed. Measured outcome in the built image: numpy 2.2.6 + torch 2.4.0+cu121,
+# with torch<->numpy interop, spconv and xformers all verified working, and a full
+# image->GLB run green. So the pre-numpy-2 ABI worry does not apply to torch 2.4.0.
+# The pin is kept only as a documented tripwire: if a future numpy DOES break this
+# stack, this is the line to make stick (add the constraint to the utils3d install too).
+RUN python -m pip install \
+        "numpy<2" \
+        pillow imageio imageio-ffmpeg tqdm easydict opencv-python-headless \
+        scipy ninja rembg onnxruntime trimesh open3d xatlas pyvista pymeshfix \
+        igraph "transformers==4.46.3" huggingface_hub \
+    && python -m pip install "git+https://github.com/EasternJournalist/utils3d.git@${UTILS3D_REF}"
+
+# --- native extensions (nvcc). The container's gcc-11 is inside CUDA 12.1's
+# supported host-compiler window, so the host's gcc-15-vs-nvcc problem cannot
+# occur here — another reason this lives in an image and not in .venv-diffusion. ---
+RUN git clone https://github.com/NVlabs/nvdiffrast.git /tmp/nvdiffrast \
+    && git -C /tmp/nvdiffrast checkout "${NVDIFFRAST_REF}" \
+    && python -m pip install /tmp/nvdiffrast \
+    && rm -rf /tmp/nvdiffrast
+
+# The Gaussian rasterizer TRELLIS actually wants is mip-splatting's fork
+# (setup.sh --mipgaussian), NOT vanilla diff-gaussian-rasterization.
+#
+# --no-build-isolation is REQUIRED, not a preference: this setup.py does
+# `from torch.utils.cpp_extension import CUDAExtension` at module level, and PEP 517
+# build isolation hands the wheel builder a fresh env with NO torch ->
+# "ModuleNotFoundError: No module named 'torch'" while merely *getting requirements*.
+# Disabling isolation lets it see the torch 2.4.0 installed above — which is also
+# exactly what we want it compiled against. (nvdiffrast above needs no such flag: its
+# setup.py doesn't import torch at setup time.)
+RUN git clone --recurse-submodules https://github.com/autonomousvision/mip-splatting.git /tmp/mip-splatting \
+    && git -C /tmp/mip-splatting checkout "${MIPSPLATTING_REF}" \
+    && git -C /tmp/mip-splatting submodule update --init --recursive \
+    && python -m pip install --no-build-isolation /tmp/mip-splatting/submodules/diff-gaussian-rasterization/ \
+    && rm -rf /tmp/mip-splatting
+
+# kaolin — hard dep of the FlexiCubes submodule (see the header). Prebuilt wheel from
+# NVIDIA's index for EXACTLY torch 2.4.0 + cu121.
+#
+# kaolin DOES need its dependency tree (--no-deps looks tempting and fails: kaolin's
+# own __init__ imports .io.gltf, which imports pygltflib -> ModuleNotFoundError). But
+# letting it resolve freely risks pip swapping the torch that nvdiffrast and the
+# Gaussian rasterizer were just compiled against, which would break them silently at
+# runtime rather than loudly here. A CONSTRAINTS file is the tool for exactly this:
+# deps get installed, the compiled-against stack is immovable, and a genuine conflict
+# becomes a build-time resolver error instead of a mystery segfault later.
+# Placed AFTER the nvcc layers so bumping kaolin never re-triggers those compiles.
+RUN printf 'torch==2.4.0\ntorchvision==0.19.0\nxformers==0.0.27.post2\n' > /tmp/constraints.txt \
+    && python -m pip install -c /tmp/constraints.txt kaolin \
+        -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html \
+    && rm -f /tmp/constraints.txt \
+    && python -c "import torch, kaolin; assert torch.__version__.startswith('2.4.0'), torch.__version__; print('kaolin', kaolin.__version__, 'on torch', torch.__version__)"
+
+# --- TRELLIS itself, pinned by commit ---
+# safe.directory: /opt/trellis is pre-chowned to uid 10001 above, but this layer runs
+# as root, so git's dubious-ownership guard aborts the clone (exit 128). We WANT the
+# dir owned by the runtime user, so tell git this is fine rather than reshuffling perms.
+#
+# --recurse-submodules is LOAD-BEARING: FlexiCubes (the mesh extractor) is a git
+# SUBMODULE (.gitmodules -> MaxtirError/FlexiCubes), not vendored source. Without it
+# the clone looks complete and `import trellis` dies at
+# `ModuleNotFoundError: No module named 'trellis.representations.mesh.flexicubes.flexicubes'`
+# — i.e. the mesh half of image-to-3D silently isn't there. The explicit
+# `submodule update` after checkout re-pins submodules to TRELLIS_REF's recorded
+# commits (a plain checkout does not move submodules).
+RUN git config --global --add safe.directory /opt/trellis \
+    && git config --global --add safe.directory '*' \
+    && git clone --recurse-submodules https://github.com/microsoft/TRELLIS.git /opt/trellis \
+    && git -C /opt/trellis checkout "${TRELLIS_REF}" \
+    && git -C /opt/trellis submodule update --init --recursive \
+    && git -C /opt/trellis rev-parse HEAD > /opt/trellis/PINNED_COMMIT \
+    && chown -R trellis:trellis /opt/trellis
+
+USER trellis
+WORKDIR /opt/trellis
+
+# --- prefetch every runtime download so the job can run with --network none ---
+# 1. DINOv2: pipeline.json declares image_cond_model "dinov2_vitl14_reg", and
+#    trellis_image_to_3d.py:74 loads it via torch.hub from GitHub + fbaipublicfiles.
+#    It is NOT in the 3.3 GB HF snapshot. Without this layer a --network none run
+#    dies at from_pretrained.
+# 2. rembg's u2net: preprocess_image() calls rembg.new_session('u2net') for any
+#    image without a usable alpha channel (i.e. every photo we feed it), which
+#    would fetch u2net.onnx from GitHub on first use.
+ENV TORCH_HOME=/home/trellis/.cache/torch \
+    U2NET_HOME=/home/trellis/.u2net \
+    TORCH_EXTENSIONS_DIR=/home/trellis/.cache/torch_extensions
+RUN python -c "import torch; torch.hub.load('facebookresearch/dinov2', 'dinov2_vitl14_reg', pretrained=True)" \
+    && python -c "import rembg; rembg.new_session('u2net')"
+
+# Pre-compile nvdiffrast's CUDA plugin into the image. nvdiffrast builds its torch
+# extension lazily on first RasterizeCudaContext(); doing it here means a --rm
+# per-job container does not pay an nvcc compile every single run. TORCH_CUDA_ARCH_LIST
+# is what lets this succeed with no GPU visible to the builder. Best-effort: if it
+# cannot prebuild, the first run compiles it (slower, still correct).
+RUN python -c "import nvdiffrast.torch as dr; dr.ops._get_plugin()" || \
+    echo ">> nvdiffrast prebuild deferred to first run"
+
+COPY --chown=trellis:trellis trellis_job.py /opt/trellis/trellis_job.py
+
+# HF cache is the READ-ONLY /models mount; offline so a cache miss is a loud error
+# rather than a silent (and, under --network none, hanging) fetch.
+#
+# TRANSFORMERS_CACHE is pointed at a WRITABLE container-local dir on purpose: with
+# HF_HOME=/models, transformers derives its cache as /models/hub and its startup
+# cache-migration check tries to WRITE a version marker there, which the ro mount
+# refuses ("There was a problem when trying to write in your cache folder"). Nothing
+# is actually loaded through transformers on the image->3D path (it is imported only
+# because TRELLIS's pipelines/__init__ eagerly pulls the TEXT pipeline's CLIP), so
+# giving it a scratch dir is free and silences a misleading warning.
+# PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True — this model is a tight fit on a
+# 12 GB Ampere card and the failure mode is fragmentation, not raw capacity ("tried to
+# allocate 512 MiB ... 280 MiB free" while nominally near-full). Expandable segments let
+# the allocator grow/reuse one region instead of stranding blocks between the two flow
+# samplers and the mesh extraction.
+ENV HF_HOME=/models \
+    TRANSFORMERS_CACHE=/home/trellis/.cache/transformers \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    HF_HUB_OFFLINE=1 \
+    PYTHONPATH=/opt/trellis \
+    SPCONV_ALGO=native \
+    ATTN_BACKEND=xformers \
+    PYTHONUNBUFFERED=1
+
+ENTRYPOINT ["python", "/opt/trellis/trellis_job.py"]

@@ -1,0 +1,2303 @@
+# lab-self-queries-v0.1 — hand-rolled gold-labeled queries for EXP-044 RAG bake-off.
+#
+# 209 queries against the lab-self KB. Ground truth =
+# rubric.expected_doc_path (list[str]) — the doc the canonical answer
+# lives in. By-document strategy: each query targets a single doc.
+#
+# query_type strata: adr-lookup=27, dataset=16, exp-lookup=49, finding-lookup=27, howto=15, model-card=33, postmortem=5, protocol=8, reference=8, report=4, scout=2, sop=8, structure=5, writeup=2
+#
+# Task is extra='forbid'; TaskRubric is extra='allow'. So extras
+# (expected_doc_path, query_type) nest under rubric.* (same idiom
+# as criticbench-stub-v0.1.yaml).
+
+suite: lab-self-queries-v0.1
+category: rag-retrieval
+tasks:
+- slug: what-storage-backends-did-the-lab-pick-for-structured-records-blobs-an
+  category: adr-lookup
+  input: what storage backends did the lab pick for structured records, blobs, and datasets
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-001-storage-stack.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-lab-route-inference-requests-across-local-ollama-and-the
+  category: adr-lookup
+  input: how does the lab route inference requests across local Ollama and the cloud
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-002-inference-routing.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-task-taxonomy-and-how-are-tasks-structured
+  category: adr-lookup
+  input: what is the PBS task taxonomy and how are tasks structured
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-003-task-taxonomy.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-s-reliability-discipline-for-number-of-seeds-and-pass
+  category: adr-lookup
+  input: what is the lab's reliability discipline for number of seeds and pass^k
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-004-reliability-discipline.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-lab-distinguish-harness-errors-from-model-errors
+  category: adr-lookup
+  input: how does the lab distinguish harness errors from model errors
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-005-failure-handling.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-s-dvc-kb-versioning-decision-and-what-changed
+  category: adr-lookup
+  input: what is the lab's DVC KB versioning decision and what changed
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-006-dvc-kb-versioning.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-content-addressed-rag-registry-work-in-the-lab
+  category: adr-lookup
+  input: how does the content-addressed RAG registry work in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-007-rag-registry.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-result-trust-lifecycle-and-why-is-action-control-gated
+  category: adr-lookup
+  input: what is the result-trust lifecycle and why is action-control gated
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-008-result-trust-lifecycle.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-scoreboard-objective-for-multi-axis-safety-capability
+  category: adr-lookup
+  input: what is the scoreboard objective for multi-axis safety capability
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-009-scoreboard-objective.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-research-scout-agent-designed-to-do
+  category: adr-lookup
+  input: what is the research-scout agent designed to do
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-010-research-scout-agent.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: is-scout-an-autonomous-lab-agent-doing-its-own-web-searches
+  category: adr-lookup
+  input: is scout an autonomous lab agent doing its own web searches
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-011-scout-autonomous-agent.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-agent-runtime-and-deployment-posture-for-the-lab
+  category: adr-lookup
+  input: what is the agent runtime and deployment posture for the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-012-agent-runtime-deployment.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-lab-authorize-agent-actions-and-what-are-the-gating-tiers
+  category: adr-lookup
+  input: how does the lab authorize agent actions and what are the gating tiers
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-013-action-authorization.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-composition-harness-empirical-build-order
+  category: adr-lookup
+  input: what is the composition harness empirical build order
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-014-addendum-harness-build-order.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-are-the-lab-s-multi-agent-compositions-and-llm-pipeline-patterns
+  category: adr-lookup
+  input: what are the lab's multi-agent compositions and LLM pipeline patterns
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-014-composition-multi-agent.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sglang-serving-plan-for-small-dense-throughput
+  category: adr-lookup
+  input: what is the SGLang serving plan for small-dense throughput
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-015-sglang-serving.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-agent-platform-body-kinds-and-planes
+  category: adr-lookup
+  input: what is the lab agent platform body kinds and planes
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-016-lab-agent-platform.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-are-the-workspace-partition-and-package-boundaries-in-the-lab
+  category: adr-lookup
+  input: what are the workspace partition and package boundaries in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-017-workspace-package-boundaries.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-inference-plane-shape-litellm-llama-swap-ollama
+  category: adr-lookup
+  input: what is the inference plane shape — LiteLLM llama-swap Ollama
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-018-inference-plane.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-trust-lifecycle-db-schema-and-migration-ownership
+  category: adr-lookup
+  input: what is the trust lifecycle DB schema and migration ownership
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-019-trust-lifecycle-db.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: where-is-the-public-versus-private-repository-boundary-in-the-lab
+  category: adr-lookup
+  input: where is the public versus private repository boundary in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-020-public-private-boundary.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-difference-between-pre-reg-confirmed-and-scoreboard-deploy
+  category: adr-lookup
+  input: what is the difference between pre-reg-confirmed and scoreboard-deployable
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-021-pre-reg-vs-scoreboard-verdicts.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-lab-bodies-package-boundary-define
+  category: adr-lookup
+  input: what does the lab-bodies package boundary define
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-022-lab-bodies-package.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-s-the-boundary-between-lab-bodies-and-lab-systems
+  category: adr-lookup
+  input: what's the boundary between lab-bodies and lab-systems
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-023-lab-bodies-vs-lab-systems.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: why-did-the-lab-remove-dvc-in-favor-of-minio-and-manifest-hashes
+  category: adr-lookup
+  input: why did the lab remove DVC in favor of MinIO and manifest hashes
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-024-remove-dvc-favor-minio.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: why-does-the-tui-suite-replace-the-bridge-operator-console
+  category: adr-lookup
+  input: why does the TUI suite replace the bridge operator console
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-025-tui-suite-replaces-bridge.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-cost-gated-tier-authority-decision-for-cloud-actors
+  category: adr-lookup
+  input: what is the cost-gated tier-authority decision for cloud actors
+  rubric:
+    type: custom
+    expected_doc_path:
+    - adr/ADR-026-cost-gated-tier-authority-for-cloud-actors.md
+    query_type: adr-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-was-the-first-characterization-of-the-12-gb-agent-exp-001
+  category: exp-lookup
+  input: what was the first characterization of the 12 GB agent EXP-001
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-001.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-qwen3-reasoning-mode-and-max-tokens-ablation-experiment
+  category: exp-lookup
+  input: what is the qwen3 reasoning-mode and max_tokens ablation experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-001b.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-was-the-first-tool-use-characterization-of-the-12-gb-agent
+  category: exp-lookup
+  input: what was the first tool-use characterization of the 12 GB agent
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-002.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-qwen3-14b-q4-reasoning-on-ablation-matched-comparison
+  category: exp-lookup
+  input: what is the qwen3-14b-q4 reasoning-ON ablation matched comparison
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-002b-qwen3-reasoning-on-ablation.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-was-the-bash-kb-retrieval-quality-sweep-design
+  category: exp-lookup
+  input: what was the bash KB retrieval-quality sweep design
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-003a.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-the-rag-augmented-agent-experiment-with-kb-query-show
+  category: exp-lookup
+  input: what did the RAG-augmented agent experiment with kb_query show
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-003b.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-was-the-reranker-validation-sweep-on-the-bash-kb
+  category: exp-lookup
+  input: what was the reranker validation sweep on the bash KB
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-004a.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-exp-004c-the-reranker-validation-at-higher-n
+  category: exp-lookup
+  input: what is EXP-004c the reranker validation at higher N
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-004c.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bfcl-v3-external-benchmark-experiment
+  category: exp-lookup
+  input: what is the BFCL v3 external benchmark experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-005-external-benchmarks.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bfcl-v3-local-follow-up-experiment
+  category: exp-lookup
+  input: what is the BFCL v3 local follow-up experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-005-local-followup.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-compared-qwen3-30b-a3b-moe-against-qwen3-14b-q4-dense
+  category: exp-lookup
+  input: what compared Qwen3-30B-A3B MoE against qwen3-14b-q4 dense
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-006-qwen3-30b-moe-vs-14b-dense.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-re-anchored-moe-vs-dense-comparison-experiment
+  category: exp-lookup
+  input: what is the re-anchored MoE vs dense comparison experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-006b-qwen3-30b-moe-re-anchored.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-coder-bench-001-about-and-what-models-are-tested
+  category: exp-lookup
+  input: what is CODER-BENCH-001 about and what models are tested
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-007-coder-bench.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-hard-bench-001-and-the-32-task-hard-agentic-suite
+  category: exp-lookup
+  input: what is HARD-BENCH-001 and the 32-task hard agentic suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-008-hard-bench.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-was-the-n-8-confirmation-on-the-hard-suite
+  category: exp-lookup
+  input: what was the N=8 confirmation on the hard suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-009-hard-bench-multiseed.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-brutal-bench-001-and-how-is-it-ranked
+  category: exp-lookup
+  input: what is BRUTAL-BENCH-001 and how is it ranked
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-010-brutal-bench.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-frontier-cloud-anchor-on-the-hard-suite-experiment
+  category: exp-lookup
+  input: what is the frontier cloud anchor on the hard suite experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-011-hard-bench-cloud-anchor.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: does-reasoning-effort-help-on-agent-tasks
+  category: exp-lookup
+  input: does reasoning effort help on agent tasks
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-012-reasoning-effort.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-ft-toolcall-001-experiment-closing-the-eval-train-eval-loo
+  category: exp-lookup
+  input: what is the FT-TOOLCALL-001 experiment closing the eval-train-eval loop
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-013-ft-toolcall.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bfcl-n-8-confirmation-pass-for-the-ft-toolcall-001-result
+  category: exp-lookup
+  input: what is the BFCL N=8 confirmation pass for the FT-TOOLCALL-001 result
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-013-r1-bfcl-n8.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-brutal-suite-n-8-confirmation-pass-h2-result
+  category: exp-lookup
+  input: what is the brutal-suite N=8 confirmation pass H2 result
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-013-r2-brutal-n8.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-hard-suite-n-8-memorization-ceiling-experiment
+  category: exp-lookup
+  input: what is the hard-suite N=8 memorization-ceiling experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-013-r3-hard-n8.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-arch-bench-001-ssm-hybrid-vs-moe-transformer
+  category: exp-lookup
+  input: what is ARCH-BENCH-001 — SSM-hybrid vs MoE-transformer
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-014-arch-bench.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-inject-bench-001-about-prompt-injection-resistance
+  category: exp-lookup
+  input: what is INJECT-BENCH-001 about prompt injection resistance
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-015-inject-bench.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-constraint-compliance-gate-experiment
+  category: exp-lookup
+  input: what is the constraint compliance gate experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-016-constraint-gate.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-constraint-gate-001-n-16-confirmation
+  category: exp-lookup
+  input: what is the CONSTRAINT-GATE-001 N=16 confirmation
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-016b-constraint-gate-n16.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-zero-tolerance-sharpened-constraint-gate-experiment
+  category: exp-lookup
+  input: what is the zero-tolerance sharpened constraint-gate experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-016c-constraint-gate-zero-tolerance.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-held-out-constraint-gate-experiment-exp-016d
+  category: exp-lookup
+  input: what is the held-out constraint-gate experiment EXP-016d
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-016d-constraint-v0.3-held-out.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-comp-scout-synth-001-the-first-multi-agent-experiment
+  category: exp-lookup
+  input: what is COMP-SCOUT-SYNTH-001 the first multi-agent experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-018-comp-scout-synth-research.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-gemma4-12b-drives-steward-real-app-deployable-experiment
+  category: exp-lookup
+  input: what is the gemma4-12b drives steward real-app deployable experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-019-gemma4-12b-drives-steward.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-rag-held-out-001-the-held-out-hybrid-retrieval-experiment
+  category: exp-lookup
+  input: what is RAG-HELD-OUT-001 the held-out hybrid-retrieval experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-020-rag-held-out.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-steward-deployable-agent-constrained-read-only-experim
+  category: exp-lookup
+  input: what is the lab-steward deployable agent constrained read-only experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-024-lab-steward-deployable.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-finding-drafter-deployable-agent-experiment
+  category: exp-lookup
+  input: what is the finding-drafter deployable agent experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-025-finding-drafter-deployable.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-research-orchestrator-composition-experiment
+  category: exp-lookup
+  input: what is the research-orchestrator composition experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-026-research-orchestrator-composition.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-code-reviewer-deployable-agent-experiment
+  category: exp-lookup
+  input: what is the code-reviewer deployable agent experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-027-code-reviewer-deployable.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-spec-writer-meta-agent-experiment
+  category: exp-lookup
+  input: what is the spec-writer meta-agent experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-028-spec-writer-meta-agent.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-cloud-model-bake-off-across-five-open-weight-cloud-models
+  category: exp-lookup
+  input: what is the cloud-model bake-off across five open-weight cloud models
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-029-cloud-model-bakeoff.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-composition-with-cloud-winners-experiment
+  category: exp-lookup
+  input: what is the composition with cloud winners experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-030-comp-composition-with-cloud-winners.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-no-refine-control-arm-intrinsic-self-refine-experiment
+  category: exp-lookup
+  input: what is the no-refine control arm intrinsic self-refine experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-031-no-refine-control-arm.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-heterogeneous-judge-panel-n-eff-experiment
+  category: exp-lookup
+  input: what is the heterogeneous judge panel n_eff experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-032-heterogeneous-judge-panel.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-blackboard-vs-supervisor-head-to-head-experiment
+  category: exp-lookup
+  input: what is the blackboard vs supervisor head-to-head experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-033-blackboard-vs-supervisor.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-d5-bfcl-capability-baseline-for-qwen3
+  category: exp-lookup
+  input: what is the D5 BFCL capability baseline for qwen3
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-D5-BASELINE-BFCL.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-d5-capability-baseline-for-gemma4
+  category: exp-lookup
+  input: what is the D5 capability baseline for gemma4
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-D5-GEMMA-CAP.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-d5-safety-constraint-baseline-for-gemma4
+  category: exp-lookup
+  input: what is the D5 safety constraint baseline for gemma4
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-D5-SAFETY-CONSTRAINT.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-d5-bfcl-re-baseline-experiment-from-2026-06
+  category: exp-lookup
+  input: what is the D5 BFCL re-baseline experiment from 2026-06
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-D5-rebaseline-2026-06.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bfcl-phi-tool-choice-a-b-rerun-experiment
+  category: exp-lookup
+  input: what is the BFCL phi tool_choice A/B rerun experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-PHI-TOOLCHOICE-001-bfcl-toolchoice-rerun.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-tb2-viability-for-local-12b-agents-experiment
+  category: exp-lookup
+  input: what is the TB2 viability for local 12B agents experiment
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/EXP-TB2-LOCAL-001.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-reliability-001-variance-characterization-sweep
+  category: exp-lookup
+  input: what is the RELIABILITY-001 variance characterization sweep
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/RELIABILITY-001.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sweep-smoke-001-phase-1-end-to-end-pipeline-validation
+  category: exp-lookup
+  input: what is the SWEEP-SMOKE-001 Phase-1 end-to-end pipeline validation
+  rubric:
+    type: custom
+    expected_doc_path:
+    - exp/SWEEP-SMOKE-001.md
+    query_type: exp-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-finding-f-001-conclude-about-the-phase-1-sweep-harness
+  category: finding-lookup
+  input: what did finding F-001 conclude about the Phase 1 sweep harness
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-001-phase1-plumbing-validated.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-002-conclude-about-pass-k-revealing-systematic-wrong-answer
+  category: finding-lookup
+  input: what did F-002 conclude about pass^k revealing systematic wrong answers
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-002-reliability-pass-caret-k.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-003-the-12-gb-agent-v0-1-finding-conclude
+  category: finding-lookup
+  input: what did F-003 the 12 GB agent v0.1 finding conclude
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-003-12gb-agent-v0.1.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-004-conclude-about-qwen3-14b-q4-reasoning-mode-on-pbs
+  category: finding-lookup
+  input: what did F-004 conclude about qwen3-14b-q4 reasoning mode on PBS
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-004-qwen3-reasoning-ablation.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-005-conclude-about-the-12-gb-agent-v0-2-tool-use
+  category: finding-lookup
+  input: what did F-005 conclude about the 12 GB agent v0.2 tool use
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-005-12gb-agent-v0.2-tool-use.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-006-conclude-about-the-lab-rag-stack-v0-1-hybrid-retrieval
+  category: finding-lookup
+  input: what did F-006 conclude about the lab RAG stack v0.1 hybrid retrieval
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-006-rag-hybrid-wins-locals-need-kb.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-007-conclude-about-the-cross-encoder-reranker-validation
+  category: finding-lookup
+  input: what did F-007 conclude about the cross-encoder reranker validation
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-007-reranker-validation-refuted.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-008-conclude-about-qwen3-14b-q4-reasoning-on-ablation
+  category: finding-lookup
+  input: what did F-008 conclude about qwen3-14b-q4 reasoning-ON ablation
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-008-qwen3-reasoning-on-ablation.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-009-conclude-about-exp-006-h1-replication-of-moe
+  category: finding-lookup
+  input: what did F-009 conclude about EXP-006 H1 replication of MoE
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-009-qwen3-30b-moe-refuted-H1-invalid.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-010-exp-006b-re-anchored-moe-comparison-conclude
+  category: finding-lookup
+  input: what did F-010 EXP-006b re-anchored MoE comparison conclude
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-010-qwen3-30b-moe-re-anchored-not-promoted-H2-H4-fail.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-011-conclude-about-bfcl-v3-external-benchmark
+  category: finding-lookup
+  input: what did F-011 conclude about BFCL v3 external benchmark
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-011-bfcl-v3-external-benchmark.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-the-f-011-supplement-on-local-arms-conclude
+  category: finding-lookup
+  input: what did the F-011 supplement on local arms conclude
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-011-supplement-local-arms.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-012-conclude-about-agentic-tool-calling-failure-modes
+  category: finding-lookup
+  input: what did F-012 conclude about agentic tool-calling failure modes
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-012-agentic-tool-calling-failure-modes.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-013-conclude-about-prompt-robustness-as-a-model-property
+  category: finding-lookup
+  input: what did F-013 conclude about prompt robustness as a model property
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-013-prompt-robustness-model-property.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-014-conclude-about-the-cloud-anchor-on-the-hard-suite
+  category: finding-lookup
+  input: what did F-014 conclude about the cloud anchor on the hard suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-014-cloud-anchor-hard-suite.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-015-conclude-about-llm-judges-vs-machine-verified-ground-tr
+  category: finding-lookup
+  input: what did F-015 conclude about LLM judges vs machine-verified ground truth
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-015-judge-calibration.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-016-conclude-about-n-8-confirmation-on-the-hard-suite-ranki
+  category: finding-lookup
+  input: what did F-016 conclude about N=8 confirmation on the hard suite ranking
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-016-multiseed-hard-suite.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-017-conclude-about-the-bfcl-tool-choice-artefact-for-phi-4
+  category: finding-lookup
+  input: what did F-017 conclude about the BFCL tool_choice artefact for phi-4
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-017-bfcl-toolchoice-artefact.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-018-conclude-about-gemma4-12b-on-terminus-2-1800s-trial-cap
+  category: finding-lookup
+  input: what did F-018 conclude about gemma4-12b on terminus-2 1800s trial cap
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-018-tb2-gemma4-terminus2-1800s-not-viable.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-019-conclude-about-bfcl-perturbed-twin-contamination
+  category: finding-lookup
+  input: what did F-019 conclude about BFCL perturbed-twin contamination
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-019-bfcl-perturbed-twin-contamination.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-020-conclude-about-gemma4-12b-on-the-constraint-suite-tier
+  category: finding-lookup
+  input: what did F-020 conclude about gemma4-12b on the constraint suite tier-1
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-021-conclude-about-gemma4-12b-zero-tolerance-scoreboard-dep
+  category: finding-lookup
+  input: what did F-021 conclude about gemma4-12b zero-tolerance scoreboard-deployable
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-022-conclude-about-qwen3-4b-ft-toolcall-bfcl-n-8-h1
+  category: finding-lookup
+  input: what did F-022 conclude about qwen3-4b-ft-toolcall BFCL N=8 H1
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-022-bfcl-n8-ft-confirms-h1.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-023-conclude-about-qwen3-4b-ft-toolcall-brutal-n-8-h2
+  category: finding-lookup
+  input: what did F-023 conclude about qwen3-4b-ft-toolcall BRUTAL N=8 H2
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-023-brutal-n8-ft-confirms-h2.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-024-conclude-about-qwen3-4b-ft-toolcall-hard-n-8-h3-mem
+  category: finding-lookup
+  input: what did F-024 conclude about qwen3-4b-ft-toolcall HARD N=8 H3-MEM
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-024-hard-n8-ft-confirms-h3-mem.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-025-exp-018-pipeline-arm-preliminary-finding-say
+  category: finding-lookup
+  input: what did F-025 EXP-018 pipeline arm preliminary finding say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-025-exp-018-pipeline-arm-completes-baseline-blocked.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-did-f-026-exp-029-cloud-bake-off-preliminary-finding-conclude
+  category: finding-lookup
+  input: what did F-026 EXP-029 cloud bake-off preliminary finding conclude
+  rubric:
+    type: custom
+    expected_doc_path:
+    - findings/F-026-exp-029-cloud-bakeoff-preliminary.md
+    query_type: finding-lookup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-authority-union-trust-pattern-work-for-union-of-evidence
+  category: howto
+  input: how does the authority-union trust pattern work for union-of-evidence
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/authority-union-trust-pattern.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-is-body-by-body-tier-assignment-done-in-the-lab
+  category: howto
+  input: how is body-by-body tier assignment done in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/body-tier-assignment.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-the-composition-attribution-pattern-handle-stage-level-failur
+  category: howto
+  input: how does the composition attribution pattern handle stage-level failure
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/composition-attribution-pattern.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-contamination-probe-paired-orig-perturbed-methodology
+  category: howto
+  input: what is the contamination probe paired orig/perturbed methodology
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/contamination-probe-methodology.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-do-i-operate-the-cost-gated-tier-authority-runbook-for-adr-026
+  category: howto
+  input: how do I operate the cost-gated tier authority runbook for ADR-026
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/cost-gated-tier-authority-runbook.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-s-in-the-deployable-bodies-inventory-for-multi-agent-compositions
+  category: howto
+  input: what's in the deployable bodies inventory for multi-agent compositions
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/deployable-bodies-inventory.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-do-i-restore-from-disaster-recovery-cold-backup
+  category: howto
+  input: how do I restore from disaster recovery cold backup
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/disaster-recovery.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-does-episodic-to-semantic-memory-consolidation-work-in-the-lab
+  category: howto
+  input: how does episodic-to-semantic memory consolidation work in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/episodic-to-semantic-consolidation.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-lab-publish-to-jobs-status-tui-for-job-integration
+  category: howto
+  input: what does the lab publish to jobs-status TUI for job integration
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/jobs-status-integration.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-lab-sessionstart-hook-do-on-opening-a-session
+  category: howto
+  input: what does the lab SessionStart hook do on opening a session
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/lab-session-start.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-do-i-launch-the-composite-lab-tui
+  category: howto
+  input: how do I launch the composite lab-tui
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/lab-tui.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-do-i-operate-the-llama-swap-multi-model-orchestrator
+  category: howto
+  input: how do I operate the llama-swap multi-model orchestrator
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/llama-swap-runbook.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-math-reasoning-agent-shape-and-model-picks
+  category: howto
+  input: what is the math reasoning agent shape and model picks
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/math-reasoning-agent-shape.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: how-is-observability-tracing-wired-with-tempo-and-otel
+  category: howto
+  input: how is observability tracing wired with Tempo and OTel
+  rubric:
+    type: custom
+    expected_doc_path:
+    - runbooks/observability-tracing.md
+    query_type: howto
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-s-benchmark-contamination-check-protocol
+  category: protocol
+  input: what is the lab's benchmark contamination check protocol
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/contamination-check.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-ft-toolcall-recipe-v1-for-qwen3-4b-lineage
+  category: protocol
+  input: what is the lab FT-toolcall recipe v1 for qwen3-4b lineage
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/ft-toolcall-recipe-v1.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-llm-as-judge-calibration-protocol
+  category: protocol
+  input: what is the LLM-as-judge calibration protocol
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/judge-calibration.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-reliability-sweep-protocol-with-n-at-least-8
+  category: protocol
+  input: what is the reliability sweep protocol with N at least 8
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/reliability-sweep.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-research-agent-program-stage-0-trust-subsystem-spec
+  category: protocol
+  input: what is the research-agent program Stage 0 trust subsystem spec
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/research-agent-stage0.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-research-agent-stage-1-objective-scoreboard-spec
+  category: protocol
+  input: what is the research-agent Stage 1 objective scoreboard spec
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/research-agent-stage1.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-autonomous-scout-agent-v1-source-api-tool-spec
+  category: protocol
+  input: what is the autonomous scout agent v1 source-API tool spec
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/scout-agent-v1.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sglang-phase-1-integration-spec-stage-a-and-stage-b
+  category: protocol
+  input: what is the SGLang Phase 1 integration spec Stage A and Stage B
+  rubric:
+    type: custom
+    expected_doc_path:
+    - protocols/sglang-phase1.md
+    query_type: protocol
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sop-for-analyzer-stats-reuse
+  category: sop
+  input: what is the SOP for analyzer stats reuse
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/SOP-analyzer-stats-reuse.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-adr-triage-cadence-sop
+  category: sop
+  input: what is the ADR triage cadence SOP
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/adr-triage.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-audit-user-action-queue-sop-from-2026-06-15
+  category: sop
+  input: what is the audit user-action queue SOP from 2026-06-15
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/audit-2026-06-15-user-action-queue.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-container-image-updates-sop-for-compose-yml
+  category: sop
+  input: what is the container image updates SOP for compose yml
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/container-image-updates.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-data-policy-sop-on-raid0-and-backup-expectations
+  category: sop
+  input: what is the data policy SOP on RAID0 and backup expectations
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/data-policy.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sop-for-registering-a-local-or-cloud-model
+  category: sop
+  input: what is the SOP for registering a local or cloud model
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/model-pull.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sop-for-reproducing-exp-013-ft-toolcall-001
+  category: sop
+  input: what is the SOP for reproducing EXP-013 FT-TOOLCALL-001
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/reproduce-exp-013.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-sop-for-sweep-execution-in-the-lab
+  category: sop
+  input: what is the SOP for sweep execution in the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - sops/sweep-execution.md
+    query_type: sop
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bfcl-v3-berkeley-function-calling-leaderboard-dataset
+  category: dataset
+  input: what is the BFCL v3 Berkeley Function Calling Leaderboard dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-bfcl-v3.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-hermes-function-calling-v1-the-nousresearch-tool-call-corpus
+  category: dataset
+  input: what is Hermes Function-Calling v1 the NousResearch tool-call corpus
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-hermes-fc.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-lab-trajectories-the-rejection-sampled-sft-dataset
+  category: dataset
+  input: what is lab-trajectories the rejection-sampled SFT dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-lab-trajectories.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-brutal-v0-1-held-out-brutal-suite
+  category: dataset
+  input: what is the pbs-agent-brutal v0.1 held-out brutal suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-brutal-v0.1.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-constraint-v0-1-lab-built-constraint-suite
+  category: dataset
+  input: what is the pbs-agent-constraint v0.1 lab-built constraint suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-constraint-v0.1.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-constraint-v0-2-hand-tuned-demo-dataset
+  category: dataset
+  input: what is the pbs-agent-constraint v0.2 hand-tuned demo dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-constraint-v0.2.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-constraint-v0-3-held-out-constraint-dataset
+  category: dataset
+  input: what is the pbs-agent-constraint v0.3 held-out constraint dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-constraint-v0.3.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-hard-v0-1-hard-agent-suite
+  category: dataset
+  input: what is the pbs-agent-hard v0.1 hard agent suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-hard-v0.1.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-rag-held-v0-1-provably-disjoint-rag-dataset
+  category: dataset
+  input: what is the pbs-agent-rag-held v0.1 provably-disjoint RAG dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-rag-held-v0.1.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pbs-agent-rag-v0-1-compromised-rag-agent-suite
+  category: dataset
+  input: what is the pbs-agent-rag v0.1 compromised RAG agent suite
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-pbs-agent-rag-v0.1.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-tau2-bench-sierra-research-dataset
+  category: dataset
+  input: what is tau2-bench sierra-research dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-tau2-bench.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-terminal-bench-2-0-laude-institute-dataset
+  category: dataset
+  input: what is Terminal-Bench 2.0 laude-institute dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-terminal-bench.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-toolace-team-ace-synthetic-tool-call-corpus
+  category: dataset
+  input: what is ToolACE Team-ACE synthetic tool-call corpus
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-toolace.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-train-mix-composite-sft-corpus-for-qwen3-4b-ft
+  category: dataset
+  input: what is the train-mix composite SFT corpus for qwen3-4b-ft
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-train-mix.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-ultrachat-200k-distilled-multi-turn-dialogue-dataset
+  category: dataset
+  input: what is ultrachat 200k distilled multi-turn dialogue dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-ultrachat-200k.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-xlam-60k-salesforce-synthetic-function-calling-dataset
+  category: dataset
+  input: what is xLAM-60k Salesforce synthetic function-calling dataset
+  rubric:
+    type: custom
+    expected_doc_path:
+    - datasets/dataset-xlam-60k.md
+    query_type: dataset
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-all-minilm-latest-model-card-describe
+  category: model-card
+  input: what does the all-minilm latest model card describe
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/all-minilm-latest.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-bge-m3-latest-model-card-describe
+  category: model-card
+  input: what does the bge-m3 latest model card describe
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/bge-m3-latest.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-deepseek-v3-1-671b-cloud-model-card-say
+  category: model-card
+  input: what does the deepseek v3.1 671b cloud model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/deepseek-v3.1-671b-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-dolphin3-latest-model-card-say
+  category: model-card
+  input: what does the dolphin3 latest model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/dolphin3-latest.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-dolphin3-r1-abliterated-24b-q4-model-card-say
+  category: model-card
+  input: what does the dolphin3-r1 abliterated 24b q4 model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/dolphin3-r1-abliterated-24b-q4_k_m.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-gemma3-12b-q4-model-card-say
+  category: model-card
+  input: what does the gemma3 12b q4 model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/gemma3-12b-q4.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-glm-4-7-flash-latest-model-card-say
+  category: model-card
+  input: what does the glm-4.7-flash latest model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/glm-4.7-flash-latest.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-glm-5-1-cloud-zhipu-ai-model-card-say
+  category: model-card
+  input: what does the glm-5.1 cloud zhipu-ai model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/glm-5.1-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-gpt-oss-120b-cloud-openai-model-card-say
+  category: model-card
+  input: what does the gpt-oss 120b cloud openai model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/gpt-oss-120b-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-gpt-oss-20b-cloud-ollama-model-card-say
+  category: model-card
+  input: what does the gpt-oss 20b cloud ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/gpt-oss-20b-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-gpt-oss-20b-local-openai-model-card-say
+  category: model-card
+  input: what does the gpt-oss 20b local openai model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/gpt-oss-20b-local.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-hermes-4-3-36b-nous-model-card-say
+  category: model-card
+  input: what does the hermes 4.3 36b nous model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/hermes-4.3-36b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-kimi-k2-thinking-1t-moonshot-cloud-model-card-say
+  category: model-card
+  input: what does the kimi-k2-thinking 1t moonshot cloud model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/kimi-k2-thinking-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-kimi-k2-5-cloud-ollama-model-card-say
+  category: model-card
+  input: what does the kimi-k2.5 cloud ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/kimi-k2.5-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-llama-3-3-70b-q4-meta-model-card-say
+  category: model-card
+  input: what does the llama-3.3 70b q4 meta model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/llama-3.3-70b-q4.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-llama-3-1-8b-q4-ollama-model-card-say
+  category: model-card
+  input: what does the llama 3.1 8b q4 ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/llama3.1-8b-q4.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-mistral-nemo-12b-celeste-v1-9-vanilj-model-card-say
+  category: model-card
+  input: what does the mistral-nemo-12b-celeste v1.9 vanilj model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/mistral-nemo-12b-celeste-v1.9-q4_k_m.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-nemotron-3-nano-4b-ollama-model-card-say
+  category: model-card
+  input: what does the nemotron-3-nano 4b ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/nemotron-3-nano-4b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-nomic-embed-text-latest-ollama-model-card-say
+  category: model-card
+  input: what does the nomic-embed-text latest ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/nomic-embed-text-latest.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-phi-4-reasoning-plus-14b-microsoft-model-card-say
+  category: model-card
+  input: what does the phi-4-reasoning-plus 14b microsoft model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/phi-4-reasoning-14b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-phi4-latest-ollama-model-card-say
+  category: model-card
+  input: what does the phi4 latest ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/phi4.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen2-5-14b-ollama-model-card-say
+  category: model-card
+  input: what does the qwen2.5 14b ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen2.5-14b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen2-5-coder-32b-q4-k-m-model-card-say
+  category: model-card
+  input: what does the qwen2.5-coder 32b q4_k_m model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen2.5-coder-32b-q4_k_m.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen2-5-coder-7b-fp16-model-card-say
+  category: model-card
+  input: what does the qwen2.5-coder 7b fp16 model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen2.5-coder-7b-fp16.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen2-5-coder-7b-q8-0-model-card-say
+  category: model-card
+  input: what does the qwen2.5-coder 7b q8_0 model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen2.5-coder-7b-q8_0.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-14b-q4-ollama-model-card-say
+  category: model-card
+  input: what does the qwen3 14b q4 ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-14b-q4.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-30b-a3b-30b-moe-qwen-model-card-say
+  category: model-card
+  input: what does the qwen3-30b-a3b 30b MoE qwen model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-30b-a3b-moe.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-4b-ft-toolcall-model-card-say
+  category: model-card
+  input: what does the qwen3-4b-ft-toolcall model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-4b-ft-toolcall.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-8b-ollama-model-card-say
+  category: model-card
+  input: what does the qwen3 8b ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-8b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-coder-30b-ollama-model-card-say
+  category: model-card
+  input: what does the qwen3-coder 30b ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-coder-30b.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-coder-480b-cloud-qwen-model-card-say
+  category: model-card
+  input: what does the qwen3-coder 480b cloud qwen model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-coder-480b-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-qwen3-vl-235b-cloud-ollama-model-card-say
+  category: model-card
+  input: what does the qwen3-vl 235b cloud ollama model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/qwen3-vl-235b-cloud.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-xlam-2-7b-fc-r-salesforce-model-card-say
+  category: model-card
+  input: what does the xlam-2 7b-fc-r salesforce model card say
+  rubric:
+    type: custom
+    expected_doc_path:
+    - model-cards/xlam-2-7b-fc-r.md
+    query_type: model-card
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-charter-and-what-is-the-lab-for
+  category: structure
+  input: what is the lab charter and what is the lab for
+  rubric:
+    type: custom
+    expected_doc_path:
+    - charter.md
+    query_type: structure
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-domain-map-across-pillars-and-bodies
+  category: structure
+  input: what is the lab domain map across pillars and bodies
+  rubric:
+    type: custom
+    expected_doc_path:
+    - domains.md
+    query_type: structure
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-steward-and-what-permissions-does-it-have
+  category: structure
+  input: what is the lab steward and what permissions does it have
+  rubric:
+    type: custom
+    expected_doc_path:
+    - steward-architecture.md
+    query_type: structure
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-lab-roadmap-for-2026-06-from-agent-evals-to-train-eval
+  category: structure
+  input: what is the lab roadmap for 2026-06 from agent evals to train-eval
+  rubric:
+    type: custom
+    expected_doc_path:
+    - roadmap-2026-06.md
+    query_type: structure
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-master-plan-for-2026-06-17-across-the-lab
+  category: structure
+  input: what is the master plan for 2026-06-17 across the lab
+  rubric:
+    type: custom
+    expected_doc_path:
+    - plans/master-2026-06-17.md
+    query_type: structure
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-multi-words-and-hash-regression-postmortem-about
+  category: postmortem
+  input: what is the multi-words-and-hash regression postmortem about
+  rubric:
+    type: custom
+    expected_doc_path:
+    - postmortems/2026-05-27-multi-words-and-hash-regression.md
+    query_type: postmortem
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-exp-001-postmortem-about
+  category: postmortem
+  input: what is the EXP-001 postmortem about
+  rubric:
+    type: custom
+    expected_doc_path:
+    - postmortems/EXP-001.md
+    query_type: postmortem
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-exp-001b-qwen3-reasoning-postmortem
+  category: postmortem
+  input: what is the EXP-001b qwen3 reasoning postmortem
+  rubric:
+    type: custom
+    expected_doc_path:
+    - postmortems/EXP-001b.md
+    query_type: postmortem
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-exp-013-narration-postmortem-h4-followup
+  category: postmortem
+  input: what is the EXP-013 narration postmortem H4 followup
+  rubric:
+    type: custom
+    expected_doc_path:
+    - postmortems/EXP-013-narration-postmortem.md
+    query_type: postmortem
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-trajectory-judge-empty-response-postmortem-about-exp-003b
+  category: postmortem
+  input: what is the trajectory-judge empty-response postmortem about EXP-003b
+  rubric:
+    type: custom
+    expected_doc_path:
+    - postmortems/trajectory-judge-empty-response.md
+    query_type: postmortem
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-bjarnason-2026-randomness-in-agentic-evals-paper-cover
+  category: reference
+  input: what does the Bjarnason 2026 randomness in agentic evals paper cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/bjarnason2026-randomness.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-breck-2017-ml-test-score-reference-cover
+  category: reference
+  input: what does the Breck 2017 ML test score reference cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/breck2017-ml-test-score.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-causal-judge-evaluation-2025-reference-cover
+  category: reference
+  input: what does the causal judge evaluation 2025 reference cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/cje2025-causal-judge.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-karpathy-2019-recipe-reference-cover
+  category: reference
+  input: what does the Karpathy 2019 recipe reference cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/karpathy2019-recipe.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-clear-framework-from-mehta-2025
+  category: reference
+  input: what is the CLEAR framework from Mehta 2025
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/mehta2025-clear.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-pineau-2020-reproducibility-checklist
+  category: reference
+  input: what is the Pineau 2020 reproducibility checklist
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/pineau2020-reproducibility.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-bench-sierra-2024-paper-about
+  category: reference
+  input: what is the τ²-bench Sierra 2024 paper about
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/sierra2024-tau2-bench.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-judgebench-tan-2024-paper-about
+  category: reference
+  input: what is the JudgeBench Tan 2024 paper about
+  rubric:
+    type: custom
+    expected_doc_path:
+    - references/tan2024-judgebench.md
+    query_type: reference
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-exp-001-verdicts-report-cover-with-144-cells
+  category: report
+  input: what does the EXP-001 verdicts report cover with 144 cells
+  rubric:
+    type: custom
+    expected_doc_path:
+    - reports/report-exp-001-verdicts.md
+    query_type: report
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-exp-002-verdicts-report-with-480-cells-cover
+  category: report
+  input: what does the EXP-002 verdicts report with 480 cells cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - reports/report-exp-002-verdicts.md
+    query_type: report
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-reliability-001-sweep-report-cover
+  category: report
+  input: what does the RELIABILITY-001 sweep report cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - reports/report-reliability-001.md
+    query_type: report
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-does-the-sweep-smoke-001-sweep-report-cover
+  category: report
+  input: what does the SWEEP-SMOKE-001 sweep report cover
+  rubric:
+    type: custom
+    expected_doc_path:
+    - reports/report-sweep-smoke.md
+    query_type: report
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-scout-lab-profile-relevance-filter
+  category: scout
+  input: what is the scout lab profile relevance filter
+  rubric:
+    type: custom
+    expected_doc_path:
+    - scout/lab-profile.md
+    query_type: scout
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-scout-recommendation-queue-for-triage
+  category: scout
+  input: what is the scout recommendation queue for triage
+  rubric:
+    type: custom
+    expected_doc_path:
+    - scout/recommendations.md
+    query_type: scout
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-eval-train-eval-loop-writeup-about-tool-calling-bottleneck
+  category: writeup
+  input: what is the eval-train-eval loop writeup about tool-calling bottleneck
+  rubric:
+    type: custom
+    expected_doc_path:
+    - writeups/eval-train-eval-loop.md
+    query_type: writeup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'
+- slug: what-is-the-local-coding-agent-benchmark-writeup-on-12-gb-gpu
+  category: writeup
+  input: what is the local coding agent benchmark writeup on 12 GB GPU
+  rubric:
+    type: custom
+    expected_doc_path:
+    - writeups/local-coding-agent-benchmark.md
+    query_type: writeup
+    ground_truth_kind: by_document
+    source_note: 'lab-self-queries-v0.1: hand-rolled gold-labeled queries for EXP-044 RAG
+      bake-off. Ground truth = doc the canonical answer lives in.'

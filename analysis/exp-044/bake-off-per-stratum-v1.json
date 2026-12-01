@@ -1,0 +1,381 @@
+{
+  "all_pairs_paired_delta_recall": [
+    {
+      "arm_a": "a-naive",
+      "arm_b": "b-contextual",
+      "delta_recall_at_10": {
+        "ci_hi": 0.06698564593301436,
+        "ci_lo": 0.004784688995215311,
+        "mean": 0.03349282296650718
+      },
+      "n_paired": 209
+    },
+    {
+      "arm_a": "a-naive",
+      "arm_b": "c-contextual-rerank",
+      "delta_recall_at_10": {
+        "ci_hi": 0.06698564593301436,
+        "ci_lo": 0.0,
+        "mean": 0.03349282296650718
+      },
+      "n_paired": 209
+    },
+    {
+      "arm_a": "a-naive",
+      "arm_b": "d-contextual-rerank-hyde",
+      "delta_recall_at_10": {
+        "ci_hi": 0.0861244019138756,
+        "ci_lo": 0.009569377990430622,
+        "mean": 0.04784688995215311
+      },
+      "n_paired": 209
+    },
+    {
+      "arm_a": "b-contextual",
+      "arm_b": "c-contextual-rerank",
+      "delta_recall_at_10": {
+        "ci_hi": 0.014354066985645933,
+        "ci_lo": -0.014354066985645933,
+        "mean": 0.0
+      },
+      "n_paired": 209
+    },
+    {
+      "arm_a": "b-contextual",
+      "arm_b": "d-contextual-rerank-hyde",
+      "delta_recall_at_10": {
+        "ci_hi": 0.03827751196172249,
+        "ci_lo": -0.009569377990430622,
+        "mean": 0.014354066985645933
+      },
+      "n_paired": 209
+    },
+    {
+      "arm_a": "c-contextual-rerank",
+      "arm_b": "d-contextual-rerank-hyde",
+      "delta_recall_at_10": {
+        "ci_hi": 0.03827751196172249,
+        "ci_lo": -0.009569377990430622,
+        "mean": 0.014354066985645933
+      },
+      "n_paired": 209
+    }
+  ],
+  "arms": [
+    "a-naive",
+    "b-contextual",
+    "c-contextual-rerank",
+    "d-contextual-rerank-hyde"
+  ],
+  "n_queries": 209,
+  "per_arm": {
+    "a-naive": {
+      "n_queries": 209,
+      "per_stratum": {
+        "adr-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.2925925925925926,
+          "recall_at_10_mean": 0.9629629629629629
+        },
+        "dataset": {
+          "n": 16,
+          "precision_at_10_mean": 0.1625,
+          "recall_at_10_mean": 0.9375
+        },
+        "exp-lookup": {
+          "n": 49,
+          "precision_at_10_mean": 0.13673469387755102,
+          "recall_at_10_mean": 0.8775510204081632
+        },
+        "finding-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.13333333333333333,
+          "recall_at_10_mean": 0.9259259259259259
+        },
+        "howto": {
+          "n": 15,
+          "precision_at_10_mean": 0.31333333333333335,
+          "recall_at_10_mean": 0.9333333333333333
+        },
+        "model-card": {
+          "n": 33,
+          "precision_at_10_mean": 0.13333333333333333,
+          "recall_at_10_mean": 1.0
+        },
+        "postmortem": {
+          "n": 5,
+          "precision_at_10_mean": 0.12000000000000001,
+          "recall_at_10_mean": 1.0
+        },
+        "protocol": {
+          "n": 8,
+          "precision_at_10_mean": 0.125,
+          "recall_at_10_mean": 0.75
+        },
+        "reference": {
+          "n": 8,
+          "precision_at_10_mean": 0.1,
+          "recall_at_10_mean": 1.0
+        },
+        "report": {
+          "n": 4,
+          "precision_at_10_mean": 0.1,
+          "recall_at_10_mean": 1.0
+        },
+        "scout": {
+          "n": 2,
+          "precision_at_10_mean": 0.1,
+          "recall_at_10_mean": 1.0
+        },
+        "sop": {
+          "n": 8,
+          "precision_at_10_mean": 0.2,
+          "recall_at_10_mean": 1.0
+        },
+        "structure": {
+          "n": 5,
+          "precision_at_10_mean": 0.08,
+          "recall_at_10_mean": 0.8
+        },
+        "writeup": {
+          "n": 2,
+          "precision_at_10_mean": 0.15000000000000002,
+          "recall_at_10_mean": 1.0
+        }
+      },
+      "precision_at_10_mean": 0.16842105263157894,
+      "recall_at_10_mean": 0.9330143540669856
+    },
+    "b-contextual": {
+      "n_queries": 209,
+      "per_stratum": {
+        "adr-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.37407407407407406,
+          "recall_at_10_mean": 0.9259259259259259
+        },
+        "dataset": {
+          "n": 16,
+          "precision_at_10_mean": 0.30625,
+          "recall_at_10_mean": 0.9375
+        },
+        "exp-lookup": {
+          "n": 49,
+          "precision_at_10_mean": 0.2938775510204082,
+          "recall_at_10_mean": 0.9591836734693877
+        },
+        "finding-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.337037037037037,
+          "recall_at_10_mean": 0.9629629629629629
+        },
+        "howto": {
+          "n": 15,
+          "precision_at_10_mean": 0.4,
+          "recall_at_10_mean": 1.0
+        },
+        "model-card": {
+          "n": 33,
+          "precision_at_10_mean": 0.23333333333333334,
+          "recall_at_10_mean": 1.0
+        },
+        "postmortem": {
+          "n": 5,
+          "precision_at_10_mean": 0.26,
+          "recall_at_10_mean": 1.0
+        },
+        "protocol": {
+          "n": 8,
+          "precision_at_10_mean": 0.275,
+          "recall_at_10_mean": 0.875
+        },
+        "reference": {
+          "n": 8,
+          "precision_at_10_mean": 0.1375,
+          "recall_at_10_mean": 1.0
+        },
+        "report": {
+          "n": 4,
+          "precision_at_10_mean": 0.2,
+          "recall_at_10_mean": 1.0
+        },
+        "scout": {
+          "n": 2,
+          "precision_at_10_mean": 0.3,
+          "recall_at_10_mean": 1.0
+        },
+        "sop": {
+          "n": 8,
+          "precision_at_10_mean": 0.3125,
+          "recall_at_10_mean": 1.0
+        },
+        "structure": {
+          "n": 5,
+          "precision_at_10_mean": 0.2,
+          "recall_at_10_mean": 1.0
+        },
+        "writeup": {
+          "n": 2,
+          "precision_at_10_mean": 0.15000000000000002,
+          "recall_at_10_mean": 1.0
+        }
+      },
+      "precision_at_10_mean": 0.2966507177033493,
+      "recall_at_10_mean": 0.9665071770334929
+    },
+    "c-contextual-rerank": {
+      "n_queries": 209,
+      "per_stratum": {
+        "adr-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.37407407407407406,
+          "recall_at_10_mean": 0.9259259259259259
+        },
+        "dataset": {
+          "n": 16,
+          "precision_at_10_mean": 0.30625,
+          "recall_at_10_mean": 0.9375
+        },
+        "exp-lookup": {
+          "n": 49,
+          "precision_at_10_mean": 0.29591836734693877,
+          "recall_at_10_mean": 0.9795918367346939
+        },
+        "finding-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.3296296296296296,
+          "recall_at_10_mean": 0.9629629629629629
+        },
+        "howto": {
+          "n": 15,
+          "precision_at_10_mean": 0.3933333333333333,
+          "recall_at_10_mean": 1.0
+        },
+        "model-card": {
+          "n": 33,
+          "precision_at_10_mean": 0.23030303030303031,
+          "recall_at_10_mean": 0.9696969696969697
+        },
+        "postmortem": {
+          "n": 5,
+          "precision_at_10_mean": 0.26,
+          "recall_at_10_mean": 1.0
+        },
+        "protocol": {
+          "n": 8,
+          "precision_at_10_mean": 0.275,
+          "recall_at_10_mean": 0.875
+        },
+        "reference": {
+          "n": 8,
+          "precision_at_10_mean": 0.1375,
+          "recall_at_10_mean": 1.0
+        },
+        "report": {
+          "n": 4,
+          "precision_at_10_mean": 0.2,
+          "recall_at_10_mean": 1.0
+        },
+        "scout": {
+          "n": 2,
+          "precision_at_10_mean": 0.3,
+          "recall_at_10_mean": 1.0
+        },
+        "sop": {
+          "n": 8,
+          "precision_at_10_mean": 0.3125,
+          "recall_at_10_mean": 1.0
+        },
+        "structure": {
+          "n": 5,
+          "precision_at_10_mean": 0.2,
+          "recall_at_10_mean": 1.0
+        },
+        "writeup": {
+          "n": 2,
+          "precision_at_10_mean": 0.15000000000000002,
+          "recall_at_10_mean": 1.0
+        }
+      },
+      "precision_at_10_mean": 0.2952153110047847,
+      "recall_at_10_mean": 0.9665071770334929
+    },
+    "d-contextual-rerank-hyde": {
+      "n_queries": 209,
+      "per_stratum": {
+        "adr-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.43333333333333335,
+          "recall_at_10_mean": 1.0
+        },
+        "dataset": {
+          "n": 16,
+          "precision_at_10_mean": 0.375,
+          "recall_at_10_mean": 1.0
+        },
+        "exp-lookup": {
+          "n": 49,
+          "precision_at_10_mean": 0.336734693877551,
+          "recall_at_10_mean": 0.9591836734693877
+        },
+        "finding-lookup": {
+          "n": 27,
+          "precision_at_10_mean": 0.37407407407407406,
+          "recall_at_10_mean": 0.9629629629629629
+        },
+        "howto": {
+          "n": 15,
+          "precision_at_10_mean": 0.4066666666666667,
+          "recall_at_10_mean": 1.0
+        },
+        "model-card": {
+          "n": 33,
+          "precision_at_10_mean": 0.28484848484848485,
+          "recall_at_10_mean": 1.0
+        },
+        "postmortem": {
+          "n": 5,
+          "precision_at_10_mean": 0.36,
+          "recall_at_10_mean": 1.0
+        },
+        "protocol": {
+          "n": 8,
+          "precision_at_10_mean": 0.3625,
+          "recall_at_10_mean": 0.875
+        },
+        "reference": {
+          "n": 8,
+          "precision_at_10_mean": 0.1875,
+          "recall_at_10_mean": 1.0
+        },
+        "report": {
+          "n": 4,
+          "precision_at_10_mean": 0.15000000000000002,
+          "recall_at_10_mean": 1.0
+        },
+        "scout": {
+          "n": 2,
+          "precision_at_10_mean": 0.25,
+          "recall_at_10_mean": 1.0
+        },
+        "sop": {
+          "n": 8,
+          "precision_at_10_mean": 0.3625,
+          "recall_at_10_mean": 1.0
+        },
+        "structure": {
+          "n": 5,
+          "precision_at_10_mean": 0.34,
+          "recall_at_10_mean": 1.0
+        },
+        "writeup": {
+          "n": 2,
+          "precision_at_10_mean": 0.35,
+          "recall_at_10_mean": 1.0
+        }
+      },
+      "precision_at_10_mean": 0.3464114832535885,
+      "recall_at_10_mean": 0.9808612440191388
+    }
+  }
+}

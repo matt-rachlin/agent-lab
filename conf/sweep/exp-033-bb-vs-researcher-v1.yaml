@@ -1,0 +1,82 @@
+# EXP-033 — blackboard vs researcher head-to-head (lab-scoped replication).
+#
+# The original pre-reg (docs/exp/EXP-033-blackboard-vs-supervisor.md) calls
+# for blackboard vs hierarchical supervisor. Supervisor needs a specialists
+# dict wired in code (no clean YAML-only entrypoint), so this v1 substitutes
+# the lab's plain `researcher` body as the control arm. That still tests
+# the ICLR'26 13-57% blackboard improvement claim against a deployable
+# single-agent baseline; supervisor is queued as v2 once the
+# `specialists`-wiring follow-up lands.
+#
+# Same worker model (glm-4-9b-q4 local tier-0) for both arms — isolates
+# composition shape as the independent variable.
+#
+# Cells: 16 tasks × 8 seeds × 2 arms = 256 cells. Local backend, no
+# cap concern; ~30-45 min per cell at long-horizon settings → 30-50 h
+# wall-clock serial. Concurrency must stay at 1 for local tier-0 because
+# the cap-scan path keeps the GPU at full draw on each cell.
+
+experiment:
+  slug: COMP-BB-VS-RESEARCHER-001
+  title: "EXP-033 v1 — blackboard vs researcher head-to-head"
+  hypothesis: >
+    H1 (replication): blackboard pass-rate is ≥ 13% above researcher
+    pass-rate (lower bound of the ICLR'26 reported 13-57% range).
+    Paired-bootstrap CI excludes 0.
+    H2 (lab-specific): if H1 fails magnitude but holds direction
+    (blackboard ≥ researcher), publish as a partial-replication.
+    H3 (falsification): if blackboard underperforms by > 5%, publish
+    as a non-replication.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - glm-4-9b-q4
+
+configs:
+  # NOTE 2026-06-19: a downstream `verifier` stage is appended to every arm
+  # to satisfy the ADR-014 amendment 2026-06-18 §2 compose-time gate (REQUIRED
+  # bodies need a downstream verifier_stage). The verifier is uniform across
+  # arms so the independent variable remains composition shape — the gate
+  # promotes all arms into the deployable-trust regime simultaneously rather
+  # than forcing a per-arm opt-out that would cap result_trust at `raw`.
+  - name: arm-researcher
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 16
+      stage_timeout_sec: 90
+  - name: arm-blackboard
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["blackboard", "verifier"]
+      max_rounds: 4
+      stage_timeout_sec: 90
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 1     # local tier-0 keeps the GPU pinned; no parallelism gain
+request_timeout_sec: 240

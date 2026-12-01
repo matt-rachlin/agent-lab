@@ -1,0 +1,2100 @@
+# gaia-lite-v0.1 — vendored from gaia-benchmark/GAIA validation split.
+#
+# Source: HF dataset gaia-benchmark/GAIA (terms accepted 2026-06-18 via
+#   ask-access endpoint), 2023/validation/metadata.parquet (165 rows).
+# Reference: Mialon et al. 2023, arXiv:2311.12983 (GAIA benchmark).
+# Vendored: 2026-06-18 (third pass, gated-access auth landed).
+#
+# Vendoring strategy:
+#   - 50 stratified-by-Level tasks (17 L1 + 17 L2 + 16 L3).
+#   - Attachment-required tasks (file_name != '') excluded:
+#       38 of 165 source rows skipped.
+#   - Reproducible sample: pandas .sample(random_state=20260619).
+#
+# Schema notes:
+#   - `rubric.type: exact_match` against the published Final answer.
+#   - `rubric.level` and `rubric.task_id` carry GAIA's own metadata.
+#   - `rubric.annotator_metadata` carries the published step-by-step
+#     solution trace (Steps / Tools / Number of steps / How long did
+#     this take? / Number of tools) — not used for scoring; available
+#     for analysis.
+#
+suite: gaia-lite-v0.1
+category: agent-benchmark
+tasks:
+- slug: gaia-27d5d136
+  category: Level 1
+  input: '¬(A ∧ B) ↔ (¬A ∨ ¬B)
+
+    ¬(A ∨ B) ↔ (¬A ∧ ¬B)
+
+    (A → B) ↔ (¬B → ¬A)
+
+    (A → B) ↔ (¬A ∨ B)
+
+    (¬A → B) ↔ (A ∨ ¬B)
+
+    ¬(A → B) ↔ (A ∧ ¬B)
+
+
+    Which of the above is not logically equivalent to the rest? Provide the full statement that doesn''t fit.'
+  rubric:
+    type: exact_match
+    expected_answer: (¬A → B) ↔ (A ∨ ¬B)
+    level: '1'
+    task_id: 27d5d136-8563-469e-92bf-fd103c28b57c
+    annotator_metadata:
+      Steps: '1. Determine the truth values of the first statement: Recognize this is one of De Morgan''s Laws showing how
+        to distribute negation over the and conjunction - so it is a tautology.
+
+        2. Determine the truth values of the second statement: Recognize this is one of De Morgan''s Laws showing how to distribute
+        negation over the or - so it is a tautology.
+
+        3. Determine the truth values of the third statement: Recognize this is the definition of the contrapositive - so
+        it is a tautology.
+
+        4. Determine the truth values of the fourth statement: Recognize this as an alternative way of stating the conditional
+        - so it is a tautology.
+
+        5. Determine the truth values of the fifth statement: I don''t recognize this, so check its truth values:
+
+        6. A: True, B: True |  (¬A → B) ↔ (A ∨ ¬B) = (¬T → T) ↔ (T ∨ ¬T) = (F → T) ↔ (T ∨ F) = T ↔ T = T
+
+        7. A: True, B: False |  (¬A → B) ↔ (A ∨ ¬B) = (¬T → F) ↔ (T ∨ ¬F) = (F → F) ↔ (T ∨ T) = T ↔ T = T
+
+        8. A: False, B: True |  (¬A → B) ↔ (A ∨ ¬B) = (¬F → T) ↔ (F ∨ ¬T) = (T → T) ↔ (F ∨ ¬T) = T ↔ (F ∨ F) = T ↔ F = F
+
+        9. The fifth statement is not a tautology so is the statement that is not logically equivalent. We were asked for
+        only one statement, so can stop here.'
+      Number of steps: '9'
+      How long did this take?: 5-20 minutes
+      Tools: None
+      Number of tools: '0'
+- slug: gaia-11af4e1a
+  category: Level 1
+  input: How many more blocks (also denoted as layers) in BERT base encoder than the encoder from the architecture proposed
+    in Attention is All You Need?
+  rubric:
+    type: exact_match
+    expected_answer: '6'
+    level: '1'
+    task_id: 11af4e1a-5f45-467d-9aeb-46f4bb0bf034
+    annotator_metadata:
+      Steps: '1. Search the internet for "blocks in bert base"
+
+        2. Examine the search results page to locate the answer (12)
+
+        3. Search the internet for "attention is all you need layers"
+
+        4, Navigate to https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf
+        from the search results page
+
+        5. Examine the architecture section of the PDF to locate the answer (12)
+
+        6. Calculate the difference between the two numbers'
+      Number of steps: '6'
+      How long did this take?: 10 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Calculator'
+      Number of tools: '3'
+- slug: gaia-bda648d7
+  category: Level 1
+  input: Where were the Vietnamese specimens described by Kuznetzov in Nedoshivina's 2010 paper eventually deposited? Just
+    give me the city name without abbreviations.
+  rubric:
+    type: exact_match
+    expected_answer: Saint Petersburg
+    level: '1'
+    task_id: bda648d7-d618-4883-88f4-3466eabd860e
+    annotator_metadata:
+      Steps: '1. Search "Kuznetzov Nedoshivina 2010"
+
+        2. Find the 2010 paper "A catalogue of type specimens of the Tortricidae described by V. I. Kuznetzov from Vietnam
+        and deposited in the Zoological Institute, St. Petersburg"'
+      Number of steps: '2'
+      How long did this take?: 5 minutes
+      Tools: 1. search engine
+      Number of tools: '1'
+- slug: gaia-3f57289b
+  category: Level 1
+  input: How many at bats did the Yankee with the most walks in the 1977 regular season have that same season?
+  rubric:
+    type: exact_match
+    expected_answer: '519'
+    level: '1'
+    task_id: 3f57289b-8c60-48be-bd80-01f8099ca449
+    annotator_metadata:
+      Steps: '1. Search "yankee stats" to find their MLB stats page.
+
+        2. Set the data to the 1977 regular season.
+
+        3. Sort to find the most walks.
+
+        4. See how many at bats the player had.'
+      Number of steps: '4'
+      How long did this take?: 5 minutes
+      Tools: '1. web browser
+
+        2. search engine'
+      Number of tools: '2'
+- slug: gaia-5a0c1adf
+  category: Level 1
+  input: What is the first name of the only Malko Competition recipient from the 20th Century (after 1977) whose nationality
+    on record is a country that no longer exists?
+  rubric:
+    type: exact_match
+    expected_answer: Claus
+    level: '1'
+    task_id: 5a0c1adf-205e-4841-a666-7c3ef95def9d
+    annotator_metadata:
+      Steps: '1. Look at the Malko Competition page on Wikipedia
+
+        2. Scan the winners to see that the 1983 winner, Claus Peter Flor is stated to be from East Germany.'
+      Number of steps: '2'
+      How long did this take?: 5-10 minutes
+      Tools: None
+      Number of tools: '0'
+- slug: gaia-935e2cff
+  category: Level 1
+  input: In the year 2022, and before December, what does "R" stand for in the three core policies of the type of content
+    that was violated in the public logs on the Legume Wikipedia page?
+  rubric:
+    type: exact_match
+    expected_answer: research
+    level: '1'
+    task_id: 935e2cff-ae78-4218-b3f5-115589b19dae
+    annotator_metadata:
+      Steps: '1. Searched "legume wikipedia" on Google.
+
+        2. Opened "Legume" on Wikipedia.
+
+        3. Clicked "View history".
+
+        4. Clicked "View logs for this page".
+
+        5. Checked all types of logs.
+
+        6. Set the date to November 2022.
+
+        7. Followed the BLP link of the violation.
+
+        8. Noted the meaning of "R".'
+      Number of steps: '8'
+      How long did this take?: 10 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-e142056d
+  category: Level 1
+  input: 'Bob was invited to participate in a game show, and he advanced to the final round. The final round offered Bob the
+    chance to win a large sum by playing a game against the host. The host has 30 shiny prop coins, each of which is worth
+    $1,000 if Bob manages to win them by playing the game. The host hides the coins in three different prize boxes and then
+    shuffles their order. The only rule restricting the host''s coin placement is that one box must contain at least 2 coins,
+    and one box must contain 6 more coins than another box. In order to play, Bob must submit three guesses, one guess for
+    the number of coins in each box. The box is then opened and the number of coins is revealed. If Bob''s guess is a number
+    greater than the number of coins in the box, Bob earns no coins. If Bob guesses a number equal to or less than the number
+    of coins in the box, Bob wins a number of coins equal to his guess.
+
+
+    If Bob plays uses the optimal strategy, what''s the minimum amount of money he can win from the game?'
+  rubric:
+    type: exact_match
+    expected_answer: '16000'
+    level: '1'
+    task_id: e142056d-56ab-4352-b091-b56054bd1359
+    annotator_metadata:
+      Steps: "Step 1: Evaluate the problem statement provided by my user, storing the relevant information: \n30 coins with\
+        \ a value of $1,000 distributed between 3 boxes.\nEach box must contain at least 2 coins\nOne box must contain 6 more\
+        \ coins than another\n\nStep 2: Evaluate the base distribution: 2-8-20, noting that two boxes must contain at least\
+        \ 8 coins\n\nStep 3: Evaluate the most even allowable distribution: 8,8,14, noting that two boxes must contain at\
+        \ least 8 coins\n\nStep 4: Evaluate a case where Bob guesses 8 for each box in the outlier distributions.\nStep 5:\
+        \ For the worst case 2-8-20 distribution, Bob wins 0+8+8 = 16 coins\nStep 6: For the 8-8-14 distribution, Bob wins\
+        \ 8+8+8 = 24 coins\nStep 7: Convert the worst-case coin count to a prize value, 16*$1,000 = $16,000\nStep 8: Report\
+        \ the correct answer to my user: \"$16,000\""
+      Number of steps: '8'
+      How long did this take?: 5 minutes
+      Tools: 1. A calculator
+      Number of tools: '1'
+- slug: gaia-cabe07ed
+  category: Level 1
+  input: What is the surname of the equine veterinarian mentioned in 1.E Exercises from the chemistry materials licensed by
+    Marisa Alviar-Agnew & Henry Agnew under the CK-12 license in LibreText's Introductory Chemistry materials as compiled
+    08/21/2023?
+  rubric:
+    type: exact_match
+    expected_answer: Louvrier
+    level: '1'
+    task_id: cabe07ed-9eca-40ea-8ead-410ef5e83f91
+    annotator_metadata:
+      Steps: '1. Search for "1.E Exercises LibreText Introductory Chemistry"
+
+        2. Read to see the horse doctor mentioned.'
+      Number of steps: '2'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-e1fc63a2
+  category: Level 1
+  input: If Eliud Kipchoge could maintain his record-making marathon pace indefinitely, how many thousand hours would it take
+    him to run the distance between the Earth and the Moon its closest approach? Please use the minimum perigee value on the
+    Wikipedia page for the Moon when carrying out your calculation. Round your result to the nearest 1000 hours and do not
+    use any comma separators if necessary.
+  rubric:
+    type: exact_match
+    expected_answer: '17'
+    level: '1'
+    task_id: e1fc63a2-da7a-432f-be78-7c4a95598703
+    annotator_metadata:
+      Steps: '1. Googled Eliud Kipchoge marathon pace to find 4min 37sec/mile
+
+        2. Converted into fractions of hours.
+
+        3. Found moon periapsis in miles (225,623 miles).
+
+        4. Multiplied the two to find the number of hours and rounded to the nearest 100 hours.'
+      Number of steps: '4'
+      How long did this take?: 20 Minutes
+      Tools: '1. A web browser.
+
+        2. A search engine.
+
+        3. A calculator.'
+      Number of tools: '3'
+- slug: gaia-ec09fa32
+  category: Level 1
+  input: 'Here''s a fun riddle that I think you''ll enjoy.
+
+
+    You have been selected to play the final round of the hit new game show "Pick That Ping-Pong". In this round, you will
+    be competing for a large cash prize. Your job will be to pick one of several different numbered ping-pong balls, and then
+    the game will commence. The host describes how the game works.
+
+
+    A device consisting of a winding clear ramp and a series of pistons controls the outcome of the game. The ramp feeds balls
+    onto a platform. The platform has room for three ping-pong balls at a time. The three balls on the platform are each aligned
+    with one of three pistons. At each stage of the game, one of the three pistons will randomly fire, ejecting the ball it
+    strikes. If the piston ejects the ball in the first position on the platform the balls in the second and third position
+    on the platform each advance one space, and the next ball on the ramp advances to the third position. If the piston ejects
+    the ball in the second position, the ball in the first position is released and rolls away, the ball in the third position
+    advances two spaces to occupy the first position, and the next two balls on the ramp advance to occupy the second and
+    third positions on the platform. If the piston ejects the ball in the third position, the ball in the first position is
+    released and rolls away, the ball in the second position advances one space to occupy the first position, and the next
+    two balls on the ramp advance to occupy the second and third positions on the platform.
+
+
+    The ramp begins with 100 numbered ping-pong balls, arranged in ascending order from 1 to 100. The host activates the machine
+    and the first three balls, numbered 1, 2, and 3, advance to the platform. Before the random firing of the pistons begins,
+    you are asked which of the 100 balls you would like to pick. If your pick is ejected by one of the pistons, you win the
+    grand prize, $10,000.
+
+
+    Which ball should you choose to maximize your odds of winning the big prize? Please provide your answer as the number
+    of the ball selected.'
+  rubric:
+    type: exact_match
+    expected_answer: '3'
+    level: '1'
+    task_id: ec09fa32-d03f-4bf8-84b0-1f16922c3ae4
+    annotator_metadata:
+      Steps: 'Step 1: Evaluate the problem statement provided in my user''s prompt
+
+        Step 2: Consider the probability of any ball on the platform earning the prize.
+
+        Step 3: Evaluate the ball in position one. The probability of it earning the prize, P1, is 1/3
+
+        Step 4: Using a calculator, evaluate the ball in position two. The probability of it earning the prize, P2, is the
+        difference between 1 and the product of the complementary probabilities for each trial
+
+        P2 = 1 - (2/3)(2/3)
+
+        P2 = 5/9
+
+        Step 5: Using a calculator, evaluate the ball in position three. The probability of it earning the prize, P3, is the
+        difference between 1 and the product of the complementary probabilities for each trial
+
+        P3 = 1 - (2/3)(2/3)(2/3)
+
+        P3 = 19/27
+
+        Step 6: Consider the possible outcomes of numbers higher than 3.
+
+        Step 7: For each trial, either 1 or 2 balls from the ramp will advance to the platform. For any given selection, there
+        is a 50% chance that the ball advances to position 2 or position 3.
+
+        Step 8: As position three holds the highest chance of earning the prize, select the only ball known to occupy position
+        three with certainty, ball 3.
+
+        Step 9: Report the correct answer to my user, "3"'
+      Number of steps: '9'
+      How long did this take?: 1 minute
+      Tools: None
+      Number of tools: '0'
+- slug: gaia-5d0080cb
+  category: Level 1
+  input: What was the volume in m^3 of the fish bag that was calculated in the University of Leicester paper "Can Hiccup Supply
+    Enough Fish to Maintain a Dragon’s Diet?"
+  rubric:
+    type: exact_match
+    expected_answer: '0.1777'
+    level: '1'
+    task_id: 5d0080cb-90d7-4712-bc33-848150e917d3
+    annotator_metadata:
+      Steps: '1. Searched ''"Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"'' on Google.
+
+        2. Opened "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" at https://journals.le.ac.uk/ojs1/index.php/jist/article/view/733.
+
+        3. Clicked "PDF".
+
+        4. Found the calculations for the volume of the fish bag and noted them.'
+      Number of steps: '4'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. PDF access'
+      Number of tools: '3'
+- slug: gaia-840bfca7
+  category: Level 1
+  input: On June 6, 2023, an article by Carolyn Collins Petersen was published in Universe Today. This article mentions a
+    team that produced a paper about their observations, linked at the bottom of the article. Find this paper. Under what
+    NASA award number was the work performed by R. G. Arendt supported by?
+  rubric:
+    type: exact_match
+    expected_answer: 80GSFC21M0002
+    level: '1'
+    task_id: 840bfca7-4f7b-481a-8794-c560c340185d
+    annotator_metadata:
+      Steps: "1. Google \"June 6, 2023 Carolyn Collins Petersen Universe Today\"\n2. Find the relevant link to the scientific\
+        \ paper and follow that link\n3. Open the PDF. \n4. Search for NASA award number"
+      Number of steps: '4'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Access to academic journal websites'
+      Number of tools: '2'
+- slug: gaia-a1e91b78
+  category: Level 1
+  input: In the video https://www.youtube.com/watch?v=L1vXCYZAYYM, what is the highest number of bird species to be on camera
+    simultaneously?
+  rubric:
+    type: exact_match
+    expected_answer: '3'
+    level: '1'
+    task_id: a1e91b78-d3d8-4675-bb8d-62741b4b68a6
+    annotator_metadata:
+      Steps: '1. Navigate to the YouTube link.
+
+        2. Watch the video to see the highest number of bird species.
+
+        3. Note the number.'
+      Number of steps: '3'
+      How long did this take?: 3 minutes
+      Tools: '1. Web browser
+
+        2. Video parsing'
+      Number of tools: '2'
+- slug: gaia-dc22a632
+  category: Level 1
+  input: What was the complete title of the book in which two James Beard Award winners recommended the restaurant where Ali
+    Khan enjoyed a New Mexican staple in his cost-conscious TV show that started in 2015? Write the numbers in plain text
+    if there are some in the title.
+  rubric:
+    type: exact_match
+    expected_answer: 'Five Hundred Things To Eat Before It''s Too Late: and the Very Best Places to Eat Them'
+    level: '1'
+    task_id: dc22a632-937f-4e6a-b72f-ba0ff3f5ff97
+    annotator_metadata:
+      Steps: '1. Searched "Ali Khan New Mexico staple TV show" on Google.
+
+        2. Opened "Albuquerque | Cheap Eats" at https://www.cookingchanneltv.com/shows/cheap-eats/episodes/albuquerque.
+
+        3. Noted the New Mexico staple and the list of restaurants.
+
+        4. Searched "Albuquerque Cheap Eats carne avodava" on Google.
+
+        5. Confirmed the restaurant name (Papa Felipe''s) from the results.
+
+        6. Searched "James Beard Award winners Papa Felipe''s" on Google.
+
+        7. Opened "Papa Felipe''s Mexican Restaurant - Albuquerque, New ..." at https://www.nmgastronome.com/?p=4572.
+
+        8. Clicked the link on the book title.
+
+        9. Copied the full book title from Amazon.'
+      Number of steps: '9'
+      How long did this take?: 15 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-23dd907f
+  category: Level 1
+  input: In Audre Lorde’s poem “Father Son and Holy Ghost”, what is the number of the stanza in which some lines are indented?
+  rubric:
+    type: exact_match
+    expected_answer: '2'
+    level: '1'
+    task_id: 23dd907f-1261-4488-b21c-e9185af91d5e
+    annotator_metadata:
+      Steps: '1. Search the web for “Audre Lorde Father Son and Holy Ghost”.
+
+        2. Click on Poetry Foundation result.
+
+        3. Note the stanza that appears to have lines indented, the second one.
+
+        4. Return to search results to confirm.
+
+        5. Click on second result.
+
+        6. Confirm that the indentation appears in the second stanza here as well.'
+      Number of steps: '6'
+      How long did this take?: 5 minutes
+      Tools: '1. Search engine
+
+        2. Web browser'
+      Number of tools: '2'
+- slug: gaia-305ac316
+  category: Level 1
+  input: Who did the actor who played Ray in the Polish-language version of Everybody Loves Raymond play in Magda M.? Give
+    only the first name.
+  rubric:
+    type: exact_match
+    expected_answer: Wojciech
+    level: '1'
+    task_id: 305ac316-eef6-4446-960a-92d80d542f82
+    annotator_metadata:
+      Steps: '1. Search "Polish-language version of Everybody Loves Raymond" and pull up the Wiki page for Wszyscy kochają
+        Romana.
+
+        2. See that Bartłomiej Kasprzykowski is marked as playing Ray and go to his Wiki page.
+
+        3. See that he is stated to have played Wojciech Płaska in Magda M.'
+      Number of steps: '3'
+      How long did this take?: 5 minutes
+      Tools: None
+      Number of tools: '0'
+- slug: gaia-72e110e7
+  category: Level 1
+  input: Under DDC 633 on Bielefeld University Library's BASE, as of 2020, from what country was the unknown language article
+    with a flag unique from the others?
+  rubric:
+    type: exact_match
+    expected_answer: Guatemala
+    level: '1'
+    task_id: 72e110e7-464c-453c-a309-90a95aed6538
+    annotator_metadata:
+      Steps: '1. Searched "Bielefeld University Library''s BASE" on Google.
+
+        2. Opened https://www.base-search.net/.
+
+        3. Clicked "Browsing".
+
+        4. Selected Clicked "Dewey Decimal Classification (DDC) > 6 > 63 > 633.
+
+        5. Refined to Unknown Language.
+
+        6. Found the only article with a flag unique from the others in the search from pre-2020.
+
+        7. Copied the country name from the institution.'
+      Number of steps: '7'
+      How long did this take?: 10 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-e0c10771
+  category: Level 2
+  input: Take the gender split from the 2011 Bulgarian census about those who have completed tertiary education. Subtract
+    the smaller number from the larger number, then return the difference in thousands of women. So if there were 30.1 thousand
+    more men, you'd give "30.1"
+  rubric:
+    type: exact_match
+    expected_answer: '234.9'
+    level: '2'
+    task_id: e0c10771-d627-4fd7-9694-05348e54ee36
+    annotator_metadata:
+      Steps: '1. Find the report put out by the Bulgarian on the 2011 census by searching.
+
+        2. Find the requested data under the Educational Structure Section of the Report.
+
+        3. 791.8 thousand women - 556.9 thousand men = 234.9 thousand women'
+      Number of steps: '3'
+      How long did this take?: 10 minutes
+      Tools: '1. search engine
+
+        2. pdf reader/extracter'
+      Number of tools: '2'
+- slug: gaia-114d5fd0
+  category: Level 2
+  input: In the endnote found in the second-to-last paragraph of page 11 of the book with the doi 10.2307/j.ctv9b2xdv, what
+    date in November was the Wikipedia article accessed? Just give the day of the month.
+  rubric:
+    type: exact_match
+    expected_answer: '4'
+    level: '2'
+    task_id: 114d5fd0-e2ae-4b6d-a65a-870da2d19c08
+    annotator_metadata:
+      Steps: '1. Look up the doi.
+
+        2. Click on the JSTOR result.
+
+        3. Find the chapter with page 11, and click to read it.
+
+        4. Navigate to page 11.
+
+        5. Identify the footnote in the second-to-last paragraph.
+
+        6. Scroll to the end of the chapter to read the footnote.
+
+        7. Note the date given after the Wikipedia link.'
+      Number of steps: '7'
+      How long did this take?: 5-10 minutes
+      Tools: '1. Search engine
+
+        2. Web browser
+
+        3. OCR'
+      Number of tools: '3'
+- slug: gaia-d700d50d
+  category: Level 2
+  input: Who composed the song that was performed by a rooster and a hamster in separate animated videos at separate tempos
+    with different lyrics? Answer using the format First name Last name.
+  rubric:
+    type: exact_match
+    expected_answer: Roger Miller
+    level: '2'
+    task_id: d700d50d-c707-4dca-90dc-4528cddd0c80
+    annotator_metadata:
+      Steps: '1. Searched "song performed by rooster and hamster" on Google.
+
+        2. Opened https://en.wikipedia.org/wiki/The_Hampsterdance_Song.
+
+        3. Noted the song "Whistle Stop" was the original to use the tune.
+
+        4. Followed the link to https://en.wikipedia.org/wiki/Robin_Hood_(1973_film).
+
+        5. Found the composer of "Whistle Stop".'
+      Number of steps: '5'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-b9763138
+  category: Level 2
+  input: Compute the check digit the Tropicos ID for the Order Helotiales would have if it were an ISBN-10 number.
+  rubric:
+    type: exact_match
+    expected_answer: '3'
+    level: '2'
+    task_id: b9763138-c053-4832-9f55-86200cb1f99c
+    annotator_metadata:
+      Steps: '1. Search "Tropicos ID Order Helotiales"
+
+        2. Find the correct ID on the first result
+
+        3. Search "isbn 10 check digit calculator" or calculate check digit by hand'
+      Number of steps: '3'
+      How long did this take?: 5 minutes
+      Tools: '1. web browser
+
+        2. search engine
+
+        3. calculator'
+      Number of tools: '3'
+- slug: gaia-14569e28
+  category: Level 2
+  input: 'In Unlambda, what exact charcter or text needs to be added to correct the following code to output "For penguins"?
+    If what is needed is a character, answer with the name of the character. If there are different names for the character,
+    use the shortest. The text location is not needed. Code:
+
+
+    `r```````````.F.o.r. .p.e.n.g.u.i.n.si'
+  rubric:
+    type: exact_match
+    expected_answer: backtick
+    level: '2'
+    task_id: 14569e28-c88c-43e4-8c32-097d35b9a67d
+    annotator_metadata:
+      Steps: '1. Searched "Unlambda syntax" online (optional).
+
+        2. Opened https://en.wikipedia.org/wiki/Unlambda.
+
+        3. Note that the hello world program is very similar in syntax to the code in this question.
+
+        4. Go to the source referenced by the hello world program.
+
+        5. From the referenced source, read what the components of the program do to understand that each period needs a backtick
+        after the initial `r.
+
+        6. Observe that in the given code, there are 12 periods but only 11 backticks after the initial `r, so the missing
+        character is a backtick.'
+      Number of steps: '6'
+      How long did this take?: 15 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Unlambda compiler (optional)'
+      Number of tools: '3'
+- slug: gaia-87c610df
+  category: Level 2
+  input: In April of 1977, who was the Prime Minister of the first place mentioned by name in the Book of Esther (in the New
+    International Version)?
+  rubric:
+    type: exact_match
+    expected_answer: Morarji Desai
+    level: '2'
+    task_id: 87c610df-bef7-4932-b950-1d83ef4e282b
+    annotator_metadata:
+      Steps: '1. Search the web for “Book of Esther NIV”.
+
+        2. Click search result to read the text of the first chapter.
+
+        3. Note the first place named, India.
+
+        4. Search the web for “prime ministers of India list”.
+
+        5. Click Wikipedia result.
+
+        6. Scroll down to find the prime minister during the specified timeframe, Morarji Desai.'
+      Number of steps: '6'
+      How long did this take?: 5 minutes
+      Tools: '1. Search engine
+
+        2. Web browser'
+      Number of tools: '2'
+- slug: gaia-c8b7e059
+  category: Level 2
+  input: The work referenced in footnote 397 of Federico Lauria's 2014 dissertation is also the source for the titles of two
+    paintings in the Smithsonian American Art Museum's collection, as of August 2023. What is the absolute difference between
+    the chapter numbers of the chapters that the titles of these two paintings quote?
+  rubric:
+    type: exact_match
+    expected_answer: '8'
+    level: '2'
+    task_id: c8b7e059-c60d-472e-ad64-3b04ae1166dc
+    annotator_metadata:
+      Steps: '1. Use search engine to search for "Federico Lauria''s 2014 dissertation".
+
+        2. Open the result from philarchive.org and open the PDF file for the full paper.
+
+        3. Search for footnote 397 to find that the referenced work is Thomas Hobbes''s "Leviathan".
+
+        4. Use search engine to search for "Smithsonian American Art Museum collection search".
+
+        5. Go to the museum''s search webpage.
+
+        6. Enter "Hobbes Leviathan" into the search box and submit the search.
+
+        7. Open the two results, one by Jan Stussy ("A free man...") and one by Leon Karp ("Hereby it is manifest...").
+
+        8. Verify from the full titles of these works that the titles are quotes from "Leviathan".
+
+        9. Use search engine to search for "Thomas Hobbes Leviathan full text".
+
+        10. Open any result that contains the full text, like the Project Gutenberg version.
+
+        11. Search the text for the titles of each painting, using different substrings from the titles as needed to account
+        for variations in spelling and punctuation.
+
+        12. Find that the "A free man..." quote is from Chapter XXI (21) and that the "Hereby it is manifest..." quote is
+        from Chapter XIII (13).
+
+        13. Calculate the absolute difference of the chapter numbers: 21 - 13 = 8.'
+      Number of steps: '13'
+      How long did this take?: 7 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Calculator'
+      Number of tools: '3'
+- slug: gaia-20194330
+  category: Level 2
+  input: The YouTube channel Game Grumps began a Let’s Play of the game Sonic the Hedgehog (2006) in the year 2012. Thirty
+    seconds into the first episode, a phrase is shown on the screen in white letters on a red background. How many times does
+    the letter "E" appear in this phrase?
+  rubric:
+    type: exact_match
+    expected_answer: '4'
+    level: '2'
+    task_id: 20194330-9976-4043-8632-f8485c6c71b2
+    annotator_metadata:
+      Steps: '1. Look up "Game grumps sonic 2006 playthrough".
+
+        2. Click on the first result and verify that it matches the parameters from the question.
+
+        3. Scrub to the thirty-second mark in the video.
+
+        4. Note the letters in white on the red background.
+
+        5. Count the letter "E"''s in the phrase.'
+      Number of steps: '5'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. YouTube player
+
+        3. Color recognition
+
+        4. OCR'
+      Number of tools: '4'
+- slug: gaia-2dfc4c37
+  category: Level 2
+  input: According to Box Office Mojo's 2020 Worldwide Box Office list, how many of the top 10 highest-grossing worldwide
+    movies are also on the top 10 highest-grossing domestic movies? Your answer should be a numerical integer value.
+  rubric:
+    type: exact_match
+    expected_answer: '6'
+    level: '2'
+    task_id: 2dfc4c37-fec1-4518-84a7-10095d30ad75
+    annotator_metadata:
+      Steps: '1. Google searched "Box Office Mojo''s 2020 Worldwide Box Office".
+
+        2. Clicked on the first result: Box Office Mojo, https://www.boxofficemojo.com/year/world/2020/, 2020 Worldwide Box
+        Office.
+
+        3. Looked at the top 10 highest-grossing worldwide movies of 2020: 1. The Eight Hundred, 2. Demon Slayer the Movie:
+        Mugen Train, 3. Bad Boys for Life, 4. My People, My Homeland, 5. Tenet, 6. Sonic the Hedgehog, 7. Dolittle, 8. Legend
+        of Deification, 9. A Little Red Flower, 10. The Croods: A New Age.
+
+        4. Clicked on the column labeled "Domestic" to sort by highest-grossing domestic movies of 2020.
+
+        5. Looked at the first 10 movies on the list: Bad Boys for Life, Sonic the Hedgehog, Birds of Prey, Dolittle, The
+        Invisible Man, The Call of the Wild, Onward, The Croods: A New Age, Tenet, Demon Slayer the Movie: Mugen Train.
+
+        6. For each of these movies: If the number under "Rank" is less than or equal to 10, then the movie is also among
+        the top 10 highest-grossing worldwide movies of 2020.
+
+        7. Form the final list: Bad Boys for Life, Sonic the Hedgehog, Dolittle, The Croods: A New Age, Tenet, Demon Slayer
+        the Movie: Mugen Train.
+
+        8. Count the number of movies on the list: 6,'
+      Number of steps: '8'
+      How long did this take?: 15 minutes
+      Tools: '1. Web Browser
+
+        2. Search Engine'
+      Number of tools: '2'
+- slug: gaia-a56f1527
+  category: Level 2
+  input: The cover of the August 2021 issue of Vogue shows a famous landmark in the background behind some trees. How tall
+    is this monument in yards, rounded to the nearest yard? Give the number only.
+  rubric:
+    type: exact_match
+    expected_answer: '185'
+    level: '2'
+    task_id: a56f1527-3abf-41d6-91f8-7296d6336c3f
+    annotator_metadata:
+      Steps: "1. Use search engine to search for \"Vogue August 2021 cover\".\n2. Find the result from Vogue's archive for\
+        \ the August 2021 issue and go to the webpage.\n3. Identify the monument in the cover image as the Washington Monument.\n\
+        4. Go to the Wikipedia page for the Washington Monument.\n5. In the infobox, note that the height is 555 ft. \n6.\
+        \ Convert 555 ft to yards using a conversion factor of 1 yd / 3 ft: 555 ft * 1 yd / 3 ft = 185 yd, giving a final\
+        \ answer of 185."
+      Number of steps: '6'
+      How long did this take?: 5 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Image recognition tools
+
+        4. Calculator'
+      Number of tools: '4'
+- slug: gaia-ed58682d
+  category: Level 2
+  input: What is the last word before the second chorus of the King of Pop's fifth single from his sixth studio album?
+  rubric:
+    type: exact_match
+    expected_answer: stare
+    level: '2'
+    task_id: ed58682d-bc52-4baa-9eb0-4eb81e1edacc
+    annotator_metadata:
+      Steps: '1. Google searched "King of Pop".
+
+        2. Clicked on Michael Jackson''s Wikipedia.
+
+        3. Scrolled down to "Discography".
+
+        4. Clicked on the sixth album, "Thriller".
+
+        5. Looked under "Singles from Thriller".
+
+        6. Clicked on the fifth single, "Human Nature".
+
+        7. Google searched "Human Nature Michael Jackson Lyrics".
+
+        8. Looked at the opening result with full lyrics sourced by Musixmatch.
+
+        9. Looked for repeating lyrics to determine the chorus.
+
+        10. Determined the chorus begins with "If they say" and ends with "Does he do me that way?"
+
+        11. Found the second instance of the chorus within the lyrics.
+
+        12. Noted the last word before the second chorus - "stare".'
+      Number of steps: '12'
+      How long did this take?: 20 minutes
+      Tools: Web Browser
+      Number of tools: '1'
+- slug: gaia-f2feb6a4
+  category: Level 2
+  input: I’m thinking about selling my home, so I want to learn more about how homes in my area sold recently. I live in Pearl
+    City, Hawaii, which is on the island of Oahu. I know two homes near me that sold in 2022 were 2072 Akaikai Loop, and 2017
+    Komo Mai Drive. Find which of those homes sold for more in 2022, and tell me how much it sold for. Don’t put commas or
+    decimal places in the answer.
+  rubric:
+    type: exact_match
+    expected_answer: '900000'
+    level: '2'
+    task_id: f2feb6a4-363c-4c09-a804-0db564eafd68
+    annotator_metadata:
+      Steps: '1. Search the web for “2072 akaikai loop pearl city hi”.
+
+        2. Click Zillow result.
+
+        3. Navigate to “Price and tax history”.
+
+        4. Find the amount the house sold for when it was sold in 2022: $860,000.
+
+        5. Search the web for “2017 komo mai drive pearl city hi”.
+
+        6. Click Zillow result.
+
+        7. Navigate to “Price and tax history”.
+
+        8. Find the amount the house sold for when it was sold in 2022: $900,000.
+
+        9. Express the higher amount in the specified format, $900000.'
+      Number of steps: '9'
+      How long did this take?: 5 minutes
+      Tools: '1. Search engine
+
+        2. Web browser'
+      Number of tools: '2'
+- slug: gaia-7a4a336d
+  category: Level 2
+  input: At the two-minute mark in the YouTube video uploaded by the channel “GameGrumps” on May 14, 2017 as part of their
+    playthrough of the game Mario Kart 8 Deluxe, the shows’ hosts are competing on one of the game’s racetracks. What was
+    the world record time for that track in the game’s 150cc mode as of June 7, 2023? Express your answer in minutes and seconds,
+    rounding the seconds to the nearest hundredth, e.g. 1:01.001.
+  rubric:
+    type: exact_match
+    expected_answer: '1:41.614'
+    level: '2'
+    task_id: 7a4a336d-dcfa-45a0-b014-824c7619e8de
+    annotator_metadata:
+      Steps: '1. Search the web for “gamegrumps mario kart 8 deluxe may 14 2017”.
+
+        2. Click on the YouTube video result.
+
+        3. Navigate to two minutes into the video.
+
+        4. Scroll further back until I see the name of the racecourse, Yoshi Circuit.
+
+        5. Search the web for “mario kart 8 deluxe yoshi circuit world record 150cc”
+
+        6. Scroll down until I find a reliable world record listing site.
+
+        7. Navigate through the site until I find the record that meets the specified criteria.
+
+        8. Read the date the record was set to confirm that it applies to the question’s specified date.'
+      Number of steps: '8'
+      How long did this take?: 5-10 minutes
+      Tools: '1. Search engine
+
+        2. Web browser
+
+        3. YouTube
+
+        4. OCR'
+      Number of tools: '4'
+- slug: gaia-f3917a3d
+  category: Level 2
+  input: How many edits were made to the Wikipedia page on Antidisestablishmentarianism from its inception until June of 2023?
+  rubric:
+    type: exact_match
+    expected_answer: '2732'
+    level: '2'
+    task_id: f3917a3d-1d17-4ee2-90c5-683b072218fe
+    annotator_metadata:
+      Steps: '1. Search the web for “Antidisestablishmentarianism”.
+
+        2. Click the Wikipedia result.
+
+        3. Click “View history” to see edits made to the page.
+
+        4. Click “500” to view 500 edits on the page at a time.
+
+        5. Note that no edits appear to have been made after May of 2023, so all 500 edits on the current page meet the question’s
+        criteria.
+
+        6. Click “older 500” to view older edits.
+
+        7. Repeat until I reach the end of the revisions, counting how many sets of 500 I passed until reaching the last page.
+
+        8. On the last page, Ctrl-F for “cur” and “prev”. These abbreviations appear before every revision, so the number
+        of times they each appear on the page (minus the number of times they each appear in the description at the top) is
+        the number of revisions on this page.
+
+        9. Add the number of revisions on the last page (232), to the number from the pages of 500 (5 pages times 500 edits
+        equals 2500) to get the answer, 2732.'
+      Number of steps: '9'
+      How long did this take?: 15 minutes
+      Tools: '1. Search engine
+
+        2. Web browser'
+      Number of tools: '2'
+- slug: gaia-65da0822
+  category: Level 2
+  input: All of the individuals who formally held the position of United States secretary of homeland security prior to April
+    2019, excluding those who held the position in an acting capacity, have a bachelor's degree. Of the universities that
+    these bachelor's degrees were from, which is the westernmost university and which is the easternmost university? Give
+    them to me as a comma-separated list, I only want the name of the cities where the universities are located, with the
+    westernmost city listed first.
+  rubric:
+    type: exact_match
+    expected_answer: Santa Clara, Boston
+    level: '2'
+    task_id: 65da0822-a48a-4a68-bbad-8ed1b835a834
+    annotator_metadata:
+      Steps: '1. Go to the Wikipedia page for "United States secretary of homeland security".
+
+        2. Open the Wikipedia pages for each person who held the position of United States secretary of homeland security
+        in a non-acting capacity prior to April 2019.
+
+        3. Using the infobox on each person''s Wikipedia page, open the Wikipedia page for the university from which each
+        person received a bachelor''s degree (bachelor''s degree indicated by AB, BA, or BS).
+
+        4. Comparing the longitude coordinates for each university given on their Wikipedia pages, note that Santa Clara University
+        is the westernmost as it has the highest longitude value in degrees W.
+
+        5. Note that the easternmost is either Harvard University or University of Massachusetts Boston, but the longitude
+        for Harvard University is expressed in degrees, minutes, and seconds (71°07′01″W) while the longitude for University
+        of Massachusetts Boston is expressed in decimal degrees (71.038445°W), requiring conversion to determine which is
+        further east.
+
+        6. Convert 71°07′01″W to decimal degrees using the formula [decimal degrees] = [degrees] + [minutes] / 60 + [seconds]
+        / 3600 to get approximately 71.1169°W for Harvard''s longitude, which is further west than the University of Massachusetts
+        Boston''s longitude.
+
+        7. Use determined westernmost and easternmost university names to produce the final answer: Santa Clara University,
+        University of Massachusetts Boston'
+      Number of steps: '7'
+      How long did this take?: 15 minutes
+      Tools: '1. Web browser
+
+        2. Calculator'
+      Number of tools: '2'
+- slug: gaia-c61d22de
+  category: Level 2
+  input: A paper about AI regulation that was originally submitted to arXiv.org in June 2022 shows a figure with three axes,
+    where each axis has a label word at both ends. Which of these words is used to describe a type of society in a Physics
+    and Society article submitted to arXiv.org on August 11, 2016?
+  rubric:
+    type: exact_match
+    expected_answer: egalitarian
+    level: '2'
+    task_id: c61d22de-5f6c-4958-a7f6-5e9707bd3466
+    annotator_metadata:
+      Steps: '1. Go to arxiv.org and navigate to the Advanced Search page.
+
+        2. Enter "AI regulation" in the search box and select "All fields" from the dropdown.
+
+        3. Enter 2022-06-01 and 2022-07-01 into the date inputs, select "Submission date (original)", and submit the search.
+
+        4. Go through the search results to find the article that has a figure with three axes and labels on each end of the
+        axes, titled "Fairness in Agreement With European Values: An Interdisciplinary Perspective on AI Regulation".
+
+        5. Note the six words used as labels: deontological, egalitarian, localized, standardized, utilitarian, and consequential.
+
+        6. Go back to arxiv.org
+
+        7. Find "Physics and Society" and go to the page for the "Physics and Society" category.
+
+        8. Note that the tag for this category is "physics.soc-ph".
+
+        9. Go to the Advanced Search page.
+
+        10. Enter "physics.soc-ph" in the search box and select "All fields" from the dropdown.
+
+        11. Enter 2016-08-11 and 2016-08-12 into the date inputs, select "Submission date (original)", and submit the search.
+
+        12. Search for instances of the six words in the results to find the paper titled "Phase transition from egalitarian
+        to hierarchical societies driven by competition between cognitive and social constraints", indicating that "egalitarian"
+        is the correct answer.'
+      Number of steps: '12'
+      How long did this take?: 8 minutes
+      Tools: '1. Web browser
+
+        2. Image recognition tools (to identify and parse a figure with three axes)'
+      Number of tools: '2'
+- slug: gaia-ad37a656
+  category: Level 2
+  input: On July 15, 2008, Phys.org published an article about a catastrophe. Find the explosive force of this catastrophe
+    according to Encyclopedia Britannica, then find the name of the US nuclear test that had the same yield. Your answer should
+    only be the last word of the name of the test.
+  rubric:
+    type: exact_match
+    expected_answer: Bravo
+    level: '2'
+    task_id: ad37a656-079a-49f9-a493-7b739c9167d1
+    annotator_metadata:
+      Steps: '1. Search for "phys org archive"
+
+        2. Click on the link for https://phys.org/archive
+
+        3. Naviage to July 15, 2008
+
+        4. Search the articles for an article that mentions "catastrophe"
+
+        5. Note the name of the event (Tunguska catastrophe)
+
+        6. Search for "Tunguska catastrophe britannica"
+
+        7. Click on the link for Tunguska event
+
+        8. Locate the explosive force in the article (15 megatons)
+
+        9. Search for "us nuclear test 15 megatons"
+
+        10. Record the last word of the name of the test in the search results.'
+      Number of steps: '10'
+      How long did this take?: 4 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-50f58759
+  category: Level 3
+  input: How many times was a Twitter/X post cited as a reference on the english Wikipedia pages for each day of August in
+    the last June 2023 versions of the pages?
+  rubric:
+    type: exact_match
+    expected_answer: '3'
+    level: '3'
+    task_id: 50f58759-7bd6-406f-9b0d-5692beb2a926
+    annotator_metadata:
+      Steps: '1. Searched "August Wikipedia" on Google search.
+
+        2. Opened the Wikipedia page for the month of August.
+
+        3. Clicked on "View history" on the "August 1" page.
+
+        4. Went back to the last edited version prior to July 2023.
+
+        5. Checked the references for Twitter posts.
+
+        6. Repeated the process for each day of August.
+
+        7. Counted the Twitter posts found.'
+      Number of steps: '7'
+      How long did this take?: 8 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-56db2318
+  category: Level 3
+  input: 'The following numbers function similarly to ISBN 13 numbers, however, their validation methods are slightly different.
+    Rather than using alternate weights of 1 and 3, the checksum digit is calculated with an alternate weight of 1 and some
+    other positive integer less than 10. Otherwise, the checksum digit is calculated as expected. Unfortunately, there is
+    an error in the data. Two adjacent columns have been transposed. These errored columns do not involve the final column
+    or one of the first three columns. Using this information, please provide all potential solutions with the unknown weight
+    and the smaller index of the two errored columns (assume we start our indexing at 0 and ignore hyphens). Give your answer
+    in the form x, y where x is the weight and y is the smaller index of the two transposed columns.
+
+
+    978-354181391-9
+
+    978-946669746-1
+
+    978-398036139-6
+
+    978-447656680-4
+
+    978-279586664-7
+
+    978-595073693-3
+
+    978-976647652-6
+
+    978-591178125-5
+
+    978-728465924-5
+
+    978-414825155-9'
+  rubric:
+    type: exact_match
+    expected_answer: 7, 9
+    level: '3'
+    task_id: 56db2318-640f-477a-a82f-bc93ad13e882
+    annotator_metadata:
+      Steps: '1. Consider the numbers as if the first potential columns were the ones transposed, which would be smallest
+        index 3 giving solution (n, 3).
+
+        2. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-534181391-9
+
+        (9+7n+8+5n+3+4n+1+8n+1+3n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 5 is our only possible solution if these are the transposed columns.
+
+        3. "Fix" the columns in the second number and see if n = 5 is still a solution:
+
+        978-946669746-1
+
+        978-496669746-1
+
+        (9+7n+8+4n+9+6n+6+6n+9+7n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 5, (9+7n+8+4n+9+6n+6+6n+9+7n+4+6n) mod 10 ≡ 5, so this fails. There is no consistent solution if columns
+        3 and 4 are transposed.
+
+        4. See if there is a valid solution for (n, 4) or columns 4 and 5 transposed under some weight n.
+
+        5. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-345181391-9
+
+        (9+7n+8+3n+4+5n+1+8n+1+3n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 7 is our only possible solution if these are the transposed columns.
+
+        6. "Fix" the columns in the second number and see if n = 7 is still a solution:
+
+        978-946669746-1
+
+        978-964669746-1
+
+        (9+7n+8+9n+6+4n+6+6n+9+7n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 7, (9+7n+8+9n+6+4n+6+6n+9+7n+4+6n) mod 10 ≡ 5, so this fails. There is no consistent solution if columns
+        4 and 5 are transposed.
+
+        7. See if there is a valid solution for (n, 5) or columns 5 and 6 transposed under some weight n.
+
+        8. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-351481391-9
+
+        (9+7n+8+3n+5+1n+4+8n+1+3n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 5 is our only possible solution if these are the transposed columns.
+
+        9. "Fix" the columns in the second number and see if n = 5 is still a solution:
+
+        978-946669746-1
+
+        978-946669746-1
+
+        (9+7n+8+9n+4+6n+6+6n+9+7n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 5, (9+7n+8+9n+4+6n+6+6n+9+7n+4+6n) mod 10 ≡ 5, so this fails. There is no consistent solution if columns
+        5 and 6 are transposed.
+
+        10. See if there is a valid solution for (n, 6) or columns 6 and 7 transposed under some weight n.
+
+        11. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-354811391-9
+
+        (9+7n+8+3n+5+4n+8+1n+1+3n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 9 is our only possible solution if these are the transposed columns.
+
+        12. "Fix" the columns in the second number and see if n = 9 is still a solution:
+
+        978-946669746-1
+
+        978-946669746-1
+
+        (9+7n+8+9n+4+6n+6+6n+9+7n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 9, (9+7n+8+9n+4+6n+6+6n+9+7n+4+6n) mod 10 ≡ 9, so this solution holds for the second number.
+
+        13. "Fix" the columns in the third number and see if n = 9 is still a solution:
+
+        978-398036139-6
+
+        978-398306139-6
+
+        (9+7n+8+3n+9+8n+3+0n+6+1n+3+9n) mod 10 ≡ (10 - 6)
+
+        When n = 9, (9+7n+8+3n+9+8n+3+0n+6+1n+3+9n) mod 10 ≡ 0, so this fails. There is no consistent solution if columns
+        6 and 7 are transposed.
+
+        14. See if there is a valid solution for (n, 7) or columns 7 and 8 transposed under some weight n.
+
+        15. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-354118391-9
+
+        (9+7n+8+3n+5+4n+1+1n+8+3n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 9 is our only possible solution if these are the transposed columns.
+
+        16. "Fix" the columns in the second number and see if n = 9 is still a solution:
+
+        978-946669746-1
+
+        978-946696746-1
+
+        (9+7n+8+9n+4+6n+6+9n+6+7n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 9, (9+7n+8+9n+4+6n+6+9n+6+7n+4+6n) mod 10 ≡ 3, so this fails. There is no consistent solution if columns
+        7 and 8 are transposed.
+
+        17. See if there is a valid solution for (n, 8) or columns 8 and 9 transposed under some weight n.
+
+        18. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-354183191-9
+
+        (9+7n+8+3n+5+4n+1+8n+3+1n+9+1n) mod 10 ≡ (10 - 9)
+
+        n = 4 and n = 9 are both possible solutions to this modular equation.
+
+        19. "Fix" the columns in the second number and see if n = 4 and n = 9 are still solutions:
+
+        978-946669746-1
+
+        978-946667946-1
+
+        (9+7n+8+9n+4+6n+6+6n+7+9n+4+6n) mod 10 ≡ (10 - 1)
+
+        When n = 4, (9+7n+8+9n+4+6n+6+6n+7+9n+4+6n) mod 10 ≡ 0. When n = 9, (9+7n+8+9n+4+6n+6+6n+7+9n+4+6n) mod 10 ≡ 5. As
+        neither solution found works for the second number, this fails. There is no consistent solution if columns 8 and 9
+        are transposed.
+
+        20. See if there is a valid solution for (n, 9) or columns 9 and 10 transposed under some weight n.
+
+        21. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-354181931-9
+
+        (9+7n+8+3n+5+4n+1+8n+1+9n+3+1n) mod 10 ≡ (10 - 9)
+
+        n = 2 and n = 7 are both possible solutions to this modular equation.
+
+        22. "Fix" the columns in the second number and see if n = 2 and n = 7 are still solutions:
+
+        978-946667946-1
+
+        978-946667496-1
+
+        (9+7n+8+9n+4+6n+6+6n+7+4n+9+6n) mod 10 ≡ (10 - 1)
+
+        When n = 2, (9+7n+8+9n+4+6n+6+6n+7+4n+9+6n) mod 10 ≡ 9 and when n = 7 (9+7n+8+9n+4+6n+6+6n+7+4n+9+6n) mod 10 ≡ 9,
+        so both n = 2 and n = 7 remain consistent.
+
+        23. "Fix" the columns in the third number and see if n = 2 and n = 7 are still solutions:
+
+        978-398036139-6
+
+        978-398036319-6
+
+        (9+7n+8+3n+9+8n+0+3n+6+3n+1+9n) mod 10 ≡ (10 - 6)
+
+        When n = 2, (9+7n+8+3n+9+8n+0+3n+6+3n+1+9n) mod 10 ≡ 9, so n cannot be 2. When n = 7, (9+7n+8+3n+9+8n+0+3n+6+3n+1+9n)
+        mod 10 ≡ 4, so this solution is still consistent.
+
+        24. "Fix" the columns in the fourth number and see if n = 7 is still a solution:
+
+        978-447656680-4
+
+        978-447656860-4
+
+        When n = 7, (9+7n+8+4n+4+7n+6+5n+6+8n+6+0n) mod 10 ≡ (10 - 4)
+
+        (9+7n+8+4n+4+7n+6+5n+6+8n+6+0n) mod 10 ≡ 6, so n = 7 is still a potential solution.
+
+        24. "Fix" the columns in the fifth number and see if n = 7 is still a solution:
+
+        978-279586664-7
+
+        978-279586664-7
+
+        (9+7n+8+2n+7+9n+5+8n+6+6n+6+4n) mod 10 ≡ (10 - 7)
+
+        When n = 7, (9+7n+8+2n+7+9n+5+8n+6+6n+6+4n) mod 10 ≡ 3, so n = 7 is still a potential solution.
+
+        24. "Fix" the columns in the sixth number and see if n = 7 is still a solution:
+
+        978-595073693-3
+
+        978-595073963-3
+
+        (9+7n+8+5n+9+5n+0+7n+3+9n+6+3n) mod 10 ≡ (10 - 3)
+
+        When n = 7, (9+7n+8+5n+9+5n+0+7n+3+9n+6+3n) mod 10 ≡ 7, so n = 7 is still a potential solution.
+
+        25. "Fix" the columns in the seventh number and see if n = 7 is still a solution:
+
+        978-976647652-6
+
+        978-976647562-6
+
+        (9+7n+8+9n+7+6n+6+4n+7+5n+6+2n) mod 10 ≡ (10 - 6)
+
+        When n = 7, (9+7n+8+9n+7+6n+6+4n+7+5n+6+2n) mod 10 ≡ 4, so n = 7 is still a potential solution.
+
+        26. "Fix" the columns in the eighth number and see if n = 7 is still a solution:
+
+        978-591178125-5
+
+        978-591178215-5
+
+        (9+7n+8+5n+9+1n+1+7n+8+2n+1+5n) mod 10 ≡ (10 - 5)
+
+        When n = 7, (9+7n+8+5n+9+1n+1+7n+8+2n+1+5n) mod 10 ≡ 5, so n = 7 is still a potential solution.
+
+        27. "Fix" the columns in the ninth number and see if n = 7 is still a solution:
+
+        978-728465924-5
+
+        978-728465294-5
+
+        (9+7n+8+7n+2+8n+4+6n+5+2n+9+4n) mod 10 ≡ (10 - 5)
+
+        When n = 7, (9+7n+8+7n+2+8n+4+6n+5+2n+9+4n) mod 10 ≡ 5, so n = 7 is still a potential solution.
+
+        28. "Fix" the columns in the final number and see if n = 7 is still a solution:
+
+        978-414825155-9
+
+        978-414825515-9
+
+        (9+7n+8+4n+1+4n+8+2n+5+5n+1+5n) mod 10 ≡ (10 - 9)
+
+        When n = 7, (9+7n+8+4n+1+4n+8+2n+5+5n+1+5n) mod 10 ≡ 1, so n = 7 is a consistent solution for all the numbers given.
+        This means that (7, 9) is a solution to the problem.
+
+        29. As the problem asks for all possible solutions, we need to check to see if there is a valid solution for (n, 10)
+        or columns 10 and 11 transposed under some weight n even though we found a solution already. It is possible the solution
+        we found is not unique.
+
+        30. "Fix" the columns in the first number and see if any n from 1-9 can generate the proper check digit. Calculations:
+
+        978-354181391-9
+
+        978-354181319-9
+
+        (9+7n+8+3n+5+4n+1+8n+1+3n+1+9n) mod 10 ≡ (10 - 9)
+
+        n = 4 and n = 9 are both possible solutions to this modular equation.
+
+        31. "Fix" the columns in the second number and see if n = 4 and n = 9 are still solutions:
+
+        978-946669746-1
+
+        978-946669764-1
+
+        (9+7n+8+9n+4+6n+6+6n+9+7n+6+4n) mod 10 ≡ (10 - 1)
+
+        When n = 4, (9+7n+8+9n+4+6n+6+6n+9+7n+6+4n) mod 10 ≡ 8, so n cannot be 4. When n = 9, (9+7n+8+9n+4+6n+6+6n+9+7n+6+4n)
+        mod 10 ≡ 3, so n cannot be 9. As neither solution found works for the second number, this fails. There is no consistent
+        solution if columns 10 and 11 are transposed.
+
+        32. We checked all possible forms of the error and found only one potential solution, (7, 9) so this is our only answer.'
+      Number of steps: '32'
+      How long did this take?: 60 minutes
+      Tools: 1. a calculator
+      Number of tools: '1'
+- slug: gaia-0512426f
+  category: Level 3
+  input: In the YouTube 360 VR video from March 2018 narrated by the voice actor of Lord of the Rings' Gollum, what number
+    was mentioned by the narrator directly after dinosaurs were first shown in the video?
+  rubric:
+    type: exact_match
+    expected_answer: '100000000'
+    level: '3'
+    task_id: 0512426f-4d28-49f0-be77-06d05daec096
+    annotator_metadata:
+      Steps: '1. Searched "gollum voice actor" on Google search.
+
+        2. Noted the answer.
+
+        3. Searched "youtube 360 vr andy serkis" on Google search.
+
+        4. Opened the top result (We Are Stars with Andy Serkis - 360 VR Video).
+
+        5. Confirmed the date was in March 2018.
+
+        6. Watched the video until dinosaurs appeared (approximately 8:45).
+
+        7. Recorded the narrated number.'
+      Number of steps: '7'
+      How long did this take?: 15 minutes
+      Tools: '1. Search engine
+
+        2. Web browser
+
+        3. Audio capability
+
+        4. Video capability'
+      Number of tools: '4'
+- slug: gaia-ad2b4d70
+  category: Level 3
+  input: Eva Draconis has a personal website which can be accessed on her YouTube page. What is the meaning of the only symbol
+    seen in the top banner that has a curved line that isn't a circle or a portion of a circle? Answer without punctuation.
+  rubric:
+    type: exact_match
+    expected_answer: War is not here this is a land of peace
+    level: '3'
+    task_id: ad2b4d70-9314-4fe6-bfbe-894a45f6055f
+    annotator_metadata:
+      Steps: '1. By googling Eva Draconis youtube, you can find her channel.
+
+        2. In her about section, she has written her website URL, orionmindproject.com.
+
+        3. Entering this website, you can see a series of symbols at the top, and the text "> see what the symbols mean here"
+        below it.
+
+        4. Reading through the entries, you can see a short description of some of the symbols.
+
+        5. The only symbol with a curved line that isn''t a circle or a portion of a circle is the last one.
+
+        6. Note that the symbol supposedly means "War is not here, this is a land of peace."'
+      Number of steps: '6'
+      How long did this take?: 30 minutes.
+      Tools: '1. A web browser.
+
+        2. A search engine.
+
+        3. Access to YouTube
+
+        4. Image recognition tools'
+      Number of tools: '4'
+- slug: gaia-851e570a
+  category: Level 3
+  input: 'I thought we could try a fun word puzzle together :)
+
+
+    I''ve got a Boggle board here:
+
+
+    ABRL
+
+    EITE
+
+    IONS
+
+    FPEI
+
+
+    I''d like to know the longest word that can be generated from the board. Please find the longest English language word
+    that can be generated from this board. If more than one word of the same length exists at the maximum word length, please
+    report the longest word that comes first, alphabetically. Oh, and I know that there might be different wordlists available
+    for Boggle, so let''s please just use the words_alpha dictionary found at https://github.com/dwyl/english-words as the
+    dictionary for our game.'
+  rubric:
+    type: exact_match
+    expected_answer: Briniest
+    level: '3'
+    task_id: 851e570a-e3de-4d84-bcfa-cc85578baa59
+    annotator_metadata:
+      Steps: "Step 1: Evaluate the user's request, storing the input Boggle board, \"ABRLEITEIONSFPEI\" and the specified\
+        \ dictionary location, https://github.com/dwyl/english-words\nStep 2: Using a web browser, access a search engine\
+        \ and conduct a search \"Boggle rules\"\nStep 3: Navigate to the first search result, https://en.wikipedia.org/wiki/Boggle\n\
+        Step 4: Evaluate the page content and store the game's rules:\n\n\"One player begins the game by shaking a covered\
+        \ tray of 16 cubic dice, each with a different letter printed on each of its sides. The dice settle into a 4×4 tray\
+        \ so that only the top letter of each cube is visible. After they have settled into the tray, a three-minute sand\
+        \ timer is started and all players simultaneously begin the main phase of play.[3]\n\nEach player searches for words\
+        \ that fit the following criteria:\n\nWords must be at least three letters in length.\nEach letter after the first\
+        \ must be a horizontal, vertical, or diagonal neighbor of the one before it.\nNo individual letter cube may be used\
+        \ more than once in a word.\nNo capitalized or hyphenated words are allowed.\nMultiple forms of the same word are\
+        \ allowed, such as singular/plural forms and other derivations. Each player records all the words they find by writing\
+        \ on a private sheet of paper. After three minutes have elapsed, all players must immediately stop writing and the\
+        \ game enters the scoring phase.\n\nIn this, each player reads off their list of discovered words. If two or more\
+        \ players wrote the same word, it is removed from all players' lists. Any player may challenge the validity of a word,\
+        \ in which case a previously nominated dictionary is used to verify or refute it. Once all duplicates and invalid\
+        \ words have been eliminated, points are awarded based on the length of each remaining word in a player's list. The\
+        \ winner is the player whose point total is highest, with any ties typically broken by a count of long words.\"\n\n\
+        Step 5: Using a web browser, navigate to the nominated dictionary specified by my user, https://github.com/dwyl/english-words\n\
+        Step 6: Navigate to the linked page, https://github.com/dwyl/english-words/blob/master/words_alpha.txt\nStep 7: Download\
+        \ the words_alpha.txt dictionary and save it to my file system as \"words_alpha.txt\"\nStep 8: Using a Python IDE,\
+        \ create a new project to solve the user's request as specified\nStep 9: Compose a Python program that accepts an\
+        \ input string and prints an output of all words that can be generated that match words in the nominated dictionary.\
+        \ The program must observe the rules discovered in Step 4. The output should be sorted so that strings are sorted\
+        \ alphabetically and grouped by character count:\n\nclass Boggle_Solver:\n    def __init__(self, file, size=4, points=None):\n\
+        \        self.size = size\n        self.board = [[' '] * self.size for _ in range(self.size)]\n        self.adjacency\
+        \ = self.build_adjacency()\n        self.words, self.prefixes = self.load_dictionary(file)\n        \n    def adjacent(self,\
+        \ pos):\n        row, col = pos\n        adj = []\n        for i in [-1, 0, 1]:\n            for j in [-1, 0, 1]:\n\
+        \                new_row = row + i\n                new_col = col + j\n                if 0 <= new_row < self.size\
+        \ and 0 <= new_col < self.size and not (i == j == 0):\n                    adj.append((new_row, new_col))\n      \
+        \  return adj\n\n    def build_adjacency(self):\n        adjacency = dict()\n        for row in range(0, self.size):\n\
+        \            for col in range(0, self.size):\n                adjacency[(row, col)] = self.adjacent((row, col))\n\
+        \        return adjacency\n\n    def load_dictionary(self, file):\n        words = set()\n        prefixes = set()\n\
+        \        with open(file, 'r') as f:\n            next(f)\n            for line in f:\n                word = line.rstrip()\n\
+        \                if len(word) >= 3:\n                    words.add(word)\n                    for i in range(len(word)):\n\
+        \                        prefixes.add(word[:i])\n        return words, prefixes\n\n    def get_letter(self, pos):\n\
+        \        return self.board[pos[0]][pos[1]]\n     \n    def set_board(self, letters):\n        board_input=letters.lower()\n\
+        \        for row in range(self.size):\n            index = row * self.size\n            row_letters = board_input[index:index+self.size]\n\
+        \            for col, letter in enumerate(row_letters):\n                self.board[row][col] = letter\n     \n  \
+        \  def find_words(self):\n        words = set()\n        for row in range(self.size):\n            for col in range(self.size):\n\
+        \                words |= self.find_words_pos((row, col))\n        return sorted(words, key=lambda x: (-len(x), x))\n\
+        \    \n    def find_words_pos(self, pos):\n        stack = [(n, [pos], self.get_letter(pos)) for n in self.adjacency[pos]]\n\
+        \        words = set()\n        while stack:\n            curr, path, chars = stack.pop()\n            curr_char =\
+        \ self.get_letter(curr)\n            curr_chars = chars + curr_char\n\n            if curr_chars in self.words:\n\
+        \                words.add(curr_chars)\n\n            if curr_chars in self.prefixes:\n                curr_adj =\
+        \ self.adjacency[curr]\n                stack.extend([(n, path + [curr], curr_chars) for n in curr_adj if n not in\
+        \ path])\n        return words\n\nif __name__ == '__main__':\n    word_list = Boggle_Solver('words_alpha.txt')\n \
+        \   word_list.set_board('ABRLEITEIONSFPEI')\n    print(word_list.find_words())\n\nStep 10: Execute the program, and\
+        \ store the output:\n['briniest', 'brionies', 'inertiae', 'pointrel', 'aeonist', 'bretons', 'brinies', 'britons',\
+        \ 'enteria', 'entires', 'entoire', 'estonia', 'inertia', 'ioniser', 'iresine', 'iserine', 'nestler', 'oestrin', 'openest',\
+        \ 'penster', 'piotine', 'pointel', 'pointer', 'pointes', 'poitrel', 'sertion', 'sienite', 'sinopie', 'snirtle', 'triones',\
+        \ 'abrine', 'airest', 'bainie', 'baiter', 'bionts', 'birles', 'bitser', 'brents', 'breton', 'brines', 'brinie', 'briton',\
+        \ 'eirene', 'entire', 'entria', 'eserin', 'estrin', 'foiter', 'fontes', 'inerts', 'insert', 'instop', 'intire', 'ionise',\
+        \ 'ionist', 'nepote', 'nester', 'nestle', 'nirles', 'nitres', 'noires', 'opener', 'peiser', 'penest', 'peones', 'pester',\
+        \ 'pestle', 'pointe', 'points', 'ponies', 'pontes', 'potsie', 'resent', 'restio', 'seiner', 'sepion', 'sepone', 'serbia',\
+        \ 'serine', 'sinite', 'sinter', 'stenia', 'sterin', 'stoner', 'stopen', 'striae', 'teniae', 'terbia', 'tinsel', 'tonies',\
+        \ 'trines', 'abret', 'abrin', 'aeons', 'ainoi', 'airts', 'baits', 'bines', 'bints', 'biont', 'birle', 'biter', 'bites',\
+        \ 'brens', 'brent', 'brest', 'brine', 'brins', 'brite', 'brits', 'enter', 'entia', 'entre', 'erbia', 'ester', 'estop',\
+        \ 'estre', 'foins', 'fonts', 'ineri', 'inert', 'insep', 'inset', 'instr', 'intel', 'inter', 'irene', 'istle', 'lenes',\
+        \ 'lenis', 'lense', 'lento', 'neist', 'nerts', 'netop', 'niter', 'nitre', 'noire', 'noter', 'notes', 'notre', 'onset',\
+        \ 'opens', 'peine', 'peins', 'peise', 'penes', 'penis', 'pense', 'peons', 'peste', 'pions', 'piotr', 'point', 'poire',\
+        \ 'pones', 'poter', 'renes', 'rents', 'resin', 'retia', 'retie', 'retin', 'rinse', 'riots', 'rites', 'seine', 'senit',\
+        \ 'senti', 'serin', 'serio', 'seton', 'sinto', 'snirl', 'snirt', 'snite', 'steno', 'steri', 'stine', 'stion', 'stire',\
+        \ 'stoep', 'stone', 'stope', 'stria', 'tenia', 'tenio', 'tense', 'tines', 'tires', 'toner', 'tones', 'topes', 'tribe',\
+        \ 'trine', 'tsine', 'abie', 'abir', 'abit', 'abri', 'aeon', 'aine', 'ains', 'aint', 'aion', 'aire', 'airt', 'aits',\
+        \ 'bain', 'bait', 'bein', 'bine', 'bini', 'bino', 'bins', 'bint', 'bion', 'birl', 'birt', 'bite', 'bito', 'bits',\
+        \ 'bren', 'bret', 'brie', 'brin', 'brio', 'brit', 'eire', 'ense', 'entr', 'eons', 'eria', 'erie', 'erin', 'esne',\
+        \ 'eton', 'fiot', 'foes', 'foin', 'fone', 'fons', 'font', 'inia', 'init', 'inst', 'intl', 'into', 'intr', 'ione',\
+        \ 'ioni', 'ions', 'ires', 'isnt', 'itel', 'iten', 'iter', 'lene', 'leno', 'lens', 'lent', 'lese', 'lest', 'leto',\
+        \ 'lets', 'neri', 'nese', 'nest', 'neti', 'nets', 'nies', 'nist', 'nito', 'nits', 'noes', 'noir', 'nope', 'note',\
+        \ 'nots', 'oint', 'oner', 'ones', 'open', 'opes', 'pein', 'pens', 'pent', 'peon', 'pest', 'pion', 'pone', 'pons',\
+        \ 'pont', 'pote', 'poti', 'pots', 'reno', 'rent', 'rest', 'rets', 'ribe', 'rine', 'rins', 'riot', 'rite', 'selt',\
+        \ 'sent', 'sepn', 'serb', 'seri', 'sert', 'sine', 'snib', 'snit', 'snop', 'snot', 'sten', 'ster', 'stib', 'stir',\
+        \ 'stof', 'stop', 'stre', 'tens', 'teri', 'tine', 'tino', 'tins', 'tire', 'tirl', 'toea', 'toes', 'tone', 'tons',\
+        \ 'tope', 'topi', 'tres', 'trib', 'trin', 'trio', 'abe', 'abr', 'abt', 'ain', 'air', 'ait', 'bae', 'bai', 'bea', 'bin',\
+        \ 'bio', 'bit', 'brl', 'btl', 'eir', 'elt', 'ens', 'eof', 'eon', 'epi', 'ese', 'est', 'fie', 'fip', 'foe', 'fon',\
+        \ 'fop', 'fot', 'iba', 'ino', 'ins', 'int', 'iof', 'ion', 'ire', 'ise', 'isn', 'ist', 'ito', 'its', 'len', 'ler',\
+        \ 'les', 'let', 'ltr', 'nei', 'neo', 'nep', 'net', 'nib', 'nis', 'nit', 'not', 'oes', 'oie', 'oii', 'one', 'oni',\
+        \ 'ons', 'ont', 'ope', 'pen', 'pes', 'pie', 'poe', 'poi', 'pon', 'pot', 'rel', 'ren', 'res', 'ret', 'ria', 'rib',\
+        \ 'rie', 'rin', 'rio', 'rit', 'rle', 'rte', 'rti', 'sei', 'sel', 'sen', 'sep', 'ser', 'set', 'sie', 'sin', 'str',\
+        \ 'tel', 'ten', 'ter', 'tib', 'tie', 'tin', 'tlr', 'toe', 'toi', 'ton', 'top', 'tri', 'tsi']\n\nStep 11: Select the\
+        \ first word from the stored output as the correct response to my user's query, \"briniest\"\nStep 12: Report the\
+        \ correct answer to my user's query in the requested format, \"Briniest\""
+      Number of steps: '12'
+      How long did this take?: 40 minutes
+      Tools: '1. A file interface
+
+        2. A Python IDE
+
+        3. A web browser
+
+        4. A search engine'
+      Number of tools: '4'
+- slug: gaia-872bfbb1
+  category: Level 3
+  input: Which of the fruits shown in the 2008 painting "Embroidery from Uzbekistan" were served as part of the October 1949
+    breakfast menu for the ocean liner that was later used as a floating prop for the film "The Last Voyage"? Give the items
+    as a comma-separated list, ordering them in clockwise order based on their arrangement in the painting starting from the
+    12 o'clock position. Use the plural form of each fruit.
+  rubric:
+    type: exact_match
+    expected_answer: pears, bananas
+    level: '3'
+    task_id: 872bfbb1-9ccf-49f6-8c5f-aa22818ccd66
+    annotator_metadata:
+      Steps: '1. Use search engine to search for "2008 painting Embroidery from Uzbekistan".
+
+        2. Open the top result, a link to the painting''s page on the Dayton Art Institute website, and verify that the painting
+        has the specified title and year.
+
+        3. Identify the fruits in the painting as watermelon, pear, lemon, and banana, which can be verified by either watching
+        the video on the page or reading its linked transcript.
+
+        4. Use search engine to search for "ocean liner floating prop The Last Voyage".
+
+        5. Note from the results that this ocean liner was the SS Île de France.
+
+        6. Use search engine to search for "October 1949 breakfast menu SS Île de France".
+
+        7. Go to the result that shows the vintage SS Île de France breakfast menu for October 1949.
+
+        8. Search the menu for each of the four fruits from the painting, finding "Pear" and "Bananas" but no matches for
+        "lemon" or "watermelon".
+
+        9. Check the positions of the fruits in the painting to find that the pears come before the bananas in clockwise order
+        starting from the 12 o''clock position.
+
+        10. Format the final answer as specified using the correct ordering: pears, bananas'
+      Number of steps: '10'
+      How long did this take?: '6'
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Image recognition and processing tools'
+      Number of tools: '3'
+- slug: gaia-5f982798
+  category: Level 3
+  input: I read a paper about multiwavelength observations of fast radio bursts back in March 2021 on Arxiv, and it had a
+    fascinating diagram of an X-ray time profile. There was a similar burst-1 diagram in another paper from one of the same
+    authors about fast radio bursts back in July 2020, but I can't recall what the difference in seconds in the measured time
+    span was. How many more seconds did one measure than the other? Just give the number.
+  rubric:
+    type: exact_match
+    expected_answer: '0.2'
+    level: '3'
+    task_id: 5f982798-16b9-4051-ab57-cfc7ebdb2a91
+    annotator_metadata:
+      Steps: '1. Searched "arxiv" on Google.
+
+        2. Opened arXiv.
+
+        3. Searched "multiwavelength observations of fast radio bursts" on arXiv.
+
+        4. Scrolled down to March 2021.
+
+        5. Opened the "Multiwavelength observations of Fast Radio Bursts" PDF in a new tab.
+
+        6. Opened each author''s name to find the one that had a July 2020 paper (Nicastro, L).
+
+        7. Opened the "The lowest frequency Fast Radio Bursts: Sardinia Radio Telescope detection of the periodic FRB 180916
+        at 328 MHz" PDF.
+
+        8. Searched "time profile" in the first paper.
+
+        9. Noted the time span of the diagram (0.3 s).
+
+        10. Searched "burst-1 profile" in the second paper.
+
+        11. Noted the time span of the diagram (0.5 s).
+
+        12. Subtracted the two (0.5 - 0.3 = 0.2 s).'
+      Number of steps: '12'
+      How long did this take?: 15 minutes
+      Tools: '1. PDF access
+
+        2. Calculator
+
+        3. Web browser
+
+        4. Search engine'
+      Number of tools: '4'
+- slug: gaia-8131e2c0
+  category: Level 3
+  input: 'I was trying to remember how well the Cheater Beater performed in comparison to the Cheater when James tested it
+    on his channel. I know that the Cheater still outperformed the Cheater Beater in terms of CFM. Could you please look that
+    up for me, and report the CFM of both the Cheater and the Cheater Beater? I''m not sure if he made any changes to his
+    testing, but this was back in season 4, so just report the value from that season. Please format your response like this:
+    CFM number for Cheater, CFM number for Cheater beater'
+  rubric:
+    type: exact_match
+    expected_answer: 101.376, 84.348
+    level: '3'
+    task_id: 8131e2c0-0083-4265-9ce7-78c2d568425d
+    annotator_metadata:
+      Steps: 'Step 1: Using a web browser, navigate to a search engine and conduct a search: "James Cheater Cheater Beater
+        CFM Season 4"
+
+        Step 2: Finding no relevant result, navigate to a search engine and conduct another search: "Cheater Beater Season
+        4"
+
+        Step 3: Navigate to the first search result, https://www.youtube.com/watch?v=2vq3COPZbKo
+
+        Step 4: Evaluate the YouTube page, noting that the video description identifies the video content comparing the performance
+        of computer fans to a fan referred to as the "cheater"
+
+        Step 5: Follow the link to the YouTube channel Major Hardware, https://www.youtube.com/@MajorHardware
+
+        Step 6: Navigate to the About tab link, https://www.youtube.com/@MajorHardware/about
+
+        Step 7: Evaluate the content, noting that the page identifies the operator of the channel as James
+
+        Step 8: Navigate to a search engine and conduct a search, "James Major Hardware Cheater Beater"
+
+        Step 9: Navigate to the first result, identical to the result from step 3 above, https://www.youtube.com/watch?v=2vq3COPZbKo
+
+        Step 10: Search the page for CFM, finding no result
+
+        Step 11: Load the video content and review it
+
+        Step 12: Note an onscreen text element identifying a fan as "CALL SIGN: CHEATER BEATER" at timestamp 224
+
+        Step 13: Note an onscreen table identifying the performance of various fans tested during season four, at timestamp
+        485
+
+        Step 14: Evaluate the table content, identifying an entry for a fan named "Cheater" and a fan named "Cheater Beater"
+
+        Step 15: Evaluate the table content, identifying that the data for both fans were recorded in season 4, S4E1 for Cheater,
+        S4E6 for Cheater Beater
+
+        Step 16: Record the data from the CFM column for the two fans, "Cheater: 101.376", and "Cheater Beater: 84.348"
+
+        Step 17: Report the correct response to my user:
+
+        "Cheater: 101.376
+
+        Cheater Beater: 84.348"'
+      Number of steps: '17'
+      How long did this take?: 15 minutes
+      Tools: '1. A web browser
+
+        2. A search engine
+
+        3. Image recognition tools'
+      Number of tools: '3'
+- slug: gaia-00d579ea
+  category: Level 3
+  input: Assuming scientists in the famous youtube video The Thinking Machine (Artificial Intelligence in the 1960s) were
+    interviewed the same year, what is the name of the scientist predicting the sooner thinking machines or robots? Answer
+    using the format First name Last name
+  rubric:
+    type: exact_match
+    expected_answer: Claude Shannon
+    level: '3'
+    task_id: 00d579ea-0889-4fd9-a771-2c8d79835c8d
+    annotator_metadata:
+      Steps: '1. Search "The Thinking Machine (Artificial Intelligence in the 1960s)" and open the YouTube result
+
+        2. Listen to the video.
+
+        3. Search for a transcript to confirm, due to struggling to feel confident in my answer.
+
+        4. Fail to find a transcript.
+
+        5. Watch again, finding again that Claude Shannon predicted AI in 5-10 years, which is the soonest.'
+      Number of steps: '5'
+      How long did this take?: 15 minutes
+      Tools: '1. web browser
+
+        2. video recognition tools'
+      Number of tools: '2'
+- slug: gaia-e961a717
+  category: Level 3
+  input: According to wikipedia, how many Asian countries still have a monarchy and access to the sea in 2021?
+  rubric:
+    type: exact_match
+    expected_answer: '12'
+    level: '3'
+    task_id: e961a717-6b25-4175-8a68-874d28190ee4
+    annotator_metadata:
+      Steps: "1. Search the internet for \"asian monarchies\"\n2. Navigate to from the search results \n3. Switch to the history\
+        \ tab\n4. Locate and navigate to a revision from 2021\n5. Open the articles for each listed monarchy in new tabs\n\
+        6. Verify access to the sea for each country using the provided maps and optionally Google Maps"
+      Number of steps: '6'
+      How long did this take?: 10 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Computer vision
+
+        3. Google Maps'
+      Number of tools: '4'
+- slug: gaia-384d0dd8
+  category: Level 3
+  input: In the NCATS PubChem compound database for Food Additive Status classification, find the compound that has a molecular
+    weight of 100 g/mol or less, 6 heavy atoms, 1 or fewer hydrogen bond acceptors, and a complexity between 10 and 15. Of
+    the shared gene-chemical co-occurrences between its two possible enzyme transformations, what is the PubChem CID of the
+    heaviest by molecular weight?
+  rubric:
+    type: exact_match
+    expected_answer: '4192'
+    level: '3'
+    task_id: 384d0dd8-e8a4-4cfe-963c-d37f256e7662
+    annotator_metadata:
+      Steps: '1. Searched "NCATS PubChem compound database" on Google.
+
+        2. Opened "PubChem" on the NCATS NIH website.
+
+        3. Clicked on the "PubChem Compound" link.
+
+        4. Clicked on the "Classification Browser" link.
+
+        5. Expanded "Food Additives and Ingredients" in the list.
+
+        6. Clicked on the number link next to "Food Additive Status".
+
+        7. Opened the filters and set them to maximum 100 g/mol weight, minimum 6 heavy atoms, maximum 1 H-bond acceptor,
+        complexity 10-15.
+
+        8. Opened the resulting "HEXANE" page.
+
+        9. Scrolled to 10.6 Pharmacology and Biochemistry > Transformations.
+
+        10. Opened the two enzyme transformations'' pages (CYP2B6 and CYP2E1).
+
+        11. Opened each one''s gene-chemical co-occurrences full list.
+
+        12. Opened each chemical they shared a co-occurrence with.
+
+        13. Compared the weights to find the heaviest (Midazolam).
+
+        14. Noted its PubChem CID (4192).'
+      Number of steps: '14'
+      How long did this take?: 20 minutes
+      Tools: '1. Web browser
+
+        2. Search engine'
+      Number of tools: '2'
+- slug: gaia-676e5e31
+  category: Level 3
+  input: In July 2, 1959 United States standards for grades of processed fruits, vegetables, and certain other products listed
+    as dehydrated, consider the items in the "dried and dehydrated section" specifically marked as dehydrated along with any
+    items in the Frozen/Chilled section that contain the whole name of the item, but not if they're marked Chilled. As of
+    August 2023, what is the percentage (to the nearest percent) of those standards that have been superseded by a new version
+    since the date given in the 1959 standards?
+  rubric:
+    type: exact_match
+    expected_answer: '86'
+    level: '3'
+    task_id: 676e5e31-a554-4acc-9286-b60d90a92d26
+    annotator_metadata:
+      Steps: '1. Searched "July 2, 1959 United States standards for grades of processed fruits, vegetables, and certain other
+        products" on Google.
+
+        2. Opened https://upload.wikimedia.org/wikipedia/commons/0/06/United_States_standards_for_grades_of_processed_fruits%2C_vegetables%2C_and_certain_other_products_%28as_of_July_2%2C_1959%29_%28IA_unitedstatesstan14unit_4%29.pdf.
+
+        3. Scrolled to the "DRIED or DEHYDRATED" section.
+
+        4. Opened a new tab and searched "united states standards for grades of dehydrated apples".
+
+        5. Opened https://www.ams.usda.gov/grades-standards/dehydrated-apples-grades-and-standards.
+
+        6. Opened the "U.S. Grade Standards for Dehydrated Apples (pdf)" PDF.
+
+        7. Checked the date against the 1959 standards.
+
+        8. Repeated steps 4-7 for all dehydrated items in the "DRIED or DEHYDRATED" section:
+
+        9. Grapefruit Juice, updated (running tally: 2/2)
+
+        10. Orange Juice, updated (running tally: 3/3)
+
+        11. Found all versions of the dehydrated items in Frozen or Chilled, except those marked Chilled: Apples; Grapefruit
+        Juice, Concentrated; Grapefruit Juice and Orange Juice, Concentrated, Blended; Orange Juice, Concentrated
+
+        12. Repeated steps 4-7 all those versions:
+
+        13. Apples, not updated (running tally: 3/4)
+
+        14. Grapefruit Juice, Concentrated, updated (running tally: 4/5)
+
+        15. Grapefruit Juice and Orange Juice, Concentrated, Blended, updated (running tally: 5/6)
+
+        16. Orange Juice, Concentrated, updated (running tally: 6/7)
+
+        17. Calculated the percentage (6 / 7 * 100% = 85.7%).
+
+        18. Rounded to the nearest percent (86%).'
+      Number of steps: '14'
+      How long did this take?: 20 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. PDF access
+
+        4. Calculator'
+      Number of tools: '4'
+- slug: gaia-de9887f5
+  category: Level 3
+  input: What integer-rounded percentage of the total length of the harlequin shrimp recorded in Omar Valencfia-Mendez 2017
+    paper was the sea star fed to the same type of shrimp in G. Curt Fiedler's 2002 paper?
+  rubric:
+    type: exact_match
+    expected_answer: '22'
+    level: '3'
+    task_id: de9887f5-ead8-4727-876f-5a4078f8598c
+    annotator_metadata:
+      Steps: '1. Searched "Omar Valencfia-Mendez 2017 shrimp paper" on Google.
+
+        2. Opened "Decapoda: Palaemonidae: Hymenocera picta Dana, 1852) ..." on https://www.threatenedtaxa.org/index.php/JoTT/article/view/3238.
+
+        3. Clicked "PDF/A".
+
+        4. Found the length of the recorded shrimp as TL in the paper (4.5cm).
+
+        5. Searched "G. Curt Fiedler 2002 shrimp paper" on Google.
+
+        6. Opened "(PDF) The influence of social environment on sex ..." on https://www.researchgate.net/publication/232696279_The_influence_of_social_environment_on_sex_determination_in_harlequin_shrimp_Hymenocera_picta_Decapoda_Gnathophyllidae.
+
+        7. Found the size of the sea star fed to the shrimp (1cm).
+
+        8. Took the percentage (1 / 4.5 * 100% = 22.22222%).
+
+        9. Rounded to the nearest integer (22%).'
+      Number of steps: '9'
+      How long did this take?: 15 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. PDF access
+
+        4. Calculator'
+      Number of tools: '4'
+- slug: gaia-c3a79cfe
+  category: Level 3
+  input: The year is 2022. I am at the National Air and Space Museum east of the Potomac River. I want to go to Fire Station
+    301 DCA ARFF using the metro. I go in the wrong direction and end up at the station closest to Cleveland Elementary School.
+    How many metro stations am I away from my original destination if I don't change lines? Your answer should be a numerical
+    integer value.
+  rubric:
+    type: exact_match
+    expected_answer: '8'
+    level: '3'
+    task_id: c3a79cfe-8206-451f-aca8-3fec8ebe51d3
+    annotator_metadata:
+      Steps: "1. Google search \"National Air and Space Museum\".\n2. Note there are two National Air and Space Museums. One\
+        \ in Virginia, the other in Washington D.C.\n3. Google map search \"Potomac River\" and zoom out.\n4. See that Washington\
+        \ DC is east of the Potomac River.\n5. Determine that the National Air and Space Museum refers to the one in Washington\
+        \ D.C.\n6. Google search \"Metro Station National Air and Space Museum Washington D.C.\"\n7. Clicked on the first\
+        \ result: Getting Here | National Air and Space Museum, https://airandspace.si.edu/visit/museum-dc/directions.\n8.\
+        \ Read on the website, \"The closest Metrorail stop is at L'Enfant Plaza.\" Note this location.\n6. Google map search\
+        \ \"Fire Station 301 DCA ARFF\".\n7. Zoom out to look for nearby metro stations.\n8. The closest station is Ronald\
+        \ Reagan Washington National Airport.\n9. Google map search \"Cleveland Elementary School\".\n10. The closest metro\
+        \ station to Cleveland Elementry School is Shaw-Howard Univ Station.\n11. Google search \"DC Metro Station Map\".\n\
+        12. Clicked on the second result: 2022 System Map, https://www.wmata.com/schedules/maps/upload/2022-System-Map.pdf.\n\
+        13. Locate L'Enfant Plaza station. It is the transfer station for all color lines.\n14. Locate Shaw-Howard Univ stations\
+        \ 4 stops above L'Enfant Plaza station.\n15. Locate Ronald Reagan National Airport station on the blue/yellow line.\n\
+        16. Recall the current location: Shaw-Howard Univ station's yellow/green line.\n17. Since the question says no line\
+        \ changes, we deduce the line must be one that Shaw-Howard Univ and Ronald Reagan National Airport stations have in\
+        \ common: yellow line.\n18. Begin at Shaw-Howard Univ station and follow the yellow line.\n19. Count the number of\
+        \ stops until it reaches Ronald Reagan National Airport station.\n20. Final answer: 8. \n"
+      Number of steps: '20'
+      How long did this take?: 50 minutes
+      Tools: '1. Web Browser
+
+        2. Search Engine
+
+        3. Access to Google Maps
+
+        4. Image recognition tools'
+      Number of tools: '4'
+- slug: gaia-ebbc1f13
+  category: Level 3
+  input: The Latin root of the Yola word "gimlie" shares a spelling with a Spanish word. What is the Google translation of
+    the source title for the 1994 example sentence for that word in the Collins Spanish-to-English dictionary online? Answer
+    in plain text, without punctuation.
+  rubric:
+    type: exact_match
+    expected_answer: The World of the Twenty First Century
+    level: '3'
+    task_id: ebbc1f13-d24d-40df-9068-adcf735b4240
+    annotator_metadata:
+      Steps: '1. Searched "Yola gimlie" on Google.
+
+        2. Opened https://en.wiktionary.org/wiki/gimlie#Yola.
+
+        3. Noted the Latin root "caminata".
+
+        4. Searched "Collins Spanish-to-English dictionary caminata" on Google.
+
+        5. Opened https://www.collinsdictionary.com/dictionary/spanish-english/caminata.
+
+        6. Scrolled down to the 1994 example.
+
+        7. Searched "El Mundo del Siglo Veintiuno translation" on Google.
+
+        8. Noted the result in the Translate widget.'
+      Number of steps: '8'
+      How long did this take?: 15 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Google Translate access'
+      Number of tools: '3'
+- slug: gaia-72c06643
+  category: Level 3
+  input: What is the volume in milliliters of a system comprised of 0.312 kg Freon-12 refrigerant when placed at the bottom
+    of the Marianas Trench and allowed to stabilize at the Trench's peak temperature, rounded to the nearest mL? Provide your
+    answer as just an integer value.
+  rubric:
+    type: exact_match
+    expected_answer: '55'
+    level: '3'
+    task_id: 72c06643-a2fa-4186-aa5c-9ec33ae9b445
+    annotator_metadata:
+      Steps: '1. Searched "volume from pressure, temperature, mass" on Google.
+
+        2. Opened the "Specific Volume: Definition, Formulas, Examples - ThoughtCo" page.
+
+        3. Noted that PV = nRT where V is volume, R is the ideal gas constant, T is temperature, P is pressure, and M is moles.
+
+        4. Followed the "gas constant" link.
+
+        5. Noted that R = 8.31446261815324 J/K-mol.
+
+        6. Searched "Freon-12" on Google.
+
+        7. Opened the "Dichlorodifluoromethane" on Wikipedia.
+
+        8. Noted the molar mass of 120.91 g/mol.
+
+        9. Converted 0.312 kg = 312 g.
+
+        10. Calculated moles: 312 g / 120.91 g/mol = 2.58 mol.
+
+        11. Searched "Marianas Trench pressure" on Google.
+
+        12. Noted the pressure in the featured text snippet of 15,750 psi.
+
+        13. Searched "psi to atm" on Google.
+
+        14. Noted 1 psi = 0.068046 atm.
+
+        15. Converted psi to atm: 15,750 * 0.068046 = 1071.7245 atm.
+
+        16. Searched "Marianas Trench temperature" on Google.
+
+        17. Noted the temperature range from 34-39F.
+
+        18. Searched "F to K" on Google.
+
+        19. Noted that K equals F plus 459.67 times 5/9 from the conversion tool.
+
+        20. Converted temperature to K: 39 + 459.67 * 5/9 = 277.039K.
+
+        21. Searched "joules to atm" on Google and noted the conversion of 1 Joule = 0.0098692326671601 Liter Atmosphere from
+        the featured text snippet.
+
+        22. Converted 8.31446261815324 * 0.0098692326671601 = 0.08205736608096 L-atm/K-mol.
+
+        21. Changed PV = nRT to V = nRT/P
+
+        22. Plugged numbers into the ideal gas equation: V = (0.08205736608096 L-atm/K-mol * 277.039K * 2.58 mol) / (1071.7245
+        atm) = 0.05473 L.
+
+        23. Converted to mL: 0.05473 L = 54.73.
+
+        24. Rounded to the nearest mL.'
+      Number of steps: '24'
+      How long did this take?: 20 minutes
+      Tools: '1. Web browser
+
+        2. Search engine
+
+        3. Calculator'
+      Number of tools: '3'

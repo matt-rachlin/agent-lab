@@ -1,0 +1,99 @@
+{
+  "bootstrap_B": 5000,
+  "bootstrap_seed": 20260707,
+  "clean_logit_diff": {
+    "ci_hi": 4.019266525904338,
+    "ci_lo": 3.5112205147743225,
+    "mean": 3.762633870045344
+  },
+  "control_arm": "prereg-same-layer",
+  "control_heads": [
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      10,
+      9
+    ]
+  ],
+  "control_heads_are_prereg": true,
+  "delta_ctrl_dir_tpp": {
+    "brackets_zero": false,
+    "ci_hi": -0.002873927354812622,
+    "ci_lo": -0.2029655079046885,
+    "mean": -0.10216134786605835,
+    "null_verdict": false,
+    "within_equiv": false
+  },
+  "delta_h2_gap": {
+    "ci_hi": 0.633685419956843,
+    "ci_lo": 0.4719259242216746,
+    "definition": "delta_nm_frozen - delta_nm_dir_tpp",
+    "direction": "CONFIRMED",
+    "mean": 0.5510253806908926
+  },
+  "delta_nm_dir_tpp": {
+    "ci_hi": 5.342883497476578,
+    "ci_lo": 4.7765782078107195,
+    "mean": 5.057139913241069
+  },
+  "delta_nm_frozen": {
+    "ci_hi": 5.927469144264857,
+    "ci_lo": 5.285762717326482,
+    "mean": 5.608165293931961
+  },
+  "delta_nm_minus_ctrl_tpp": {
+    "ci_hi": 5.431431661049525,
+    "ci_lo": 4.886076291402181,
+    "mean": 5.159301261107127
+  },
+  "device": "cpu",
+  "freeze_layers": [
+    9,
+    10,
+    11
+  ],
+  "h1_direct_effect_verdict": "PASS",
+  "h2_approximation_direction": "CONFIRMED",
+  "h3_null_criterion": "brackets-zero",
+  "h3_specificity_verdict": "FAIL",
+  "method": "true-path-patch",
+  "model": "gpt2",
+  "n_prompts": 96,
+  "name_mover_heads": [
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      0
+    ]
+  ],
+  "null_equiv_margin": 0.1,
+  "overall_verdict": "FAIL",
+  "pre_reg": "docs/exp/EXP-069-ioi-name-mover-true-path-patch.md",
+  "reproduction_check": {
+    "abs_err": 0.0,
+    "applicable": true,
+    "in_run_frozen_mean": 5.608165293931961,
+    "target_ci": [
+      5.290309647719066,
+      5.927831590175629
+    ],
+    "target_mean": 5.608165293931961,
+    "within_ci": true
+  },
+  "run_id": "86c535837219",
+  "trace_path": "/data/lab/code/analysis/EXP-069/trace-86c535837219.jsonl",
+  "wall_seconds": 501.91088587092236
+}

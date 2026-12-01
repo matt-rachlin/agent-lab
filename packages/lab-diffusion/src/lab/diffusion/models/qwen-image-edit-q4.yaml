@@ -1,0 +1,48 @@
+# Qwen-Image-Edit 20B GGUF Q4 — the permissive instruction editor (Phase 5,
+# deferred non-loadable entry — see below).
+# Grounding: image-control-editing.md — "Qwen-Image-Edit | 20B (Qwen2.5-VL 7B
+# semantic + VAE) | Aug 2025 | Apache 2.0 | 2509 (Sep): multi-image + built-in
+# ControlNet." Plan §1.1 ADOPT-LATER (Phase 5), §3 "Image later | Qwen-Image-
+# Edit GGUF Q4 | Q4 | 14 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): Qwen/Qwen-Image-Edit
+# (original org) is Apache-2.0 per every survey note. This entry points at
+# QuantStack/Qwen-Image-Edit-GGUF, a third-party GGUF requantization; HF
+# cardData confirms license: apache-2.0 propagated onto the quant repo.
+#
+# LOADABLE AS OF 2026-07-15 (was: structurally non-loadable) — identical
+# situation to qwen-image-q4.yaml. The ADR-074 amendment of 2026-07-15 admits
+# `gguf` to registry.LOADABLE_FORMATS, lifting this entry's only substantive
+# refusal reason.
+#
+# PROVENANCE REVIEW (2026-07-15, ADR-074 rule 3 — recorded, not assumed), run
+# against the live repo before flipping the flags:
+#   - Repo resolves; HF cardData license: apache-2.0 (checked directly), which
+#     agrees with Apache-2.0 on Qwen/Qwen-Image-Edit upstream.
+#   - File list carries ZERO pickle-class files (17 files: .gguf + README/
+#     .gitattributes). Nothing in the repo can execute on load.
+#   - QuantStack remains a third party to Qwen → provenance_source stays
+#     community-unverified, the accurate label regardless of the flags.
+#   - Pinned to an immutable commit SHA below. NOT YET DOWNLOADED (13.07 GB,
+#     Phase 5); the pin + review land now so the entry is honest at pull time.
+id: qwen-image-edit-q4
+family: qwen-image
+modality: image-edit
+params: 20B
+quant: gguf-q4_k_m
+path: QuantStack/Qwen-Image-Edit-GGUF
+gguf_file: Qwen_Image_Edit-Q4_K_M.gguf
+revision: acab6f9f09973bc8a128a1e04e809acb65784e1c
+vram_class: gguf-q4-14gb
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: community-unverified
+format: gguf
+scanned: true
+provenance_reviewed: true
+internal_only: false

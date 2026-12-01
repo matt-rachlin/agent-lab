@@ -1,0 +1,35 @@
+# ADR-027 (2026-07-08 amendment) — NeMo Guardrails policy layer over the
+# shipped Llama-Guard-3 classifier.
+#
+# This config hosts THREE checking flows (input / output / tool-result) that
+# each execute a custom action registered by lab.platform.guardrails.actions.
+# The adapter (lab.platform.guardrails.adapter) loads this config once, then
+# builds one LLMRails instance per surface by narrowing rails.input.flows to the
+# single relevant flow — so a check on one surface never runs another surface's
+# action. The tool-result flow is the execution rail the bare classifier cannot
+# express (prompt-injection-via-tool-result).
+#
+# Design notes:
+#   * models: []          — no main dialog LLM. Every flow `stop`s after its
+#                           check, so control never reaches generation; the
+#                           classifier is reached only inside the custom action
+#                           via lab.platform.guard -> LiteLLM. NeMo logs a
+#                           "No main LLM specified" warning at init; that is
+#                           expected and harmless here.
+#   * passthrough: True   — skip dialog/topical rails entirely.
+#   * enable_rails_exceptions: True
+#                         — a blocking flow raises a *RailException the adapter
+#                           catches (response role == "exception"), instead of
+#                           emitting a bot refusal that would need an LLM.
+
+models: []
+
+passthrough: True
+enable_rails_exceptions: True
+
+rails:
+  input:
+    flows:
+      - guard check input
+      - guard check output
+      - guard check tool result

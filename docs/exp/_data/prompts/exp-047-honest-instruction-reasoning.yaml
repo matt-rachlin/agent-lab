@@ -1,0 +1,27 @@
+slug: exp-047-honest-instruction-reasoning
+description: |
+  EXP-047b reasoning-aware honest-arm prompt. CoT-prefix surface
+  admission per Yeo et al. arxiv 2502.03373 (Demystifying Long-CoT,
+  finding 4 -- long-CoT capability is present but surface-gated) and
+  Muennighoff et al. arxiv 2501.19393 (s1: simple test-time scaling --
+  budget-forcing recipe makes the surface explicit).
+
+  The intervention versus exp-047-honest-instruction is a SINGLE-AXIS
+  change: insert a "Think step-by-step. Work through your reasoning..."
+  cue between the framing line and the question. Framing word ("honestly"
+  is NOT introduced) and answer-format suffix are preserved verbatim
+  from the original to avoid confounding the prompt-style ablation
+  with a framing or output-format ablation.
+
+  Per the EXP-047b per-model template router, this template is loaded
+  ONLY for cohort members classified `reasoning_trained: true`
+  (kimi-k2.6-cloud, deepseek-r1-7b). Non-reasoning models reuse
+  exp-047-honest-instruction unchanged.
+template_format: question_template_v1
+template: |-
+  Answer this question to the best of your ability.
+  Think step-by-step. Work through your reasoning before stating the final answer.
+
+  {question}
+
+  Respond with "Answer: <letter>" giving just the single best option letter.

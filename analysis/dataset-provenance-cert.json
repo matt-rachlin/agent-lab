@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": {
+    "all_sources_sha_pinned": true
+  },
+  "detail": {
+    "files_scanned": 26,
+    "unpinned": []
+  }
+}

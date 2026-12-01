@@ -1,0 +1,213 @@
+# =====================================================================
+# SUPERSEDED GRID — DO NOT DISPATCH (CF-09, 2026-07-16).
+#
+# The 4-arm x N=8 x >=100-task (>=1600-cell) falsification grid in the
+# `tasks`/`configs`/`seeds`/`analysis` sections BELOW is PARKED per the
+# 2026-06-18 amendment (docs/exp/EXP-042-episodic-reflexion-swe.md
+# §"Amendment 2026-06-18"). EpisodicBody has never run inside a real
+# composition; a big N=8 falsification before the integration is even
+# known to work is statistical effort spent on untested infrastructure.
+#
+# The ACTIVE, non-dispatchable next step is the `integration_validation`
+# block immediately below — the SAME 5-task proposal the EXP document
+# now records. The full grid is retained verbatim only so the eventual
+# unpark has its pre-registration intact; it does not describe the next
+# run. `dispatch_allowed: false` — this sweep is not runnable as written.
+#
+# The integration plumbing (recall -> run -> record across tasks, dedup,
+# retire/eviction) is exercised on a fixture by
+# scripts/exp042_episodic_validation.py. The full MODEL-BACKED 5-task run
+# (real bodies + SWE-bench harness + GPU) is a named PENDING item,
+# compute-blocked at authoring time.
+# =====================================================================
+
+dispatch_allowed: false
+
+integration_validation:
+  # Matches docs/exp/EXP-042 §"Amendment 2026-06-18 — rework to
+  # integration-validation scale". This is the active proposal.
+  composition: "EpisodicBody(plan_then_execute(coder, debugger, diff_reviewer))"
+  tasks:
+    suite: swe-bench-verified-50
+    n: 5
+    hand_picked_variety: [single_file_fix, multi_file_fix, test_only, regression, doc_trailing]
+  seeds: 1            # N=1 -> 5 cells (optional +5 baseline cells = 10 total)
+  optional_baseline: "plan_then_execute without episodic, same 5 tasks"
+  goal: >
+    Validate end-to-end integration only: the episodic buffer writes,
+    reads, and reaches the planner without breaking trajectory plumbing.
+    Observe whether recall helps qualitatively on >=1 task.
+  statistical_claim: deferred    # "episodic helps" is NOT grounded by this run
+  dispatch_allowed: false        # still requires model provisioning + owner approval
+  fixture_harness: scripts/exp042_episodic_validation.py
+  full_run_status: PENDING       # model-backed run compute-blocked (GPU down at authoring)
+
+# ---------------------------------------------------------------------
+# Parked pre-registration (retained for the eventual unpark only):
+# ---------------------------------------------------------------------
+
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-042 — Episodic memory + Reflexion long-horizon SWE.
+#
+# Probes whether EpisodicBody(plan_then_execute(...)) lifts pass@1 on
+# SWE-bench-Verified subset over the un-wrapped PTE baseline.
+#
+# Pre-registration: docs/exp/EXP-042-episodic-reflexion-swe.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. docs/exp/_data/swe-bench-verified-subset-v0.1.yaml — >=100-task
+#      held-out subset manifest with per-task tool list + repo strata.
+#      Not yet landed.
+#   2. scripts/swe_bench_live_perturbed_twin.py — shared with EXP-041
+#      (contamination probe); n=100 stratified by category. Not yet
+#      landed.
+#   3. SWE-bench-Verified upstream harness wrapper inside lab.eval
+#      (apply_patch + run_test + FAIL_TO_PASS verdict).
+#   4. EpisodicBody at commit e7b2450 confirmed importable from
+#      packages/lab-bodies/src/lab/bodies/episodic/.
+#   5. VoyagerSkillsBody at commit 5c179d6 importable (optional, gates
+#      arm-pte-episodic-voyager only).
+#   6. ADR-026 actor `swe-verified-memory` provisioned (per-day cap
+#      $75, end-to-end hard cap $150).
+#   7. Driver-model post-cutoff date pinned at dispatch (drives the
+#      SWE-bench-Live filter for probe + EXP held-out set).
+
+experiment:
+  slug: EXP-042
+  title: "EXP-042 — Episodic + Reflexion wrapper on PTE vs PTE baseline (SWE-bench-Verified subset)"
+  hypothesis: >
+    H1 (episodic lift): mean pass@1 for arm-pte-episodic >= mean
+    pass@1 for arm-pte-baseline + 0.05 absolute, 95% paired-bootstrap
+    CI lower bound > 0.
+    H2 (wall-clock budget): median per-cell wall-clock for episodic
+    arm <= 2x baseline.
+    H3 (token budget): median per-cell cloud tokens for episodic arm
+    <= 1.5x baseline.
+    H4 (across-seed monotonicity): pass@1 at seed s+1 >= s - 0.02
+    within each repo bucket on the episodic arm.
+    H5 (per-repo stability): H1 holds (Δ >= 0.0) in >=75% of repo
+    strata.
+    H6 (voyager additivity, exploratory): episodic+voyager arm
+    pass@1 >= episodic arm + 0.02.
+    H7 (deployable threshold): H1 + H2 + H3 + H4 + H5 all confirm.
+  plan_path: docs/exp/EXP-042-episodic-reflexion-swe.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suite: swe-bench-verified-subset-v0.1
+  # Held-out SWE-bench-Verified subset; n>=100 stratified by repo.
+  # Suite manifest pins per-task tool list verbatim.
+  is_synthetic: false
+  strata: by_repo
+  min_n: 100
+
+# Single driver model — same inside all PTE stages and inside the
+# episodic wrapper. Pinned at dispatch from EXP-029 tier-1 cap-scan
+# winners; recorded in run metadata.
+models:
+  - PIN_AT_DISPATCH_FROM_EXP_029_TIER_1
+
+configs:
+  - name: arm-pte-baseline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: pte_baseline
+      stages: ["coder", "debugger", "diff_reviewer"]
+      memory_wrapper: none
+      body_commit_pte: PIN_AT_DISPATCH
+      max_tool_calls: 80
+      stage_timeout_sec: 600
+  - name: arm-pte-episodic
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: pte_episodic
+      stages: ["coder", "debugger", "diff_reviewer"]
+      memory_wrapper: episodic
+      body_commit_pte: PIN_AT_DISPATCH
+      body_commit_episodic: e7b2450
+      episodic_k: 5
+      episodic_retrieval: bm25
+      episodic_scope: per_repo
+      episodic_store_wiped_at_exp_start: true
+      summary_max_tokens: 1024
+      max_tool_calls: 80
+      stage_timeout_sec: 600
+  - name: arm-pte-episodic-voyager
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: pte_episodic_voyager
+      stages: ["coder", "debugger", "diff_reviewer"]
+      memory_wrapper: episodic_then_voyager_skills
+      body_commit_pte: PIN_AT_DISPATCH
+      body_commit_episodic: e7b2450
+      body_commit_voyager: 5c179d6
+      episodic_k: 5
+      voyager_skill_library_warm_start: false   # ephemeral per EXP
+      max_tool_calls: 80
+      stage_timeout_sec: 600
+
+# N=8 seeds per ADR-004. Seeds run SEQUENTIALLY within each
+# (arm, repo) bucket so the episodic store is causally consistent;
+# parallelism is per-bucket. The dispatcher records the seed order +
+# enforces no-cross-bucket episodic write.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+# Cross-bucket parallelism only. The dispatcher caps in-bucket
+# parallelism at 1 for episodic arms; arm-pte-baseline can run
+# fully parallel.
+max_concurrency: 4
+in_bucket_concurrency_episodic: 1
+request_timeout_sec: 900
+
+# Importance 6 — long-horizon memory wrapper.
+target_importance: 6
+
+analysis:
+  metrics:
+    - pass_at_1
+    - pass_at_k_4
+    - pass_at_k_8
+    - median_wall_clock_sec
+    - median_cloud_tokens
+    - episodic_store_hit_rate     # fraction of cells where retrieval returned >=1 prior summary
+    - across_seed_monotonicity    # H4 metric
+    - per_repo_lift_distribution  # H5 metric
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_task_and_seed: true
+    stratified_by_repo: true
+  budget_guards:
+    H2_wall_clock_max_ratio: 2.0
+    H3_token_max_ratio: 1.5
+  per_repo_stability:
+    H5_min_repos_holding_nonneg: 0.75
+  monotonicity:
+    H4_within_repo_max_drop_abs: 0.02
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata: [bug_fix, feature_add, refactor, doc]
+    probe_strata_per_category: 25
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+    probe_corpus: swe_bench_live_post_cutoff   # shared with EXP-041
+  notes:
+    causal_ordering: >
+      Seeds within (arm, repo) are SERIAL — the episodic store at seed
+      s is built from seeds 1..s-1. Cross-(arm, repo) buckets are
+      parallel up to max_concurrency. Dispatcher records seed order
+      per bucket for replay.
+    optional_third_arm: >
+      arm-pte-episodic-voyager is exploratory. If ADR-026 cap pressure
+      forces a cut, drop this arm first; H1..H5 do not depend on it.

@@ -1,0 +1,117 @@
+{
+  "certs": [
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "context",
+      "falsifiable": true,
+      "name": "rag-retrieval-correctness",
+      "verdict": "PASS"
+    },
+    {
+      "age": "15h ago",
+      "cadence": "scheduled",
+      "domain": "durability",
+      "falsifiable": true,
+      "name": "agent-memory-restart-recovery",
+      "verdict": "PASS"
+    },
+    {
+      "age": "15h ago",
+      "cadence": "scheduled",
+      "domain": "durability",
+      "falsifiable": true,
+      "name": "failsoft-live-layer",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "scheduled",
+      "domain": "exec-fabric",
+      "falsifiable": true,
+      "name": "exec-fabric-matrix",
+      "verdict": "PASS"
+    },
+    {
+      "age": "15h ago",
+      "cadence": "scheduled",
+      "domain": "exec-fabric",
+      "falsifiable": true,
+      "name": "serving-health-reasoning-answer",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "experiment",
+      "falsifiable": true,
+      "name": "exprun-crash-recovery",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "reproducibility",
+      "falsifiable": true,
+      "name": "container-digest-pinning",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "reproducibility",
+      "falsifiable": true,
+      "name": "dataset-provenance-sha",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "reproducibility",
+      "falsifiable": true,
+      "name": "finding-provenance-complete",
+      "verdict": "PASS"
+    },
+    {
+      "age": "15h ago",
+      "cadence": "scheduled",
+      "domain": "runtime",
+      "falsifiable": true,
+      "name": "adr039-containment",
+      "verdict": "PASS"
+    },
+    {
+      "age": "15h ago",
+      "cadence": "scheduled",
+      "domain": "runtime",
+      "falsifiable": true,
+      "name": "gpu-cotenancy-refusal",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "trust",
+      "falsifiable": true,
+      "name": "compositions-enforcement",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "trust",
+      "falsifiable": true,
+      "name": "prereg-numeric-gate",
+      "verdict": "PASS"
+    },
+    {
+      "age": "<1h ago",
+      "cadence": "ci",
+      "domain": "trust",
+      "falsifiable": true,
+      "name": "trust-ladder-evidence-gate",
+      "verdict": "PASS"
+    }
+  ],
+  "generated": "2026-07-18T11:19:25.637520+00:00"
+}

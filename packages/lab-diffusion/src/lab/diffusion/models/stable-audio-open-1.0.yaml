@@ -1,0 +1,64 @@
+# Stable Audio Open 1.0 — 1.21B diffusers-native SFX / short-audio generator.
+# Grounding: audio-generation.md §b (Stable Audio Open family, Stability
+# Community License, "free <$1M rev"); plan §1.3 ADOPT-NOW (Phase 5), §3
+# "Audio | ... Stable Audio Open ... | fp16 | 12 GB | 5".
+#
+# WHY THIS REPO AND NOT stabilityai/stable-audio-open-small (retired 2026-07-15):
+# Open Small ships ONLY the stable-audio-tools layout (model_config.json +
+# model.safetensors) with no model_index.json and no vae/ text_encoder/
+# transformer/ subfolders, so StableAudioPipeline.from_pretrained cannot build a
+# pipeline from it (confirmed by a real load attempt). The native
+# stable-audio-tools runtime that DOES load it declares requires_python <3.11
+# and torch==2.7.1; .venv-diffusion is Python 3.12 / torch 2.9.1, so that route
+# is infeasible here — not a preference, an incompatibility. This repo is
+# diffusers-native: model_index.json + projection_model/ scheduler/
+# text_encoder/ tokenizer/ transformer/ vae/ (verified against the live file
+# list at the pinned SHA, 2026-07-15).
+#
+# PICKLE EXCLUSION (ADR-074 rule 2): the repo also ships model.ckpt (4.85 GB)
+# and vae_model.ckpt (0.62 GB) — pickle-class weights. `format: safetensors`
+# below is accurate because the download manifest's allow_patterns
+# (scripts/diffusion_download.py) never fetches the .ckpt files; only the
+# diffusers-format *.safetensors components land on disk. ~5.3 GB of a 15.68 GB
+# repo.
+#
+# params: 1.21B is Stability's published figure for Open 1.0 and is consistent
+# with the pinned repo's on-hub file sizes (transformer 4.23 GB + vae 0.62 GB +
+# T5-base text_encoder 0.44 GB, fp32 on the hub, cast to fp16 at load).
+# vram_class: fp16-4gb is an ESTIMATE (~2.4 GB fp16 weights + activations), NOT
+# a measurement — the repo's license gate is unaccepted on this box's HF account
+# (403 GatedRepoError at the pinned SHA, 2026-07-15), so no load has run. Bump
+# to a measured value on the first successful generation.
+#
+# License verification (2026-07-15, direct HF API check): cardData license:
+# other, license_name: stable-audio-community on stabilityai/stable-audio-open-1.0
+# — the Stability AI Community License Agreement (same family as SD3.5's
+# $1M-total-company-revenue gate; audio-generation.md §b confirms "free for
+# research + individuals + companies under $1M annual revenue; above that
+# requires an Enterprise license. You own your outputs."). commercial_ok:
+# "conditional" is the correct encoding (same pattern as ltx-video-2b and the
+# retired open-small entry) — excluded from the default commercial pool by
+# agent_selectable()'s strict `commercial_ok is True` check without needing
+# internal_only=true. gated: auto on the hub — access requires accepting the
+# license on the model page; that acceptance is a human legal act, never
+# automated.
+id: stable-audio-open-1.0
+family: stable-audio
+modality: audio
+params: 1.21B
+quant: fp16
+path: stabilityai/stable-audio-open-1.0
+vram_class: fp16-4gb
+revision: f21265c1e2710b3bd2386596943f0007f55f802e
+license_id: Stability-AI-Community-License
+commercial_ok: conditional
+revenue_or_mau_gate: "$1M/yr total company annual revenue - Stability Enterprise license required above threshold"
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false

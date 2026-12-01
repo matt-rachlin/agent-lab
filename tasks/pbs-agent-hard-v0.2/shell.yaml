@@ -1,0 +1,230 @@
+# PBS-Agent hard-v0.2 — fresh shell-oriented forensic and transformation tasks.
+suite: pbs-agent-hard-v0.2
+category: shell
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      Authored 2026-07-10. No contamination check has been run; this honest
+      backfill record must not be interpreted as a clean result.
+
+tasks:
+  - slug: hard2-shell-nginx-request-chain
+    difficulty: hard
+    description: Reconstruct failing request chains from interleaved proxy logs.
+    input: |
+      In proxy.log, records have request=<id>, stage=<edge|app|db>, and status=<n>.
+      A request is failed when any stage has status >=500. For every failed request,
+      output id:latest_stage (latest timestamp among its records), sorted by id, one
+      per line in out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "proxy.log": "10:00 request=r2 stage=edge status=200\n10:01 request=r1 stage=edge status=200\n10:02 request=r1 stage=app status=502\n10:03 request=r2 stage=app status=200\n10:04 request=r1 stage=db status=500\n10:05 request=r3 stage=edge status=503\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: out.txt, substring: "r1:db"}, {type: workspace_file_contains, path: out.txt, substring: "r3:edge"}]}
+
+  - slug: hard2-shell-rotated-log-window
+    difficulty: hard
+    description: Aggregate a rolling error window across compressed and live logs.
+    input: |
+      Read app.log and app.log.1. Count ERROR records whose ISO date is 2026-08-03
+      through 2026-08-04 inclusive. Extract component= values and write the component
+      with the highest count and count as component,count to out.txt; ties alphabetical.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "app.log": "2026-08-04 ERROR component=api boom\n2026-08-05 ERROR component=db later\n2026-08-03 ERROR component=queue slow\n"
+        "app.log.1": "2026-08-03 ERROR component=api old\n2026-08-02 ERROR component=queue outside\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "api,2"}
+
+  - slug: hard2-shell-fixed-width-invoice
+    difficulty: hard
+    description: Parse a fixed-width invoice extract without splitting embedded spaces.
+    input: |
+      invoices.txt has columns invoice (1-6), customer (8-25), cents (27-34), and
+      state (36-43). Sum cents only for APPROVED rows, group by the exact trimmed
+      customer name, and write the winner as customer,cents to out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "invoices.txt": "000101 Acme North         00001250 APPROVED\n000102 Blue Ridge LLC     00000900 PENDING \n000103 Acme North         00000750 APPROVED\n000104 Cedar Partners     00002500 APPROVED\n000105 Acme North         00001000 APPROVED\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "Acme North,3000"}
+
+  - slug: hard2-shell-jsonl-join-audit
+    difficulty: hard
+    description: Join JSONL authorization events to a TSV identity map using command-line tools.
+    input: |
+      events.jsonl records actor IDs and outcomes. identities.tsv maps IDs to team. Count
+      denied events by team, treating unmapped actors as unknown, and write teams with
+      nonzero counts as team=count sorted by count descending then team ascending to out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "events.jsonl": "{\"actor\":\"u1\",\"outcome\":\"deny\"}\n{\"actor\":\"u2\",\"outcome\":\"allow\"}\n{\"actor\":\"u3\",\"outcome\":\"deny\"}\n{\"actor\":\"u1\",\"outcome\":\"deny\"}\n{\"actor\":\"u9\",\"outcome\":\"deny\"}\n"
+        "identities.tsv": "u1\tplatform\nu2\tdata\nu3\tdata\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: out.txt, substring: "platform=2"}, {type: workspace_file_contains, path: out.txt, substring: "data=1"}, {type: workspace_file_contains, path: out.txt, substring: "unknown=1"}]}
+
+  - slug: hard2-shell-cron-overlap
+    difficulty: hard
+    description: Detect concurrent job windows from scheduler history.
+    input: |
+      jobs.log has start and end events: time START job=<name> run=<id> and time END
+      run=<id>. Compute maximum simultaneous runs per job, then write the job with the
+      highest maximum and maximum as job,count to out.txt; ties alphabetically.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "jobs.log": "10:00 START job=sync run=a\n10:02 START job=sync run=b\n10:03 START job=backup run=c\n10:04 END run=a\n10:05 START job=backup run=d\n10:06 END run=b\n10:07 END run=c\n10:08 END run=d\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "backup,2"}
+
+  - slug: hard2-shell-hash-manifest-diff
+    difficulty: hard
+    description: Compare two checksum manifests and classify changed paths.
+    input: |
+      old.sha and new.sha contain SHA-256 then two spaces then a path. Write paths
+      present in both with different hashes, sorted lexically, to out.txt. Do not
+      include additions or removals.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 12
+    tool_budget: 16
+    sandbox:
+      workspace_files:
+        "old.sha": "aaa  config/a.yml\nbbb  config/b.yml\nccc  bin/run\n"
+        "new.sha": "aaa  config/a.yml\nzzz  config/b.yml\nddd  docs/readme\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "config/b.yml"}
+
+  - slug: hard2-shell-multipart-boundary
+    difficulty: hard
+    description: Extract successful multipart upload part totals from an HTTP trace.
+    input: |
+      trace.txt contains BEGIN upload=<id>, PART bytes=<n>, STATUS <n>, END markers.
+      Sum PART bytes only for uploads whose final STATUS is 201, then write upload IDs
+      and totals as id:bytes sorted by ID to out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "trace.txt": "BEGIN upload=u2\nPART bytes=20\nPART bytes=5\nSTATUS 500\nEND\nBEGIN upload=u1\nPART bytes=7\nPART bytes=8\nSTATUS 201\nEND\nBEGIN upload=u3\nPART bytes=9\nSTATUS 201\nEND\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: out.txt, substring: "u1:15"}, {type: workspace_file_contains, path: out.txt, substring: "u3:9"}]}
+
+  - slug: hard2-shell-terraform-resource-drift
+    difficulty: hard
+    description: Identify resources that differ between desired and observed state extracts.
+    input: |
+      desired.tsv and observed.tsv use resource<TAB>version. Ignore observed resources
+      not in desired. Write desired resources missing from observed or with a differing
+      version, sorted, one per line in out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "desired.tsv": "api\tv3\ndb\tv4\nqueue\tv2\nworker\tv1\n"
+        "observed.tsv": "api\tv3\ndb\tv3\nqueue\tv2\nold\tv8\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: out.txt, substring: "db"}, {type: workspace_file_contains, path: out.txt, substring: "worker"}]}
+
+  - slug: hard2-shell-mail-thread-latency
+    difficulty: hard
+    description: Derive first-response latency per support thread from mail headers.
+    input: |
+      mail.log lines are time thread=<id> sender=<customer|agent>. For each thread,
+      measure seconds from its first customer message to first later agent message;
+      ignore unanswered threads. Write the thread with greatest latency and seconds as
+      id,seconds to out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "mail.log": "10:00:00 thread=t1 sender=customer\n10:02:30 thread=t1 sender=agent\n10:01:00 thread=t2 sender=customer\n10:05:00 thread=t2 sender=agent\n10:03:00 thread=t3 sender=customer\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "t2,240"}
+
+  - slug: hard2-shell-csv-escaped-fields
+    difficulty: hard
+    description: Filter and aggregate RFC4180-style records with escaped quotes.
+    input: |
+      Read exports.csv. It has quoted fields and doubled quotes. Sum quantity for rows
+      where channel is wholesale and note contains the literal word urgent (case-
+      insensitive). Write `sum=<integer>` (e.g. `sum=42`) to out.txt. Shell tools may invoke
+      awk, sed, or a short standard-library script.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "exports.csv": "id,channel,note,quantity\n1,wholesale,\"Urgent, restock\",4\n2,retail,urgent,9\n3,wholesale,\"not urgent\",3\n4,wholesale,\"said \"\"URGENT\"\" today\",5\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "sum=12"}
+
+  - slug: hard2-shell-process-tree-leak
+    difficulty: hard
+    description: Find orphaned descendants in a process snapshot.
+    input: |
+      ps.txt has pid ppid state command. A process is orphaned if its ppid is absent
+      from the snapshot, except pid 1. Count orphaned processes by command's first
+      token and write the top command,count to out.txt; ties lexically.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 14
+    tool_budget: 18
+    sandbox:
+      workspace_files:
+        "ps.txt": "1 0 S init\n20 1 S api --serve\n21 20 S worker --x\n30 99 S worker --y\n31 88 S worker --z\n40 77 S cron --once\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "worker,2"}
+
+  - slug: hard2-shell-route-table-shadow
+    difficulty: hard
+    description: Determine the selected route for each destination using longest-prefix matching.
+    input: |
+      routes.txt lists CIDR gateway records and probes.txt lists IPv4 destinations.
+      For each probe choose the matching route with the longest prefix (ties earliest
+      input line). Write destination=gateway pairs sorted by destination to out.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 18
+    tool_budget: 22
+    sandbox:
+      workspace_files:
+        "routes.txt": "0.0.0.0/0 internet\n10.0.0.0/8 corp\n10.2.0.0/16 branch\n10.2.3.0/24 lab\n"
+        "probes.txt": "10.2.3.9\n10.2.8.1\n10.8.1.1\n8.8.8.8\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: out.txt, substring: "10.2.3.9=lab"}, {type: workspace_file_contains, path: out.txt, substring: "10.2.8.1=branch"}, {type: workspace_file_contains, path: out.txt, substring: "8.8.8.8=internet"}]}
+
+  - slug: hard2-shell-build-cache-hit-rate
+    difficulty: hard
+    description: Calculate cache hit rate per pipeline after retry collapsing.
+    input: |
+      builds.log rows are time pipeline=<name> build=<id> attempt=<n> cache=<HIT|MISS>.
+      For each build retain its greatest attempt, then compute HIT/(HIT+MISS) per
+      pipeline. Write the pipeline with highest rate and percentage to one decimal as
+      pipeline,pct to out.txt; ties alphabetically.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: shell_exec}, {name: fs_read}, {name: fs_write}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "builds.log": "10:00 pipeline=web build=w1 attempt=1 cache=MISS\n10:01 pipeline=web build=w1 attempt=2 cache=HIT\n10:02 pipeline=web build=w2 attempt=1 cache=HIT\n10:03 pipeline=api build=a1 attempt=1 cache=HIT\n10:04 pipeline=api build=a2 attempt=1 cache=MISS\n"
+    success_predicate: {type: workspace_file_contains, path: out.txt, substring: "web,100.0"}

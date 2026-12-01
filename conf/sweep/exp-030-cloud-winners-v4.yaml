@@ -1,0 +1,108 @@
+# EXP-030 v4 — verifier answer-surface fix + minimum-output gate (F-031).
+#
+# F-031 (PARTIAL): COMP-CLOUD-WINNERS-003 (v3) lifted pipeline
+# `llm_judge_research_grounded` 0.000 → 0.124 and the pipeline-vs-
+# single-agent delta to +4.7pp — 0.3pp shy of the +5pp H1 gate.
+# Attribution labeler v2 (rule 5c subdivision, landed today in commit
+# a3247f5) reveals that 48/118 (40.7%) of v3 pipeline failures fall into
+# the new `verifier_note_overshadowed` bucket: the verifier appended a
+# "Verification note:" paragraph that crowded the original answer out of
+# the visible/scored region. v3 also dropped `not_empty` by 17.9pp vs v1
+# pipeline (daily log "Notes", 2026-06-18) — a regression on empty
+# researcher answers that the v3 "preserve text" prompt did not catch.
+#
+# v4 changes (relative to v3):
+#   1. Verifier body STRIPS the appended "Verification note:" paragraph
+#      from the answer surface returned to the judge. The note is
+#      persisted via deviation_signals (reason="verification_note") so
+#      no audit content is lost. Inline `[unverified]` URL annotations
+#      are RETAINED — they decorate URLs in place. See
+#      packages/lab-bodies/src/lab/bodies/verifier/verifier.py
+#      (2026-06-18 commit: `_split_verification_note`).
+#   2. Minimum-output gate: if `len(verifier_surface) < len(researcher_answer)`
+#      after the note strip, the body returns the researcher's answer
+#      verbatim and records `min_output_gate_fired` in deviation_signals.
+#      Defends the `not_empty` regression.
+#
+# Held constant from v3 (so v4 isolates the surface-fix effect):
+#   - Single model `minimax-m3-cloud` (F-026 v3 cap-scan winner).
+#   - 16 tasks × 8 seeds × 2 arms = 256 cells.
+#   - Matched-budget v2 settings: max_tool_calls=60, stage_timeout=240,
+#     verifier_max_tool_calls=8.
+#   - Tier-1 actor `bakeoff-tier1`.
+#
+# Contamination check: inherits v3's posture — task suite
+# `pbs-comp-research-v0.1` is hand-curated research prompts; no FT
+# overlap. EXP-030 lineage is not gated by the 2026-06-17 contamination
+# amendment (no FT model under test). Predictions below operate at H1
+# importance ≤5.
+
+experiment:
+  slug: COMP-CLOUD-WINNERS-004
+  title: "EXP-030 v4 — verifier surface fix + min-output gate vs single-agent"
+  hypothesis: >
+    H1 (research_grounded holds): Arm A `llm_judge_research_grounded`
+    mean does NOT regress more than -2pp vs v3's 0.124. The surface
+    fix removes audit text that crowded the answer; it should not
+    remove grounded content.
+    H2 (quality lift): Arm A `llm_judge_quality` mean lifts >=10pp
+    vs v3. With the audit paragraph gone from the surface and short
+    answers blocked by the min-output gate, the quality judge sees a
+    grounded answer that is no shorter than the researcher's.
+    H3 (not_empty recovery): Arm A `not_empty` regains the 17.9pp
+    delta v3 dropped vs v1 pipeline. Direct effect of the min-output
+    gate falling back to the researcher's answer.
+    H4 (attribution rule): the attribution-v2
+    `verifier_note_overshadowed` rule fires on <10% of v4 cells (vs
+    40.7% on v3). Body-level guarantee: the marker cannot reach the
+    answer surface, so the labeler predicate
+    `"Verification note:" in verifier_answer` is structurally false.
+    H5 (cost): per-cell cost <= $0.10. Unchanged from v3.
+    H6 (spend cap): zero ADR-026 spend-cap violations. Unchanged.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - minimax-m3-cloud
+
+configs:
+  - name: arm-pipeline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 60       # match v2/v3 cap-scan winner
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240   # match v2/v3
+  - name: arm-single-agent
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      max_turns: 60
+      tool_budget: 16
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3
+request_timeout_sec: 300

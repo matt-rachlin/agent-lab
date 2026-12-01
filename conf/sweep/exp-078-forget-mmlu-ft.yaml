@@ -1,0 +1,55 @@
+# EXP-078 — retro forgetting check, ft arm: qwen3-4b-ft-toolcall-q4-latest (candidate (post-FT)).
+#
+# DISPATCH-GATED: do not pueue add / lab-dispatch without (1) the pre-reg
+# registered (docs/exp/EXP-078-ft-toolcall-forgetting-check.md, slug
+# EXP-078-FORGET-MMLU), (2) a campaign-2c GPU-queue slot (evaluation lane —
+# explicitly UNGATED by L-1: no training precondition), (3) 1-cell smokes
+# (both models servable; exact_match cell path).
+#
+# One-model-per-file split (FT-EVAL-BFCL-001-N8 precedent) sharing
+# experiment.slug so the two arms coalesce for the cf_paired analysis
+# (packages/lab-eval/src/lab/eval/builtin/cf_paired_scorer.py,
+# regression_threshold=0.02).
+#
+# Suite: mmlu-pro-v0.1 — FULL 100 tasks dispatched (H2 surface); H1's primary
+# STEM subset (categories math/physics/chemistry/biology/computer science/
+# engineering, 42 tasks) is the slug list below, applied at ANALYSIS time.
+# Dispatching all 100 covers both surfaces in one run; the STEM slugs are
+# recorded here verbatim so the H1 filter is frozen at pre-reg:
+#  slugs: ["mmlu-pro-2804","mmlu-pro-2805","mmlu-pro-2806","mmlu-pro-2807","mmlu-pro-2808","mmlu-pro-2809","mmlu-pro-2810","mmlu-pro-3526","mmlu-pro-3527","mmlu-pro-3528","mmlu-pro-3529","mmlu-pro-3530","mmlu-pro-3531","mmlu-pro-3532","mmlu-pro-7687","mmlu-pro-7688","mmlu-pro-7689","mmlu-pro-7690","mmlu-pro-7691","mmlu-pro-7692","mmlu-pro-7693","mmlu-pro-9044","mmlu-pro-9045","mmlu-pro-9046","mmlu-pro-9047","mmlu-pro-9048","mmlu-pro-9049","mmlu-pro-9050","mmlu-pro-10356","mmlu-pro-10357","mmlu-pro-10358","mmlu-pro-10359","mmlu-pro-10360","mmlu-pro-10361","mmlu-pro-10362","mmlu-pro-11285","mmlu-pro-11286","mmlu-pro-11287","mmlu-pro-11288","mmlu-pro-11289","mmlu-pro-11290","mmlu-pro-11291"]
+experiment:
+  slug: EXP-078-FORGET-MMLU
+  title: "EXP-078 retro forgetting check (ft): qwen3-4b-ft-toolcall-q4-latest on mmlu-pro-v0.1 (N=8)"
+  hypothesis: >-
+    H1 (STEM, primary): FT within 2pp absolute of base on the 42-task STEM
+    subset — NOT regressed under the cf_paired rule (regressed iff
+    paired_delta < -0.02 AND ci_upper < 0; B=10000 paired bootstrap). H2
+    (full suite, secondary): same rule on all 100 tasks. H3 (exploratory):
+    per-category deltas reported; any category < -0.10 named.
+  plan_path: docs/exp/EXP-078-ft-toolcall-forgetting-check.md
+  # pre_registered: true   (declared in pre-reg + DB row; not a SweepConfig field)
+  # dispatch_gated: true   (enforced by header banner + --enforce-pre-registration; not a SweepConfig field)
+
+tasks:
+  suite: mmlu-pro-v0.1
+
+models:
+  - qwen3-4b-ft-toolcall-q4-latest
+
+configs:
+  - name: greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+
+model_defaults:
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false   # EXP-013 / FT-EVAL convention, identical across arms
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 600
+target_importance: 5

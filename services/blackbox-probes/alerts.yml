@@ -1,0 +1,14 @@
+# Merge this group into /data/lab/services/alerts.yml (or mount this file and
+# add it to Prometheus rule_files). `up == 1` distinguishes a failed HTTP probe
+# from an unreachable blackbox exporter, which is covered by TargetDown.
+groups:
+  - name: blackbox-probes
+    rules:
+      - alert: LlamaSwapHealthFailing
+        expr: up{job="blackbox-http",service="llama-swap"} == 1 and on(job, instance) probe_success{job="blackbox-http",service="llama-swap"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "llama-swap is reachable but its health check is failing"
+          description: "The blackbox exporter is up, but {{ $labels.instance }} has failed its HTTP health probe for 5m."

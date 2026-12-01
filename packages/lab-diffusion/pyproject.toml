@@ -1,0 +1,62 @@
+[project]
+name = "lab-diffusion"
+version = "0.0.1"
+description = "Diffusion/flow-matching generative domain: license-aware model registry, generation request/result types, content-addressed artifact store, and the backend protocol (ADR-073/074). Torch/diffusers live behind the optional [diffusion] extra."
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+# Per ADR-017 + ADR-073/074: lab-diffusion is a leaf sibling of lab-interp.
+# It depends only on lab-core (settings, gpu_lease) and lab-platform (ExpRun,
+# labjobs); it imports nothing above it. The heavy torch/diffusers stack is an
+# opt-in extra so `import lab.diffusion.registry` stays safe in the torch-less
+# gate `.venv` and the mypy/pyright gate stays green. The runtime venv is a
+# dedicated `.venv-diffusion` (ADR-073 §2) — never grow `.venv`/`.venv-interp`.
+dependencies = [
+    "lab-core",
+    "lab-platform",
+    "lab-vision",
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0",
+    "psycopg[binary,pool]>=3.2.0",
+]
+
+[project.optional-dependencies]
+# The generation runtime. Installed only into `.venv-diffusion` (ADR-073) — the
+# base gate venv never carries these. nunchaku (SVDQuant INT4 kernels) and gguf
+# are NOT pip-installable on this box today (built per-CUDA / vendored); they are
+# left commented so the extra resolves in the gate and the runtime venv adds them
+# out-of-band.
+diffusion = [
+    "torch>=2.7.0",
+    "diffusers>=0.32.0",
+    "transformers>=4.44.0",
+    "accelerate>=1.0.0",
+    "safetensors>=0.4.0",
+    "pillow>=10.4.0",
+    "sentencepiece>=0.2.0",  # T5/Gemma tokenizers (Flux, Sana, Z-Image)
+    "protobuf>=4.25",
+    "huggingface_hub>=0.26.0",
+    "gguf>=0.10.0",  # diffusers GGUF single-file loader (Q4/Q5 12B-class path)
+    # The mp4 encode path. diffusers' export_to_video degrades to a legacy OpenCV
+    # backend without these, which is not vendored here — so their absence silently
+    # drops the video modality to pipelines/t2v.py's flagged PNG-frame-zip fallback
+    # instead of producing a real clip. Installed + proven in .venv-diffusion.
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    # "nunchaku>=1.0.0",   # SVDQuant INT4 (sm_86) — built per-CUDA, not on PyPI;
+    #                        installed out-of-band into .venv-diffusion via the
+    #                        bootstrap script's NUNCHAKU_WHL when a wheel matches.
+]
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+lab-platform = { workspace = true }
+lab-vision = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab"]

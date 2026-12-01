@@ -1,0 +1,21 @@
+[Unit]
+Description=Lab Prometheus node exporter
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/data
+
+[Service]
+Type=simple
+# OPERATOR: digest-pin this image after pulling and inspecting the deployment
+# artifact; the tag is intentionally left as an apply-time placeholder.
+ExecStart=/usr/bin/podman run --rm --name lab-node-exporter --network host --pid host --volume /:/host:ro,rslave quay.io/prometheus/node-exporter:latest --path.rootfs=/host --web.listen-address=100.64.0.10:9100
+ExecStop=/usr/bin/podman stop --ignore --time 10 lab-node-exporter
+ExecStopPost=/usr/bin/podman rm --force --ignore lab-node-exporter
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

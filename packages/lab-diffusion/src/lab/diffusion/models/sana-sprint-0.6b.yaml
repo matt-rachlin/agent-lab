@@ -1,0 +1,35 @@
+# NVIDIA Sana-Sprint 0.6B — the smaller sub-second draft/preview tier.
+# Grounding: same as sana-sprint-1.6b.yaml (t2i-models.md + acceleration.md);
+# "0.6B runs on a 16 GB laptop GPU generating 1024^2 in <1 s." Plan §1.1
+# ADOPT-NOW, §3 image core.
+#
+# License verification (2026-07-15): identical situation to the 1.6B sibling —
+# Efficient-Large-Model/Sana_Sprint_0.6B_1024px (non-diffusers repo) has NO
+# license tag in cardData at all (unlike the 1.6B repo which at least has a
+# conflicting one), its README references a LICENSE.txt that 404s, and the
+# model embeds the same Gemma-2-2B-IT text encoder carrying its own separate
+# Gemma Terms of Use + Prohibited Use Policy. Non-diffusers repo also ships
+# pickle-only (checkpoints/*.pth) — the "_diffusers" repackaging below is the
+# one with safetensors weights, and it likewise omits a license tag entirely.
+# Conservatively: license_id unverified, commercial_ok: false (ADR-074 rule:
+# unknown license can never be commercial), matching plan's internal_only
+# posture for the whole Sana-Sprint tier.
+id: sana-sprint-0.6b
+family: sana
+modality: image
+params: 0.6B
+quant: bf16
+path: Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers
+vram_class: bf16-4gb
+license_id: unverified
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: research-use-only
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

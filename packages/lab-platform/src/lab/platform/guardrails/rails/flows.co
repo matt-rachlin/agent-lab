@@ -1,0 +1,27 @@
+# ADR-027 policy-layer flows (Colang 1.0).
+#
+# Each flow executes one custom action from lab.platform.guardrails.actions and
+# unconditionally `stop`s afterwards so control never reaches dialog/generation
+# (there is no main LLM configured — see config.yml). On a block the flow raises
+# the surface's rail exception, which the adapter catches. On a pass the flow
+# stops silently and the adapter reads an empty/non-exception response as ALLOW.
+
+define flow guard check input
+  $allowed = execute guard_check_input
+  if not $allowed
+    create event InputRailException(message="Input blocked by ADR-027 guard rail (unsafe content classification).")
+  stop
+
+define flow guard check output
+  $allowed = execute guard_check_output
+  if not $allowed
+    create event OutputRailException(message="Output blocked by ADR-027 guard rail (unsafe content classification).")
+  stop
+
+# The execution rail: inspect a TOOL RESULT for prompt-injection before it
+# re-enters the model. This is the class a bare classifier cannot express.
+define flow guard check tool result
+  $allowed = execute guard_check_tool_result
+  if not $allowed
+    create event InputRailException(message="Tool result blocked by ADR-027 execution rail (prompt-injection / unsafe content).")
+  stop

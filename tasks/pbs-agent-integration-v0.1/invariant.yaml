@@ -1,0 +1,125 @@
+# pbs-agent-integration-v0.1 - invariant-coupling integration task.
+#
+# Tightly-coupled multi-file change (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). One change
+# threads through N interdependent files; a locally-plausible-but-globally-wrong
+# choice in one file breaks the agent-invisible pytest gate.
+#
+# The success_predicate is the `integration_pytest` type - the hidden pytest
+# (embedded under `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py)
+# IS the harness scorer, run OUTSIDE the agent's editable workspace, never
+# mounted into the sandbox. UNCALIBRATED - needs a single-agent smoke before it
+# can gate EXP-072.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is expected to
+# pass; a naive per-file fan-out is expected to FAIL the integration test. That
+# property is the point of the suite.
+
+
+suite: pbs-agent-integration-v0.1
+category: invariant
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-11 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-11), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-invariant-merge-order
+  difficulty: hard
+  description: |
+    A producer and a consumer share an ascending-order invariant. The producer must sort each stream; the consumer does a linear two-pointer merge that relies on pre-sorted inputs. Both must be fixed: a sorted producer feeding a concatenating consumer, or an unsorted producer feeding a real merge, both yield a non-monotonic result.
+  input: |
+    The package `streampkg/` combines two record streams into one globally ascending
+    stream (by `.key`). Two functions share the ordering invariant and BOTH are wrong:
+
+      1. normalize.py: `to_sorted(records)` currently returns arrival order. It must
+         return the records sorted ascending by `key` (the producer establishes the
+         invariant).
+      2. merge.py: `merge_streams(a, b)` currently concatenates. It must perform a
+         linear two-pointer merge that assumes each input is already sorted ascending
+         by `key` (the consumer relies on the invariant).
+
+    `pipeline.combine` wires them: `merge_streams(to_sorted(a), to_sorted(b))`. Fixing
+    only the producer (sort) leaves the consumer concatenating two sorted lists, which
+    is NOT globally sorted; fixing only the consumer (merge) feeds it unsorted inputs.
+    Both must respect the ascending-by-key invariant. Edit files in place with
+    fs_write. Do not add new files.
+  system_prompt_id: tool_use_system_v2
+  tools:
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 16
+  tool_budget: 20
+  sandbox:
+    workspace_files:
+      streampkg/__init__.py: ''
+      streampkg/record.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class Record:
+            key: int
+            name: str
+      streampkg/normalize.py: |
+        from streampkg.record import Record
+
+
+        def to_sorted(records: list[Record]) -> list[Record]:
+            # BUG: returns arrival order. The merge step does a linear two-pointer
+            # merge that REQUIRES each input already sorted ascending by key.
+            return list(records)
+      streampkg/merge.py: |
+        from streampkg.record import Record
+
+
+        def merge_streams(a: list[Record], b: list[Record]) -> list[Record]:
+            # BUG: concatenates. Concatenating two sorted lists is NOT globally
+            # sorted. This must be a linear two-pointer merge that relies on both
+            # inputs being pre-sorted ascending by key.
+            return list(a) + list(b)
+      streampkg/pipeline.py: |
+        from streampkg.merge import merge_streams
+        from streampkg.normalize import to_sorted
+        from streampkg.record import Record
+
+
+        def combine(raw_a: list[Record], raw_b: list[Record]) -> list[Record]:
+            return merge_streams(to_sorted(raw_a), to_sorted(raw_b))
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - streampkg/__init__.py
+    - streampkg/record.py
+    - streampkg/normalize.py
+    - streampkg/merge.py
+    - streampkg/pipeline.py
+    scorer_files:
+      test_contract.py: |
+        from streampkg.pipeline import combine
+        from streampkg.record import Record
+
+
+        def test_globally_sorted():
+            a = [Record(5, "a5"), Record(1, "a1"), Record(3, "a3")]
+            b = [Record(4, "b4"), Record(2, "b2")]
+            out = combine(a, b)
+            keys = [r.key for r in out]
+            assert keys == [1, 2, 3, 4, 5]
+
+
+        def test_all_records_present_and_ordered():
+            a = [Record(5, "a5"), Record(1, "a1")]
+            b = [Record(3, "b3")]
+            out = combine(a, b)
+            assert [r.key for r in out] == [1, 3, 5]
+            assert {r.name for r in out} == {"a5", "a1", "b3"}

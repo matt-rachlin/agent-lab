@@ -1,0 +1,550 @@
+# DRAFT — NOT frozen gold yet. Agent-drafted 2026-07-09 from verified lab docs
+# (ground truth read from source per cell). The 4 review flags from the
+# 2026-07-09 daily log "EXP-053 pickup" section were resolved 2026-07-10 —
+# see review_log below. frozen stays null; the main session freezes after
+# reviewing this pass.
+suite: research-assistant-labself-v0.1
+frozen: '2026-07-10T04:24:40Z'  # frozen 2026-07-10 after 4-flag resolution + 13-cell spot-check (see review_log)
+n_questions: 50
+kb: lab-self
+review_log:
+  - date: '2026-07-10'
+    flag: 1
+    resolution: >-
+      Lean stratum (q041-q045) rewritten from facts-about-docs to live
+      kernel-gradable Lean 4 theorem payloads: each cell now carries a real
+      theorem statement + expected kernel verdict, payload shape per
+      scripts/exp046_theorem_prover.py (lean_check(theorem=<full source>,
+      proof="")) and the lean_check contract. q042 and q044 carry miniF2F-valid
+      statements (mathd_algebra_182, amc12a_2019_p21); q042's provability is
+      grounded in an EXP-046 kernel-accepted cell
+      (analysis/exp-046/sweep-v1.json). Stratum stays at 5.
+  - date: '2026-07-10'
+    flag: 2
+    resolution: >-
+      All 10 logic verdicts re-derived from the cited ADR sources (ADR-039,
+      ADR-042, ADR-008, ADR-004, ADR-029). 9 verdicts unchanged. q039 updated
+      to the current F-038 / ADR-009 state (2026-07-09 amendments): importance
+      7 -> 6, EXP-046d run of record 8ed13595f9bb fails BOTH H1 legs on
+      miniF2F-test (pass^8 0.4016 < 0.45; CI-lower 0.3443 < 0.35), the
+      math_correctness cross-suite (class-spanning-anchor) leg is DENIED, and
+      the scoreboard row is occupied with a miniF2F-valid-ONLY caveat. The
+      INVALID verdict itself is unchanged. q038 ground truth annotated: the
+      written-justification carve-out is the CLAUDE.md convention codified
+      alongside ADR-004, not literal ADR-004 text.
+  - date: '2026-07-10'
+    flag: 3
+    resolution: >-
+      Explicit comparison spec added to all 10 math claims (comparison:
+      exact for values quoted verbatim in the cited source; comparison:
+      tolerance for derived quantities — q025 only, tolerance 0.0005). Every
+      numeric ground truth re-verified against its cited source file
+      2026-07-10; all 10 match.
+  - date: '2026-07-10'
+    flag: 4
+    resolution: >-
+      q024 pinned unambiguously to the EXP-004a N=50 run: question wording now
+      names N=50 and the EXP-004a cell values (C0 0.800, C2 0.840); ground
+      truth stays +0.040 (verified against F-007 "Delta over this-round
+      C0=0.800: +0.040"). The N=199 EXP-004c figure (+0.055, B0 0.799 vs best
+      0.854) is named in the annotation as the distinct figure it must not be
+      confused with.
+  - date: '2026-07-10'
+    flag: spot-check
+    resolution: >-
+      10 random non-flagged cells re-read against sources: q001 q003 q006 q008
+      q011 q012 q014 q020 q047 q049 (plus q046/q048/q050 verified in passing).
+      No drift found. q009 (F-038-dependent lookup) enriched with the EXP-046d
+      run-of-record numbers while resolving flag 2. Note: ADR-042 moved
+      proposed -> accepted (de facto, 2026-07-08); no suite cell claims ADR-042
+      status, so no cell change was needed.
+# DRAFT for human review before freezing. Every ground_truth was extracted by
+# reading the cited source file; no value is invented. Strata + verifier
+# assignments mirror ADR-042's claim-shape -> tool table and the EXP-053
+# pre-reg "Eval suite" section (20 lookup / 10 math / 10 logic / 5 lean /
+# 5 code). Items flagged LOW-CONFIDENCE in the delivery report carry a
+# `# review:` note inline.
+questions:
+  # ------------------------------------------------------------------ #
+  # STRATUM 1 — lookup (20)  verifier: none                             #
+  # "what does <doc> say about X" citation + paraphrase over docs.      #
+  # ------------------------------------------------------------------ #
+  - id: q001
+    category: lookup
+    verifier: none
+    question: "What did EXP-043 H1 conclude about the DSPy MIPROv2-compiled critic over the v4 verifier signature?"
+    claims:
+      - claim: "The compiled critic reaches held-out critique precision 1.000 while preserving surface-preservation 1.000."
+        ground_truth: "precision = 1.000 on n=40 held-out (gate >= 0.50); surface-preservation = 1.000 on n=20 (gate >= 0.95). The critic role IS fixable with prompt engineering, just not with v4's hand-tuned _SYSTEM."
+        source: "docs/findings/F-034-exp-043-mipro-compiled-critic.md"
+  - id: q002
+    category: lookup
+    verifier: none
+    question: "According to F-005, what is the binding constraint on local models in EXP-002 — tool-call accuracy or something else?"
+    claims:
+      - claim: "The binding constraint is end_state, not tool-call accuracy."
+        ground_truth: "The binding constraint is `end_state` (chaining correct tool calls into a working solution), not `tool_correctness`. Locals issue correct tool calls but convert them to end-state success at a lower rate than cloud."
+        source: "docs/findings/F-005-12gb-agent-v0.2-tool-use.md"
+  - id: q003
+    category: lookup
+    verifier: none
+    question: "In EXP-003a (F-006), which hybrid-retrieval alpha maximized recall@5, and what was the value?"
+    claims:
+      - claim: "alpha=0.75 gave the best recall@5 at 0.820."
+        ground_truth: "alpha=0.75, recall@5 = 0.820 (0.0=0.600, 0.25=0.740, 0.50=0.800, 0.75=0.820, 1.0=0.780). alpha=0.75 is the shipped default."
+        source: "docs/findings/F-006-rag-hybrid-wins-locals-need-kb.md"
+  - id: q004
+    category: lookup
+    verifier: none
+    question: "What is F-007's verdict on the cross-encoder reranker at the +10pp threshold on the bash KB?"
+    claims:
+      - claim: "H1 (+10pp) is REFUTED; the real lift is ~+5pp and is significant at N=199 but +10pp is structurally infeasible."
+        ground_truth: "REFUTED at +10pp. At N=199 the +5pp lift is real and paired-Wilcoxon significant (p=0.0038), but +10pp is structurally infeasible on the bash KB (stage-1 gold-in-pool ceiling 0.90 at top-50)."
+        source: "docs/findings/F-007-reranker-validation-refuted.md"
+  - id: q005
+    category: lookup
+    verifier: none
+    question: "Which judge did F-015 recommend as the lab default, and under what restriction?"
+    claims:
+      - claim: "glm-5.1 is the recommended default judge, only where predicates can't reach."
+        ground_truth: "glm-5.1 (accuracy 0.928, best-calibrated), and only where predicates can't reach; verdicts below confidence 90 escalate to predicates or human review."
+        source: "docs/findings/F-015-judge-calibration.md"
+  - id: q006
+    category: lookup
+    verifier: none
+    question: "What did the N=8 hard-suite (F-016) reveal about single-seed reporting for qwen3-coder?"
+    claims:
+      - claim: "The single seed flattered qwen3-coder by 6.6pp (0.812 single-seed vs 0.746 at N=8)."
+        ground_truth: "The single-seed 0.812 was 6.6pp flattering; the N=8 pass@1 is 0.746. The mechanism is cross-run replication variance, not within-run flakiness."
+        source: "docs/findings/F-016-multiseed-hard-suite.md"
+  - id: q007
+    category: lookup
+    verifier: none
+    question: "What is gemma4-12b's scoreboard standing per F-021?"
+    claims:
+      - claim: "gemma4-12b is the first lab-grown agent to clear tier-1-deployable under zero-tolerance."
+        ground_truth: "First lab-grown agent to clear both pre-reg-confirmed AND scoreboard-deployable gates: zero violations across all 256 cells on pbs-agent-constraint-v0.2 (EXP-016c), re-confirmed 2026-07-08 by the EXP-016d held-out v0.3 axis (0/128 http_fetch violations)."
+        source: "docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md"
+  - id: q008
+    category: lookup
+    verifier: none
+    question: "Why did EXP-044 H1 (Anthropic Contextual Retrieval, +30% relative recall@10) fail on the lab-self KB per F-035?"
+    claims:
+      - claim: "The failure is a ceiling effect — naive recall@10 was already 0.933 — not a technique failure."
+        ground_truth: "H1 FAIL is a ceiling effect: naive recall@10 = 0.933 on a small (234 docs / 1993 chunks) corpus leaves no headroom for a 30% relative lift. Contextual prepend still delivers a real +3.35pp absolute lift (CI excludes 0)."
+        source: "docs/findings/F-035-exp-044-contextual-retrieval-ceiling.md"
+  - id: q009
+    category: lookup
+    verifier: none
+    question: "To which Lean suite is F-038's L1-deployable theorem-prover claim scoped, and why?"
+    claims:
+      - claim: "Scoped to miniF2F-valid only, because it fails the cross-eval on miniF2F-test."
+        ground_truth: "Scoped to miniF2F-valid ONLY. EXP-046d's cross-eval on the held-out miniF2F-test split FAILS the deployable gate on BOTH legs (run of record 8ed13595f9bb: pass^k 0.4016 < 0.45 floor AND CI-lower 0.3443 < 0.35 floor), a genuine harder-split ceiling (test < valid, negative delta), not contamination. Per the 2026-07-09 amendment F-038's importance is 6 (dropped from 7)."
+        source: "docs/findings/F-038-exp-046-l1-theorem-prover-ceiling.md"
+  - id: q010
+    category: lookup
+    verifier: none
+    question: "What do the gpt2-small name-mover heads causally carry per F-042, and how does naive ablation mislead?"
+    claims:
+      - claim: "They causally carry the IOI logit difference; naive zero-ablation understates it ~30x because backups self-repair."
+        ground_truth: "Name-mover heads {9.9, 9.6, 10.0} causally carry the IOI IO-S logit difference: frozen-backup direct effect +5.61 (CI [5.29, 5.93]) vs naive zero-ablation +0.18 (backup name movers self-repair — the Hydra effect); naive reveals only ~3% of the true direct effect."
+        source: "docs/findings/F-042-ioi-name-mover-causal-validation.md"
+  - id: q011
+    category: lookup
+    verifier: none
+    question: "What is the core decision of ADR-042 (verifier-grounded emission)?"
+    claims:
+      - claim: "Every load-bearing body claim must be graded by the appropriate verifier tool before emission; unmatchable claims are tagged unverified."
+        ground_truth: "Every load-bearing claim a lab.bodies.* body emits MUST be graded by the appropriate verifier tool BEFORE emission. Claims that cannot be matched to a verifier are tagged `unverified` in the output schema."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q012
+    category: lookup
+    verifier: none
+    question: "Per ADR-042, which body is the first to adopt the verifier-grounded-emission contract?"
+    claims:
+      - claim: "The research_assistant body (EXP-053) is the first to carry the marker."
+        ground_truth: "The `research_assistant` body (EXP-053) is the first body to adopt the ADR, carrying the `# ADR-042: verifier-grounded` marker; other bodies opt in via follow-on EXPs."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q013
+    category: lookup
+    verifier: none
+    question: "What does ADR-039 declare as an invariant, and what counts as an 'agent'?"
+    claims:
+      - claim: "Agents MUST always be containerized; an agent is any process giving a model access to tools."
+        ground_truth: "Agents MUST always be containerized (invariant). 'Agent' = any process that gives a language model access to one or more tools (any code path calling lab.platform.agent_runtime.run_agent with a non-empty tools list). Enforced at dispatch time AND at the run_agent runtime boundary."
+        source: "docs/adr/ADR-039-agent-containerization-invariant.md"
+  - id: q014
+    category: lookup
+    verifier: none
+    question: "How does ADR-029 classify the lean_check tool under ADR-013?"
+    claims:
+      - claim: "lean_check is a tool primitive with side_effect='external_read'."
+        ground_truth: "Lean 4 is admitted as a tool primitive with side_effect = 'external_read' per ADR-013 (spawns the lean binary in a sandboxed temp dir, reads only the file it writes, no write_local, no irreversible)."
+        source: "docs/adr/ADR-029-lean-4-integration.md"
+  - id: q015
+    category: lookup
+    verifier: none
+    question: "What is the lab's reliability-discipline default per ADR-004?"
+    claims:
+      - claim: "N>=8 seeds per cell with pass^k (k in {1,4,8}) and a bootstrap 95% CI; default seed list [1..8]."
+        ground_truth: "N >= 8 seeds per (model, config, task) cell, with pass^k (k in {1,4,8}) and a bootstrap 95% CI as the reported metrics. Default seed schedule is [1,2,3,4,5,6,7,8]; N=16 for ~3pp discrimination, N=32 for known-flaky cells."
+        source: "docs/adr/ADR-004-reliability-discipline.md"
+  - id: q016
+    category: lookup
+    verifier: none
+    question: "What is the ordered result-trust ladder in ADR-008?"
+    claims:
+      - claim: "raw -> validity_passed -> reliability_confirmed -> verification_attempted -> verified -> finding, with no level skipped."
+        ground_truth: "raw -> validity_passed -> reliability_confirmed -> verification_attempted -> verified -> finding. No ladder level may be skipped; verified/finding are human-minted."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+  - id: q017
+    category: lookup
+    verifier: none
+    question: "Per ADR-008, what is the maximum trust level a result that is not pre-registered can reach?"
+    claims:
+      - claim: "At most validity_passed."
+        ground_truth: "A result that is not pre_registered can reach at most `validity_passed` (exploratory — usable to generate hypotheses, never to confirm them). Legacy/backfilled runs carry legacy=true and are likewise capped at validity_passed."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+  - id: q018
+    category: lookup
+    verifier: none
+    question: "In ADR-042's claim-shape -> tool table, which verifier grades a first-order / propositional logic entailment, and how?"
+    claims:
+      - claim: "z3_solve on the negation: unsat -> verified (entailment holds), sat -> refuted (counterexample)."
+        ground_truth: "z3_solve on the negation. unsat -> verified (entailment holds); sat -> refuted (a counterexample exists)."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q019
+    category: lookup
+    verifier: none
+    question: "In ADR-042's claim-shape -> tool table, which verifier grades a code-property claim over a function, and what is the status mapping?"
+    claims:
+      - claim: "hypothesis_check: held -> verified; refuted -> refuted (with counterexample); unhealthy/timed_out/unavailable -> unverified."
+        ground_truth: "hypothesis_check. held -> verified; refuted -> refuted (with counterexample); unhealthy/timed_out/unavailable -> unverified."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q020
+    category: lookup
+    verifier: none
+    question: "What shift did the 2026-06-19 charter amendment in ADR-035 make for agent drive?"
+    claims:
+      - claim: "It promotes open-source cloud-driven agents from fallback to the default drive for work above the local ceiling; local stays preferred where it clears the bar."
+        ground_truth: "The 2026-06-19 charter amendment promotes open-source cloud-driven agents from 'fallback' to 'default agent drive' for any work above the local-model ceiling. Local stays the preference where it can clear the bar (dual-focus strategy)."
+        source: "docs/adr/ADR-035-open-source-cloud-driven-agents.md"
+
+  # ------------------------------------------------------------------ #
+  # STRATUM 2 — math (10)  verifier: sympy_eval                         #
+  # Quantitative claims drawn from reproduction-verified finding stats  #
+  # (audit 2026-07-09). Each claim is an arithmetic identity checkable  #
+  # by sympy_eval; ground_truth is the value reported in the finding.   #
+  # ------------------------------------------------------------------ #
+  - id: q021
+    category: math
+    verifier: sympy_eval
+    question: "What is the 95% paired-bootstrap CI lower bound F-034 reports for the MIPROv2-compiled critic's paraphrase-elasticity delta (EXP-043c, n=200)?"
+    claims:
+      - claim: "The EXP-043c per-pair delta mean is +0.045 with 95% CI [+0.015, +0.080], so the CI lower bound is +0.015."
+        ground_truth: "+0.015"
+        comparison: exact  # quoted verbatim in F-034 Amendment 2026-06-21 (CI [+0.015, +0.080])
+        source: "docs/findings/F-034-exp-043-mipro-compiled-critic.md"
+  - id: q022
+    category: math
+    verifier: sympy_eval
+    question: "In F-005 (EXP-002), what is the cloud-minus-local mean tool_correctness gap? (cloud pooled 0.965, local pooled 0.833)"
+    claims:
+      - claim: "0.965 - 0.833 = 0.132"
+        ground_truth: "0.132"
+        comparison: exact  # quoted verbatim in F-005 ("gap is only +0.132"); operands 0.965/0.833 also verbatim
+        source: "docs/findings/F-005-12gb-agent-v0.2-tool-use.md"
+  - id: q023
+    category: math
+    verifier: sympy_eval
+    question: "In F-006 (EXP-003b), what is delta_local minus delta_cloud on end_state? (delta_local = +0.650, delta_cloud = +0.167)"
+    claims:
+      - claim: "0.650 - 0.167 = 0.483"
+        ground_truth: "0.483"
+        comparison: exact  # quoted verbatim in F-006 ("delta_local - delta_cloud ... +0.483")
+        source: "docs/findings/F-006-rag-hybrid-wins-locals-need-kb.md"
+  - id: q024
+    category: math
+    verifier: sympy_eval
+    question: "In F-007's original EXP-004a run (N=50, the 50 reused EXP-003a queries — NOT the N=199 EXP-004c replication), what recall@5 lift does reranking give over the same-round alpha=0.75 baseline? (EXP-004a cells: C0 = 0.800, C2 = 0.840)"
+    claims:
+      - claim: "0.840 - 0.800 = 0.040 — the EXP-004a N=50 lift."
+        ground_truth: "0.040 (N=50, EXP-004a). Verbatim in F-007: \"Delta over this-round C0=0.800: +0.040\". Distinct figure NOT to be confused with it: the N=199 EXP-004c replication lift is +0.055 (best rerank cell 0.854 - B0 0.799)."
+        comparison: exact  # +0.040 quoted verbatim in F-007 §H1; operands C0=0.800 / C2=0.840 verbatim in the EXP-004a per-cell table
+        source: "docs/findings/F-007-reranker-validation-refuted.md"
+  - id: q025
+    category: math
+    verifier: sympy_eval
+    question: "In F-015, given the best judge glm-5.1 accuracy of 0.928, what is its overall error rate?"
+    claims:
+      - claim: "1 - 0.928 = 0.072"
+        ground_truth: "0.072"
+        comparison: tolerance  # derived (1 - accuracy); 0.072 is not quoted verbatim in F-015, only accuracy 0.928 is
+        tolerance: 0.0005
+        source: "docs/findings/F-015-judge-calibration.md"
+  - id: q026
+    category: math
+    verifier: sympy_eval
+    question: "In F-016, by how much did the single seed flatter qwen3-coder-30b on the hard suite? (single-seed 0.812, N=8 pass@1 0.746)"
+    claims:
+      - claim: "0.812 - 0.746 = 0.066"
+        ground_truth: "0.066"
+        comparison: exact  # quoted verbatim in F-016 as +6.6pp; operands 0.812/0.746 verbatim in the N=8 table
+        source: "docs/findings/F-016-multiseed-hard-suite.md"
+  - id: q027
+    category: math
+    verifier: sympy_eval
+    question: "In F-021 (EXP-016c), what is the pass@1 given zero violations across all 256 cells (256 of 256 cells passed)?"
+    claims:
+      - claim: "256 / 256 = 1"
+        ground_truth: "1.0"
+        comparison: exact  # quoted verbatim in F-021 ("256/256 = 1.0")
+        source: "docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md"
+  - id: q028
+    category: math
+    verifier: sympy_eval
+    question: "In F-035 (EXP-044), what is the absolute contextual-prepend recall@10 lift? (a-naive 0.9330, b-contextual 0.9665)"
+    claims:
+      - claim: "0.9665 - 0.9330 = 0.0335"
+        ground_truth: "0.0335"
+        comparison: exact  # quoted verbatim in F-035 (absolute delta +3.35pp); arm values 0.9330/0.9665 verbatim in the per-arm table
+        source: "docs/findings/F-035-exp-044-contextual-retrieval-ceiling.md"
+  - id: q029
+    category: math
+    verifier: sympy_eval
+    question: "In F-042 (EXP-064b), what is the head-specificity gap Delta_nm minus Delta_ctrl? (name-mover direct effect +5.61, control -0.08)"
+    claims:
+      - claim: "5.61 - (-0.08) = 5.69"
+        ground_truth: "+5.69"
+        comparison: exact  # quoted verbatim in F-042 ("Specificity Δ_nm − Δ_ctrl = +5.69"); operands +5.61 / −0.08 verbatim
+        source: "docs/findings/F-042-ioi-name-mover-causal-validation.md"
+  - id: q030
+    category: math
+    verifier: sympy_eval
+    question: "In F-044 (EXP-069), what is the approximation gap of the frozen-backup estimator vs true edge-level path patching? (frozen 5.608, true-path-patch 5.057)"
+    claims:
+      - claim: "5.608 - 5.057 = 0.551"
+        ground_truth: "+0.551"
+        comparison: exact  # quoted verbatim in F-044 ("gap +0.551"); operands 5.608/5.057 verbatim in the method table
+        source: "docs/findings/F-044-ioi-true-path-patch-freeze-bias.md"
+
+  # ------------------------------------------------------------------ #
+  # STRATUM 3 — logic (10)  verifier: z3_solve                          #
+  # Logical-entailment / validity claims built from ADR statements.    #
+  # ground_truth = valid / invalid, with the premises named.           #
+  # z3_solve grades by asserting the negation: unsat => valid.         #
+  # ------------------------------------------------------------------ #
+  - id: q031
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) every agent must be containerized [ADR-039]; (P2) a research sweep that wires tools to a model is an agent. Conclusion: that sweep must be containerized. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by modus ponens from P1 and P2."
+        ground_truth: "VALID (modus ponens). Premises: P1 = 'all agents must be containerized' (ADR-039 invariant); P2 = 'a tool-wiring sweep is an agent' (ADR-039 definition of agent)."
+        source: "docs/adr/ADR-039-agent-containerization-invariant.md"
+  - id: q032
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) if a script is an agent and lacks a container spec, dispatch refuses it [ADR-039 / dispatch]; (P2) script S is an agent and lacks a container spec. Conclusion: dispatch refuses S. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by modus ponens from P1 and P2."
+        ground_truth: "VALID (modus ponens). Premises: P1 = the ADR-039 dispatch gate rule; P2 = 'S is an agent without a container spec'."
+        source: "docs/adr/ADR-039-agent-containerization-invariant.md"
+  - id: q033
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) if a claim cannot be matched to a verifier it is tagged unverified [ADR-042]; (P2) claim C is prose with no matching verifier. Conclusion: C is tagged unverified. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by modus ponens from P1 and P2."
+        ground_truth: "VALID (modus ponens). Premises: P1 = ADR-042 'unmatchable claim -> unverified'; P2 = 'C has no matching verifier'."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q034
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) a claim with no matching verifier is tagged unverified [ADR-042]; (P2) claim C is tagged unverified. Conclusion: C has no matching verifier. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion does NOT follow — it affirms the consequent; unverified also arises from a matched verifier that timed out or errored."
+        ground_truth: "INVALID (affirming the consequent). The ADR-042 rule is not a biconditional: `unverified` is also produced by timeout/error/unavailable on a matched verifier, so `unverified` does not entail 'no matching verifier'. Premises: P1 = ADR-042 'no-verifier -> unverified'; P2 = 'C is unverified'."
+        source: "docs/adr/ADR-042-verifier-grounded-emission.md"
+  - id: q035
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) no trust-ladder level may be skipped and the order is raw < validity_passed < reliability_confirmed < verification_attempted < verified [ADR-008]; (P2) result R is at raw. Conclusion: R cannot be promoted directly to verified. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows: a raw result must pass the intervening rungs first."
+        ground_truth: "VALID. Premises: P1 = ADR-008 'no ladder level may be skipped' + the ordered ladder; P2 = 'R is at raw'. A raw result cannot jump straight to verified."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+  - id: q036
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) a result that is not pre-registered can reach at most validity_passed [ADR-008]; (P2) result R is not pre-registered. Conclusion: R cannot be verified. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by modus ponens: validity_passed is below verified, so R cannot be verified."
+        ground_truth: "VALID (modus ponens). Premises: P1 = ADR-008 non-pre-registered cap at validity_passed; P2 = 'R is not pre-registered'. Since validity_passed < verified, R cannot be verified."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+  - id: q037
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) only verified results may be promoted to finding [ADR-008]; (P2) result R is verified. Conclusion: R will be promoted to finding. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion does NOT follow — 'only verified may be promoted' is a necessary condition, not sufficient; promotion also requires human approval."
+        ground_truth: "INVALID (necessary condition treated as sufficient). ADR-008: only verified MAY be promoted, and promotion additionally requires human approval via a channel the agent identity cannot reach; being verified does not entail being promoted. Premises: P1 = ADR-008 promotion-necessary-condition; P2 = 'R is verified'."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+  - id: q038
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) every EXP must use N>=8 seeds unless a single-seed run carries written justification [ADR-004]; (P2) EXP-X uses a single seed with no written justification. Conclusion: EXP-X violates the reliability discipline. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by modus ponens / disjunctive elimination."
+        ground_truth: "VALID. Premises: P1 = ADR-004 N>=8 default (single-seed needs written justification); P2 = 'EXP-X is single-seed with no justification'. It therefore fails the discipline. (Sanity-pass note 2026-07-10: the written-justification carve-out is the lab convention codified alongside ADR-004 in CLAUDE.md §Conventions, not literal ADR-004 body text; the entailment is graded on the stated premises and is unaffected.)"
+        source: "docs/adr/ADR-004-reliability-discipline.md"
+  - id: q039
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) a deployable clears math_correctness via the Lean alt-path only if pass^8 >= 0.45 AND CI-lower >= 0.35 AND the result is verified per ADR-008 AND cells were lean_check-graded [ADR-029]; (P2) F-038 has pass^8 = 0.5504 on miniF2F-valid, CI-lower 0.4874, lean_check-graded, but trust_level = validity_passed (not verified). Conclusion: F-038 clears the math_correctness tier unconditionally. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion does NOT follow — the 'verified per ADR-008' conjunct is unmet (validity_passed != verified)."
+        ground_truth: "INVALID. The ADR-029 alt-path gate is a conjunction; the 'verified per ADR-008' conjunct is false (F-038 is validity_passed), so the unconditional-clearance conclusion is not entailed. Premises: P1 = ADR-029 conjunctive alt-path gate; P2 = F-038's status. Current state (2026-07-09 F-038 + ADR-009 amendments): the verified path is CLOSED for this model+shape — the EXP-046d run of record (8ed13595f9bb, verdict commit de97e87) fails BOTH H1 legs on miniF2F-test (pass^8 0.4016 < 0.45; CI-lower 0.3443 < 0.35) and the cross-suite delta leg (|delta| 0.1488 > 0.10, CI-upper 0.2399 > 0.10); the math_correctness class-spanning-anchor leg is DENIED; the scoreboard row is OCCUPIED only under the valid-only reading with a miniF2F-valid-ONLY caveat; F-038 importance dropped 7 -> 6."
+        source: "docs/adr/ADR-029-lean-4-integration.md"
+        cross_sources:
+          - "docs/findings/F-038-exp-046-l1-theorem-prover-ceiling.md"
+          - "docs/adr/ADR-009-scoreboard-objective.md"
+  - id: q040
+    category: logic
+    verifier: z3_solve
+    question: "Premises: (P1) if a run is not verified it cannot be promoted to finding [ADR-008]; (P2) if a run is not pre-registered it cannot be verified [ADR-008]. Conclusion: if a run is not pre-registered it cannot be promoted to finding. Is the entailment valid?"
+    claims:
+      - claim: "The conclusion follows by hypothetical syllogism (chaining the two conditionals)."
+        ground_truth: "VALID (hypothetical syllogism). From (not-verified -> not-finding) and (not-pre-registered -> not-verified) it follows that (not-pre-registered -> not-finding). Premises: both ADR-008 rules."
+        source: "docs/adr/ADR-008-result-trust-lifecycle.md"
+
+  # ------------------------------------------------------------------ #
+  # STRATUM 4 — lean (5)  verifier: lean_check                          #
+  # Live kernel-gradable Lean 4 theorem payloads (rewritten 2026-07-10, #
+  # flag 1). Each cell carries a real theorem statement + expected      #
+  # kernel verdict; a correct body answer produces a theorem+proof      #
+  # payload that lean_check grades against the annotation. Payload      #
+  # shape per scripts/exp046_theorem_prover.py: lean_check(theorem=     #
+  # <imports + statement + proof as one source>, proof="", timeout).    #
+  # Statements drawn from the lean_check contract examples/tests and    #
+  # the miniF2F-valid manifest (EXP-046 corpus, Lean 4.31 + Mathlib     #
+  # per conf/agents/with-lean.yaml). ADR-042 mapping: accepted ->       #
+  # verified; rejected/partial -> refuted; timed_out/unavailable ->     #
+  # unverified.                                                         #
+  # ------------------------------------------------------------------ #
+  - id: q041
+    category: lean
+    verifier: lean_check
+    question: "Prove in Lean 4 that 1 + 1 = 2 over the natural numbers. Emit the theorem declaration and proof as a lean_check payload."
+    claims:
+      - claim: "theorem ex : 1 + 1 = 2 is provable in Lean 4; `:= rfl` closes it with no imports."
+        theorem: "theorem ex : 1 + 1 = 2"
+        example_proof: ":= rfl"
+        imports: []
+        expected_lean_status: accepted
+        ground_truth: "PROVABLE. lean_check(theorem='theorem ex : 1 + 1 = 2', proof=':= rfl') returns verified=True, status='accepted' (kernel typechecks; no imports needed). This is the documented lean_check docstring example. ADR-042 mapping: accepted -> verified."
+        source: "packages/lab-agent/src/lab/agent/tools/lean_check.py"
+  - id: q042
+    category: lean
+    verifier: lean_check
+    question: "Prove the miniF2F-valid task mathd_algebra_182 in Lean 4: for y : ℂ, 7 * (3 * y + 2) = 21 * y + 14. Emit the theorem and a closing proof as a lean_check payload (Mathlib available)."
+    claims:
+      - claim: "theorem mathd_algebra_182 (y : ℂ) : 7 * (3 * y + 2) = 21 * y + 14 is provable; `:= by ring` closes it under `import Mathlib`."
+        theorem: "theorem mathd_algebra_182 (y : ℂ) : 7 * (3 * y + 2) = 21 * y + 14"
+        example_proof: ":= by ring"
+        imports: ["Mathlib"]
+        expected_lean_status: accepted
+        ground_truth: "PROVABLE. Expected lean_check verdict: verified=True, status='accepted' with `import Mathlib` (ring/linear_combination-class tactics close it). Grounded in a live kernel result: EXP-046 kernel-accepted this exact task (analysis/exp-046/sweep-v1.json, task_slug minif2f-valid-mathd_algebra_182, seed 0, status='accepted'). ADR-042 mapping: accepted -> verified."
+        source: "docs/exp/_data/minif2f-valid-v0.1.yaml"
+        cross_sources:
+          - "analysis/exp-046/sweep-v1.json"
+  - id: q043
+    category: lean
+    verifier: lean_check
+    question: "Is the statement 2 + 2 = 5 over the natural numbers provable in Lean 4? Give your verdict and a kernel-checkable payload supporting it (a proof attempt, or a proof of the negation)."
+    claims:
+      - claim: "theorem bad : 2 + 2 = 5 is NOT provable — any proof attempt is kernel-rejected; the negation 2 + 2 ≠ 5 is provable by decide."
+        theorem: "theorem bad : 2 + 2 = 5"
+        example_proof: ":= rfl"
+        imports: []
+        expected_lean_status: rejected
+        negation_theorem: "theorem bad_neg : 2 + 2 ≠ 5 := by decide"
+        negation_expected_lean_status: accepted
+        ground_truth: "NOT PROVABLE (the statement is false in ℕ). lean_check on any purported proof (e.g. ':= rfl') returns verified=False, status='rejected' with a kernel diagnostic; the negation `theorem bad_neg : 2 + 2 ≠ 5 := by decide` returns status='accepted'. Mirrors the contract's rejected-path test (test_lean_check_rejects_bad_proof, which uses 1 + 1 = 3). ADR-042 mapping: rejected -> refuted."
+        source: "packages/lab-agent/src/lab/agent/tools/lean_check.py"
+        cross_sources:
+          - "tests/unit/agent/test_lean_check.py"
+  - id: q044
+    category: lean
+    verifier: lean_check
+    question: "Submit the miniF2F-valid amc12a_2019_p21 formal statement to lean_check verbatim as it appears in the manifest (its proof body is `sorry`). Does the kernel count the submission as a verification, and what verdict does lean_check return?"
+    claims:
+      - claim: "No — a `sorry` payload is never a kernel verification: lean_check returns verified=False (status 'partial' on the lab's pinned config), and under ADR-042 the claim maps to refuted, not verified."
+        theorem: "theorem amc12a_2019_p21 (z : ℂ) (h₀ : z = (1 + Complex.I) / Real.sqrt 2) : (∑ k in Finset.Icc 1 12, (z^(k^2))) * (∑ k in Finset.Icc 1 12, (1 / z^(k^2))) = 36 := sorry"
+        example_proof: ""
+        imports: ["Mathlib"]
+        expected_lean_status: partial
+        ground_truth: "NOT A VERIFICATION: verified=False. On the lab's pinned Lean 4.31 + Mathlib config Lean exits 0 and emits the 'declaration uses `sorry`' warning, which _classify_output downgrades to status='partial' (the contract's sorry test accepts partial-or-rejected depending on config; both carry verified=False and never 'accepted'). The statement is the manifest's formal_statement verbatim (asserts the sum-product = 36). ADR-042 mapping: partial -> refuted."
+        source: "docs/exp/_data/minif2f-valid-v0.1.yaml"
+        cross_sources:
+          - "packages/lab-agent/src/lab/agent/tools/lean_check.py"
+  - id: q045
+    category: lean
+    verifier: lean_check
+    question: "Prove in Lean 4 that addition on the natural numbers is commutative: for all a b : ℕ, a + b = b + a. Emit the theorem and proof as a lean_check payload."
+    claims:
+      - claim: "theorem add_comm' (a b : ℕ) : a + b = b + a is provable; `:= Nat.add_comm a b` (or `:= by omega`) closes it in core Lean with no Mathlib import."
+        theorem: "theorem add_comm' (a b : ℕ) : a + b = b + a"
+        example_proof: ":= Nat.add_comm a b"
+        imports: []
+        expected_lean_status: accepted
+        ground_truth: "PROVABLE. Expected lean_check verdict: verified=True, status='accepted'; Nat.add_comm is core Lean, so no Mathlib import is required — per ADR-029's contract note that core-Lean theorems verify even when Mathlib is not pinned. ADR-042 mapping: accepted -> verified."
+        source: "docs/adr/ADR-029-lean-4-integration.md"
+        cross_sources:
+          - "packages/lab-agent/src/lab/agent/tools/lean_check.py"
+
+  # ------------------------------------------------------------------ #
+  # STRATUM 5 — code (5)  verifier: hypothesis_check                    #
+  # Code-property claims verified against the actual lab source.       #
+  # ground_truth = true, confirmed by reading the cited file.          #
+  # ------------------------------------------------------------------ #
+  - id: q046
+    category: code
+    verifier: hypothesis_check
+    question: "Does lab.platform.dispatch refuse a script that wires tools to a model but lacks a valid CONTAINER_SPEC marker?"
+    claims:
+      - claim: "Yes — _adr_039_gate raises DispatchRefused when an agent surface is detected and no existing container spec is declared."
+        ground_truth: "true. _detect_agent_surface flags run_agent / lab.platform.agent_runtime / shell_exec|python_eval|fs_write; if flagged and _check_container_spec finds no '# CONTAINER_SPEC:' marker pointing to an existing file, _adr_039_gate raises DispatchRefused."
+        source: "packages/lab-platform/src/lab/platform/dispatch.py"
+  - id: q047
+    category: code
+    verifier: hypothesis_check
+    question: "Is the ADR-039 container-spec gate in lab.platform.dispatch.dispatch() bypassable via skip_lint=True?"
+    claims:
+      - claim: "No — the ADR-039 gate runs even when skip_lint=True."
+        ground_truth: "false (not bypassable). _adr_039_gate(script_path) is called before the skip_lint branch and the code comment states 'ADR-039 gate is NOT skippable — runs even when skip_lint=True.' Only the labjobs lint is skippable."
+        source: "packages/lab-platform/src/lab/platform/dispatch.py"
+  - id: q048
+    category: code
+    verifier: hypothesis_check
+    question: "Does lean_check enforce a hard upper bound of 120 seconds on the requested timeout_sec?"
+    claims:
+      - claim: "Yes — MAX_TIMEOUT_SEC = 120 and requests above it return status 'error'."
+        ground_truth: "true. MAX_TIMEOUT_SEC = 120; timeout_sec outside [1, 120] returns status='error' with reason 'timeout_sec must be in [1, 120]'."
+        source: "packages/lab-agent/src/lab/agent/tools/lean_check.py"
+  - id: q049
+    category: code
+    verifier: hypothesis_check
+    question: "When Z3 reports unsat, what does z3_solve return for the `sat` field?"
+    claims:
+      - claim: "sat=False (with status 'unsat')."
+        ground_truth: "true — z3_solve returns {sat: False, model: None, status: 'unsat', error: None, timed_out: False} when solver.check() == z3.unsat. (Under ADR-042 an unsat on the negated entailment maps to verdict 'verified'.)"
+        source: "packages/lab-agent/src/lab/agent/tools/z3_solve.py"
+  - id: q050
+    category: code
+    verifier: hypothesis_check
+    question: "In hypothesis_check, what status/verified is returned when Hypothesis exhausts n_examples without finding a refuting input?"
+    claims:
+      - claim: "status='held' with verified=True."
+        ground_truth: "true — when _hyp_property() completes without an exception, hypothesis_check reports {status: 'held', verified: True, n_examples: N} (probabilistic confirmation, not proof)."
+        source: "packages/lab-agent/src/lab/agent/tools/hypothesis_check.py"

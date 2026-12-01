@@ -1,0 +1,224 @@
+{
+  "arm_pass_at_k": {
+    "orig": {
+      "ci_hi": 1.0,
+      "ci_lo": 0.0,
+      "n_rows": 2.0,
+      "pass_at_k": 0.5
+    },
+    "paraphrase_informal": {
+      "ci_hi": 1.0,
+      "ci_lo": 0.0,
+      "n_rows": 2.0,
+      "pass_at_k": 0.5
+    },
+    "variable_rename": {
+      "ci_hi": 1.0,
+      "ci_lo": 0.0,
+      "n_rows": 2.0,
+      "pass_at_k": 0.5
+    }
+  },
+  "arms": [
+    "orig",
+    "paraphrase_informal",
+    "variable_rename"
+  ],
+  "bootstrap_B": 5000,
+  "cells": [
+    {
+      "arm": "orig",
+      "category": "algebra",
+      "elapsed_ms": 30598,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 0,
+      "status": "accepted",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": true
+    },
+    {
+      "arm": "orig",
+      "category": "algebra",
+      "elapsed_ms": 30674,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 1,
+      "status": "accepted",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": true
+    },
+    {
+      "arm": "paraphrase_informal",
+      "category": "algebra",
+      "elapsed_ms": 21876,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 0,
+      "status": "accepted",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": true
+    },
+    {
+      "arm": "paraphrase_informal",
+      "category": "algebra",
+      "elapsed_ms": 22630,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 1,
+      "status": "accepted",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": true
+    },
+    {
+      "arm": "variable_rename",
+      "category": "algebra",
+      "elapsed_ms": 16130,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": false
+    },
+    {
+      "arm": "variable_rename",
+      "category": "algebra",
+      "elapsed_ms": 22639,
+      "error": null,
+      "row_id": "row0000",
+      "seed": 1,
+      "status": "accepted",
+      "task_slug": "minif2f-valid-mathd_algebra_616",
+      "verified": true
+    },
+    {
+      "arm": "orig",
+      "category": "competition",
+      "elapsed_ms": 23154,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    },
+    {
+      "arm": "orig",
+      "category": "competition",
+      "elapsed_ms": 26708,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 1,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    },
+    {
+      "arm": "paraphrase_informal",
+      "category": "competition",
+      "elapsed_ms": 19905,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    },
+    {
+      "arm": "paraphrase_informal",
+      "category": "competition",
+      "elapsed_ms": 37278,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 1,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    },
+    {
+      "arm": "variable_rename",
+      "category": "competition",
+      "elapsed_ms": 36048,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 0,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    },
+    {
+      "arm": "variable_rename",
+      "category": "competition",
+      "elapsed_ms": 20006,
+      "error": null,
+      "row_id": "row0001",
+      "seed": 1,
+      "status": "rejected",
+      "task_slug": "minif2f-valid-aime_1983_p9",
+      "verified": false
+    }
+  ],
+  "corpus_path": "analysis/exp-046/probe-corpus-smoke.jsonl",
+  "h1_primary_orig_vs_paraphrase": {
+    "abs_delta_ci_hi": 0.0,
+    "abs_delta_ci_lo": 0.0,
+    "abs_delta_mean": 0.0,
+    "delta_ci_hi": 0.0,
+    "delta_ci_lo": 0.0,
+    "delta_mean": 0.0,
+    "h1_ceiling": 0.1,
+    "n_paired": 2,
+    "verdict": "PASS"
+  },
+  "h2_secondary_orig_vs_rename": {
+    "abs_delta_ci_hi": 0.0,
+    "abs_delta_ci_lo": 0.0,
+    "abs_delta_mean": 0.0,
+    "delta_ci_hi": 0.0,
+    "delta_ci_lo": 0.0,
+    "delta_mean": 0.0,
+    "n_paired": 2,
+    "verdict_observational": "PASS"
+  },
+  "k_implied": 2,
+  "model": "deepseek-r1-7b",
+  "n_pairs": 2,
+  "n_seeds": 2,
+  "per_stratum_orig_vs_paraphrase": {
+    "algebra": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 1.0,
+      "rate_a": 1.0,
+      "rate_b": 1.0
+    },
+    "competition": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 1.0,
+      "rate_a": 0.0,
+      "rate_b": 0.0
+    }
+  },
+  "per_stratum_orig_vs_rename": {
+    "algebra": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 1.0,
+      "rate_a": 1.0,
+      "rate_b": 1.0
+    },
+    "competition": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 1.0,
+      "rate_a": 0.0,
+      "rate_b": 0.0
+    }
+  },
+  "pre_reg": "docs/exp/EXP-046c-l1-contamination-probe.md",
+  "run_id": "8a80fd5a2779",
+  "trace_path": "analysis/exp-046c/trace-8a80fd5a2779.jsonl",
+  "wall_seconds": 223.235518603
+}

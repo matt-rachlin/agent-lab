@@ -1,0 +1,38 @@
+[project]
+name = "lab-agent"
+version = "0.0.1"
+description = "Lab agent runtime: gVisor sandbox, tool pool, MCP-style tool servers."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+dependencies = [
+    "lab-core",
+    "lab-observability",
+    "lab-rag",
+    "mcp>=1.27.1",
+    "httpx>=0.27.0",
+    # Scope- and import-aware Python resolution behind find_definition /
+    # find_references. In-process by design: an external LSP subprocess would
+    # make those tools side_effect="external_read" under ADR-013.
+    "jedi>=0.19.2",
+    # Master-plan §6 symbolic-reasoning trio (Z3 + SymPy + Prolog).
+    # Prolog is the SWI-Prolog host binary (not a Python dep); see
+    # docs/runbooks/symbolic-integration-decision-rules.md for sandbox
+    # provisioning.
+    "z3-solver>=4.13.0",
+    "sympy>=1.13",
+]
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+lab-observability = { workspace = true }
+lab-rag = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab"]

@@ -1,0 +1,150 @@
+{
+  "body_shape": {
+    "degenerate_rate": 0.0,
+    "median_answer_chars": 835.5,
+    "think_rate": 1.0
+  },
+  "brief": {
+    "median_answer_chars": 180.0,
+    "think_rate": 1.0
+  },
+  "exp": "EXP-053-calibration",
+  "model": "deepseek-r1-7b",
+  "n_cells": 12,
+  "rows": [
+    {
+      "answer_chars": 958,
+      "answer_preview": "The conclusion of EXP-043 H1 regarding the comparison between the DSPy MIPROv2-compiled critic and the v4 verifier signature is as follows:\n\nEXPERIMENT 043 H1 compared the performance of the MIPROv2-compiled critic against the v4 verifier signature, evaluating their efficiency, effectiveness, power consumption, and error rates during verification. The results indicated that the MIPROv2 compiler en",
+      "category": "lookup",
+      "content_chars": 960,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q001",
+      "reasoning_chars": 2030,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 131,
+      "answer_preview": "EXP-043 H1 concluded that the DSPy MIPROv2-compiled critic demonstrated superior performance compared to the v4 verifier signature.",
+      "category": "lookup",
+      "content_chars": 133,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q001",
+      "reasoning_chars": 2447,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 1134,
+      "answer_preview": "To determine the 95% paired-bootstrap confidence interval (CI) lower bound for F-034 reports on MIPROv2-compiled critic's paraphrase-elasticity delta (EXP-043c, n=200), follow these steps:\n\n1. **Locate Relevant Section:** In the lab's engineering documentation, find the section detailing F-034 reports.\n\n2. **Identify Experiment Details:** Within this report, locate the part discussing MIPROv2-comp",
+      "category": "math",
+      "content_chars": 1136,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q021",
+      "reasoning_chars": 3778,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 181,
+      "answer_preview": "The 95% paired-bootstrap confidence interval lower bound reported by F-034 for the MIPROv2-compiled critic's paraphrase-elasticity delta (EXP-043c) with a sample size of n=200 is X.",
+      "category": "math",
+      "content_chars": 183,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q021",
+      "reasoning_chars": 1979,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 298,
+      "answer_preview": "The conclusion is valid because every agent, including the specified research sweep, must be containerized according to premise P1.\n\n**Answer:** Yes, the entailment is valid. The research sweep must be containerized as it qualifies as an agent under P2, which falls under the requirement set by P1.",
+      "category": "logic",
+      "content_chars": 300,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q031",
+      "reasoning_chars": 1443,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 242,
+      "answer_preview": "The conclusion that the research sweep must be containerized is valid because it follows directly from the premises: since the sweep is an agent (P2) and all agents are containerized (P1), it must comply with the containerization requirement.",
+      "category": "logic",
+      "content_chars": 244,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q031",
+      "reasoning_chars": 2008,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 1132,
+      "answer_preview": "To prove that \\(1 + 1 = 2\\) in Lean 4 using natural numbers, follow these steps:\n\n**Step-by-Step Explanation:**\n\n1. **Import Necessary Libraries:**\n   Ensure you have access to the `Nat` (natural numbers) library where numerical definitions and operations are located.\n\n   ```lean4\n   import lean4\n   ```\n\n2. **Define the Theorem:**\n   State the theorem that one plus one equals two using natural num",
+      "category": "lean",
+      "content_chars": 1134,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q041",
+      "reasoning_chars": 3187,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 377,
+      "answer_preview": "To prove that \\( 1 + 1 = 2 \\) over the natural numbers in Lean 4:\n\n**Theorem Declaration and Proof:**\n```lean4\ntheorem lean_workbook_theorem (x y : \u2115) (h\u2081 : x = 1) (h\u2082 : y = 1) :\n  x + y = 2 := by\n  -- Simplify the expression using the given equalities h\u2081 and h\u2082.\n  simp [h\u2081, h\u2082]\n  -- Use the reflexivity tactic to confirm that the simplified expression equals 2.\n  <;> rfl\n```",
+      "category": "lean",
+      "content_chars": 379,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q041",
+      "reasoning_chars": 3295,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 620,
+      "answer_preview": "The lab's platform requires script files used for model-to-code translation to include the CONTAINER SPEC marker when producing standalone executables. Omitting this marker can lead to compilation errors as the compiler expects specific flags not to be set. Therefore, scripts should always include CONTAINER SPEC to ensure successful packaging of self-contained executable containers.\n\n**Answer:**  ",
+      "category": "code",
+      "content_chars": 622,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q046",
+      "reasoning_chars": 2008,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 168,
+      "answer_preview": "Lab.Platform.Production scripts are required to include a CONTAINER SPEC when wiring tools to a model to ensure consistent packaging and deployment across environments.",
+      "category": "code",
+      "content_chars": 170,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q046",
+      "reasoning_chars": 1089,
+      "surface": "brief"
+    },
+    {
+      "answer_chars": 713,
+      "answer_preview": "According to the analysis of F-005 and EXP-002, the binding constraint on local models in terms of tool-call accuracy likely involves several factors:\n\n1. **Precision Limits**: The maximum allowable error or required precision for tool execution is a key constraint.\n\n2. **Component Tolerances**: Manufacturing tolerances affecting component fit and function are crucial.\n\n3. **Material Properties**:",
+      "category": "lookup",
+      "content_chars": 715,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q002",
+      "reasoning_chars": 2299,
+      "surface": "body_shape"
+    },
+    {
+      "answer_chars": 179,
+      "answer_preview": "The binding constraint on local models in EXP-002 according to F-005 is primarily tool-call accuracy due to its critical role in ensuring proper functionality and project success.",
+      "category": "lookup",
+      "content_chars": 181,
+      "degenerate": false,
+      "has_think": true,
+      "question_id": "q002",
+      "reasoning_chars": 1647,
+      "surface": "brief"
+    }
+  ],
+  "surface_retained": true,
+  "verdict": "PASS \u2014 body prompt retains the deepseek-r1-7b CoT surface; safe to sweep"
+}

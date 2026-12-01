@@ -1,0 +1,82 @@
+{
+  "body_versions": {
+    "agentless": "default@9dcb830",
+    "browser": "default@9dcb830",
+    "coder": "default@9dcb830"
+  },
+  "errors": 2,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "agentless": {
+      "n_cells": 8,
+      "n_tasks": 1,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_caret_1": 0.0,
+      "pass_caret_4": 0.0,
+      "pass_caret_8": 0.0,
+      "per_task": {
+        "agentless_fix": [
+          0,
+          8
+        ]
+      }
+    },
+    "browser": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.75,
+      "pass_at_1_ci95": [
+        0.6,
+        0.875
+      ],
+      "pass_caret_1": 0.75,
+      "pass_caret_4": 0.6429,
+      "pass_caret_8": 0.6,
+      "per_task": {
+        "click_agree": [
+          8,
+          8
+        ],
+        "click_cart": [
+          8,
+          8
+        ],
+        "click_login": [
+          6,
+          8
+        ],
+        "click_submit": [
+          8,
+          8
+        ],
+        "type_search": [
+          0,
+          8
+        ]
+      }
+    },
+    "coder": {
+      "n_cells": 8,
+      "n_tasks": 1,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_caret_1": 1.0,
+      "pass_caret_4": 1.0,
+      "pass_caret_8": 1.0,
+      "per_task": {
+        "coder_fix": [
+          8,
+          8
+        ]
+      }
+    }
+  }
+}

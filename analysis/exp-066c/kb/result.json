@@ -1,0 +1,79 @@
+{
+  "body_versions": {
+    "research_pipeline": "default@9dcb830",
+    "synthesizer": "default@9dcb830"
+  },
+  "errors": 0,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "research_pipeline": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.475,
+      "pass_at_1_ci95": [
+        0.325,
+        0.625
+      ],
+      "pass_caret_1": 0.475,
+      "pass_caret_4": 0.4,
+      "pass_caret_8": 0.4,
+      "per_task": {
+        "adr004_metric": [
+          0,
+          8
+        ],
+        "adr039_invariant": [
+          8,
+          8
+        ],
+        "adr042_verdict_tags": [
+          8,
+          8
+        ],
+        "adr055_archive_vs_delete": [
+          0,
+          8
+        ],
+        "exp053_subject_body": [
+          3,
+          8
+        ]
+      }
+    },
+    "synthesizer": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.45,
+      "pass_at_1_ci95": [
+        0.3,
+        0.6
+      ],
+      "pass_caret_1": 0.45,
+      "pass_caret_4": 0.4,
+      "pass_caret_8": 0.4,
+      "per_task": {
+        "adr004_metric": [
+          0,
+          8
+        ],
+        "adr039_invariant": [
+          8,
+          8
+        ],
+        "adr042_verdict_tags": [
+          8,
+          8
+        ],
+        "adr055_archive_vs_delete": [
+          0,
+          8
+        ],
+        "exp053_subject_body": [
+          2,
+          8
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+# DISPATCH-GATED: do not `lab sweep run` / `pueue add` without user approval.
+#
+# EXP-032 — heterogeneous judge panel — FULL cloud sweep.
+# Promotes conf/sweep/exp-032-judge-panel-smoke.yaml (JUDGE-PANEL-SMOKE-001,
+# 3-cell wiring smoke, status=done) to the full N=8 run.
+#
+# Pre-registration: docs/exp/EXP-032-heterogeneous-judge-panel.md
+#   (amended 2026-07-14: Panel A re-specified glm-family -> kimi-family because
+#    the proxy serves only ONE glm cloud checkpoint; full-run arms recorded.)
+#
+# ---------------------------------------------------------------------------
+# WHAT THIS SWEEP PRODUCES (read before dispatch)
+# ---------------------------------------------------------------------------
+# Each cell = ONE judge model's verdict on ONE (task, seed). The two 3-judge
+# panels are assembled POST-HOC in analysis/EXP-032 from these per-model cells
+# (kimi-k2.6-cloud is shared across both panels, so 5 distinct models cover
+# both 3-judge panels without re-running the shared member):
+#
+#   Panel A  (same-family / Moonshot-kimi, effective family count = 1):
+#       kimi-k2.5-cloud, kimi-k2.6-cloud, kimi-k2.7-code-cloud
+#   Panel B  (family-diverse, effective family count = 3):
+#       glm-5.1-cloud, kimi-k2.6-cloud, qwen3-coder-480b-cloud
+#     families per lab.bodies._model_family: {glm}, {kimi}, {qwen}
+#
+# N held constant at 3 across both panels (pre-reg H2 assumes N=3: diverse
+# n_eff>=2.5 "close to N=3", same-family <=2.0). N cannot be raised to 6 — the
+# proxy serves only 4 kimi cloud checkpoints, so a same-family N=6 panel is
+# impossible; N=3 matches the pre-reg exactly.
+#
+# ---------------------------------------------------------------------------
+# GAP CLOSED (2026-07-14, fix A landed) — the sweep runner now has a
+# `judge_panel` cell type (lab.sweep.runner.judge_panel_cell). This config uses
+# it: the matrix expands over the two PANELS declared in `configs[].extra.panels`
+# (not over `models`), so it produces 2 panels x 16 tasks x 8 seeds = 256
+# panel-task cells. Each cell injects a FIXED candidate answer + the task rubric,
+# fans the same grading prompt across every judge in the panel via
+# lab.bodies.judge_ensemble.judge_with_ensemble, and records
+# EnsembleVerdict.n_eff + n_disagreements + per-judge scores in the cell trace.
+# `models:` below stays the UNION of the 5 distinct judges so the tier /
+# registration preflight still covers each judge that is actually called.
+#
+# CANDIDATE PROVENANCE (pre-dispatch step, still required for the SCIENTIFIC run,
+# NOT for the cell mechanism): the pre-reg candidate set is the EXP-018 researcher
+# outputs from MLflow, one per (task, seed). Materialise them into
+# `configs[].extra.candidate_answers` as `{task_slug: {seed: answer}}` via a
+# pre-dispatch script that reads MLflow — freezing them into the config keeps the
+# candidate FIXED (the paired-bootstrap resampling unit) and the runner decoupled
+# from the tracking server. A (task, seed) with no candidate is recorded as an
+# `error` and excluded (pre-reg exclusion rule). `candidate_answers` is left
+# UNSET here on purpose: populate it before dispatch, or point the cell at an
+# in-suite `rubric.candidate_answer`.
+# ---------------------------------------------------------------------------
+#
+# ADR-004: N=8 seeds; pass^k + paired-bootstrap CIs (10k resamples) computed in
+#          analysis (the sweep schema has no analysis block; bootstrap is a
+#          post-hoc step over the per-cell verdicts). BH-FDR over H1/H2/H3 at
+#          q=0.05.
+# ADR-026: all models are `-cloud` -> tier 1. Actor = experiment.slug.lower()
+#          = `judge-panel-diverse-001` (the runner derives the ADR-026 actor
+#          from the slug; there is no separate actor field). See the dispatcher
+#          report for the tier-1 budget-bucket recommendation (bakeoff-tier1).
+# Cost: flat-rate Ollama Cloud Pro; ~640 cells, est spend <$2 at proxy list
+#          prices. Parallelism is bounded by the Pro rate limit, not $.
+
+experiment:
+  slug: JUDGE-PANEL-DIVERSE-001
+  title: "EXP-032 — heterogeneous judge panel (family-diverse vs same-family n_eff), full run"
+  hypothesis: >
+    H1: a 3-judge family-diverse panel produces strictly more per-candidate
+    disagreements than a 3-judge same-family panel (paired-bootstrap CI on the
+    per-task difference excludes 0; direction diverse > same). H2: the diverse
+    panel's mean n_eff >= 2.5 while the same-family panel's mean n_eff <= 2.0.
+    H3 (exploratory): the diverse panel's consensus agrees with the
+    deterministic substring+citation gates more often than the same-family
+    panel's. CONFIRMED iff H1 and H2 both survive BH-FDR at q=0.05.
+  plan_path: docs/exp/EXP-032-heterogeneous-judge-panel.md
+  create_if_missing: true
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  # slugs omitted -> all 16 tasks in the suite (the pre-reg's full task set).
+
+# Union of the 5 DISTINCT judge models across Panel A + Panel B (see header).
+models:
+  - kimi-k2.5-cloud
+  - kimi-k2.6-cloud
+  - kimi-k2.7-code-cloud
+  - glm-5.1-cloud
+  - qwen3-coder-480b-cloud
+
+configs:
+  - name: judge-panel
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: judge_panel
+    extra:
+      # The two 3-judge panels are the sweep's expansion axis (see header).
+      # `lab.bodies._model_family` maps: kimi-k2.* -> {kimi} (family count 1);
+      # glm-5.1 -> {glm}, kimi-k2.6 -> {kimi}, qwen3-coder-480b -> {qwen}
+      # (family count 3). n_eff = distinct families in the majority.
+      panels:
+        same_family:
+          - kimi-k2.5-cloud
+          - kimi-k2.6-cloud
+          - kimi-k2.7-code-cloud
+        diverse:
+          - glm-5.1-cloud
+          - kimi-k2.6-cloud
+          - qwen3-coder-480b-cloud
+      # Per-judge pass threshold (rubric floor). Optional; defaults to 0.7.
+      judge_threshold: 0.7
+      # candidate_answers: {task_slug: {seed: answer}}  <- materialise from the
+      # EXP-018 MLflow researcher outputs BEFORE dispatch (see header).
+
+# ADR-004: 8 seeds. Seeds vary judge sampling + (once the cell type lands)
+# judge-position randomization, giving the paired-bootstrap its resampling unit.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+# Ollama Cloud Pro concurrent path: min(distinct_models, 3) * 4 = 12 ceiling.
+max_concurrency: 12
+request_timeout_sec: 120
+
+# n_eff / judge-family-bias is a methodological finding; target importance 6
+# (below the >=7 prompt-variant gate — judge-family diversity, not prompt
+# phrasing, is the manipulated variable).
+target_importance: 6

@@ -1,0 +1,79 @@
+{
+  "body_versions": {
+    "research_pipeline": "default@55307ee",
+    "synthesizer": "default@55307ee"
+  },
+  "errors": 0,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "research_pipeline": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.275,
+      "pass_at_1_ci95": [
+        0.15,
+        0.425
+      ],
+      "pass_caret_1": 0.275,
+      "pass_caret_4": 0.2,
+      "pass_caret_8": 0.2,
+      "per_task": {
+        "adr004_metric": [
+          0,
+          8
+        ],
+        "adr039_invariant": [
+          0,
+          8
+        ],
+        "adr042_verdict_tags": [
+          8,
+          8
+        ],
+        "adr055_archive_vs_delete": [
+          3,
+          8
+        ],
+        "exp053_subject_body": [
+          0,
+          8
+        ]
+      }
+    },
+    "synthesizer": {
+      "n_cells": 40,
+      "n_tasks": 5,
+      "pass_at_1": 0.3,
+      "pass_at_1_ci95": [
+        0.175,
+        0.45
+      ],
+      "pass_caret_1": 0.3,
+      "pass_caret_4": 0.2,
+      "pass_caret_8": 0.2,
+      "per_task": {
+        "adr004_metric": [
+          0,
+          8
+        ],
+        "adr039_invariant": [
+          0,
+          8
+        ],
+        "adr042_verdict_tags": [
+          8,
+          8
+        ],
+        "adr055_archive_vs_delete": [
+          3,
+          8
+        ],
+        "exp053_subject_body": [
+          1,
+          8
+        ]
+      }
+    }
+  }
+}

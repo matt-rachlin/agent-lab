@@ -1,0 +1,186 @@
+# research-assistant.yaml — verifier-grounded research_assistant body
+# (ADR-042) running under the ADR-039 containerization invariant.
+#
+# Derived from text-only-litellm-with-lab.yaml. The only structural
+# differences are:
+#
+# 1. metadata.name + description reflect this body.
+# 2. mounts add read-only access to /home/user/db/kb so kb_query can hit
+#    the sealed lab-self KB at /db/kb/lab-self/ (the parent path
+#    /home/user/db/kb is already mounted by the base spec — kept here
+#    for explicitness so the spec is self-contained).
+# 3. resources.memory_mb bumped to 6 GiB so the verifier subprocesses
+#    (Lean kernel + Z3 + SymPy + Hypothesis runner) have headroom
+#    alongside the LiteLLM driver round-trips. The body itself is
+#    text-only — no GPU mount needed; the driver model runs on the
+#    host's GPU and the body talks to it via the lab-litellm bridge.
+# 4. resources.time_limit_sec lowered to 4h since the EXP-053 sweep
+#    is 50 questions x 8 seeds at ~30s/question target.
+#
+# Why this spec exists at all (vs. reusing text-only-litellm-with-lab):
+# ADR-039 says EVERY agent declares its container spec by name. The
+# research_assistant body is the lab's first production-shaped body;
+# it gets its own named spec so future ops (registry pinning, audit
+# trails, per-body resource accounting) can target it directly.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: research-assistant
+  description: |
+    Verifier-grounded research_assistant body (ADR-042). Retrieves
+    from lab-self KB, drafts via LiteLLM (default driver
+    deepseek-r1-7b at L1), grades every load-bearing claim with the
+    appropriate verifier tool (lean_check / z3_solve / sympy_eval /
+    hypothesis_check) before emission. Body code at
+    packages/lab-bodies/src/lab/bodies/research_assistant/.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+# workdir at /lab/code so relative paths (--out analysis/exp-053/...)
+# resolve to the bind-mounted analysis dir.
+workdir: /lab/code
+
+network:
+  # EGRESS CONTAINED (2026-07-13, external-audit SEC-1): joins the
+  # `internal: true` lab-egress-internal network — netavark gives it no route
+  # off-box, so `default: deny` is truly enforced (previously services_default,
+  # `internal: false`, so egress was open). Host services reached via the socat
+  # bridge forwarders (lab-pg / lab-mlflow / lab-ollama; services/compose.yml).
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm   # LiteLLM driver-model proxy (deepseek-r1-7b at L1).
+    - lab-valkey    # labjobs progress events.
+    - lab-pg        # host Postgres via socat forwarder.
+    - lab-mlflow    # host MLflow via socat forwarder (ExpRun tracking).
+    - lab-ollama    # host Ollama via socat forwarder (embedder).
+    - lab-minicheck # host MiniCheck citation sidecar via socat forwarder.
+    - lab-searxng   # host SearXNG for web_search / scout tools (internal net).
+
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 4096
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 256
+    options: [nosuid, nodev]
+  # Lab repo (code + .venv). Read-only — body code is fixed at dispatch.
+  - type: bind
+    source: /data/lab/code
+    target: /lab/code
+    readonly: true
+  # Analysis output dir — writable so EXP-053 can persist results
+  # back to the host. Distinct from /lab/code so the rest of the
+  # repo stays ro.
+  - type: bind
+    source: /data/lab/code/analysis
+    target: /lab/code/analysis
+    readonly: false
+  # Models — read-only; pinned by tag in the body config.
+  - type: bind
+    source: /data/lab/models
+    target: /data/lab/models
+    readonly: true
+  # KB dir (lab-self KB at /db/kb/lab-self/, sealed
+  # 2026-06-17T14:01:19Z, embedder qwen3-embedding:8b-q8_0). The
+  # kb_query tool resolves LAB_KB_ROOT to /db/kb inside the container.
+  - type: bind
+    source: /home/user/db/kb
+    target: /db/kb
+    readonly: true
+  # Lean toolchain (ro, ported from with-lean.yaml 2026-07-10): the
+  # EXP-053 arm-1 record run graded 0 lean_theorem claims because this
+  # spec's base image carries no Lean binary ("lean binary not found",
+  # 4/5 dispatched claims) — the body's lean_check verifier needs the
+  # host elan + Mathlib oleans exactly like the theorem-prover sweeps.
+  - type: bind
+    source: /home/user/.elan
+    target: /opt/elan
+    readonly: true
+  - type: bind
+    source: /data/lab/datasets/mathlib4
+    target: /lab/mathlib
+    readonly: true
+
+env:
+  # PYTHONPATH: lab packages + host venv's site-packages.
+  PYTHONPATH: "/lab/code/packages/lab-platform/src:/lab/code/packages/lab-agent/src:/lab/code/packages/lab-core/src:/lab/code/packages/lab-rag/src:/lab/code/packages/lab-eval/src:/lab/code/packages/lab-bodies/src:/lab/code/packages/lab-sweep/src:/lab/code/packages/lab-observability/src:/lab/code/.venv/lib/python3.12/site-packages"
+  # PATH: Mathlib-matching Lean toolchain first (see with-lean.yaml —
+  # the elan launcher would default to a toolchain the oleans weren't
+  # built with), then container python3.12.
+  PATH: "/opt/elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin:/opt/elan/bin:/usr/local/bin:/usr/bin:/bin"
+  # Composed Mathlib module search path (verbatim from with-lean.yaml).
+  LEAN_PATH: "/lab/mathlib/.lake/packages/Cli/.lake/build/lib/lean:/lab/mathlib/.lake/packages/batteries/.lake/build/lib/lean:/lab/mathlib/.lake/packages/Qq/.lake/build/lib/lean:/lab/mathlib/.lake/packages/aesop/.lake/build/lib/lean:/lab/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/lab/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:/lab/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/lab/mathlib/.lake/packages/plausible/.lake/build/lib/lean:/lab/mathlib/.lake/build/lib/lean:/opt/elan/toolchains/leanprover--lean4---v4.32.0-rc1/lib/lean"
+  # Redis on the lab bridge for labjobs progress events.
+  LABJOBS_REDIS_URL: "redis://lab-valkey:6379/0"
+  # LiteLLM driver-model proxy.
+  LAB_LITELLM_URL: "http://lab-litellm:4000"
+  # kb_query resolves the KB root from this env var.
+  LAB_KB_ROOT: "/db/kb"
+  # kb_query's embedder (lab.rag.embedder) honours OLLAMA_HOST; from a
+  # pasta/bridge container the host ollama is only reachable via the
+  # tailnet IP (host.containers.internal does NOT work — see the
+  # 2026-06-21 EXP-046 incident). Without this, retrieval soft-degrades
+  # to zero hits and every draft is ungrounded (2026-07-10 smoke).
+  OLLAMA_HOST: "http://lab-ollama:11434"
+  # MLflow via the tailnet IP — pasta/bridge containers cannot use
+  # host.containers.internal (same env pair as the base spec; this
+  # spec is self-contained, "derived from" is prose not inheritance,
+  # and omitting these was exactly the EXP-025 invalidation class).
+  LAB_MLFLOW_URL: "http://lab-mlflow:5000"
+  MLFLOW_TRACKING_URI: "http://lab-mlflow:5000"
+  # MiniCheck verification sidecar (EXP-053e; scripts/minicheck_service.py
+  # on the host) — the citation retrieval_trust backend. Reached via the
+  # lab-minicheck socat forwarder on the internal net (2026-07-13 SEC-1;
+  # services/compose.yml). NB: the sidecar is often down — the research_assistant
+  # citation grader degrades to `unverified` when it is unreachable (by design),
+  # so this being absent never falsely-verifies.
+  LAB_MINICHECK_URL: "http://lab-minicheck:8765"
+  # SearXNG for web_search / scout tools. The default localhost:8888 is
+  # unreachable in-container (Errno 111 Connection refused); reach the host
+  # SearXNG by name on the internal net instead.
+  LAB_SEARXNG_URL: "http://lab-searxng:8080"
+  # Scoped Postgres role (2026-07-13, N-1): least-privilege agent-runtime
+  # connection. Password injected at dispatch from cs.
+  LAB_PG_DSN: "postgresql://lab_agent_runtime@lab-pg:5432/lab"
+  # Image-pinned home dir for any tools that probe $HOME. HOME must
+  # be /home/agent — lab-experiment image pip-installs to
+  # /home/agent/.local/lib/python3.12/site-packages/.
+  HOME: "/home/agent"
+
+resources:
+  # Bumped vs base spec (4 GiB -> 6 GiB) to accommodate the verifier
+  # subprocesses: Lean kernel can peak ~512 MiB on Mathlib-touching
+  # proofs; Z3 holds its memory_max_size cap (default 256 MiB);
+  # Hypothesis runner peaks at ~256 MiB for code-property tests; the
+  # driver model talks via the bridge so its weights aren't here.
+  memory_mb: 6144
+  cpu_shares: 1024
+  pids_max: 256
+  # 8h cap. The original 4h assumed ~30s/question, but the EXP-053f
+  # variant adds a second per-cell judge pass (fact-coverage) + bespoke
+  # citation verification, pushing ~45-50s/question => 400 cells ~5-5.5h
+  # (the EXP-053f pre-reg estimated 5.5-7h). The 4h cap truncated the
+  # 2026-07-11 record run at 300/400 cells (pueue 198, "Failed 124").
+  # Still below the base spec's 12h.
+  time_limit_sec: 28800
+
+capabilities:
+  drop: [ALL]
+  add: []

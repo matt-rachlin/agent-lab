@@ -1,0 +1,67 @@
+{
+  "errors": 1,
+  "exp": "EXP-065a",
+  "n_cells": 10,
+  "per_body": {
+    "chain_of_agents": {
+      "pass_at_1": 0.8,
+      "pass_at_1_ci95": [
+        0.4,
+        1.0
+      ],
+      "pass_hat_k_at_n": 0.8,
+      "per_question": {
+        "arithmetic": [
+          1,
+          1
+        ],
+        "day_of_week": [
+          0,
+          1
+        ],
+        "fraction_compare": [
+          1,
+          1
+        ],
+        "logic_order": [
+          1,
+          1
+        ],
+        "trick_question": [
+          1,
+          1
+        ]
+      }
+    },
+    "plan_then_execute": {
+      "pass_at_1": 0.2,
+      "pass_at_1_ci95": [
+        0.0,
+        0.6
+      ],
+      "pass_hat_k_at_n": 0.2,
+      "per_question": {
+        "arithmetic": [
+          0,
+          1
+        ],
+        "day_of_week": [
+          0,
+          1
+        ],
+        "fraction_compare": [
+          1,
+          1
+        ],
+        "logic_order": [
+          0,
+          1
+        ],
+        "trick_question": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# EXP-036 PRM-001 smoke sweep — 1 task × 1 seed × 1 arm.
+#
+# DISPATCH GATED. The full EXP-036 (288 cells across three arms: PRM
+# best-of-N, outcome-only majority-vote, outcome-only single-sample)
+# is blocked on the PRM body + per-arm scorers landing
+# (`lab.bodies.prm.score_trajectory`,
+#  `lab.eval.builtin.prm_scored_passat1`,
+#  `lab.eval.builtin.outcome_only_passat1`).
+#
+# What this smoke DOES confirm at dispatch time:
+#   - the `pbs-math-prm-v0.1` task suite resolves end-to-end
+#   - the generator (`qwen2.5-math-7b`) runs single-turn against a
+#     math-reasoning prompt with the TIR <python> mode wired
+#   - the `generative_prm` evaluator (registered, smoke-tested at the
+#     unit level in tests/unit/eval/test_generative_prm.py) is callable
+#     against the produced trace at scoring time. It will SKIP cleanly
+#     on a single-turn trace (no `type=turn` records) — that skip is
+#     the expected smoke outcome until the agent scaffold lands.
+#
+# Treat this as a wiring smoke, not a hypothesis test. The pre-reg at
+# docs/exp/EXP-036-prm-vs-outcome-only.md governs the full sweep; this
+# file aligns to it (same generator, same suite, same evaluator name)
+# but ships none of the H1/H2/H3 measurement gates.
+
+experiment:
+  slug: EXP-036-PRM-001-SMOKE
+  title: "EXP-036 PRM-001 wiring smoke: 1 task × 1 seed × generator-only"
+  hypothesis: "Smoke; not a pre-registered H. Wiring confirmation only."
+  plan_path: docs/exp/EXP-036-prm-vs-outcome-only.md
+
+tasks:
+  suite: pbs-math-prm-v0.1
+  slugs: ["alg-quadratic-roots"]
+
+models:
+  - qwen2.5-math-7b
+
+configs:
+  - name: prm-smoke-generator
+    temperature: 0.7
+    top_p: 1.0
+    max_tokens: 2048
+    scaffold: single_turn
+
+seeds: [1]
+
+max_concurrency: 1
+request_timeout_sec: 600
+
+# Scoring — only the registered generative_prm evaluator is named.
+# At scoring time it skips on single-turn traces (documented skip
+# semantics in packages/lab-eval/src/lab/eval/builtin/generative_prm.py).
+# The Arm-A/B/C scorers (`prm_scored_passat1`, `outcome_only_passat1`)
+# do not yet exist and will be added with the full EXP-036 dispatch.
+evaluators:
+  - generative_prm

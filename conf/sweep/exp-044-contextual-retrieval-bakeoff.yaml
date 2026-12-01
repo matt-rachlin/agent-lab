@@ -1,0 +1,192 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-044 — Contextual Retrieval bake-off on the lab-self KB.
+#
+# 4 arms: (a) naive chunks, (b) +contextual prepend, (c) +rerank,
+# (d) +HyDE. Probes whether Anthropic Contextual Retrieval lifts
+# recall@10 by >=30% relative over naive chunking.
+#
+# Pre-registration: docs/exp/EXP-044-contextual-retrieval-bakeoff.md
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. **scripts/build_lab_self_contextual_kb.py un-paused** by the
+#      user AND the resumed build completed. This sweep does NOT
+#      touch the script — that's a USER decision. The dispatcher's
+#      preflight asserts the script no longer has a
+#      `.PAUSED-BY-USER` sentinel adjacent.
+#   2. docs/exp/_data/lab-self-queries-v0.1.yaml — held-out query
+#      set, n>=200 stratified by query type (factual / synthesis /
+#      cross-doc / code). Not yet landed.
+#   3. scripts/lab_self_queries_perturbed_twin.py — contamination
+#      probe script (n=100, paired, stratified). Not yet landed.
+#   4. Embedder pinning: qwen3-embedding:8b-q8_0 model digest verified
+#      by Ollama at sweep start; smoke probe (10 sentinel sentences)
+#      norm-stable within 5% vs index build time.
+#   5. Reranker pinning: Qwen3-Reranker-0.6B per F-007; same digest
+#      check.
+#   6. Prepend / HyDE driver pinned at dispatch (likely qwen3-30b-moe
+#      local steward) with prompt SHA + temperature recorded.
+#   7. Prepend-cache integrity: 1341 cached ctx:* summaries verified
+#      against (chunk text + driver SHA + prepend prompt) checksum;
+#      mismatched entries regenerated.
+#   8. ADR-026 actor `lab-self-rag-bakeoff` provisioned (per-day cap
+#      $25, end-to-end hard cap $40).
+
+experiment:
+  slug: EXP-044
+  title: "EXP-044 — Contextual Retrieval bake-off on lab-self KB"
+  hypothesis: >
+    H1 (contextual lift): mean recall@10 for arm-contextual >=
+    arm-naive x 1.30 (30% relative), 95% paired-bootstrap CI lower
+    bound on the relative ratio > 1.15.
+    H2 (rerank additivity): arm-contextual-rerank >= arm-contextual
+    + 0.05 absolute recall@10.
+    H3 (HyDE additivity): arm-contextual-rerank-hyde >= arm-
+    contextual-rerank + 0.03 absolute recall@10.
+    H4 (no per-query-type collapse): H1 holds (Δ >= 0pp) in each of
+    the 4 query-type strata.
+    H5 (precision @ 10 doesn't collapse): mean precision@10 across
+    arms b/c/d does not regress > 0.05 absolute vs arm-naive.
+    H6 (deployable threshold): H1 + H4 + H5 all confirm.
+  plan_path: docs/exp/EXP-044-contextual-retrieval-bakeoff.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suite: lab-self-queries-v0.1
+  # Held-out query set against the lab-self KB; n>=200 stratified
+  # across 4 query types: factual, synthesis, cross_doc, code.
+  is_synthetic: false
+  strata:
+    - factual
+    - synthesis
+    - cross_doc
+    - code
+  min_n: 200
+
+# The "model" here is the RETRIEVER stack — not a generative model.
+# Each "model" id encodes the (embedder, reranker, prepend, hyde)
+# stack composition for one arm.
+models:
+  - retriever-stack-arm-naive
+  - retriever-stack-arm-contextual
+  - retriever-stack-arm-contextual-rerank
+  - retriever-stack-arm-contextual-rerank-hyde
+
+configs:
+  - name: arm-naive
+    scaffold: rag_retriever
+    extra:
+      arm: naive
+      chunker: fixed_512_tok_overlap_64
+      embedder: qwen3-embedding-8b-q8_0
+      embedder_digest: PIN_AT_DISPATCH
+      prepend_context: false
+      reranker: none
+      hyde: false
+      top_k: 10
+      candidate_k: 10
+  - name: arm-contextual
+    scaffold: rag_retriever
+    extra:
+      arm: contextual
+      chunker: fixed_512_tok_overlap_64
+      embedder: qwen3-embedding-8b-q8_0
+      embedder_digest: PIN_AT_DISPATCH
+      prepend_context: true
+      prepend_driver: PIN_AT_DISPATCH   # likely qwen3-30b-moe local steward
+      prepend_prompt_sha: PIN_AT_DISPATCH
+      prepend_cache_path: artifacts/lab-self-kb/ctx-cache/
+      reranker: none
+      hyde: false
+      top_k: 10
+      candidate_k: 10
+  - name: arm-contextual-rerank
+    scaffold: rag_retriever
+    extra:
+      arm: contextual_rerank
+      chunker: fixed_512_tok_overlap_64
+      embedder: qwen3-embedding-8b-q8_0
+      embedder_digest: PIN_AT_DISPATCH
+      prepend_context: true
+      prepend_driver: PIN_AT_DISPATCH
+      prepend_prompt_sha: PIN_AT_DISPATCH
+      prepend_cache_path: artifacts/lab-self-kb/ctx-cache/
+      reranker: qwen3-reranker-0.6b
+      reranker_digest: PIN_AT_DISPATCH
+      hyde: false
+      top_k: 10
+      candidate_k: 100   # rerank 100 -> 10
+  - name: arm-contextual-rerank-hyde
+    scaffold: rag_retriever
+    extra:
+      arm: contextual_rerank_hyde
+      chunker: fixed_512_tok_overlap_64
+      embedder: qwen3-embedding-8b-q8_0
+      embedder_digest: PIN_AT_DISPATCH
+      prepend_context: true
+      prepend_driver: PIN_AT_DISPATCH
+      prepend_prompt_sha: PIN_AT_DISPATCH
+      prepend_cache_path: artifacts/lab-self-kb/ctx-cache/
+      reranker: qwen3-reranker-0.6b
+      reranker_digest: PIN_AT_DISPATCH
+      hyde: true
+      hyde_driver: PIN_AT_DISPATCH   # same as prepend_driver for uniformity
+      hyde_prompt_sha: PIN_AT_DISPATCH
+      hyde_replaces_query_embedding: true
+      top_k: 10
+      candidate_k: 100
+
+# N=8 seeds per ADR-004 — seed varies LLM-generation (prepend cache
+# misses, HyDE generation) + embedder batching jitter + rerank id-
+# tie-break order. Paired across arms by (query × seed).
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 300
+
+# Importance 6 — deployable retriever for the lab steward.
+target_importance: 6
+
+analysis:
+  metrics:
+    - recall_at_10
+    - recall_at_5
+    - precision_at_10
+    - mrr_at_10
+    - ndcg_at_10
+    - per_stratum_recall_at_10        # H4
+    - relative_recall_ratio_vs_naive  # H1 metric
+    - prepend_cache_hit_rate
+    - hyde_generation_error_rate
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_query_and_seed: true
+    relative_ratio_method: bootstrap_of_means
+  thresholds:
+    H1_relative_min: 1.30
+    H1_relative_ci_lb: 1.15
+    H2_rerank_min_abs: 0.05
+    H3_hyde_min_abs: 0.03
+    H4_per_stratum_min_delta: 0.0
+    H5_precision_max_drop_abs: 0.05
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 100
+    probe_strata: [factual, synthesis, cross_doc, code]
+    probe_strata_per_type: 25
+    delta_ceiling_abs: 0.05
+    importance_cap_on_fail: 5
+    probe_target_arm: arm-naive   # most exposed-to-memorization arm
+  notes:
+    paused_kb_script_dependency: >
+      scripts/build_lab_self_contextual_kb.py is currently PAUSED
+      (.PAUSED-BY-USER sentinel adjacent). The dispatcher's preflight
+      asserts the sentinel is gone AND the latest KB build manifest
+      checksum matches the resumed-and-completed build. This sweep
+      does NOT touch the script.
+    cache_warm_start: >
+      1341 cached ctx:* prepend summaries from the prior partial
+      build are reused where (chunk text + driver SHA + prepend
+      prompt SHA) checksums match. Mismatches are regenerated. Cache
+      hit rate is reported per arm.

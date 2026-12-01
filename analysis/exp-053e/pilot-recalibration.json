@@ -1,0 +1,16 @@
+{
+ "decision": "TAU FROZEN AT 0.95 (pre-registered up-only grid rule; smallest grid tau with pilot FP<5%)",
+ "pilot2_trace": "f7afa26e30fa",
+ "instrument": "three-way (amendment 2): FP = context_wrong only; unassessable excluded from denominator, reported",
+ "fp_at_0.5": 0.1446,
+ "fp_at_0.95": 0.0357,
+ "kept_at_0.95": 28,
+ "unassessable_rate": 0.3712,
+ "h5_recall_seed0": 0.5306,
+ "caveats": [
+  "thin kept volume at frozen tau (28/132 verified candidates)",
+  "FP at frozen tau is 1/28 - wide CI; record run measures at N=8 volume",
+  "H5 recall unchanged vs v2 extractor on pilot; the record run's H5 gate adjudicates"
+ ],
+ "record_sweep": "proceeds at MINICHECK_TAU=0.95"
+}

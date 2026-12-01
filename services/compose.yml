@@ -1,0 +1,357 @@
+# Lab services: MinIO + MLflow + LiteLLM proxy.
+# Run via `just services-up`. Secrets come from ./.env (chmod 600).
+
+services:
+  minio:
+    image: docker.io/minio/minio:latest@sha256:a1a8bd4ac40ad7881a245bab97323e18f971e4d4cba2c2007ec1bedd21cbaba2
+    container_name: lab-minio
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      MINIO_ROOT_USER: labadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET}
+    volumes:
+      - /data/lab/services/minio-data:/data:Z
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # mlflow (:5000 container) removed 2026-06-10 — redundant with the :5050
+  # user service (mlflow.service) on the same postgres 'mlflow' DB. See SETUP.md.
+
+  prometheus:
+    image: docker.io/prom/prometheus:latest@sha256:387d460e3b15ec55d2837fc9275388a4730dbc8c0287926d3f662c5298ce7385
+    container_name: lab-prometheus
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - /data/lab/services/prometheus.yml:/etc/prometheus/prometheus.yml:ro,Z
+      - /data/lab/services/alerts.yml:/etc/prometheus/alerts.yml:ro,Z
+      - /data/lab/services/prometheus-data:/prometheus:Z
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.enable-lifecycle
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  # HTTP reachability probes for host-side services. Prometheus reaches this
+  # exporter over the compose network; only the diagnostic UI is host-published.
+  blackbox-exporter:
+    # OPERATOR: replace :latest with :latest@sha256:<verified-digest> before
+    # deployment (podman pull + podman image inspect --format '{{.Digest}}').
+    image: quay.io/prometheus/blackbox-exporter:latest@sha256:43027b43fb785b7c5adc53bd3b5dbc1a258270a2e8aff24f477b45c4e38dac68
+    container_name: lab-blackbox-exporter
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:9115:9115"
+    volumes:
+      - /data/lab/code/services/blackbox-probes/blackbox.yml:/etc/blackbox_exporter/config.yml:ro,Z
+    command:
+      - --config.file=/etc/blackbox_exporter/config.yml
+    restart: unless-stopped
+
+  # Alertmanager — routes Prometheus alerts (alerts.yml rules) to ntfy via the
+  # host-side relay lab-alert-ntfy.service (rootless containers can't reach the
+  # loopback-bound lab-ntfy directly; the relay bridges container->host->ntfy).
+  # Config in ./alertmanager/alertmanager.yml. Loopback-bound like its siblings.
+  alertmanager:
+    # Digest-pinned 2026-07-10 from the freshly pulled prom/alertmanager:latest.
+    # Repull + repin via:
+    #   podman pull docker.io/prom/alertmanager:latest
+    #   podman image inspect docker.io/prom/alertmanager:latest --format '{{.Digest}}'
+    image: docker.io/prom/alertmanager:latest@sha256:a89f8d4520954079275441eecdb71444328bd90633dd4eddfc33b9ed657f349b
+    container_name: lab-alertmanager
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - /data/lab/services/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro,Z
+      - /data/lab/services/alertmanager-data:/alertmanager:Z
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  grafana:
+    image: docker.io/grafana/grafana:latest@sha256:135f4b96b7a54f904415dc51e71a1cd945b1f8400772b2feac2df5112b43f4ed
+    container_name: lab-grafana
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:3001:3000"
+    # Admin password comes from ./grafana-admin-password (0600, env_file format:
+    # GF_SECURITY_ADMIN_PASSWORD=<random>) — not inlined here (2026-07-10
+    # security review, finding 9). Anonymous auth disabled: a login is required.
+    env_file:
+      - ./grafana-admin-password
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_FEATURE_TOGGLES_ENABLE: tableNG
+      GF_INSTALL_PLUGINS: grafana-piechart-panel
+    volumes:
+      - /data/lab/services/grafana-data:/var/lib/grafana:Z
+      - /data/lab/services/grafana-provisioning:/etc/grafana/provisioning:ro,Z
+      - /data/lab/services/grafana-dashboards:/var/lib/grafana/dashboards:ro,Z
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+      - tempo
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  litellm:
+    # Digest-pinned 2026-07-10 (security review finding 6) from the main-stable
+    # tag's current local manifest. Repull + repin via:
+    #   podman pull ghcr.io/berriai/litellm:main-stable
+    #   podman image inspect ghcr.io/berriai/litellm:main-stable --format '{{.Digest}}'
+    image: ghcr.io/berriai/litellm:main-stable@sha256:85d3847054b764e627385961d2d7abf28de39f8e590de031cfd652394b995811
+    container_name: lab-litellm
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      # host.containers.internal is broken under rootless podman + pasta on m-box —
+      # forwards to 169.254.1.2 which can't reach postgres. Tailnet IP works.
+      DATABASE_URL: postgresql://m:${PG_M_PASSWORD}@100.64.0.10/litellm
+      STORE_MODEL_IN_DB: "True"
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY}
+      # Dormant until OpenRouter payment is set up (council R16). Empty default
+      # keeps the var defined; inject the real value at activation time via
+      # `cs use OPENROUTER_API_KEY -- podman-compose up -d --force-recreate litellm`.
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - /data/lab/code/conf/serving/litellm-config.yaml:/app/config.yaml:ro,Z
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    depends_on:
+      - minio
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "python -c \"import urllib.request as u; u.urlopen('http://localhost:4000/health/liveliness')\""
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  # Phase 16.2: Tempo — OTel-native trace store. Receives OTLP gRPC on
+  # :4317, exposes the Grafana data source on :3200. Single-host, no auth,
+  # 7-day retention (overridable in tempo.yaml).
+  tempo:
+    image: docker.io/grafana/tempo:latest@sha256:5408df706752f99d06ea3d6bafb46629111db1102b917812529734ace54093c5
+    container_name: lab-tempo
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:4317:4317"   # OTLP gRPC
+      - "127.0.0.1:3200:3200"   # Tempo query
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - /data/lab/services/tempo.yaml:/etc/tempo.yaml:ro,Z
+      - /data/lab/services/tempo-data:/var/tempo:Z
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  # lab-searxng — meta-search engine backing the scout's web_search tool.
+  # JSON API on :8888 (loopback only); config in ./searxng/settings.yml.
+  searxng:
+    image: docker.io/searxng/searxng:latest@sha256:b12dcf2daa96cdcce04561714b6e86a839cb377e5749dd145d8e59011361c9e1
+    container_name: lab-searxng
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:8888:8080"
+    environment:
+      SEARXNG_BASE_URL: "http://localhost:8888/"
+    volumes:
+      - /data/lab/services/searxng:/etc/searxng:Z
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  # lab-web-egress — forward CONNECT proxy: the single web-egress chokepoint
+  # for the web-operator agent (ADR-052). Authorized-domain allowlist + rate
+  # cap + per-host audit; HTTPS tunnelled (no MITM) so the browser JA4 reaches
+  # origins. Config in ./web-egress/. Bring up via ./web-egress/manage.sh up
+  # (it mints ./web-egress/passwd from the cs WEB_EGRESS_PROXY_TOKEN first).
+  web-egress:
+    # Digest-pinned 2026-07-10 (security review finding 6) from the local
+    # image (no repull). Repull + repin via:
+    #   podman pull docker.io/ubuntu/squid:latest
+    #   podman image inspect docker.io/ubuntu/squid:latest --format '{{.Digest}}'
+    image: docker.io/ubuntu/squid:latest@sha256:8fafd41d6ddceb295d26eea9938321d825ac5351c7e46cf6a8aa5d093b8ed1ce
+    container_name: lab-web-egress
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:3128:3128"   # host-published for debugging; agent uses bridge DNS lab-web-egress:3128
+    volumes:
+      - /data/lab/services/web-egress/squid.conf:/etc/squid/squid.conf:ro,Z
+      - /data/lab/services/web-egress/authorized_domains.txt:/etc/squid/authorized_domains.txt:ro,Z
+      - /data/lab/services/web-egress/passwd:/etc/squid/passwd:ro,Z
+      - /data/lab/services/web-egress/logs:/var/log/squid:Z
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+
+  # lab-pg — NOT the database. It is an alpine/socat TCP forwarder; the actual
+  # Postgres engine is a NATIVE host process (systemd, /home/user/db/postgres), not
+  # containerized. This container only lets egress-locked agents reach host
+  # Postgres for the ADR-013 per-tool audit (record_action) WITHOUT opening
+  # internet egress.
+  # Same bridge-forwarder pattern as lab-web-egress (ADR-052). Dual-homed onto
+  # lab-egress-internal by services/web-egress/egress-internal.sh. The agent sets
+  # LAB_PG_DSN=host=lab-pg ... (injected at dispatch, password never in the spec).
+  pg-forward:
+    # Digest-pinned 2026-07-10 (security review finding 6) from the local
+    # image (no repull). Repull + repin via:
+    #   podman pull docker.io/alpine/socat:latest
+    #   podman image inspect docker.io/alpine/socat:latest --format '{{.Digest}}'
+    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+    container_name: lab-pg
+    labels:
+      app: lab
+    command: ["TCP-LISTEN:5432,fork,reuseaddr", "TCP:100.64.0.10:5432"]
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:5432 </dev/null >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # lab-mlflow-fwd / lab-ollama-fwd — same socat bridge-forwarder pattern as
+  # lab-pg, added 2026-07-13 by the external-audit remediation (SEC-1).
+  #
+  # WHY: agent specs used to sit on `services_default` (`internal: false`), so
+  # `network.default: deny` was INERT and containers had open internet egress —
+  # the exfiltration leg of the audit's T1 finding. The fix moves agents to the
+  # `internal: true` lab-egress-internal network. But an internal network has no
+  # route to the host, and agents reach two HOST-NATIVE services by tailnet IP:
+  # MLflow :5050 (ExpRun tracking) and Ollama :11434 (lab.rag.embedder). These
+  # two forwarders give them bridge names, so egress can be closed without
+  # breaking them. Agents now use http://lab-mlflow:5000 / http://lab-ollama:11434.
+  mlflow-forward:
+    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+    container_name: lab-mlflow
+    labels:
+      app: lab
+    command: ["TCP-LISTEN:5000,fork,reuseaddr", "TCP:100.64.0.10:5050"]
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:5000 </dev/null >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ollama-forward:
+    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+    container_name: lab-ollama
+    labels:
+      app: lab
+    command: ["TCP-LISTEN:11434,fork,reuseaddr", "TCP:100.64.0.10:11434"]
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:11434 </dev/null >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # lab-minicheck — forwarder to the host MiniCheck citation sidecar
+  # (scripts/minicheck_service.py, :8765). Same SEC-1 rationale as above; the
+  # research_assistant citation grader uses it, degrading to `unverified` when
+  # it is down (which it often is — this is a best-effort retrieval_trust hop).
+  minicheck-forward:
+    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+    container_name: lab-minicheck
+    labels:
+      app: lab
+    command: ["TCP-LISTEN:8765,fork,reuseaddr", "TCP:100.64.0.10:8765"]
+    restart: unless-stopped
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:8765 </dev/null >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # lab-valkey — bridge-internal Redis for in-container labjobs progress
+  # events (agent specs list `lab-valkey` in reachable_hosts). Deliberately
+  # NO host port binding: host-side clients use the host valkey.service on
+  # :6379; this instance serves only containers on the lab bridge — the
+  # two-valkeys split without the port collision. Restored 2026-07-09.
+  #
+  # AUTH (SECURITY #3, cutover 2026-07-10): requirepass is interpolated from
+  # LAB_VALKEY_PASSWORD in ./.env (-> /data/lab/code/.env, 0600, gitignored);
+  # canonical secret file is /data/lab/services/valkey-password (0600) — keep
+  # the two in sync. The secret is never hardcoded here. Dispatch injects
+  # LAB_VALKEY_PASSWORD into agent containers (scripts/lab_container_run.py);
+  # the labjobs client only AUTHs to non-localhost hosts, so the host valkey
+  # on :6379 stays password-less.
+  valkey:
+    # Digest-pinned 2026-07-10 (security review finding 6) from the local
+    # image. Repull + repin via:
+    #   podman pull docker.io/valkey/valkey:8
+    #   podman image inspect docker.io/valkey/valkey:8 --format '{{.Digest}}'
+    image: docker.io/valkey/valkey:8@sha256:dec45cefa4ad6c8c8a94e7bdfd8a712c8b786661a96ea5298afb06ae752b18bf
+    container_name: lab-valkey
+    labels:
+      app: lab
+    command: --requirepass ${LAB_VALKEY_PASSWORD}
+    restart: unless-stopped
+
+  # lab-litellm-hostfwd — ADOPTED into compose by plan-lab-hardening item 1.8.
+  # This currently runs as a MANUAL `podman run` container (no compose labels):
+  #   TCP-LISTEN:14000 -> TCP:litellm:4000, published 127.0.0.1:14000.
+  # It exists because the direct 127.0.0.1:4000 publish on lab-litellm silently
+  # dies after a container restart under rootless-podman/pasta (see MEMORY:
+  # litellm host port dead after restart); this socat sidecar is the stable host
+  # path the CLAUDE.md ":14000 via socat hostfwd" note refers to. Bringing it
+  # under compose gives it a healthcheck AND a restart policy. Applying this
+  # block RECREATES the running manual container -> DEFERRED to the GPU-idle
+  # window (same as the other forwarders below).
+  litellm-hostfwd:
+    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+    container_name: lab-litellm-hostfwd
+    labels:
+      app: lab
+    ports:
+      - "127.0.0.1:14000:14000"
+    command: ["TCP-LISTEN:14000,fork,reuseaddr", "TCP:litellm:4000"]
+    restart: unless-stopped
+    depends_on:
+      - litellm
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:14000 </dev/null >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

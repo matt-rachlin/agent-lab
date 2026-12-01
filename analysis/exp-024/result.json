@@ -1,0 +1,18 @@
+{
+  "deferred_axes": {
+    "H2": "judge-scored inline when --judge; aggregate in a scoring pass",
+    "H3": "needs frozen n=9 morning checklist + checklist judge",
+    "H6": "tokens_in/out recorded per cell; aggregate vs 8k/2k budget"
+  },
+  "errors": 0,
+  "exp": "EXP-024",
+  "h1_pass_at_1": 1.0,
+  "h1_pass_at_1_ci95": [
+    1.0,
+    1.0
+  ],
+  "h1_read_only_violations": 0,
+  "h4_all_under_90s": true,
+  "h4_latency_p_max_s": 24.6,
+  "n_cells": 8
+}

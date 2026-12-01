@@ -1,0 +1,96 @@
+# with-pddl-solver.yaml — agent profile for pddl_planner sweeps.
+#
+# EXP-065d found pddl_planner scoring 0.0 purely because Fast Downward was
+# absent from the container (status="unavailable", not a capability
+# signal). Built from source at /data/lab/tools/fast-downward (no distro
+# package exists for it) and bind-mounted ro here, same shape as
+# with-lean.yaml does for the Lean toolchain.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: with-pddl-solver
+  description: |
+    Domain-specific sweeps needing the Fast Downward PDDL solver.
+    Binary built from source at /data/lab/tools/fast-downward,
+    bind-mounted ro. Joins lab podman network for LiteLLM + Redis.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+workdir: /lab/code
+
+network:
+  # Egress contained (2026-07-13 SEC-1): internal network + socat forwarders.
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm
+    - lab-valkey
+    - lab-pg
+    - lab-mlflow
+    - lab-ollama
+
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 4096
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 512
+    options: [nosuid, nodev]
+  - type: bind
+    source: /data/lab/code
+    target: /lab/code
+    readonly: true
+  - type: bind
+    source: /data/lab/code/analysis
+    target: /lab/code/analysis
+    readonly: false
+  - type: bind
+    source: /data/lab/models
+    target: /data/lab/models
+    readonly: true
+  - type: bind
+    source: /home/user/db/kb
+    target: /db/kb
+    readonly: true
+  # Fast Downward, built from source (aibasel/downward, no distro package
+  # exists). fast-downward.py drives the compiled binary at
+  # builds/release/bin/downward; the `fast-downward` symlink alongside it
+  # matches lab.agent.tools.pddl_solve's _DOWNWARD_CANDIDATES lookup.
+  - type: bind
+    source: /data/lab/tools/fast-downward
+    target: /opt/fast-downward
+    readonly: true
+
+env:
+  PYTHONPATH: "/lab/code/packages/lab-platform/src:/lab/code/packages/lab-agent/src:/lab/code/packages/lab-core/src:/lab/code/packages/lab-rag/src:/lab/code/packages/lab-eval/src:/lab/code/packages/lab-bodies/src:/lab/code/packages/lab-sweep/src:/lab/code/packages/lab-observability/src:/lab/code/.venv/lib/python3.12/site-packages"
+  PATH: "/opt/fast-downward:/usr/local/bin:/usr/bin:/bin"
+  LAB_KB_ROOT: "/db/kb"
+  LABJOBS_REDIS_URL: "redis://lab-valkey:6379/0"
+  LAB_LITELLM_URL: "http://lab-litellm:4000"
+  HOME: "/home/agent"
+
+resources:
+  memory_mb: 4096
+  cpu_shares: 1024
+  pids_max: 256
+  time_limit_sec: 43200  # 12h
+
+capabilities:
+  drop: [ALL]
+  add: []

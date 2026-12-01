@@ -1,0 +1,69 @@
+# EXP-029b — cloud-model bake-off, react scaffold + research tool family.
+#
+# Re-run of EXP-029 with the v1 scaffold gap fixed:
+# - v1 used `single_turn` (no tools), so models couldn't fetch URLs to
+#   satisfy `required_citation_domains` → cite_score=0 → final score
+#   floor near zero (F-026 preliminary). H1 was untestable.
+# - v2 uses `react` with the 6 NS-3 research tools (web_search,
+#   arxiv_search, github_search, fetch_url, quote, link_check) now
+#   registered in `lab.agent.tools.TOOL_SERVERS` (commit 8c8889a,
+#   F-025 P10.1 followup).
+#
+# Same 5 candidates × 8 seeds × 16 tasks = 640 cells as v1, so
+# per-(model, task, seed) comparison against v1 is direct.
+#
+# ADR-026: actor remains `bakeoff-tier1`; the $20/day cap from v1
+# survives. If it has reset by dispatch date, re-arm via:
+#   INSERT INTO actor_spend_caps (actor, tier, cap_micros_per_day) VALUES
+#     ('bakeoff-tier1', 1, 20000000)
+#   ON CONFLICT (actor, tier) DO UPDATE SET
+#     cap_micros_per_day = EXCLUDED.cap_micros_per_day;
+#
+# LiteLLM proxy MUST be restarted after commit 85a5b94 lands so the
+# new model_info.input_cost_per_token / output_cost_per_token rows are
+# picked up — otherwise cost_usd will be $0 again and the spend cap
+# stays vacuous (same gap F-026 documented).
+
+# Same slug as v1 — config_hash distinguishes the v2 react cells from
+# the v1 single_turn cells so analyze can compare per-(config_hash, model).
+# The pre-reg covers both runs (single hypothesis set).
+experiment:
+  slug: BAKEOFF-TIER1-001
+  title: "Cloud-model tier-1 bake-off v2 (react scaffold + NS-3 tool family)"
+  hypothesis: >
+    H1: ≥1 model scores ≥0.30 mean final on pbs-comp-research-v0.1
+    (20× lift over qwen3-14b-q4 baseline of 0.013). Now testable —
+    models can fetch URLs to satisfy required_citation_domains.
+    H2: bootstrap 95% CI between #1 and #5 ranks doesn't cross 0.
+    H3: mean per-cell cost ≤ $0.50 across all 5 candidates.
+    H4: F-015 alternate-family judge rotation; same-family vs cross-family
+        score diff ≤ 0.10.
+    H5: zero ADR-026 spend-cap violations across the sweep.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+
+models:
+  - glm-5.1-cloud
+  - kimi-k2.6-cloud
+  - deepseek-v4-pro-cloud
+  - minimax-m3-cloud
+  - gpt-oss-120b-cloud
+
+configs:
+  - name: react-researcher-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    # Tools come from the task suite (pbs-comp-research-v0.1.yaml). Each
+    # task's `tools` list names the six NS-3 servers registered in
+    # TOOL_SERVERS. Do NOT also put `tools` here in `extra` — the value
+    # in `extra` gets shallow-merged into the LiteLLM request body and
+    # would overwrite the structured `tools=[...]` the solver built,
+    # producing strings instead of dicts and triggering LiteLLM 400s in
+    # filter_web_search_deployments.
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3
+request_timeout_sec: 1800

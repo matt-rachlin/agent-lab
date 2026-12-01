@@ -1,0 +1,38 @@
+{
+  "name": "document-grounding-gold-v0.2",
+  "built_by": "scripts/gold_document_grounding_v0_2.py",
+  "extends": "document-grounding-gold-v0.1",
+  "gold_n": 151,
+  "twin_n": 100,
+  "gold_tristate": {
+    "supported": 70,
+    "refuted": 40,
+    "abstain": 41
+  },
+  "strata": {
+    "abstain_absent": 16,
+    "abstain_nearmiss": 25,
+    "refuted_entity": 10,
+    "refuted_negation": 20,
+    "refuted_numeric": 10,
+    "supported_lexical": 20,
+    "supported_paraphrase": 50
+  },
+  "split": {
+    "dev": 61,
+    "test": 90
+  },
+  "paraphrase_positive_n": 50,
+  "twin_label_preserving_n": 92,
+  "sources": {
+    "charter": "docs/charter.md",
+    "claude-lab": "CLAUDE.md",
+    "grounding": "packages/lab-platform/src/lab/platform/domain_verify/document_grounding.py",
+    "provenance": "packages/lab-rag/src/lab/rag/provenance_chunk.py",
+    "plan-pc": "docs/plans/plan-privileged-core-factory-2026-07-12.md",
+    "exp075": "docs/exp/EXP-075-v1-document-grounding-reliability.md"
+  },
+  "gold_sha256": "a4bd368e816c71d6dc7bcc177a207aa5dcacddc82036ce3d352e5cbfed759c05",
+  "twin_sha256": "5e134a24477d2ac3b6f86273cb85955d6f30075d3c9005a2e547dee7bbe1f337",
+  "manifest_sha256": "a6d0cb72a9264647ba45e046a1132fa48303aea25471feacd8afc1fb47b9145b"
+}

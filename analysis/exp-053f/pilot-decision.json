@@ -1,0 +1,32 @@
+{
+ "exp": "EXP-053f",
+ "pilot": "analysis/exp-053f/pilot.json (pueue 195, trace 595db0cd2da2, 50 cells seed 0)",
+ "rule": "pre-reg: pilot three-way FP >= 5% -> record sweep CANCELLED (binary backend, no tau grid)",
+ "readouts": {
+  "fp_pooled": 0.0455,
+  "fp_pooled_ci95": [
+   0.0202,
+   0.0758
+  ],
+  "fp_citation_path": 0.041,
+  "fp_citation_detail": "5/122 assessable verified retrieval_trust claims",
+  "fp_mechanical_paths": 0.0,
+  "keep_readout": {
+   "retrieval_trust_verified": 151,
+   "retrieval_trust_claims": 179,
+   "keep_rate": 0.8436
+  },
+  "fact_recall_preview": 0.4233,
+  "claim_recall_preview": 0.56,
+  "verified_unassessable_rate": 0.1502,
+  "sidecar_unavailable": "5/364 (1.4%) < 10% halt threshold",
+  "verifier_grounded_accuracy": 0.8017
+ },
+ "decision": "proceed",
+ "notes": [
+  "Pooled FP 4.55% and citation-path FP 4.10% both under the 5% cancel threshold (point estimate per the pre-registered pilot rule); record-sweep H2 gate (CI-based, N=400) remains the binding test.",
+  "Keep-volume wall from EXP-053e strongly recovered at pilot: 84% of citation claims verified vs ~25% under FT5@tau=0.95 (H9 preview).",
+  "H5b fact-recall preview 0.423 < H5 0.560 \u2014 trending toward granularity-hypothesis refutation (H5b - H5 < 0.10); adjudication belongs to the record run."
+ ],
+ "decided_at": "2026-07-11T10:35:00-04:00 (pre-record; no record cell has run)"
+}

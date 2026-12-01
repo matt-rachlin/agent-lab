@@ -1,0 +1,72 @@
+# FLUX.1 [dev] 12B via GGUF Q5_K_S — hero images, INTERNAL USE ONLY.
+# The EXP-080 quality anchor, and the RUNNABLE FLUX arm on this box.
+#
+# Grounding: diffusion-domain-survey-2026-07-15/t2i-models.md — "FLUX.1 [dev] —
+# 12B ... FLUX.1 [dev] Non-Commercial License. Best-in-class prompt adherence +
+# in-image text." Same weights as flux1-dev-int4, different quantization.
+#
+# WHY THIS EXISTS ALONGSIDE flux1-dev-int4 (2026-07-15): the pre-registered
+# nunchaku svdq-int4 arm is UNRUNNABLE here — nunchaku publishes no wheel this
+# box can install (nothing on PyPI; no release assets for sm_86 / py3.12 /
+# torch 2.9 on either nunchaku-tech/nunchaku or mit-han-lab/nunchaku). Its INT4
+# weights are cached but there is no runtime to load them, so flux1-dev-int4
+# stays in the registry as the pre-registered-but-unloadable arm while THIS
+# entry carries the actual FLUX comparison. Q5-GGUF is a DIFFERENT quantization
+# than INT4-SVDQuant — a different quality/speed datapoint, not a like-for-like
+# substitute (docs/exp/EXP-080-local-t2i-baseline.md §deviation).
+#
+# FORMAT (ADR-074 rule 2, as amended 2026-07-15): gguf is now in
+# registry.LOADABLE_FORMATS. GGUF is a safe container — header + KV metadata +
+# tensor blobs, no opcode stream — the same structural property that admitted
+# safetensors; pickle formats stay refused. `gguf_file` names the exact quant
+# because the repo ships Q2_K…F16 side by side.
+#
+# QUANT CHOICE: city96/FLUX.1-dev-gguf has NO Q5_K_M (verified against the live
+# file list 2026-07-15 — it ships Q5_0 / Q5_1 / Q5_K_S). Q5_K_S @ 8.29 GB is the
+# closest K-quant Q5 and fits the ~8.5 GB budget.
+#
+# PROVENANCE (ADR-074 rule 3): city96 is community-unverified — a third-party
+# requantizer of BFL's own weights, not the original org. Marked scanned +
+# provenance_reviewed on this basis, recorded here rather than asserted blind:
+#   - city96 is the canonical FLUX-GGUF publisher (author of ComfyUI-GGUF, the
+#     reference GGUF loader for diffusion models); this repo is the one the
+#     diffusers GGUF docs themselves point at for FLUX.
+#   - Repo carries no pickle/executable files at all: 11 .gguf + LICENSE.md +
+#     README.md + .gitattributes, and we pull ONLY flux1-dev-Q5_K_S.gguf +
+#     LICENSE.md (scoped allow_patterns in scripts/diffusion_download.py).
+#   - Pinned to an immutable commit SHA (revision below), so the reviewed bytes
+#     are the loaded bytes.
+#   - The GGUF is parsed by the pure-Python `gguf` package under diffusers'
+#     GGUFQuantizationConfig, not llama.cpp's C parser.
+#
+# LICENSE: identical weights to FLUX.1-dev → identical terms. A requantization
+# is a derivative; city96's repo cannot and does not grant more than BFL did.
+# Non-commercial, internal_only — the same posture as flux1-dev-int4.
+id: flux1-dev-gguf-q5
+family: flux
+modality: image
+params: 12B
+quant: gguf-q5_k_s
+path: city96/FLUX.1-dev-gguf
+gguf_file: flux1-dev-Q5_K_S.gguf
+revision: 3c60ac659f4b1f2ab3ca8bd4488272069b36a148
+# The GGUF is a bare transformer; the text encoders (T5-XXL + CLIP-L), VAE,
+# tokenizers and scheduler come from the gated BFL repo, pinned separately.
+base_repo: black-forest-labs/FLUX.1-dev
+base_revision: 3de623fc3c33e44ffbe2bad470d0f45bccf2eb21
+vram_class: gguf-q5-9gb
+license_id: FLUX.1-dev-Non-Commercial-v2.0
+commercial_ok: false
+revenue_or_mau_gate: null
+# Distinct from model rights: dev OUTPUTS are usable, but not to train competing
+# models, and the model weights themselves are non-commercial (ADR-074 rule 1
+# output_rights field, the Flux-dev split).
+output_rights: outputs-usable-not-for-competitor-training
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: community-unverified
+format: gguf
+scanned: true
+provenance_reviewed: true
+internal_only: true

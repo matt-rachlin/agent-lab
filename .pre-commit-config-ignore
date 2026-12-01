@@ -1,0 +1,31 @@
+# Files excluded from specific pre-commit hooks.
+# Listed here as documentation; the active exclude regexes
+# live in .pre-commit-config.yaml.
+
+## ruff-format:
+# (none — Phase 13.8 cleanup retired the 49-file legacy exclusion.)
+
+## mixed-line-ending (CSV analysis exports):
+analysis/EXP-002/per_cell_runs.csv
+analysis/EXP-002/per_model_scorer.csv
+analysis/EXP-002/per_model_task_passes.csv
+analysis/EXP-002/per_model_task_turns_tools.csv
+analysis/EXP-002/per_model_termination.csv
+analysis/EXP-002/per_tool_success.csv
+analysis/EXP-002/trajectory_judge.csv
+analysis/EXP-003a/best_configs.csv
+analysis/EXP-003a/pilot_raw.csv
+analysis/EXP-003a/raw.csv
+analysis/EXP-003b/faithfulness_slice.csv
+analysis/EXP-003b/kb_query_invocations.csv
+analysis/EXP-003b/per_cell_runs.csv
+analysis/EXP-003b/per_model_condition.csv
+analysis/EXP-004a/per_cell.csv
+analysis/EXP-004a/raw.csv
+analysis/EXP-004c/per_cell.csv
+analysis/EXP-004c/raw.csv
+
+## ruff lint errors: (none — A5.b/A5.c cleanup verified all files pass ruff 0.15.14)
+
+## Sibling agent (Phase 13 batch B) — not yet committed at this time:
+tests/unit/test_new_experiment.py  # PT018 x2 (PT018 in sibling test file)

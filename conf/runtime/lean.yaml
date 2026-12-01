@@ -1,0 +1,37 @@
+# Lean 4 toolchain + Mathlib4 pin for EXP-046 (theorem_prover) and any
+# subsequent `lean_check`-using sweep. Refresh cadence is monthly (1st
+# of month) per ADR-029 §"Mathlib cache strategy"; out-of-band refresh
+# is allowed when an EXP's deps require a newer Mathlib tag (recorded
+# in the EXP's pre-reg).
+#
+# Soft-degrade contract per ADR-029: if Lean is not on PATH or this
+# config's pinned SHA does not match the on-disk Mathlib SHA, the
+# `lean_check` tool returns `{ok: False, reason: "..."}` rather than
+# raising.
+
+lean:
+  binary: ~/.elan/bin/lean
+  version: 4.31.0
+  install_date: '2026-06-18'
+
+mathlib:
+  local_clone: /data/lab/datasets/mathlib4
+  upstream_repo: leanprover-community/mathlib4
+  # Pinned SHA: leanprover-community/mathlib4 HEAD as of clone time
+  # (2026-06-19). The runbook captures the bump procedure.
+  pinned_sha: 3685731497f316bb1b3ecbfa8282eca31494b20b
+  pinned_at: '2026-06-19'
+
+cache:
+  # `lake exe cache get` primes the build cache; one-time bootstrap
+  # captured in docs/runbooks/lean-4-integration.md.
+  built: false
+  built_at: null
+
+hosts:
+  # Hosts where the Mathlib build cache lives. Other hosts hit the
+  # soft-degrade contract (mathlib_unavailable).
+  - m-box
+  # gpuw worker is the dispatch host for EXP-046; cache builds there
+  # before dispatch (runbook step).
+  - gpuw

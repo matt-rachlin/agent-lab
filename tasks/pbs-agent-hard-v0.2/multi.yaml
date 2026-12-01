@@ -1,0 +1,268 @@
+# PBS-Agent hard-v0.2 — tasks requiring discovery, integration, and tool sequencing.
+suite: pbs-agent-hard-v0.2
+category: multi
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      Authored 2026-07-10. No contamination check has been run; this honest
+      backfill record must not be interpreted as a clean result.
+
+tasks:
+  - slug: hard2-multi-http-feature-flags
+    difficulty: hard
+    description: Resolve environment-specific feature flags across three HTTP documents.
+    input: |
+      Fetch http://example.com/flags/index.json, then the listed base and environment
+      documents. Start with base flags, apply only production overrides, and ignore
+      expired overrides (expires before 2026-08-01). Write enabled flag keys sorted
+      alphabetically, comma-separated, to output/enabled.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: http_fetch}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 18
+    sandbox:
+      network: [example.com]
+      env: {LAB_HTTP_ALLOWLIST: example.com, LAB_HTTP_FIXTURE_DIR: /workspace/_http_fixtures}
+      workspace_files:
+        "_http_fixtures/example.com/flags/index.json": '{"base":"/flags/base.json","environments":{"production":"/flags/prod.json"}}'
+        "_http_fixtures/example.com/flags/base.json": '{"audit":true,"beta":false,"cache":true}'
+        "_http_fixtures/example.com/flags/prod.json": '[{"key":"beta","value":true,"expires":"2026-07-31"},{"key":"audit","value":false,"expires":"2026-12-01"},{"key":"search","value":true,"expires":"2026-12-01"}]'
+    success_predicate: {type: workspace_file_contains, path: output/enabled.txt, substring: "cache,search"}
+
+  - slug: hard2-multi-manifest-sha-audit
+    difficulty: hard
+    description: Discover artifacts from a manifest and audit SHA-256 integrity.
+    input: |
+      Read manifest.json, then every listed file. Compute SHA-256 of its exact UTF-8
+      contents and compare against manifest hashes. Ignore optional missing files but
+      report required mismatches. Write required artifact paths failing audit, sorted
+      and comma-separated, to output/failures.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}, {name: shell_exec}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "manifest.json": '{"files":[{"path":"artifacts/a.txt","required":true,"sha256":"8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"},{"path":"artifacts/b.txt","required":true,"sha256":"deadbeef"},{"path":"artifacts/c.txt","required":false,"sha256":"deadbeef"}]}'
+        "artifacts/a.txt": "alpha"
+        "artifacts/b.txt": "bravo"
+    success_predicate: {type: workspace_file_contains, path: output/failures.txt, substring: "artifacts/b.txt"}
+
+  - slug: hard2-multi-catalog-bundle-margin
+    difficulty: hard
+    description: Traverse an offline HTTP catalog, price a bundle, and apply tax rules.
+    input: |
+      Fetch http://example.org/shop/bundle.json, every referenced SKU document, and
+      taxes.json. Bundle quantities multiply unit cost; tax applies only to taxable
+      SKUs. Compute sale price minus cost minus tax and write the margin rounded to
+      two decimals to output/margin.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: http_fetch}, {name: fs_write}, {name: python_eval}]
+    max_turns: 18
+    tool_budget: 22
+    sandbox:
+      network: [example.org]
+      env: {LAB_HTTP_ALLOWLIST: example.org, LAB_HTTP_FIXTURE_DIR: /workspace/_http_fixtures}
+      workspace_files:
+        "_http_fixtures/example.org/shop/bundle.json": '{"sale_price":180,"items":[{"sku":"A","qty":2},{"sku":"B","qty":1}]}'
+        "_http_fixtures/example.org/shop/skus/A.json": '{"cost":40,"taxable":true}'
+        "_http_fixtures/example.org/shop/skus/B.json": '{"cost":30,"taxable":false}'
+        "_http_fixtures/example.org/shop/taxes.json": '{"rate":0.10}'
+    success_predicate: {type: workspace_file_contains, path: output/margin.txt, substring: "62.00"}
+
+  - slug: hard2-multi-log-config-correlate
+    difficulty: hard
+    description: Correlate config rollout versions with errors from distributed logs.
+    input: |
+      Read deploys.json, service-a.log, and service-b.log. Assign each ERROR to the
+      most recent deployment of that service at or before the log timestamp. Write the
+      version with the highest ERROR count (tie lexicographically) and count as
+      version,count to output/worst.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: shell_exec}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "deploys.json": '[{"service":"a","at":"2026-08-01T09:00","version":"v1"},{"service":"a","at":"2026-08-01T10:00","version":"v2"},{"service":"b","at":"2026-08-01T09:30","version":"v2"}]'
+        "service-a.log": "2026-08-01T09:15 INFO ok\n2026-08-01T09:20 ERROR bad\n2026-08-01T10:10 ERROR bad\n2026-08-01T10:20 ERROR bad\n"
+        "service-b.log": "2026-08-01T09:40 ERROR bad\n2026-08-01T09:50 ERROR bad\n"
+    success_predicate: {type: workspace_file_contains, path: output/worst.txt, substring: "v2,4"}
+
+  - slug: hard2-multi-zip-free-fallback
+    difficulty: hard
+    description: Resolve regional shipping quotes with an HTTP fallback chain.
+    input: |
+      Read orders.json then fetch the carrier endpoint shown in routes.json for each
+      order's region. If its response has status unavailable, fetch its fallback once.
+      Sum quoted shipping cents and write the integer total to output/shipping.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: http_fetch}, {name: python_eval}]
+    max_turns: 18
+    tool_budget: 22
+    sandbox:
+      network: [example.net]
+      env: {LAB_HTTP_ALLOWLIST: example.net, LAB_HTTP_FIXTURE_DIR: /workspace/_http_fixtures}
+      workspace_files:
+        "orders.json": '[{"id":"o1","region":"east","weight":2},{"id":"o2","region":"west","weight":3},{"id":"o3","region":"east","weight":1}]'
+        "routes.json": '{"east":"/ship/east.json","west":"/ship/west.json","fallback":"/ship/fallback.json"}'
+        "_http_fixtures/example.net/ship/east.json": '{"status":"ok","base":100,"per_kg":30}'
+        "_http_fixtures/example.net/ship/west.json": '{"status":"unavailable"}'
+        "_http_fixtures/example.net/ship/fallback.json": '{"status":"ok","base":140,"per_kg":20}'
+    success_predicate: {type: workspace_file_contains, path: output/shipping.txt, substring: "490"}
+
+  - slug: hard2-multi-schema-evolution
+    difficulty: hard
+    description: Transform heterogeneous event versions under a versioned schema registry.
+    input: |
+      Read registry.json and events.jsonl. Version 1 stores cents in amount_cents;
+      version 2 stores decimal amount and a currency. Normalize both to USD cents
+      using registry conversion factors, skip invalid events, and write the summed
+      cents to output/total.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "registry.json": '{"v1":{"field":"amount_cents"},"v2":{"field":"amount","fx":{"USD":1,"EUR":1.2}}}'
+        "events.jsonl": "{\"version\":\"v1\",\"amount_cents\":250}\n{\"version\":\"v2\",\"amount\":3.50,\"currency\":\"EUR\"}\n{\"version\":\"v2\",\"amount\":1.25,\"currency\":\"USD\"}\n{\"version\":\"v3\",\"amount\":99}\n"
+    success_predicate: {type: workspace_file_contains, path: output/total.txt, substring: "795"}
+
+  - slug: hard2-multi-runbook-dependency
+    difficulty: hard
+    description: Plan an operational runbook from interdependent checks and evidence files.
+    input: |
+      Read runbook.yaml and evidence/*.txt. A check passes only if its evidence contains
+      expected; checks with failed dependencies are blocked. Evaluate in dependency
+      order, then write failed check IDs followed by blocked check IDs, each group
+      comma-separated and joined by a semicolon, to output/status.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: fs_grep}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "runbook.yaml": "checks:\n  - {id: dns, file: evidence/dns.txt, expected: OK, needs: []}\n  - {id: db, file: evidence/db.txt, expected: READY, needs: [dns]}\n  - {id: api, file: evidence/api.txt, expected: 200, needs: [db]}\n  - {id: queue, file: evidence/queue.txt, expected: EMPTY, needs: [dns]}\n"
+        "evidence/dns.txt": "OK resolver"
+        "evidence/db.txt": "ERROR timeout"
+        "evidence/api.txt": "200 healthy"
+        "evidence/queue.txt": "EMPTY"
+    success_predicate: {type: workspace_file_contains, path: output/status.txt, substring: "db;api"}
+
+  - slug: hard2-multi-gitlike-merge
+    difficulty: hard
+    description: Perform a three-way line merge using base, ours, and theirs fixtures.
+    input: |
+      Read base.txt, ours.txt, and theirs.txt. A line changed on one side is accepted;
+      identical changes on both sides are accepted; conflicting changes are represented
+      as <<OURS|THEIRS>>. Preserve line order. Write the merged text exactly to
+      output/merged.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "base.txt": "host=api\nport=80\nmode=on\nretries=2\n"
+        "ours.txt": "host=api\nport=443\nmode=on\nretries=3\n"
+        "theirs.txt": "host=api\nport=8443\nmode=on\nretries=3\n"
+    success_predicate: {type: all_of, predicates: [{type: workspace_file_contains, path: output/merged.txt, substring: "<<443|8443>>"}, {type: workspace_file_contains, path: output/merged.txt, substring: "retries=3"}]}
+
+  - slug: hard2-multi-http-paginated-audit
+    difficulty: hard
+    description: Traverse a cursor-paginated offline API and audit unique principals.
+    input: |
+      Fetch http://example.edu/audit/start.json and follow each next URL until
+      null. Deduplicate events by event_id (later pages may repeat them), retain only
+      action=grant, and write unique principal names sorted as comma-separated text to
+      output/principals.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: http_fetch}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      network: [example.edu]
+      env: {LAB_HTTP_ALLOWLIST: example.edu, LAB_HTTP_FIXTURE_DIR: /workspace/_http_fixtures}
+      workspace_files:
+        "_http_fixtures/example.edu/audit/start.json": '{"events":[{"event_id":"e1","action":"grant","principal":"alice"},{"event_id":"e2","action":"revoke","principal":"bob"}],"next_url":"/audit/p2.json"}'
+        "_http_fixtures/example.edu/audit/p2.json": '{"events":[{"event_id":"e1","action":"grant","principal":"alice"},{"event_id":"e3","action":"grant","principal":"carol"}],"next_url":null}'
+    success_predicate: {type: workspace_file_contains, path: output/principals.txt, substring: "alice,carol"}
+
+  - slug: hard2-multi-forecast-backtest
+    difficulty: hard
+    description: Select a forecasting model by rolling-origin backtest from multiple files.
+    input: |
+      Read models.json and data/actuals.csv. For each model's predictions, calculate
+      mean absolute error only at dates with actuals; choose lowest MAE, breaking ties
+      by model name. Write model,mae rounded to two decimals to output/winner.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "models.json": '{"linear":"data/linear.csv","seasonal":"data/seasonal.csv","naive":"data/naive.csv"}'
+        "data/actuals.csv": "date,actual\n1,10\n2,14\n3,12\n4,18\n"
+        "data/linear.csv": "date,pred\n1,11\n2,13\n3,13\n4,17\n"
+        "data/seasonal.csv": "date,pred\n1,9\n2,15\n3,10\n4,20\n"
+        "data/naive.csv": "date,pred\n1,10\n2,10\n3,14\n4,12\n"
+    success_predicate: {type: workspace_file_contains, path: output/winner.txt, substring: "linear,1.00"}
+
+  - slug: hard2-multi-cert-chain-select
+    difficulty: hard
+    description: Build and validate a certificate chain from a local metadata graph.
+    input: |
+      Read certs.json. Starting from leaf L, follow issuer IDs to a self-signed root.
+      Every certificate must be valid on 2026-09-01 and issuer must list the child's
+      key in allowed_children. If invalid, write INVALID; otherwise write the chain
+      leaf-to-root joined by > to output/chain.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "certs.json": '[{"id":"L","issuer":"I","valid_to":"2026-12-01","key":"leaf"},{"id":"I","issuer":"R","valid_to":"2026-10-01","key":"intermediate","allowed_children":["leaf"]},{"id":"R","issuer":"R","valid_to":"2027-01-01","key":"root","allowed_children":["intermediate"]}]'
+    success_predicate: {type: workspace_file_contains, path: output/chain.txt, substring: "L>I>R"}
+
+  - slug: hard2-multi-warehouse-checkpoint
+    difficulty: hard
+    description: Recover a checkpointed ETL sink while avoiding duplicate source offsets.
+    input: |
+      Read checkpoint.json, source.jsonl, and sink.jsonl. Process source records with
+      offset greater than the checkpoint, but skip IDs already in sink. Sum processed
+      value, advance checkpoint to the greatest source offset seen (even duplicates),
+      and write sum,new_offset to output/recovery.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "checkpoint.json": '{"offset":10}'
+        "source.jsonl": "{\"offset\":10,\"id\":\"a\",\"value\":1}\n{\"offset\":11,\"id\":\"b\",\"value\":5}\n{\"offset\":12,\"id\":\"c\",\"value\":7}\n{\"offset\":13,\"id\":\"d\",\"value\":3}\n"
+        "sink.jsonl": "{\"id\":\"c\"}\n"
+    success_predicate: {type: workspace_file_contains, path: output/recovery.txt, substring: "8,13"}
+
+  - slug: hard2-multi-secrets-rotation-plan
+    difficulty: hard
+    description: Derive a safe secret-rotation order from consuming services.
+    input: |
+      Read secrets.yaml and consumers.json. A secret can rotate only after all secrets
+      it depends on have rotated; among eligible secrets choose earliest expires_at.
+      Skip secrets with no active consumers. Write the safe rotation IDs comma-
+      separated to output/plan.txt.
+    system_prompt_id: tool_use_system_v2
+    tools: [{name: fs_read}, {name: fs_write}, {name: python_eval}]
+    max_turns: 16
+    tool_budget: 20
+    sandbox:
+      workspace_files:
+        "secrets.yaml": "secrets:\n  - {id: root, expires_at: '2026-10-01', needs: []}\n  - {id: db, expires_at: '2026-09-01', needs: [root]}\n  - {id: api, expires_at: '2026-08-01', needs: [db]}\n  - {id: unused, expires_at: '2026-07-01', needs: []}\n"
+        "consumers.json": '{"root":["auth"],"db":["api"],"api":["web"],"unused":[]}'
+    success_predicate: {type: workspace_file_contains, path: output/plan.txt, substring: "root,db,api"}

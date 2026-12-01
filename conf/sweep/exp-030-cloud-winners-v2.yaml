@@ -1,0 +1,72 @@
+# EXP-030 v2 — fixes v1's researcher-stage budget bug.
+#
+# v1 results showed every pipeline cell scoring 0.0 because the
+# researcher stage at max_tool_calls=16 + stage_timeout_sec=90 never
+# converges on a real answer; the verifier dutifully returns
+# "researcher provided an empty answer" and the rubric scores 0.
+#
+# v2 matches the cap-scan winner's effective compute budget:
+# max_tool_calls=60 (was 16), stage_timeout_sec=240 (was 90), so the
+# researcher has comparable headroom to the single-agent arm at
+# max_turns=60 from the cap-scan.
+#
+# Single-agent arm unchanged.
+
+experiment:
+  slug: COMP-CLOUD-WINNERS-002
+  title: "EXP-030 v2 — researcher+verifier pipeline vs single-agent (matched budget)"
+  hypothesis: >
+    H1: Arm A (pipeline) mean_research > Arm B (single-agent) mean_research,
+    paired-bootstrap CI excludes 0.
+    H2: Arm A verified_citations is a subset of researcher.citations on
+    >=95% of cells.
+    H3: per-cell cost <= $0.10 even with two LLM calls per cell.
+    H4: >=1 attribution verdict = 'verifier' on the failure set.
+    H5: zero ADR-026 spend-cap violations.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - minimax-m3-cloud
+
+configs:
+  - name: arm-pipeline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 60        # was 16 in v1; matches cap-scan winner
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240    # was 90 in v1; researcher needs headroom
+  - name: arm-single-agent
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      max_turns: 60
+      tool_budget: 16
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3
+request_timeout_sec: 300

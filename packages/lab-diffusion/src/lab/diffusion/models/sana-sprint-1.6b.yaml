@@ -1,0 +1,44 @@
+# NVIDIA Sana-Sprint 1.6B — sub-second draft/preview tier for agent loops.
+# Grounding: diffusion-domain-survey-2026-07-15/t2i-models.md + acceleration.md —
+# "Sana-Sprint 1.6B / 0.6B — 1-4 step continuous-time consistency distillation.
+# 7.59 FID / 0.74 GenEval in 1 step, beating FLUX-schnell ... 0.31 s for 1024^2
+# on an RTX 4090." acceleration.md flags license as "NVIDIA non-commercial
+# research license — check before deploy" (medium confidence). Plan §1.1
+# ADOPT-NOW ("NVIDIA research license — internal only"), §3 image core.
+#
+# License verification (2026-07-15, direct HF check — this is a genuinely murky
+# case, treated conservatively per ADR-074):
+# - Efficient-Large-Model/Sana_Sprint_1.6B_1024px (non-diffusers repo) cardData
+#   tags license:other / license_name: nvidia-open-model-license, linking to
+#   NVIDIA's public Enterprise Open Model License Agreement page.
+# - That SAME repo's own README says "License: NSCL v2-custom (./LICENSE.txt).
+#   Governing Terms: NVIDIA License" — but LICENSE.txt 404s (never uploaded),
+#   so the actual custom terms cannot be read.
+# - The model also embeds a Gemma-2-2B-IT text encoder, which carries its own
+#   separate Gemma Terms of Use + Prohibited Use Policy on top of whichever
+#   NVIDIA license applies.
+# - The "_diffusers" repackaging (the path below, which is what has safetensors
+#   weights) carries no license tag in cardData at all.
+# Given the conflicting tag vs. broken-link license text, plus the stacked
+# Gemma sublicense, this is unverifiable to a specific text — conservatively
+# license_id: unverified, commercial_ok: false (ADR-074: unknown license can
+# never be commercial), matching the plan's own internal_only posture.
+id: sana-sprint-1.6b
+family: sana
+modality: image
+params: 1.6B
+quant: bf16
+path: Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers
+vram_class: bf16-8gb
+license_id: unverified
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: research-use-only
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

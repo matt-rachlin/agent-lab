@@ -1,0 +1,67 @@
+{
+  "H3_verifier_contribution": null,
+  "H4_lookup_accuracy": {
+    "full": 0.45,
+    "no_retrieval": null
+  },
+  "H4_retrieval_contribution": null,
+  "exp": "EXP-053",
+  "gates": {
+    "H1a_accuracy_ge_0.70": false,
+    "H1a_ci_lower_ge_0.60": false,
+    "H1b_ungraded_le_0.30": false,
+    "H2_fp_rate_lt_0.05": false,
+    "H3_verifier_contribution_ge_0.10": false,
+    "H4_retrieval_contribution_ge_0.20": false,
+    "H5_recall_ge_0.80": false
+  },
+  "judge_model": "glm-5.2-cloud",
+  "kill_bookkeeping": {
+    "applicable_claims": 378,
+    "mean_wall_s": 51.57,
+    "unavailable_claims": 0
+  },
+  "kill_reason": null,
+  "killed": false,
+  "model": "kimi-k2.6-cloud",
+  "n_cells_planned": 50,
+  "n_cells_run": 50,
+  "per_arm": {
+    "arm-research-assistant": {
+      "errors": 0,
+      "extraction_recall": 0.54,
+      "extraction_recall_ci95": [
+        0.4,
+        0.68
+      ],
+      "judge_answer_accuracy": 0.56,
+      "judge_answer_accuracy_ci95": [
+        0.42,
+        0.7
+      ],
+      "n_cells": 50,
+      "n_graded_claims": 214,
+      "rubric_totals": {
+        "fn": 21,
+        "fp": 59,
+        "tn": 4,
+        "tp": 130
+      },
+      "ungraded_claim_rate": 0.5223,
+      "ungraded_claim_rate_ci95": [
+        0.4754,
+        0.5692
+      ],
+      "verifier_fp_rate": 0.3122,
+      "verifier_fp_rate_ci95": [
+        0.2487,
+        0.3757
+      ],
+      "verifier_grounded_accuracy": 0.6262,
+      "verifier_grounded_accuracy_ci95": [
+        0.5607,
+        0.687
+      ]
+    }
+  }
+}

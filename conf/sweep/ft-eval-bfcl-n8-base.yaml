@@ -1,0 +1,30 @@
+# EXP-013-R1 BASE arm — single-model split of ft-eval-bfcl-n8.yaml.
+# Shares the same experiment.slug FT-EVAL-BFCL-001-N8 so resume coalesces
+# both arms into one experiment in lab.experiments / MLflow.
+#
+# The split was required after we added ollama-local to
+# _RESIDENT_BATCH_BACKENDS (transport.py): the eligibility check requires a
+# single-model matrix per resident batch. Splitting one-model-per-file
+# unlocks the throughput path (max_concurrency=4 × OLLAMA_NUM_PARALLEL=4)
+# while preserving the experiment-level pre-reg identity.
+experiment:
+  slug: FT-EVAL-BFCL-001-N8
+  title: "EXP-013 R1 BFCL N=8 confirmation: Qwen3-4B base vs ft-toolcall (BASE arm)"
+  hypothesis: "H1 confirmation at N=8: ft >= base + 5pp on bfcl_ast_match overall with bootstrap CI not crossing zero."
+tasks:
+  suite: bfcl-v3-ast
+models:
+  - qwen3-4b
+configs:
+  - name: greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+model_defaults:
+  qwen3-4b:
+    extra:
+      think: false
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 4
+request_timeout_sec: 600

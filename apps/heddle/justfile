@@ -1,0 +1,20 @@
+default:
+    @just --list
+
+setup:
+    pnpm install
+
+dev:
+    pnpm dev
+
+build:
+    pnpm build
+
+test *args:
+    pnpm test {{args}}
+
+lint:
+    pnpm lint
+
+fix:
+    pnpm fix

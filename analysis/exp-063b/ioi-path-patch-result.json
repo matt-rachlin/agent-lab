@@ -1,0 +1,65 @@
+{
+  "bootstrap_B": 5000,
+  "clean_logit_diff": {
+    "ci_hi": 4.015253255764644,
+    "ci_lo": 3.515539367993673,
+    "mean": 3.762633870045344
+  },
+  "control_heads": [
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      10,
+      9
+    ]
+  ],
+  "delta_ctrl_dir": {
+    "ci_hi": -0.0010619362195332844,
+    "ci_lo": -0.16159208615620932,
+    "mean": -0.08134244879086812
+  },
+  "delta_nm_dir": {
+    "ci_hi": 5.927831590175629,
+    "ci_lo": 5.290309647719066,
+    "mean": 5.608165293931961
+  },
+  "delta_nm_minus_ctrl": {
+    "ci_hi": 6.002835055192311,
+    "ci_lo": 5.38440266251564,
+    "mean": 5.689507742722829
+  },
+  "freeze_layers": [
+    9,
+    10,
+    11
+  ],
+  "h1_direct_effect_verdict": "PASS",
+  "h2_specificity_verdict": "PASS",
+  "model": "gpt2",
+  "n_prompts": 96,
+  "name_mover_heads": [
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      0
+    ]
+  ],
+  "overall_verdict": "PASS",
+  "pre_reg": "docs/exp/EXP-063b-ioi-name-mover-path-patch.md",
+  "run_id": "1e9cfa28f5de",
+  "trace_path": "/data/lab/code/analysis/exp-063b/trace-1e9cfa28f5de.jsonl",
+  "wall_seconds": 39.90973774599843
+}

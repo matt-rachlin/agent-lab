@@ -1,0 +1,13 @@
+# Merge this group into /data/lab/services/alerts.yml (or mount this file and
+# add it to Prometheus rule_files).
+groups:
+  - name: node-exporter
+    rules:
+      - alert: DataDiskUsageHigh
+        expr: 100 * (1 - node_filesystem_avail_bytes{job="node-exporter",mountpoint="/data"} / node_filesystem_size_bytes{job="node-exporter",mountpoint="/data"}) > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "/data disk usage is above 90%"
+          description: "/data on {{ $labels.instance }} has been {{ printf \"%.1f\" $value }}% full for 5m."

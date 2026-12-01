@@ -1,0 +1,131 @@
+Below is a concrete, task-level critique of the **Codex + Claude verifier** code-writing pipeline for WS-R and WS-S. I assume a repo layout like:
+
+```
+lab/
+  orchestration/
+    seam.py              # existing dispatch entry point
+    conductor.py
+    worker.py
+    router/
+      features.py
+      policy.py
+      adapter.py
+      experiment.py
+  certification/
+    axes.py
+    trust.py
+    findings.py
+    scoreboard.py
+    analysis/
+      <per-exp>.py
+    veto.py
+data/scoreboard/axes.toml
+docs/adrs/ADR-0xx-router.md
+docs/findings/F-NNN.md
+```
+
+---
+
+## 1. Codex-sized decomposition + context packs
+
+Rule of thumb: **one codex task = one file/module ≤ 500 LOC changed, one frozen interface consumed, one test file, one `just check` sub-target.** Anything larger reliably produces the empty-branch / half-done failure you already saw.
+
+### WS-R router implementation (P3/P5)
+
+| # | Task | Deliverables | Context pack must contain | Acceptance criteria (agent can self-verify) |
+|---|------|--------------|---------------------------|---------------------------------------------|
+| 1 | **Feature extractor** | `lab/orchestration/router/features.py` + `tests/orchestration/router/test_features.py` | Frozen `TaskRequest` dataclass; feature schema (list of 8–12 named features); 3 sample tasks with expected feature dicts; invariant: **no network calls**; allowed deps `{pydantic}` only. | `pytest tests/orchestration/router/test_features.py -q` passes; running the extractor 3× on the same task yields identical dicts; `grep -R "requests\|urllib\|httpx" lab/orchestration/router/` returns nothing. |
+| 2 | **Routing policy engine** | `lab/orchestration/router/policy.py` + `tests/orchestration/router/test_policy.py` | Frozen `RouteDecision` enum (`SINGLE`, `MULTI`, `UNKNOWN`); frozen policy config schema; ADR decision rules/heuristic; 5 golden route cases. | `pytest tests/orchestration/router/test_policy.py -q` passes; all golden cases match exactly; decisions are deterministic across 10 seeds. |
+| 3 | **Seam adapter** | `lab/orchestration/router/adapter.py` + `tests/orchestration/router/test_adapter.py` | Frozen `lab/orchestration/seam.py` interface (`dispatch_task` signature); exact conductor and single-agent entry points to call; `RouteDecision` enum. | `just check router` green; adapter tests exercise `SINGLE` and `MULTI` paths without instantiating real GPU/cloud models; no new required deps. |
+| 4 | **Router task suite** | `tests/fixtures/router_tasks.yaml` + `tests/orchestration/router/test_suite.py` | Feature schema; policy config; requirement: N≥8 tasks, both branches represented. | Suite parses without error; `test_suite.py` asserts at least one `SINGLE` and one `MULTI` label exist; `pytest` passes. |
+| 5 | **E2E EXP wiring** | `lab/orchestration/router/experiment.py` + CLI entry | Frozen ExpRun API (params/metrics names); frozen MLflow logging convention; task suite path. | `lab run router-e2e --suite tests/fixtures/router_tasks.yaml` finishes; the MLflow run logs `router.choice` for every task and contains at least one `SINGLE` and one `MULTI` record. |
+
+### WS-S scoreboard wiring (P3/P5)
+
+| # | Task | Deliverables | Context pack must contain | Acceptance criteria (agent can self-verify) |
+|---|------|--------------|---------------------------|---------------------------------------------|
+| 1 | **Axis registry loader** | `lab/certification/axes.py` + `tests/certification/test_axes.py` | Frozen `data/scoreboard/axes.toml` schema + example file; `Axis` dataclass. | Loader returns all axes; invalid TOML raises a parseable error; `just check certification` green. |
+| 2 | **Per-EXP analysis harness** (one codex task per completed EXP) | `lab/certification/analysis/<exp_id>.py` + test | Frozen MLflow read-only query contract; experiment ID + metric spec; `FindingCandidate` schema; recorded/snapshot MLflow response. | Script produces JSON findings candidates matching schema; unit test passes against snapshot; no MLflow writes. |
+| 3 | **Trust promotion engine** | `lab/certification/trust.py` + `tests/certification/test_trust.py` | Frozen `TrustState` enum; evidence rules (importance ≥ 7 needs links); contamination probe rules. | Candidates missing evidence are blocked; complete candidates reach `verified`; all golden fixtures pass. |
+| 4 | **F-NNN generator** | `lab/certification/findings.py` + template | Frozen F-NNN frontmatter schema; file naming convention; axis mapping; evidence link format. | Generated files pass schema lint; all evidence links resolve inside the repo; golden cases pass. |
+| 5 | **Scoreboard render / CLI** | `lab/certification/scoreboard.py` + `lab/cli/scoreboard.py` | Frozen `ScoreboardRow` schema; axis registry; finding parser; expected JSON/text output format. | `lab scoreboard --format json` emits non-empty rows for every axis currently in `axes.toml`; `just check certification` green. |
+| 6 | **Safety-veto signal wiring** | `lab/orchestration/veto.py` + `tests/orchestration/test_veto.py` | Frozen `VetoSignal` schema; scoreboard query API; orchestration seam. | Red axis → `VETO`; yellow → `CAUTION`; green → `PASS`; all three branches covered by tests. |
+
+**Index-collision rule:** Codex tasks write **only** their own `F-NNN.md` or per-EXP analysis module. They do **not** update `docs/findings/index.md` or any shared index. The orchestrator (single committer) aggregates those files after merge.
+
+---
+
+## 2. The Claude verification loop
+
+For every codex branch, run this exact sequence. Anything that fails aborts merge and triggers the Claude fallback implementer.
+
+| Step | What to check | Concrete command / tool | Reject condition |
+|------|---------------|-------------------------|------------------|
+| **Pre-flight** | Branch pushed, diff non-empty, scope correct | `git fetch; git diff --stat main...codex/ws-r-features` | Empty diff, unexpected paths, >600 changed lines, no new/modified test file |
+| **Contract check** | Public API matches frozen interface | `lab check-api lab.orchestration.router` (or manual diff against interface file) | Signature mismatch, new required positional args, changed enum names |
+| **Static gate** | Lint, type check, compile | `ruff check <paths>; mypy <pkg>; python -m compileall <paths>` | Any non-zero exit |
+| **Test gate** | Targeted suite + coverage | `pytest --cov=<pkg> --cov-report=term-missing --cov-fail-under=70 -q` | Any failure, coverage below 70% |
+| **E2E smoke** | Real path, not just mocks | Router: `python -m lab.orchestration.router.smoke --tasks tests/fixtures/router_tasks.yaml`<br>Scoreboard: `lab scoreboard --findings tmp/test_findings/` | Router does not exercise both branches; scoreboard output is empty |
+| **Dependency audit** | No new unpinned deps, no forbidden network imports | `pip freeze` diff; AST grep for `requests`, `urllib`, `httpx`, `socket` in the module | Disallowed import or new dependency not on whitelist |
+| **Invariant scan** | No subprocess, eval, broad exceptions, out-of-tree writes | AST + `grep -E "(subprocess\|eval\|exec\|except:)"` | Any hit |
+| **Determinism** | Same seed → same output | Run the targeted pytest + smoke twice; diff outputs | Outputs differ |
+| **Merge readiness** | Clean rebase, docs updated | `git rebase main`; `grep -R "<<<<<<<"`; check ADR/docstring diff | Conflicts, missing docstrings for public functions |
+
+### Cheapest no-delivery / garbage detection
+
+Run these **before** the full verification loop. Total budget: **≤ 3 minutes**.
+
+1. **Branch poll:** if no push after 30 minutes → kill-switch.
+2. **Diff sanity:** `git diff --name-only` must match the task scope; otherwise garbage.
+3. **Compile test:** `python -c "import lab.orchestration.router.features"` must succeed in 30 seconds.
+4. **Quick pytest:** `pytest tests/orchestration/router/test_features.py -x --timeout=60` must pass.
+5. **AST forbidden scan:** reject if `ast` finds `subprocess`, `eval`, `exec`, bare `except`, or imports outside the whitelist.
+6. **Test presence:** branch must contain ≥ 1 new/modified test file and ≥ 3 new test functions.
+7. **Size cap:** reject if changed LOC > 600.
+
+If any of these fail, do **not** run the full loop. Trigger the Claude fallback immediately.
+
+---
+
+## 3. Interface-first ordering
+
+Freeze these contracts in **P2** before any P3 codex coding. Claude (not Codex) owns them.
+
+| Order | Contract to freeze | File / artifact | Why it must be first |
+|-------|--------------------|-----------------|----------------------|
+| 1 | Shared dataclasses | `lab/schemas/orchestration.py`, `lab/schemas/certification.py` | `TaskRequest`, `RouteDecision`, `VetoSignal`, `TrustState`, `FindingCandidate`, `ScoreboardRow` |
+| 2 | Orchestration seam | `lab/orchestration/seam.py` | Router adapter must implement the exact `dispatch_task` signature |
+| 3 | Router feature & policy schemas | `docs/adrs/ADR-0xx-router.md` section 3–4 | Feature extractor and policy engine must agree on field names |
+| 4 | Scoreboard axis registry | `data/scoreboard/axes.toml` + `lab/certification/axes.py` schema | Axis loader, analysis passes, and renderer must parse the same file |
+| 5 | MLflow read contract | `lab/tracking/mlflow_read.py` | All analysis passes receive metrics through one function; no direct `mlflow` calls elsewhere |
+| 6 | F-NNN frontmatter & naming | `docs/findings/.schema.json` | Generator and scoreboard parser agree |
+| 7 | ExpRun trace naming | `docs/adrs/ADR-0xx-router.md` section 5 | E2E EXP wiring logs the params the orchestrator expects |
+| 8 | Dependency whitelist + `just check` sub-targets | `pyproject.toml`, `Justfile` | All codex tasks know what they may import and how they are gated |
+
+Only after these are committed should the orchestrator dispatch codex tasks in parallel.
+
+---
+
+## 4. Concrete failure modes and mitigations
+
+| Failure mode | Signal / cause | Mitigation |
+|--------------|----------------|------------|
+| **Codex no-delivery** | Empty branch after timeout, no commits | 30-minute kill-switch; fallback to Claude implementer with scope halved; max 2 codex attempts per task |
+| **Hallucinated APIs/deps** | Imports nonexistent modules or off-whitelist packages | AST import scan + `pip freeze` diff; reject; add module to forbidden list in context pack |
+| **Interface drift** | Codex changes frozen signatures to “make it work” | `lab check-api` diff against frozen interface; reject immediately |
+| **Tests overfit to implementation** | Implementation-specific tests pass but behavior is wrong | Verifier adds independent adversarial test cases from golden fixtures not in the codex context pack |
+| **Partial implementation passing unit tests** | All unit tests green, but real seam/MLflow path crashes | Mandatory E2E smoke on real fixtures and recorded MLflow snapshots |
+| **Shared index/docs collisions** | Multiple agents update `docs/findings/index.md` | File-partitioned writes: codex writes only distinct `F-NNN.md`; single committer regenerates the index post-merge |
+| **Non-deterministic routing or analysis** | Outputs differ across runs with the same seed | Determinism gate: re-run and diff; reject if changed; require seeded RNG and sorted feature dicts |
+| **Prompt injection / invariant ignoring** | Code violates explicit “no network” / “no subprocess” rules | Include `### INVARIANTS` and `### FORBIDDEN` sections in context pack with negative examples; verifier scans for violations |
+| **Verification overhead > coding value** | Repeated 0/1 deliveries burn orchestrator time | Per-task 15-minute go/no-go; if codex fails once, route the remainder of that workstream to Claude |
+| **GPU/cloud queue starvation** | P3/P5 eval runs sit for days | Pre-register GPU jobs in P2/P4 planning; run cloud sweeps off-peak; keep a reduced “mini-sweep” fallback (N=8) ready |
+| **Security / sandbox escape** | `subprocess`, `eval`, filesystem writes outside worktree | gVisor container; AST scan; `just check` runs inside container; reject any `os.system`, `subprocess`, `eval`, or absolute-path writes |
+
+---
+
+### Bottom-line dispatch rule
+
+Use Codex **only** for bounded, mechanical implementation behind a frozen interface (features, policy, adapter, analysis harness, render). Claude writes all contracts, ADRs, schemas, and the final integration/merge. Every codex branch pays the 3-minute garbage tax before it gets a full review. One failure per task is acceptable; two means the task moves to Claude.
+
+[[meta: done_reason=stop eval_count=8609]]

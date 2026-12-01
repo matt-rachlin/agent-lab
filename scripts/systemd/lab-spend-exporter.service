@@ -1,0 +1,15 @@
+[Unit]
+Description=Lab Prometheus exporter for the daily spend ledger
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/lab/code
+ExecStart=/data/lab/code/.venv/bin/python -m lab.platform.spend_exporter --host 100.64.0.10 --port 9401
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

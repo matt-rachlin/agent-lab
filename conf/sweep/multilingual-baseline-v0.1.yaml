@@ -1,0 +1,77 @@
+# MULTILINGUAL-BASELINE-002 — qwen3-14b-q4 re-dispatch on pbs-multilingual-v0.1.
+#
+# Supersedes MULTILINGUAL-BASELINE-001 (experiment_id 106, ran 2026-06-18),
+# which the 2026-07-08 retro-readout marked RUN INVALID (pre-registered kill
+# criterion "0/30 cells pass" fired; cause was infra + rubric defects, not the
+# model). The 001 record is preserved: the invalidated results live in
+# docs/exp/EXP-MULTILINGUAL-01-baseline.md §Results + analysis/
+# multilingual-baseline-001/, and its config is preserved in this file's git
+# history. This block now describes the corrected re-run.
+#
+# The four fixes gating this re-dispatch (see the EXP amendment 2026-07-08):
+#   #1 multilingual_substring CJK-adjacent digit anchoring + separator tolerance
+#      (packages/lab-eval/src/lab/eval/builtin/multilingual_substring.py).
+#   #2 reasoning forbidden_inventions re-authored (tasks/pbs-multilingual-v0.1/).
+#   #3 egress: tool-use tasks now carry sandbox.network (Wikipedia editions) so
+#      fetch_url reaches the citation source. web_search still needs a runner
+#      /spec-side network join to lab-searxng — REPORTED, out of scope for the
+#      config; verify with a 1-cell fetch_url smoke before the full run.
+#   #4 this config: N=8 seeds, temperature > 0, judge axis dropped.
+#
+# DISPATCH GATED — do NOT run via `lab sweep run` until the pre-reg amendment
+# row is registered in the experiments table (`plan_git_sha` non-null) AND a
+# 1-cell tool-use smoke confirms a live Wikipedia fetch succeeds.
+experiment:
+  slug: MULTILINGUAL-BASELINE-002
+  title: "MULTILINGUAL-BASELINE-002 — qwen3-14b-q4 on pbs-multilingual-v0.1 (corrected re-run)"
+  hypothesis: >-
+    qwen3-14b-q4 maintains ≥0.30 mean pass-rate across pbs-multilingual-v0.1
+    with variance across the 5 languages ≤0.20 and pass-rate parity (±0.10)
+    between tool-use and stepwise-reasoning task types. Pass = all deterministic
+    axes (multilingual_substring + citation_url_check + forbidden_inventions_check);
+    the llm_judge prose axis is dropped for this baseline (mechanical axes only).
+  plan_path: docs/exp/EXP-MULTILINGUAL-01-baseline.md
+
+tasks:
+  suite: pbs-multilingual-v0.1
+
+models:
+  - qwen3-14b-q4
+
+configs:
+  # react config — runs on the 5 tool-use tasks (max_turns=6 + tools list
+  # triggers the agent path in _is_agent_cell()). single_turn would zero-out
+  # the citation axis because no model can fetch_url without the loop.
+  - name: react
+    temperature: 0.7
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: react
+  # single_turn config — runs on the 5 stepwise-reasoning tasks. No external
+  # tools needed; the math is small-integer and self-contained.
+  - name: single_turn
+    temperature: 0.7
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+
+# temperature 0.7 (house precedent for agent sweeps — smoke.yaml, exp-036,
+# exp-047 all sample at 0.7). MULTILINGUAL-BASELINE-001 ran at temperature 0.0,
+# where 9/10 tasks produced identical axis scores across all 3 seeds (effective
+# replication ~1); 0.7 gives the N=8 seeds genuine variation to average over.
+
+# qwen3 needs think:false or the reasoning prelude eats the tool-call budget
+# in the react scaffold (F-009 lesson).
+model_defaults:
+  qwen3-14b-q4:
+    extra:
+      think: false
+
+# N=8 seeds (ADR-004): raised from the 001 floor-run N=3. With temperature 0.7
+# the seeds are genuine replicates, so the Wilson CI on the pass-rate is
+# meaningful. 10 tasks x 8 seeds = 80 cells (the runner cross-products both
+# configs, so 160 cells run; the analysis population is the 80 matched cells —
+# react∩tool-use + single_turn∩reasoning — same as the 001 pre-reg).
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 1
+request_timeout_sec: 600

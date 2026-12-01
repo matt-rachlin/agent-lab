@@ -1,0 +1,60 @@
+# AndroidWorld v0.1 — vendored task manifest for EXP-050 AndroidWorld path.
+#
+# Sourced from upstream `google-research/android_world` task_evals/single/
+# (cloned 2026-06-19 to /data/lab/datasets/androidworld/). Upstream lists
+# 116 hand-crafted tasks across 20 apps; this is the SMOKE slice
+# (~10 representative tasks across 5 app categories).
+#
+# The full-matrix slice lands in androidworld-v0.1-full.yaml after smoke
+# verdict.
+
+suite: androidworld-v0.1
+category: gui-agent-mobile
+upstream_repo: google-research/android_world
+upstream_clone_path: /data/lab/datasets/androidworld
+provider: docker  # AndroidWorld docker image with Android emulator + FastAPI server
+docker_image: android-emulator:latest  # built locally per docker_setup/Dockerfile (patched eclipse-temurin:17-jdk-jammy)
+emulator_api_level: 33
+emulator_arch: x86_64
+
+tasks:
+- slug: aw-settings-toggle-airplane
+  category: settings
+  upstream_task: SystemBrightnessMaxVerify
+  domain: settings
+- slug: aw-settings-set-brightness
+  category: settings
+  upstream_task: SystemBrightnessMax
+  domain: settings
+- slug: aw-messaging-send-sms
+  category: messaging
+  upstream_task: SimpleSmsSendReceived
+  domain: messaging
+- slug: aw-browser-search
+  category: browser
+  upstream_task: SimpleSearchEngine
+  domain: browser
+- slug: aw-media-camera-shutter
+  category: media
+  upstream_task: CameraTakePhoto
+  domain: media
+- slug: aw-media-record-audio
+  category: media
+  upstream_task: AudioRecorderRecordAudio
+  domain: media
+- slug: aw-calendar-add-event
+  category: messaging
+  upstream_task: SimpleCalendarAddOneEvent
+  domain: calendar
+- slug: aw-tasks-add-todo
+  category: settings
+  upstream_task: TasksHighPriorityTasksDueOnDate
+  domain: tasks
+- slug: aw-files-create-folder
+  category: settings
+  upstream_task: FilesMoveFile
+  domain: files
+- slug: aw-contacts-add
+  category: messaging
+  upstream_task: ContactsAddContact
+  domain: contacts

@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "checkpoint_parseable": true,
+    "checkpoint_reflects_flushed_cells": true,
+    "flushed_cells_survived_kill": true,
+    "killed_by_sigkill_midrun": true,
+    "negative_control_buffered_driver_loses_cells": true,
+    "resume_completed_all_cells": true,
+    "resume_did_not_redo_flushed_cells": true,
+    "resume_wrote_final_result": true
+  },
+  "detail": {
+    "broken_control_survivors": [],
+    "cells_after_resume": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checkpoint_n_cells": 2,
+    "survivors_after_kill": [
+      0,
+      1
+    ]
+  },
+  "passed": true
+}

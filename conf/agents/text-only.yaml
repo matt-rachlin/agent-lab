@@ -1,0 +1,74 @@
+# text-only.yaml — minimum-privilege agent profile (no tools to model).
+#
+# For scripts that make completions via lab.platform.litellm_client and
+# parse text output in Python. The model sees text in / text out only.
+# No MCP tools wired, no shell, no filesystem write.
+#
+# Per ADR-039: scripts that do NOT wire run_agent / lab.agent.tools.*
+# don't strictly need a container, but this profile lets us run them
+# under containment anyway for defense-in-depth (process isolation,
+# resource caps, no /home/user access).
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: text-only
+  description: |
+    Text-in/text-out completions via LiteLLM. No tool surface, no
+    network egress beyond LiteLLM proxy. Suitable for plain prompt-and-
+    parse scripts (EXP-046, F-035 probe, exp043b, paraphrase rewriters,
+    judge calls, etc.).
+
+# Image — content-addressed for tamper-evidence.
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+# Runtime — gVisor (runsc) for syscall-level isolation.
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+# Identity — non-root, non-m UID.
+user: "10001:10001"
+
+# Working directory inside the container.
+workdir: /workspace
+
+# Network — denied by default and enforced by an internal podman bridge so
+# the allowlist is L3-contained, not just DNS-restricted.
+# See docs/adr/ADR-052-web-agent-egress-bridge-proxy.md.
+network:
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm            # LiteLLM proxy on the internal bridge
+
+# Filesystem — read-only root + tmpfs scratch.
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 256
+    options: [noexec, nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 64
+    options: [noexec, nosuid, nodev]
+
+# Resource caps — defense against runaway loops.
+resources:
+  memory_mb: 2048
+  cpu_shares: 512    # ~50% of one core under contention
+  pids_max: 64
+  time_limit_sec: 300  # 5 min wall-clock per script
+
+# Capabilities — drop everything; add nothing (text-only doesn't need them).
+capabilities:
+  drop: [ALL]
+  add: []

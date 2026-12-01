@@ -1,0 +1,335 @@
+{
+  "experiment_id": 105,
+  "slug": "COMP-CLOUD-WINNERS-004",
+  "pueue_task": 197,
+  "run_counts": {
+    "arm-single-agent": {
+      "done": 122,
+      "error": 6,
+      "total": 128
+    },
+    "arm-pipeline": {
+      "done": 128,
+      "error": 0,
+      "total": 128
+    }
+  },
+  "evaluators": {
+    "not_empty": 5,
+    "llm_judge_quality": 12,
+    "llm_judge_research_grounded": 32042,
+    "citation_url_check": 32092
+  },
+  "bootstrap": {
+    "b": 10000,
+    "seed": 20260618,
+    "ci_alpha": 0.05
+  },
+  "per_arm": {
+    "arm-pipeline": {
+      "not_empty": {
+        "score": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 128
+        },
+        "pass": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 128
+        }
+      },
+      "llm_judge_quality": {
+        "score": {
+          "mean": 0.48343749999999996,
+          "ci_lo": 0.40913671874999996,
+          "ci_hi": 0.5565625,
+          "n": 128
+        },
+        "pass": {
+          "mean": 0.4375,
+          "ci_lo": 0.3515625,
+          "ci_hi": 0.5234375,
+          "n": 128
+        }
+      },
+      "llm_judge_research_grounded": {
+        "score": {
+          "mean": 0.32057291666666665,
+          "ci_lo": 0.24609375,
+          "ci_hi": 0.39778645833333337,
+          "n": 128
+        },
+        "pass": {
+          "mean": 0.2890625,
+          "ci_lo": 0.2109375,
+          "ci_hi": 0.3671875,
+          "n": 128
+        }
+      },
+      "citation_url_check": {
+        "score": {
+          "mean": 0.3828125,
+          "ci_lo": 0.30729166666666663,
+          "ci_hi": 0.45963541666666663,
+          "n": 128
+        },
+        "pass": {
+          "mean": 0.2890625,
+          "ci_lo": 0.2109375,
+          "ci_hi": 0.3671875,
+          "n": 128
+        }
+      }
+    },
+    "arm-single-agent": {
+      "not_empty": {
+        "score": {
+          "mean": 0.7786885245901639,
+          "ci_lo": 0.7049180327868853,
+          "ci_hi": 0.8524590163934426,
+          "n": 122
+        },
+        "pass": {
+          "mean": 0.7786885245901639,
+          "ci_lo": 0.7049180327868853,
+          "ci_hi": 0.8524590163934426,
+          "n": 122
+        }
+      },
+      "llm_judge_quality": {
+        "score": {
+          "mean": 0.2207377049180328,
+          "ci_lo": 0.1508155737704918,
+          "ci_hi": 0.29328278688524584,
+          "n": 122
+        },
+        "pass": {
+          "mean": 0.22131147540983606,
+          "ci_lo": 0.14754098360655737,
+          "ci_hi": 0.29508196721311475,
+          "n": 122
+        }
+      },
+      "llm_judge_research_grounded": {
+        "score": {
+          "mean": 0.05737704918032787,
+          "ci_lo": 0.01639344262295082,
+          "ci_hi": 0.09836065573770492,
+          "n": 122
+        },
+        "pass": {
+          "mean": 0.05737704918032787,
+          "ci_lo": 0.01639344262295082,
+          "ci_hi": 0.09836065573770492,
+          "n": 122
+        }
+      },
+      "citation_url_check": {
+        "score": {
+          "mean": 0.045081967213114756,
+          "ci_lo": 0.01639344262295082,
+          "ci_hi": 0.08196721311475409,
+          "n": 122
+        },
+        "pass": {
+          "mean": 0.03278688524590164,
+          "ci_lo": 0.00819672131147541,
+          "ci_hi": 0.06557377049180328,
+          "n": 122
+        }
+      }
+    }
+  },
+  "arm_diffs_pipeline_minus_single": {
+    "not_empty": {
+      "score": {
+        "delta": 0.2213114754098361,
+        "ci_lo": 0.14754098360655743,
+        "ci_hi": 0.30327868852459017,
+        "ci_excludes_zero": true
+      },
+      "pass": {
+        "delta": 0.2213114754098361,
+        "ci_lo": 0.14754098360655743,
+        "ci_hi": 0.29508196721311475,
+        "ci_excludes_zero": true
+      }
+    },
+    "llm_judge_quality": {
+      "score": {
+        "delta": 0.26269979508196717,
+        "ci_lo": 0.16063223616803274,
+        "ci_hi": 0.3641373271004097,
+        "ci_excludes_zero": true
+      },
+      "pass": {
+        "delta": 0.21618852459016394,
+        "ci_lo": 0.10335553278688525,
+        "ci_hi": 0.32825307377049184,
+        "ci_excludes_zero": true
+      }
+    },
+    "llm_judge_research_grounded": {
+      "score": {
+        "delta": 0.2631958674863388,
+        "ci_lo": 0.17676282872267765,
+        "ci_hi": 0.3509744813012294,
+        "ci_excludes_zero": true
+      },
+      "pass": {
+        "delta": 0.23168545081967212,
+        "ci_lo": 0.14459528688524592,
+        "ci_hi": 0.31954405737704916,
+        "ci_excludes_zero": true
+      }
+    },
+    "citation_url_check": {
+      "score": {
+        "delta": 0.33773053278688525,
+        "ci_lo": 0.2543971994535519,
+        "ci_hi": 0.4197617827868852,
+        "ci_excludes_zero": true
+      },
+      "pass": {
+        "delta": 0.2562756147540984,
+        "ci_lo": 0.1711065573770492,
+        "ci_hi": 0.34298155737704916,
+        "ci_excludes_zero": true
+      }
+    }
+  },
+  "v3_v4_pipeline_deltas": {
+    "not_empty": {
+      "v3_mean": 0.813,
+      "v4_mean": 1.0,
+      "delta_mean": 0.18700000000000006,
+      "v3_pass": 0.813,
+      "v4_pass": 1.0,
+      "delta_pass": 0.18700000000000006
+    },
+    "llm_judge_quality": {
+      "v3_mean": 0.201,
+      "v4_mean": 0.48343749999999996,
+      "delta_mean": 0.28243749999999995,
+      "v3_pass": 0.188,
+      "v4_pass": 0.4375,
+      "delta_pass": 0.2495
+    },
+    "llm_judge_research_grounded": {
+      "v3_mean": 0.124,
+      "v4_mean": 0.32057291666666665,
+      "delta_mean": 0.19657291666666665,
+      "v3_pass": 0.078,
+      "v4_pass": 0.2890625,
+      "delta_pass": 0.2110625
+    },
+    "citation_url_check": {
+      "v3_mean": 0.198,
+      "v4_mean": 0.3828125,
+      "delta_mean": 0.1848125,
+      "v3_pass": 0.133,
+      "v4_pass": 0.2890625,
+      "delta_pass": 0.1560625
+    }
+  },
+  "cost_per_arm": {
+    "arm-pipeline": {
+      "mean": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "n": 128,
+      "nonnull_n": 128,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "arm-single-agent": {
+      "mean": 0.002561442622950819,
+      "ci_lo": 0.002408560450819672,
+      "ci_hi": 0.002715587704918033,
+      "n": 122,
+      "nonnull_n": 122,
+      "median": 0.0023309999999999997,
+      "p95": 0.0041551999999999995,
+      "max": 0.004582
+    }
+  },
+  "attribution_v2": {
+    "labeler_return_dict": {
+      "researcher": 0,
+      "verifier": 0,
+      "both": 91,
+      "unknown": 0,
+      "skipped": 37,
+      "rule.mixed_grounding_eval_failed": 78,
+      "rule.verifier_note_overshadowed": 7,
+      "rule.researcher_omits": 6
+    },
+    "total_cells": 128,
+    "labeled": 91,
+    "verifier_note_n": 7,
+    "verifier_note_pct_of_cells": 0.0546875,
+    "verifier_note_pct_of_labeled": 0.07692307692307693,
+    "v3_reference": {
+      "verifier_note_overshadowed_pct_of_cells": 0.375,
+      "verifier_note_overshadowed_pct_of_labeled": 0.407,
+      "verifier_note_overshadowed_n": 48,
+      "labeled": 118,
+      "skipped_clean_success": 10,
+      "researcher_omits_n": 5,
+      "joint_omission_n": 0,
+      "mixed_fallback_n": 65
+    }
+  },
+  "spend_cap_violations": 0,
+  "verdicts": {
+    "H1": {
+      "claim": "v4 pipeline research_grounded does not regress >2pp vs v3 (0.124)",
+      "verdict": "HIT",
+      "v3_mean": 0.124,
+      "v4_mean": 0.32057291666666665,
+      "delta_pp": 19.657291666666666,
+      "gate_pp": -2.0
+    },
+    "H2": {
+      "claim": "v4 pipeline llm_judge_quality lifts \u226510pp vs v3 (0.201)",
+      "verdict": "HIT",
+      "v3_mean": 0.201,
+      "v4_mean": 0.48343749999999996,
+      "delta_pp": 28.243749999999995,
+      "gate_pp": 10.0
+    },
+    "H3": {
+      "claim": "v4 pipeline not_empty pass-rate recovers to v1's 0.992",
+      "verdict": "HIT",
+      "v1_pass": 0.992,
+      "v3_pass": 0.813,
+      "v4_pass": 1.0,
+      "delta_pp_v3_to_v4": 18.700000000000006
+    },
+    "H4": {
+      "claim": "v4 attribution verifier_note_overshadowed <10% of pipeline cells",
+      "verdict": "HIT",
+      "v3_pct_of_cells": 0.375,
+      "v4_pct_of_cells": 0.0546875,
+      "v3_n": 48,
+      "v4_n": 7
+    },
+    "H5": {
+      "claim": "v4 mean cost_usd per cell \u2264 $0.10",
+      "verdict": "PARTIAL (pipeline-unmeasurable)",
+      "reason": "composition cells' tokens_in/tokens_out are NULL on experiment_runs (the composition_cell runner does not aggregate per-stage token totals) -> cost_usd backfill produced 0 on every pipeline cell; the gate is only measurable on the single-agent arm",
+      "pipeline_mean": 0.0,
+      "single_agent_mean": 0.002561442622950819,
+      "single_agent_hit": true
+    },
+    "H6": {
+      "claim": "zero ADR-026 spend-cap violations across v4 cells",
+      "verdict": "HIT",
+      "violations": 0
+    }
+  }
+}

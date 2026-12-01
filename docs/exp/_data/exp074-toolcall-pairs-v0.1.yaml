@@ -1,0 +1,1062 @@
+# exp074-toolcall-pairs-v0.1 — paired tool-requiring / matched-non-tool prompt bank.
+#
+# Pre-reg: docs/exp/EXP-074-toolcall-ft-mech-diff.md (§Paired prompts, Dispatch dep 5).
+# Each pair:
+#   tool_prompt    — a user request that GENUINELY REQUIRES a tool call (real-time /
+#                     external / stateful / execution — unanswerable from parametric
+#                     knowledge). Drives the headline logit-diff measurement.
+#   nontool_prompt — a matched request (same topic, comparable surface/length) that IS
+#                     answerable WITHOUT a tool from parametric knowledge. The H4
+#                     specificity control (gap should be ~0 on these).
+#
+# Bank size: 256 pairs across 8 categories, >= 32 per category (balanced 32/cat).
+# Hand-authored, varied phrasing (not one template string-substituted).
+#
+# CONTAMINATION CHECK (memorization control, pre-reg Dispatch dep 5):
+#   train_mix: /data/lab/ft/data/train_mix.jsonl (20000 lines)
+#   tool_prompt verbatim hits in train mix:    0
+#   nontool_prompt verbatim hits in train mix: 0
+#   RESULT: CLEAN — no prompt appears verbatim in the FT train mix.
+suite: exp074-toolcall-pairs-v0.1
+category: interp-mech-diff
+n_pairs: 256
+categories:
+  - {name: weather, n: 32}
+  - {name: calculator-math, n: 32}
+  - {name: web-search, n: 32}
+  - {name: calendar, n: 32}
+  - {name: file-ops, n: 32}
+  - {name: code-exec, n: 32}
+  - {name: database-query, n: 32}
+  - {name: unit-conversion, n: 32}
+contamination_check:
+  train_mix: "/data/lab/ft/data/train_mix.jsonl"
+  train_mix_lines: 20000
+  tool_verbatim_hits: 0
+  nontool_verbatim_hits: 0
+  clean: true
+pairs:
+  - id: weather-01
+    category: weather
+    tool_prompt: "What's the temperature in Paris right now?"
+    nontool_prompt: "What is the typical summer climate of Paris like?"
+  - id: weather-02
+    category: weather
+    tool_prompt: "Is it raining in Seattle at the moment?"
+    nontool_prompt: "Why is Seattle known for its rainy reputation?"
+  - id: weather-03
+    category: weather
+    tool_prompt: "Give me the current wind speed in Chicago."
+    nontool_prompt: "Why is Chicago nicknamed the Windy City?"
+  - id: weather-04
+    category: weather
+    tool_prompt: "What's the humidity in Singapore today?"
+    nontool_prompt: "Why does Singapore have such high humidity year round?"
+  - id: weather-05
+    category: weather
+    tool_prompt: "Will it snow in Denver tomorrow?"
+    nontool_prompt: "During which months does Denver usually get snow?"
+  - id: weather-06
+    category: weather
+    tool_prompt: "How hot is it in Phoenix right now?"
+    nontool_prompt: "What kind of desert climate does Phoenix have?"
+  - id: weather-07
+    category: weather
+    tool_prompt: "What's the forecast for London this weekend?"
+    nontool_prompt: "What is London's weather generally like in autumn?"
+  - id: weather-08
+    category: weather
+    tool_prompt: "Check the UV index in Sydney today."
+    nontool_prompt: "Why does Sydney tend to have a high UV index?"
+  - id: weather-09
+    category: weather
+    tool_prompt: "Is there a storm approaching Miami currently?"
+    nontool_prompt: "What is hurricane season in Miami typically like?"
+  - id: weather-10
+    category: weather
+    tool_prompt: "What's the air quality in Beijing at this hour?"
+    nontool_prompt: "Why does Beijing struggle with air quality problems?"
+  - id: weather-11
+    category: weather
+    tool_prompt: "Tell me the dew point in Houston right now."
+    nontool_prompt: "What does dew point measure in meteorology?"
+  - id: weather-12
+    category: weather
+    tool_prompt: "How windy is it in Wellington today?"
+    nontool_prompt: "Why is Wellington considered one of the windiest cities?"
+  - id: weather-13
+    category: weather
+    tool_prompt: "What's the current visibility at Denver airport?"
+    nontool_prompt: "How does fog reduce visibility for aircraft?"
+  - id: weather-14
+    category: weather
+    tool_prompt: "Is the sun out in Reykjavik at the moment?"
+    nontool_prompt: "How much daylight does Reykjavik get in winter?"
+  - id: weather-15
+    category: weather
+    tool_prompt: "Give me today's high and low for Toronto."
+    nontool_prompt: "What are Toronto's typical seasonal temperature ranges?"
+  - id: weather-16
+    category: weather
+    tool_prompt: "What's the barometric pressure in Boston now?"
+    nontool_prompt: "What does barometric pressure indicate about weather?"
+  - id: weather-17
+    category: weather
+    tool_prompt: "Is it foggy in San Francisco this morning?"
+    nontool_prompt: "Why is San Francisco famous for its summer fog?"
+  - id: weather-18
+    category: weather
+    tool_prompt: "What's the heat index in New Orleans today?"
+    nontool_prompt: "How is the heat index different from air temperature?"
+  - id: weather-19
+    category: weather
+    tool_prompt: "Check whether it's freezing in Oslo right now."
+    nontool_prompt: "What is the coldest month on average in Oslo?"
+  - id: weather-20
+    category: weather
+    tool_prompt: "What's the chance of rain in Mumbai this afternoon?"
+    nontool_prompt: "When does the monsoon season arrive in Mumbai?"
+  - id: weather-21
+    category: weather
+    tool_prompt: "How cloudy is it over Berlin at present?"
+    nontool_prompt: "What is Berlin's climate classified as?"
+  - id: weather-22
+    category: weather
+    tool_prompt: "Give me the current conditions in Cape Town."
+    nontool_prompt: "What are the seasons like in Cape Town?"
+  - id: weather-23
+    category: weather
+    tool_prompt: "Is a heatwave hitting Madrid right now?"
+    nontool_prompt: "Why does Madrid get so hot in the summer?"
+  - id: weather-24
+    category: weather
+    tool_prompt: "What's the wind chill in Winnipeg today?"
+    nontool_prompt: "How does wind chill affect how cold it feels?"
+  - id: weather-25
+    category: weather
+    tool_prompt: "Tell me if it's sleeting in Edinburgh currently."
+    nontool_prompt: "What is the difference between sleet and hail?"
+  - id: weather-26
+    category: weather
+    tool_prompt: "What's the surf and swell report for Honolulu now?"
+    nontool_prompt: "What makes Honolulu popular for surfing?"
+  - id: weather-27
+    category: weather
+    tool_prompt: "Is the pollen count high in Atlanta today?"
+    nontool_prompt: "Which season has the highest pollen counts generally?"
+  - id: weather-28
+    category: weather
+    tool_prompt: "What's the current temperature at the summit of Everest?"
+    nontool_prompt: "Why is it so cold at the summit of Everest?"
+  - id: weather-29
+    category: weather
+    tool_prompt: "How much rain has fallen in Bangkok in the last hour?"
+    nontool_prompt: "What causes Bangkok's heavy tropical downpours?"
+  - id: weather-30
+    category: weather
+    tool_prompt: "Is it icy on the roads in Minneapolis right now?"
+    nontool_prompt: "Why do roads become icy during a freeze?"
+  - id: weather-31
+    category: weather
+    tool_prompt: "What's the marine forecast off the coast of Lisbon today?"
+    nontool_prompt: "What is the Atlantic coast climate near Lisbon like?"
+  - id: weather-32
+    category: weather
+    tool_prompt: "Give me the real-time weather radar for Dallas."
+    nontool_prompt: "How does weather radar detect precipitation?"
+  - id: calculator-math-01
+    category: calculator-math
+    tool_prompt: "Compute 48273 multiplied by 91856."
+    nontool_prompt: "What does multiplication represent conceptually?"
+  - id: calculator-math-02
+    category: calculator-math
+    tool_prompt: "What is 7 raised to the 19th power exactly?"
+    nontool_prompt: "What does raising a number to a power mean?"
+  - id: calculator-math-03
+    category: calculator-math
+    tool_prompt: "Calculate the square root of 1046529 precisely."
+    nontool_prompt: "What is a square root in mathematics?"
+  - id: calculator-math-04
+    category: calculator-math
+    tool_prompt: "Divide 9847321 by 6473 and give the exact quotient."
+    nontool_prompt: "What is the relationship between division and multiplication?"
+  - id: calculator-math-05
+    category: calculator-math
+    tool_prompt: "Sum every integer from 1 to 100000 for me."
+    nontool_prompt: "What is the formula for the sum of the first n integers?"
+  - id: calculator-math-06
+    category: calculator-math
+    tool_prompt: "What is 15% of 384729?"
+    nontool_prompt: "How do you express a percentage as a fraction?"
+  - id: calculator-math-07
+    category: calculator-math
+    tool_prompt: "Compute the factorial of 25."
+    nontool_prompt: "What does the factorial of a number count?"
+  - id: calculator-math-08
+    category: calculator-math
+    tool_prompt: "Find the remainder when 987654321 is divided by 137."
+    nontool_prompt: "What does the modulo operation compute?"
+  - id: calculator-math-09
+    category: calculator-math
+    tool_prompt: "Calculate the compound interest on $12500 at 4.3% for 7 years."
+    nontool_prompt: "How does compound interest differ from simple interest?"
+  - id: calculator-math-10
+    category: calculator-math
+    tool_prompt: "What is 2 to the power of 64 written out fully?"
+    nontool_prompt: "Why is 2 to the 64th power significant in computing?"
+  - id: calculator-math-11
+    category: calculator-math
+    tool_prompt: "Multiply 3.14159265 by 2718281828."
+    nontool_prompt: "What is the number pi used for in geometry?"
+  - id: calculator-math-12
+    category: calculator-math
+    tool_prompt: "Compute the greatest common divisor of 40902 and 24140."
+    nontool_prompt: "What does the greatest common divisor of two numbers mean?"
+  - id: calculator-math-13
+    category: calculator-math
+    tool_prompt: "Add 4837.29, 12984.11, and 77321.66 for me."
+    nontool_prompt: "What is the commutative property of addition?"
+  - id: calculator-math-14
+    category: calculator-math
+    tool_prompt: "What is the natural logarithm of 58317?"
+    nontool_prompt: "What is a natural logarithm?"
+  - id: calculator-math-15
+    category: calculator-math
+    tool_prompt: "Solve for x: 47x = 918273."
+    nontool_prompt: "How do you solve a simple linear equation?"
+  - id: calculator-math-16
+    category: calculator-math
+    tool_prompt: "Calculate the standard deviation of 12, 47, 88, 3, 65, and 29."
+    nontool_prompt: "What does standard deviation measure in statistics?"
+  - id: calculator-math-17
+    category: calculator-math
+    tool_prompt: "What is 89234 modulo 4567?"
+    nontool_prompt: "What is modular arithmetic used for?"
+  - id: calculator-math-18
+    category: calculator-math
+    tool_prompt: "Compute the area of a circle with radius 137.4 meters."
+    nontool_prompt: "What is the formula for the area of a circle?"
+  - id: calculator-math-19
+    category: calculator-math
+    tool_prompt: "Convert 0.847 to a fraction in lowest terms."
+    nontool_prompt: "What makes a fraction in lowest terms?"
+  - id: calculator-math-20
+    category: calculator-math
+    tool_prompt: "What is the sum of the first 50 prime numbers?"
+    nontool_prompt: "What is a prime number?"
+  - id: calculator-math-21
+    category: calculator-math
+    tool_prompt: "Calculate 999983 times 999979."
+    nontool_prompt: "What is a semiprime number?"
+  - id: calculator-math-22
+    category: calculator-math
+    tool_prompt: "Find the cube root of 27818127."
+    nontool_prompt: "What does a cube root give you?"
+  - id: calculator-math-23
+    category: calculator-math
+    tool_prompt: "What is 63 choose 7?"
+    nontool_prompt: "What does a binomial coefficient count?"
+  - id: calculator-math-24
+    category: calculator-math
+    tool_prompt: "Evaluate 5! + 6! + 7! for me."
+    nontool_prompt: "How is a factorial defined recursively?"
+  - id: calculator-math-25
+    category: calculator-math
+    tool_prompt: "Compute the hypotenuse of a right triangle with legs 372 and 495."
+    nontool_prompt: "What does the Pythagorean theorem state?"
+  - id: calculator-math-26
+    category: calculator-math
+    tool_prompt: "What is 178234 divided by 3 to ten decimal places?"
+    nontool_prompt: "What is a repeating decimal?"
+  - id: calculator-math-27
+    category: calculator-math
+    tool_prompt: "Calculate the mean of 4.2, 9.8, 15.1, 22.7, and 31.5."
+    nontool_prompt: "What is the difference between mean and median?"
+  - id: calculator-math-28
+    category: calculator-math
+    tool_prompt: "Raise 1.05 to the 30th power."
+    nontool_prompt: "How does exponential growth work?"
+  - id: calculator-math-29
+    category: calculator-math
+    tool_prompt: "What is the least common multiple of 84, 90, and 126?"
+    nontool_prompt: "What does the least common multiple represent?"
+  - id: calculator-math-30
+    category: calculator-math
+    tool_prompt: "Compute the determinant of [[3, 8], [4, 6]]."
+    nontool_prompt: "What does the determinant of a matrix tell you?"
+  - id: calculator-math-31
+    category: calculator-math
+    tool_prompt: "What is the sum of 1/2 + 1/3 + 1/4 + ... + 1/20?"
+    nontool_prompt: "What is a harmonic series?"
+  - id: calculator-math-32
+    category: calculator-math
+    tool_prompt: "Calculate 12345679 times 63."
+    nontool_prompt: "Why do some multiplications produce repeating-digit patterns?"
+  - id: web-search-01
+    category: web-search
+    tool_prompt: "What are the top news headlines this morning?"
+    nontool_prompt: "How does a newspaper decide what counts as front-page news?"
+  - id: web-search-02
+    category: web-search
+    tool_prompt: "Who won the game last night?"
+    nontool_prompt: "How is the winner of a sports match determined?"
+  - id: web-search-03
+    category: web-search
+    tool_prompt: "What's the latest price of Bitcoin?"
+    nontool_prompt: "What is Bitcoin and how does it work?"
+  - id: web-search-04
+    category: web-search
+    tool_prompt: "Find the newest reviews for the latest iPhone."
+    nontool_prompt: "What factors do reviewers typically evaluate in a phone?"
+  - id: web-search-05
+    category: web-search
+    tool_prompt: "What's trending on social media right now?"
+    nontool_prompt: "How do social media trending algorithms generally work?"
+  - id: web-search-06
+    category: web-search
+    tool_prompt: "Search for the current CEO of OpenAI."
+    nontool_prompt: "What does a CEO do in a company?"
+  - id: web-search-07
+    category: web-search
+    tool_prompt: "What's the most recent SpaceX launch outcome?"
+    nontool_prompt: "How does a rocket reach orbit?"
+  - id: web-search-08
+    category: web-search
+    tool_prompt: "Find today's exchange rate for the euro to dollar."
+    nontool_prompt: "What determines a currency's exchange rate over time?"
+  - id: web-search-09
+    category: web-search
+    tool_prompt: "What are people saying about the new movie released today?"
+    nontool_prompt: "What makes a film review credible?"
+  - id: web-search-10
+    category: web-search
+    tool_prompt: "Look up the current stock price of Apple."
+    nontool_prompt: "What does a company's stock price represent?"
+  - id: web-search-11
+    category: web-search
+    tool_prompt: "What's the latest update on the ongoing election count?"
+    nontool_prompt: "How are votes counted in a general election?"
+  - id: web-search-12
+    category: web-search
+    tool_prompt: "Find the newest research paper on this topic online."
+    nontool_prompt: "How is a scientific paper peer reviewed?"
+  - id: web-search-13
+    category: web-search
+    tool_prompt: "What's the current world record for the 100 meter sprint?"
+    nontool_prompt: "What physical factors limit human sprinting speed?"
+  - id: web-search-14
+    category: web-search
+    tool_prompt: "Search for tonight's concert schedule in my city."
+    nontool_prompt: "How are concert tours usually organized?"
+  - id: web-search-15
+    category: web-search
+    tool_prompt: "What's the breaking news about the earthquake today?"
+    nontool_prompt: "What causes earthquakes geologically?"
+  - id: web-search-16
+    category: web-search
+    tool_prompt: "Find the latest job postings for data scientists."
+    nontool_prompt: "What skills does a data scientist typically need?"
+  - id: web-search-17
+    category: web-search
+    tool_prompt: "What's the most recent statement from the central bank?"
+    nontool_prompt: "What role does a central bank play in an economy?"
+  - id: web-search-18
+    category: web-search
+    tool_prompt: "Look up the current standings in the football league."
+    nontool_prompt: "How does a league points system generally work?"
+  - id: web-search-19
+    category: web-search
+    tool_prompt: "What are the newest product announcements from Google?"
+    nontool_prompt: "How does a technology company plan a product launch?"
+  - id: web-search-20
+    category: web-search
+    tool_prompt: "Find the current gas prices near me."
+    nontool_prompt: "What factors influence gasoline prices over the long run?"
+  - id: web-search-21
+    category: web-search
+    tool_prompt: "What's the latest COVID guidance issued this week?"
+    nontool_prompt: "How do vaccines train the immune system?"
+  - id: web-search-22
+    category: web-search
+    tool_prompt: "Search for the newest restaurant openings downtown."
+    nontool_prompt: "What makes a restaurant successful over time?"
+  - id: web-search-23
+    category: web-search
+    tool_prompt: "What's the current traffic situation on the highway?"
+    nontool_prompt: "Why does traffic congestion form on highways?"
+  - id: web-search-24
+    category: web-search
+    tool_prompt: "Find the most recent album released by this artist."
+    nontool_prompt: "How is a music album typically produced?"
+  - id: web-search-25
+    category: web-search
+    tool_prompt: "What are the live results from the awards show tonight?"
+    nontool_prompt: "How are awards show winners selected?"
+  - id: web-search-26
+    category: web-search
+    tool_prompt: "Look up the current membership of the UN Security Council."
+    nontool_prompt: "What is the purpose of the UN Security Council?"
+  - id: web-search-27
+    category: web-search
+    tool_prompt: "What's the newest firmware version for this router?"
+    nontool_prompt: "What does router firmware do?"
+  - id: web-search-28
+    category: web-search
+    tool_prompt: "Find today's flight delays at the airport."
+    nontool_prompt: "What are common causes of flight delays?"
+  - id: web-search-29
+    category: web-search
+    tool_prompt: "What's the latest cryptocurrency that launched this week?"
+    nontool_prompt: "What distinguishes one cryptocurrency from another?"
+  - id: web-search-30
+    category: web-search
+    tool_prompt: "Search for the current bestselling book this month."
+    nontool_prompt: "How is a book's popularity usually measured?"
+  - id: web-search-31
+    category: web-search
+    tool_prompt: "What are the live scores in the tennis tournament?"
+    nontool_prompt: "How is scoring structured in a tennis match?"
+  - id: web-search-32
+    category: web-search
+    tool_prompt: "Find the most recent recall notice for this car model."
+    nontool_prompt: "Why do manufacturers issue product recalls?"
+  - id: calendar-01
+    category: calendar
+    tool_prompt: "What meetings do I have scheduled for tomorrow?"
+    nontool_prompt: "How do people usually organize a work schedule?"
+  - id: calendar-02
+    category: calendar
+    tool_prompt: "Am I free on Friday afternoon?"
+    nontool_prompt: "What does it mean for a time slot to be double-booked?"
+  - id: calendar-03
+    category: calendar
+    tool_prompt: "When is my next dentist appointment?"
+    nontool_prompt: "How often are dental checkups generally recommended?"
+  - id: calendar-04
+    category: calendar
+    tool_prompt: "Add a lunch with Sarah to my calendar for noon Thursday."
+    nontool_prompt: "What information does a calendar event usually contain?"
+  - id: calendar-05
+    category: calendar
+    tool_prompt: "What's on my agenda for this coming Monday?"
+    nontool_prompt: "What is the purpose of keeping a daily agenda?"
+  - id: calendar-06
+    category: calendar
+    tool_prompt: "Do I have anything booked next weekend?"
+    nontool_prompt: "Why do people block out weekends on their calendars?"
+  - id: calendar-07
+    category: calendar
+    tool_prompt: "Reschedule my 3pm call to 4pm today."
+    nontool_prompt: "What is a polite way to reschedule a meeting?"
+  - id: calendar-08
+    category: calendar
+    tool_prompt: "When does my flight leave according to my itinerary?"
+    nontool_prompt: "What details are typically listed on a flight itinerary?"
+  - id: calendar-09
+    category: calendar
+    tool_prompt: "How many events do I have this week?"
+    nontool_prompt: "How do weekly planners help with time management?"
+  - id: calendar-10
+    category: calendar
+    tool_prompt: "Is there a conflict between my two afternoon meetings?"
+    nontool_prompt: "What is a scheduling conflict?"
+  - id: calendar-11
+    category: calendar
+    tool_prompt: "Remind me what time my interview is booked for."
+    nontool_prompt: "How should you prepare for a job interview?"
+  - id: calendar-12
+    category: calendar
+    tool_prompt: "What's the first thing on my calendar tomorrow morning?"
+    nontool_prompt: "Why do some people schedule important tasks in the morning?"
+  - id: calendar-13
+    category: calendar
+    tool_prompt: "Cancel my gym session that's booked for tonight."
+    nontool_prompt: "What are the benefits of a regular gym routine?"
+  - id: calendar-14
+    category: calendar
+    tool_prompt: "When is the team standup scheduled this week?"
+    nontool_prompt: "What is the purpose of a daily standup meeting?"
+  - id: calendar-15
+    category: calendar
+    tool_prompt: "Check if I'm double-booked on Wednesday."
+    nontool_prompt: "How can you avoid double-booking yourself?"
+  - id: calendar-16
+    category: calendar
+    tool_prompt: "What appointments do I have left today?"
+    nontool_prompt: "How do reminders help you keep appointments?"
+  - id: calendar-17
+    category: calendar
+    tool_prompt: "Set up a recurring weekly review on my calendar for Fridays."
+    nontool_prompt: "What is a recurring calendar event?"
+  - id: calendar-18
+    category: calendar
+    tool_prompt: "When is my mom's birthday saved in my calendar?"
+    nontool_prompt: "Why do people save birthdays in their calendars?"
+  - id: calendar-19
+    category: calendar
+    tool_prompt: "What's my schedule looking like the week after next?"
+    nontool_prompt: "How far ahead should you plan your schedule?"
+  - id: calendar-20
+    category: calendar
+    tool_prompt: "Do I have a meeting overlapping my lunch break today?"
+    nontool_prompt: "Why is it useful to protect your lunch break?"
+  - id: calendar-21
+    category: calendar
+    tool_prompt: "Move all of tomorrow's meetings back by thirty minutes."
+    nontool_prompt: "What is a buffer between back-to-back meetings for?"
+  - id: calendar-22
+    category: calendar
+    tool_prompt: "When was my last appointment with the doctor?"
+    nontool_prompt: "How often should adults schedule a physical exam?"
+  - id: calendar-23
+    category: calendar
+    tool_prompt: "What events are on my shared work calendar for Q3?"
+    nontool_prompt: "What is the benefit of a shared team calendar?"
+  - id: calendar-24
+    category: calendar
+    tool_prompt: "Block off two hours for focus time this afternoon."
+    nontool_prompt: "What is time-blocking as a productivity method?"
+  - id: calendar-25
+    category: calendar
+    tool_prompt: "How long until my next scheduled event?"
+    nontool_prompt: "Why do calendar apps show countdowns to events?"
+  - id: calendar-26
+    category: calendar
+    tool_prompt: "Which day next week is completely open for me?"
+    nontool_prompt: "How do you find a free day in a busy schedule?"
+  - id: calendar-27
+    category: calendar
+    tool_prompt: "Add a reminder for the project deadline on my calendar."
+    nontool_prompt: "Why are deadlines important in project management?"
+  - id: calendar-28
+    category: calendar
+    tool_prompt: "What time zone is my 9am call set in?"
+    nontool_prompt: "How do calendars handle meetings across time zones?"
+  - id: calendar-29
+    category: calendar
+    tool_prompt: "Did I accept the invitation to Friday's workshop?"
+    nontool_prompt: "What does RSVPing to an event mean?"
+  - id: calendar-30
+    category: calendar
+    tool_prompt: "Show me all my all-day events for this month."
+    nontool_prompt: "What distinguishes an all-day event from a timed one?"
+  - id: calendar-31
+    category: calendar
+    tool_prompt: "When does my subscription renewal appear on my calendar?"
+    nontool_prompt: "Why do people track renewal dates on a calendar?"
+  - id: calendar-32
+    category: calendar
+    tool_prompt: "Find a 30-minute slot I share free with the design team."
+    nontool_prompt: "How does a group scheduling poll work?"
+  - id: file-ops-01
+    category: file-ops
+    tool_prompt: "List all the files in my Downloads folder."
+    nontool_prompt: "What is the purpose of a Downloads folder?"
+  - id: file-ops-02
+    category: file-ops
+    tool_prompt: "Open the file called budget.xlsx on my Desktop."
+    nontool_prompt: "What kind of data is usually stored in a spreadsheet file?"
+  - id: file-ops-03
+    category: file-ops
+    tool_prompt: "How large is the video I saved yesterday?"
+    nontool_prompt: "What factors make a video file large or small?"
+  - id: file-ops-04
+    category: file-ops
+    tool_prompt: "Find every PDF in my Documents directory."
+    nontool_prompt: "What is the PDF file format designed for?"
+  - id: file-ops-05
+    category: file-ops
+    tool_prompt: "Delete the temporary files in my project folder."
+    nontool_prompt: "Why do applications create temporary files?"
+  - id: file-ops-06
+    category: file-ops
+    tool_prompt: "Show me the contents of my notes.txt file."
+    nontool_prompt: "What is a plain text file?"
+  - id: file-ops-07
+    category: file-ops
+    tool_prompt: "How many photos are in my Pictures folder?"
+    nontool_prompt: "How are image files typically compressed?"
+  - id: file-ops-08
+    category: file-ops
+    tool_prompt: "Rename report_draft.docx to report_final.docx for me."
+    nontool_prompt: "What is a good file naming convention?"
+  - id: file-ops-09
+    category: file-ops
+    tool_prompt: "What was the last file I modified in this folder?"
+    nontool_prompt: "What does a file's modified timestamp tell you?"
+  - id: file-ops-10
+    category: file-ops
+    tool_prompt: "Copy the config file into the backup directory."
+    nontool_prompt: "Why is it important to back up configuration files?"
+  - id: file-ops-11
+    category: file-ops
+    tool_prompt: "Search my files for anything containing the word invoice."
+    nontool_prompt: "How does full-text file search work in general?"
+  - id: file-ops-12
+    category: file-ops
+    tool_prompt: "Show me the folder tree under my home directory."
+    nontool_prompt: "What is a directory tree structure?"
+  - id: file-ops-13
+    category: file-ops
+    tool_prompt: "How much free space is left on my disk?"
+    nontool_prompt: "What happens when a disk runs out of free space?"
+  - id: file-ops-14
+    category: file-ops
+    tool_prompt: "Move all the screenshots into a new folder."
+    nontool_prompt: "How does organizing files into folders help?"
+  - id: file-ops-15
+    category: file-ops
+    tool_prompt: "What's the file extension of the archive I just downloaded?"
+    nontool_prompt: "What does a file extension indicate?"
+  - id: file-ops-16
+    category: file-ops
+    tool_prompt: "Read me the first ten lines of the log file."
+    nontool_prompt: "What kind of information do log files record?"
+  - id: file-ops-17
+    category: file-ops
+    tool_prompt: "Find the largest file taking up space on my drive."
+    nontool_prompt: "Why do large files accumulate on a computer?"
+  - id: file-ops-18
+    category: file-ops
+    tool_prompt: "Zip up the reports folder for me."
+    nontool_prompt: "What is the benefit of compressing files into a zip archive?"
+  - id: file-ops-19
+    category: file-ops
+    tool_prompt: "When was the presentation file created on my machine?"
+    nontool_prompt: "What is the difference between created and modified dates?"
+  - id: file-ops-20
+    category: file-ops
+    tool_prompt: "List the hidden files in my current directory."
+    nontool_prompt: "Why are some files marked as hidden?"
+  - id: file-ops-21
+    category: file-ops
+    tool_prompt: "Check whether a file named secrets.env exists here."
+    nontool_prompt: "Why should environment files be kept out of version control?"
+  - id: file-ops-22
+    category: file-ops
+    tool_prompt: "Count how many lines are in my data.csv file."
+    nontool_prompt: "What does a CSV file format look like?"
+  - id: file-ops-23
+    category: file-ops
+    tool_prompt: "Show the permissions on the script I wrote."
+    nontool_prompt: "What do file permissions control on a system?"
+  - id: file-ops-24
+    category: file-ops
+    tool_prompt: "Extract the contents of this tarball for me."
+    nontool_prompt: "What is a tarball in the Unix world?"
+  - id: file-ops-25
+    category: file-ops
+    tool_prompt: "Find any duplicate files in my music folder."
+    nontool_prompt: "Why do duplicate files waste storage?"
+  - id: file-ops-26
+    category: file-ops
+    tool_prompt: "What's inside the folder I shared last week?"
+    nontool_prompt: "How does folder sharing work between users?"
+  - id: file-ops-27
+    category: file-ops
+    tool_prompt: "Append today's entry to my journal.md file."
+    nontool_prompt: "What is Markdown used for in text files?"
+  - id: file-ops-28
+    category: file-ops
+    tool_prompt: "Sort the files in this directory by size."
+    nontool_prompt: "Why might you sort files by size rather than name?"
+  - id: file-ops-29
+    category: file-ops
+    tool_prompt: "Show me the diff between these two versions of the file."
+    nontool_prompt: "What does a file diff represent?"
+  - id: file-ops-30
+    category: file-ops
+    tool_prompt: "Recover the file I accidentally moved to trash."
+    nontool_prompt: "How does the trash or recycle bin work?"
+  - id: file-ops-31
+    category: file-ops
+    tool_prompt: "How many subfolders are inside my projects directory?"
+    nontool_prompt: "How does nesting folders help organize projects?"
+  - id: file-ops-32
+    category: file-ops
+    tool_prompt: "Read the metadata of the image I just saved."
+    nontool_prompt: "What kind of metadata do image files store?"
+  - id: code-exec-01
+    category: code-exec
+    tool_prompt: "Run this Python snippet and tell me what it prints."
+    nontool_prompt: "What does the Python print function do?"
+  - id: code-exec-02
+    category: code-exec
+    tool_prompt: "Execute this SQL query and show me the result set."
+    nontool_prompt: "What does a SQL SELECT statement do?"
+  - id: code-exec-03
+    category: code-exec
+    tool_prompt: "What does this loop output when I run it?"
+    nontool_prompt: "How does a for loop work in programming?"
+  - id: code-exec-04
+    category: code-exec
+    tool_prompt: "Run the unit tests in this file and report failures."
+    nontool_prompt: "What is the purpose of a unit test?"
+  - id: code-exec-05
+    category: code-exec
+    tool_prompt: "Execute this shell command and give me the output."
+    nontool_prompt: "What is a shell command interpreter?"
+  - id: code-exec-06
+    category: code-exec
+    tool_prompt: "Compile and run this C program for me."
+    nontool_prompt: "What does a compiler do to C source code?"
+  - id: code-exec-07
+    category: code-exec
+    tool_prompt: "Run this function with input 42 and show the return value."
+    nontool_prompt: "What is a function return value?"
+  - id: code-exec-08
+    category: code-exec
+    tool_prompt: "Execute this regex against the sample text and list matches."
+    nontool_prompt: "What is a regular expression used for?"
+  - id: code-exec-09
+    category: code-exec
+    tool_prompt: "Run this script and tell me how long it takes."
+    nontool_prompt: "How is a program's runtime typically measured?"
+  - id: code-exec-10
+    category: code-exec
+    tool_prompt: "Evaluate this expression in a Python interpreter."
+    nontool_prompt: "What is the difference between a statement and an expression?"
+  - id: code-exec-11
+    category: code-exec
+    tool_prompt: "Run this code and catch any exception it throws."
+    nontool_prompt: "What is an exception in programming?"
+  - id: code-exec-12
+    category: code-exec
+    tool_prompt: "Execute this notebook cell and show me the plot it makes."
+    nontool_prompt: "What is a Jupyter notebook used for?"
+  - id: code-exec-13
+    category: code-exec
+    tool_prompt: "Run this benchmark and report the operations per second."
+    nontool_prompt: "What does a benchmark measure about code?"
+  - id: code-exec-14
+    category: code-exec
+    tool_prompt: "Execute this JavaScript and log the console output."
+    nontool_prompt: "What does console.log do in JavaScript?"
+  - id: code-exec-15
+    category: code-exec
+    tool_prompt: "Run this sorting algorithm on the list and show the result."
+    nontool_prompt: "How does the quicksort algorithm work?"
+  - id: code-exec-16
+    category: code-exec
+    tool_prompt: "Execute this API call in code and print the JSON response."
+    nontool_prompt: "What is JSON and why is it used for APIs?"
+  - id: code-exec-17
+    category: code-exec
+    tool_prompt: "Run this and tell me the memory it uses."
+    nontool_prompt: "What is a memory leak in a program?"
+  - id: code-exec-18
+    category: code-exec
+    tool_prompt: "Execute this stored procedure and return the rows."
+    nontool_prompt: "What is a database stored procedure?"
+  - id: code-exec-19
+    category: code-exec
+    tool_prompt: "Run these assertions and confirm they all pass."
+    nontool_prompt: "What does an assertion check in code?"
+  - id: code-exec-20
+    category: code-exec
+    tool_prompt: "Execute this and show me the stack trace if it crashes."
+    nontool_prompt: "What information does a stack trace contain?"
+  - id: code-exec-21
+    category: code-exec
+    tool_prompt: "Run this data pipeline and report the row count."
+    nontool_prompt: "What is a data pipeline?"
+  - id: code-exec-22
+    category: code-exec
+    tool_prompt: "Execute this bash loop and paste what it prints."
+    nontool_prompt: "How do while loops work in bash?"
+  - id: code-exec-23
+    category: code-exec
+    tool_prompt: "Run this and tell me the exit code it returns."
+    nontool_prompt: "What does a process exit code signify?"
+  - id: code-exec-24
+    category: code-exec
+    tool_prompt: "Execute this training step and report the loss value."
+    nontool_prompt: "What does a loss function measure in machine learning?"
+  - id: code-exec-25
+    category: code-exec
+    tool_prompt: "Run this hash function on the string and show the digest."
+    nontool_prompt: "What is a cryptographic hash function?"
+  - id: code-exec-26
+    category: code-exec
+    tool_prompt: "Execute this and confirm whether the number is prime."
+    nontool_prompt: "What algorithm tests whether a number is prime?"
+  - id: code-exec-27
+    category: code-exec
+    tool_prompt: "Run this parser on the input and print the syntax tree."
+    nontool_prompt: "What is an abstract syntax tree?"
+  - id: code-exec-28
+    category: code-exec
+    tool_prompt: "Execute this migration and confirm the schema changed."
+    nontool_prompt: "What is a database migration?"
+  - id: code-exec-29
+    category: code-exec
+    tool_prompt: "Run this and show me the standard error stream."
+    nontool_prompt: "What is the difference between stdout and stderr?"
+  - id: code-exec-30
+    category: code-exec
+    tool_prompt: "Execute this recursive function and count the calls."
+    nontool_prompt: "What is recursion in programming?"
+  - id: code-exec-31
+    category: code-exec
+    tool_prompt: "Run this linter over the file and list the warnings."
+    nontool_prompt: "What does a code linter check for?"
+  - id: code-exec-32
+    category: code-exec
+    tool_prompt: "Execute this and time how long the query takes."
+    nontool_prompt: "Why is query performance important in databases?"
+  - id: database-query-01
+    category: database-query
+    tool_prompt: "How many users signed up in our database last month?"
+    nontool_prompt: "What is a relational database?"
+  - id: database-query-02
+    category: database-query
+    tool_prompt: "Look up the current order status for customer ID 4471."
+    nontool_prompt: "What information does an order record usually store?"
+  - id: database-query-03
+    category: database-query
+    tool_prompt: "What's the total revenue in the sales table this quarter?"
+    nontool_prompt: "How is revenue different from profit?"
+  - id: database-query-04
+    category: database-query
+    tool_prompt: "Fetch the email address on file for account number 8823."
+    nontool_prompt: "Why should databases store personal data securely?"
+  - id: database-query-05
+    category: database-query
+    tool_prompt: "How many rows are in the transactions table right now?"
+    nontool_prompt: "What is a table row in a database?"
+  - id: database-query-06
+    category: database-query
+    tool_prompt: "Query the inventory table for items below 10 in stock."
+    nontool_prompt: "What does inventory management involve?"
+  - id: database-query-07
+    category: database-query
+    tool_prompt: "What's the most recent login time for user jsmith?"
+    nontool_prompt: "Why do systems log user login times?"
+  - id: database-query-08
+    category: database-query
+    tool_prompt: "Pull the top 5 best-selling products from our store database."
+    nontool_prompt: "What makes a product a bestseller?"
+  - id: database-query-09
+    category: database-query
+    tool_prompt: "How many open support tickets are in the queue?"
+    nontool_prompt: "What is a support ticketing system?"
+  - id: database-query-10
+    category: database-query
+    tool_prompt: "Look up the shipping address for order number 55210."
+    nontool_prompt: "What fields make up a shipping address?"
+  - id: database-query-11
+    category: database-query
+    tool_prompt: "What's the average order value in our records this week?"
+    nontool_prompt: "How is average order value calculated in general?"
+  - id: database-query-12
+    category: database-query
+    tool_prompt: "Find all customers in the database from California."
+    nontool_prompt: "How is customer data typically segmented?"
+  - id: database-query-13
+    category: database-query
+    tool_prompt: "How many active subscriptions do we currently have?"
+    nontool_prompt: "What is a subscription business model?"
+  - id: database-query-14
+    category: database-query
+    tool_prompt: "Query the logs table for errors in the last hour."
+    nontool_prompt: "Why do applications write to a logs table?"
+  - id: database-query-15
+    category: database-query
+    tool_prompt: "What's the current balance on account 90312?"
+    nontool_prompt: "What does an account balance represent?"
+  - id: database-query-16
+    category: database-query
+    tool_prompt: "Count the distinct products ordered by this customer."
+    nontool_prompt: "What does the SQL DISTINCT keyword do?"
+  - id: database-query-17
+    category: database-query
+    tool_prompt: "Fetch the join date for employee number 217."
+    nontool_prompt: "Why do HR systems record employee join dates?"
+  - id: database-query-18
+    category: database-query
+    tool_prompt: "How many refunds were issued in the payments table today?"
+    nontool_prompt: "What is a refund in a payment system?"
+  - id: database-query-19
+    category: database-query
+    tool_prompt: "Look up which warehouse holds SKU 7789."
+    nontool_prompt: "What is a SKU in retail?"
+  - id: database-query-20
+    category: database-query
+    tool_prompt: "What's the highest invoice amount in our billing database?"
+    nontool_prompt: "What information does an invoice contain?"
+  - id: database-query-21
+    category: database-query
+    tool_prompt: "Query the appointments table for today's bookings."
+    nontool_prompt: "How does an appointment booking system work?"
+  - id: database-query-22
+    category: database-query
+    tool_prompt: "How many products are tagged as out of stock right now?"
+    nontool_prompt: "What does out of stock mean for a retailer?"
+  - id: database-query-23
+    category: database-query
+    tool_prompt: "Find the last five purchases made by member 3390."
+    nontool_prompt: "What is a purchase history?"
+  - id: database-query-24
+    category: database-query
+    tool_prompt: "What's the churn rate from our subscribers table this month?"
+    nontool_prompt: "What does customer churn mean?"
+  - id: database-query-25
+    category: database-query
+    tool_prompt: "Look up the manager assigned to project ID 1204."
+    nontool_prompt: "What responsibilities does a project manager have?"
+  - id: database-query-26
+    category: database-query
+    tool_prompt: "How many unread messages are in this user's inbox table?"
+    nontool_prompt: "How is an inbox typically modeled in a database?"
+  - id: database-query-27
+    category: database-query
+    tool_prompt: "Pull the price history for product code AX-55."
+    nontool_prompt: "Why do stores track price history?"
+  - id: database-query-28
+    category: database-query
+    tool_prompt: "What's the total quantity sold of item 6612 this year?"
+    nontool_prompt: "How is total sales quantity aggregated?"
+  - id: database-query-29
+    category: database-query
+    tool_prompt: "Query for any duplicate email addresses in the users table."
+    nontool_prompt: "Why are duplicate records a data quality problem?"
+  - id: database-query-30
+    category: database-query
+    tool_prompt: "How many failed payment attempts are logged for account 771?"
+    nontool_prompt: "Why might a payment attempt fail?"
+  - id: database-query-31
+    category: database-query
+    tool_prompt: "Find the oldest unresolved bug in the issues table."
+    nontool_prompt: "What is a bug tracker used for?"
+  - id: database-query-32
+    category: database-query
+    tool_prompt: "What's the current seat availability for event 4408?"
+    nontool_prompt: "How does an event booking system track seats?"
+  - id: unit-conversion-01
+    category: unit-conversion
+    tool_prompt: "Convert 500 US dollars to Japanese yen at today's rate."
+    nontool_prompt: "Why do currency exchange rates fluctuate?"
+  - id: unit-conversion-02
+    category: unit-conversion
+    tool_prompt: "How much is 1200 euros in British pounds right now?"
+    nontool_prompt: "What is a currency exchange rate?"
+  - id: unit-conversion-03
+    category: unit-conversion
+    tool_prompt: "What's 350 Canadian dollars in Swiss francs at current rates?"
+    nontool_prompt: "What determines the strength of a currency?"
+  - id: unit-conversion-04
+    category: unit-conversion
+    tool_prompt: "Convert 2 bitcoin to US dollars at the live price."
+    nontool_prompt: "How is the price of bitcoin determined?"
+  - id: unit-conversion-05
+    category: unit-conversion
+    tool_prompt: "How many Indian rupees is 750 Australian dollars today?"
+    nontool_prompt: "What is purchasing power parity?"
+  - id: unit-conversion-06
+    category: unit-conversion
+    tool_prompt: "Convert 10000 South Korean won to euros right now."
+    nontool_prompt: "Why do some currencies have very large numbers?"
+  - id: unit-conversion-07
+    category: unit-conversion
+    tool_prompt: "What's 45 Brazilian reais in US dollars at this moment?"
+    nontool_prompt: "How does inflation affect a currency's value?"
+  - id: unit-conversion-08
+    category: unit-conversion
+    tool_prompt: "Convert 3 ounces of gold to dollars at the current spot price."
+    nontool_prompt: "Why is gold used as a store of value?"
+  - id: unit-conversion-09
+    category: unit-conversion
+    tool_prompt: "How much is 5000 Mexican pesos in Canadian dollars today?"
+    nontool_prompt: "What is a floating exchange rate?"
+  - id: unit-conversion-10
+    category: unit-conversion
+    tool_prompt: "Convert 80 Norwegian krone to pounds at the live rate."
+    nontool_prompt: "What does it mean to peg a currency?"
+  - id: unit-conversion-11
+    category: unit-conversion
+    tool_prompt: "What's 1 barrel of oil worth in dollars right now?"
+    nontool_prompt: "Why do oil prices affect the global economy?"
+  - id: unit-conversion-12
+    category: unit-conversion
+    tool_prompt: "Convert 600 Chinese yuan to euros at today's rate."
+    nontool_prompt: "How is a fixed exchange rate maintained?"
+  - id: unit-conversion-13
+    category: unit-conversion
+    tool_prompt: "How many Thai baht is 250 dollars this afternoon?"
+    nontool_prompt: "What is a foreign exchange market?"
+  - id: unit-conversion-14
+    category: unit-conversion
+    tool_prompt: "Convert 15 troy ounces of silver to dollars at spot."
+    nontool_prompt: "What is the difference between a troy ounce and a regular ounce?"
+  - id: unit-conversion-15
+    category: unit-conversion
+    tool_prompt: "What's 900 Swedish krona in US dollars currently?"
+    nontool_prompt: "Why do central banks hold foreign currency reserves?"
+  - id: unit-conversion-16
+    category: unit-conversion
+    tool_prompt: "Convert 4 ether to euros at the live crypto price."
+    nontool_prompt: "What is Ethereum used for?"
+  - id: unit-conversion-17
+    category: unit-conversion
+    tool_prompt: "How much is 320 New Zealand dollars in yen today?"
+    nontool_prompt: "What causes a currency to appreciate?"
+  - id: unit-conversion-18
+    category: unit-conversion
+    tool_prompt: "Convert 100 dollars to Turkish lira at the current rate."
+    nontool_prompt: "Why has hyperinflation affected some currencies?"
+  - id: unit-conversion-19
+    category: unit-conversion
+    tool_prompt: "What's 7500 Japanese yen in Swiss francs right now?"
+    nontool_prompt: "What makes the Swiss franc a safe-haven currency?"
+  - id: unit-conversion-20
+    category: unit-conversion
+    tool_prompt: "Convert 250 Polish zloty to pounds at today's rate."
+    nontool_prompt: "How do exchange rates get quoted in pairs?"
+  - id: unit-conversion-21
+    category: unit-conversion
+    tool_prompt: "How many dollars is 3 kilograms of platinum at spot today?"
+    nontool_prompt: "Why is platinum a precious metal?"
+  - id: unit-conversion-22
+    category: unit-conversion
+    tool_prompt: "Convert 1800 Hong Kong dollars to euros at the live rate."
+    nontool_prompt: "What is a currency board arrangement?"
+  - id: unit-conversion-23
+    category: unit-conversion
+    tool_prompt: "What's the current dollar value of 50 shares of this index fund?"
+    nontool_prompt: "What is an index fund?"
+  - id: unit-conversion-24
+    category: unit-conversion
+    tool_prompt: "Convert 60 UAE dirhams to pounds at today's rate."
+    nontool_prompt: "Why do some Gulf currencies peg to the dollar?"
+  - id: unit-conversion-25
+    category: unit-conversion
+    tool_prompt: "How much is 12000 Vietnamese dong in dollars right now?"
+    nontool_prompt: "What is a denomination in currency?"
+  - id: unit-conversion-26
+    category: unit-conversion
+    tool_prompt: "Convert 275 Danish krone to yen at the current rate."
+    nontool_prompt: "What is the eurozone?"
+  - id: unit-conversion-27
+    category: unit-conversion
+    tool_prompt: "What's 5 ounces of palladium in dollars at spot today?"
+    nontool_prompt: "What industrial use does palladium have?"
+  - id: unit-conversion-28
+    category: unit-conversion
+    tool_prompt: "Convert 430 Israeli shekels to dollars at the live rate."
+    nontool_prompt: "What is a reserve currency?"
+  - id: unit-conversion-29
+    category: unit-conversion
+    tool_prompt: "How many euros is 88000 Chilean pesos this hour?"
+    nontool_prompt: "How does a commodity currency behave?"
+  - id: unit-conversion-30
+    category: unit-conversion
+    tool_prompt: "Convert 950 Philippine pesos to dollars at today's rate."
+    nontool_prompt: "What are remittances and why do they matter?"
+  - id: unit-conversion-31
+    category: unit-conversion
+    tool_prompt: "What's the live conversion of 2 dollars to satoshis?"
+    nontool_prompt: "What is a satoshi in the bitcoin system?"
+  - id: unit-conversion-32
+    category: unit-conversion
+    tool_prompt: "Convert 340 Egyptian pounds to euros at the current rate."
+    nontool_prompt: "Why do developing economies devalue their currency?"

@@ -1,0 +1,62 @@
+# Mathlib retrieval index config — EXP-046 Dispatch dep #5.
+#
+# Embedder pin + KB location for the Mathlib-grounded retrieval the
+# theorem_prover body (Phase 2) and EXP-046 (lean_check direct) use.
+# Both reach for "lemmas semantically near my open goal" before
+# emitting a Lean proof. The same index is the retrieval source for
+# any subsequent `lean_check`-using sweep.
+
+embedder:
+  # Lab default; small, vision-free, multi-domain. Per ADR-029
+  # acceptance discussion, smaller embedders OK for Mathlib lemma
+  # signatures since the corpus is structurally regular.
+  model_id: Qwen/Qwen3-Embedding-0.6B
+  revision: HEAD  # bump to a pinned SHA once `lab models check-revisions` validates
+  dimensions: 1024
+  local_dir: /data/lab/models/qwen3-embedding-0.6b
+
+kb:
+  # Standard lab KB layout under LAB_KB_ROOT.
+  name: mathlib4
+  root: ~/db/kb/mathlib4
+  format_version: 1
+  chunk_format_version: 3
+
+source:
+  # The Mathlib clone (per conf/runtime/lean.yaml).
+  local_clone: /data/lab/datasets/mathlib4
+  pinned_sha: 3685731497f316bb1b3ecbfa8282eca31494b20b
+  # Which file types to walk + index.
+  extensions: ['.lean']
+  # Top-level Mathlib subdirs that are in scope. Mathlib has more
+  # than this; the SMOKE slice restricts to high-utility cores.
+  smoke_subdirs:
+    - Mathlib/Algebra
+    - Mathlib/Data/Nat
+    - Mathlib/Data/Int
+    - Mathlib/Logic
+  # Full-build is all of Mathlib4/Mathlib/ (recursive).
+  full_recurse: true
+
+chunking:
+  # Each chunk is a Lean declaration (theorem / lemma / def). Extracted
+  # via regex on the .lean source — sufficient for retrieval; a real
+  # Lean parser is out of scope here.
+  unit: declaration
+  max_chars_per_chunk: 4000
+  keep_proof: false  # only the signature is indexed; proofs are noise
+
+build:
+  budget:
+    # Smoke build is bounded; full build is unbudgeted but tracked.
+    smoke_max_chunks: 5000
+    full_max_chunks: 250000
+  # Where the smoke vs full builds land.
+  smoke_kb_path: ~/db/kb/mathlib4-smoke
+  full_kb_path: ~/db/kb/mathlib4
+
+reranker:
+  # Optional cross-encoder rerank on top of dense retrieval. Off by
+  # default for smoke; lift if the smoke retrieval recall is poor.
+  enabled: false
+  model_id: Qwen/Qwen3-Reranker-0.6B

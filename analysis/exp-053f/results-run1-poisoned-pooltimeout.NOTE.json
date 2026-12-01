@@ -1,0 +1,14 @@
+{
+ "run": "trace-1dbf9610f4bb / pueue 196 / 2026-07-11",
+ "verdict": "INVALID as run of record \u2014 infra poisoning",
+ "mechanism": "client-side psycopg pool (max_size=8) permanently starved from cell 152; all 248 subsequent cells failed at first pg touch (check_spend_authority, fail-closed) with PoolTimeout 10s; 0 claims emitted. Root-cause + fix in progress; run to be re-dispatched.",
+ "clean_cells": "0-151 (19 questions x 8 seeds), healthy 7.8 claims/cell",
+ "clean_cell_readout_nonbinding": {
+  "verifier_fp_rate": 0.1015,
+  "ci95": [
+   0.074,
+   0.129
+  ],
+  "caveat": "19-question subset, not the pre-registered 50-question suite; pilot over all 50 questions read 4.55%. Question-mix confound possible; retry decides."
+ }
+}

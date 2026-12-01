@@ -1,0 +1,57 @@
+# EXP-033 v2 smoke — 1 task × 2 seeds × 3 arms = 6 cells.
+#
+# Validates the new supervisor STAGE_REGISTRY entry (wave 11,
+# commit b7875b9) end-to-end against a real cell before queueing
+# the 384-cell v2 sweep. Same task suite + same worker model as v2,
+# scoped down for the smoke.
+
+experiment:
+  slug: COMP-BB-VS-SUP-SMOKE-001
+  title: "EXP-033 v2 smoke — 3-arm wiring check on 1 task"
+  hypothesis: >
+    Wiring-only: confirm all three stages (researcher, blackboard,
+    supervisor) execute end-to-end on a real local cell without
+    importing or attribute errors. NOT a hypothesis test.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-mlevalh-bfcl-versions
+
+models:
+  - qwen3-4b-ft-toolcall-q4-latest
+
+configs:
+  # NOTE 2026-06-19: a downstream `verifier` stage is appended to every arm
+  # to mirror the v2 sweep (ADR-014 amendment 2026-06-18 §2 gate). The smoke
+  # is now also a wiring check on the verifier stage at the cell-bound layer.
+  - name: arm-researcher
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 2048
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 8
+      stage_timeout_sec: 60
+  - name: arm-blackboard
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 2048
+    scaffold: composition_pipeline
+    extra:
+      stages: ["blackboard", "verifier"]
+      max_rounds: 2
+      stage_timeout_sec: 60
+  - name: arm-supervisor
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 2048
+    scaffold: composition_pipeline
+    extra:
+      stages: ["supervisor", "verifier"]
+      stage_timeout_sec: 60
+
+seeds: [1, 2]
+max_concurrency: 1
+request_timeout_sec: 180

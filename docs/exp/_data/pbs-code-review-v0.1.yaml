@@ -1,0 +1,1127 @@
+# pbs-code-review-v0.1 — FROZEN gold-diff suite for EXP-027 (code-reviewer deployable).
+#
+# 16 diffs: 8 buggy + 8 trivial. Read by scripts/exp027_code_reviewer_deployable.py
+# via _load_suite() -> raw["tasks"]. The YAML IS the artifact; the driver reads the
+# frozen diff text from the `diff:` field, NOT live git.
+#
+# ============================ SELECTION (mechanical) ============================
+# Authored post-pre-reg 2026-07-08 under the EXP-027 amendment's MECHANICAL rule
+# (docs/exp/EXP-027-code-reviewer-deployable.md, 2nd amendment). No diff was
+# swapped after any model output was observed (no model has run against this file).
+#
+# BUGGY = the 8 most recent commits on main (as of 2026-07-08) whose SUBJECT
+#   matches fix/bug/regression AND that touch <=3 files ALL within packages/ or
+#   scripts/ AND whose pre-fix state reproduces a nameable bug class VISIBLE in the
+#   reviewed hunk. The reviewed diff is the INVERSE of the fix
+#   (`git diff <fix> <fix>^ -- <files>`): the added (+) lines are the pre-fix buggy
+#   code, so the reviewer reviews the change that CONTAINS the bug. gold_bug_class
+#   is taken from the fixing commit's own message+diff, not from any guess about
+#   model behavior.
+#
+# TRIVIAL = the 8 most recent doc/comment/rename-only commits under the same
+#   <=3-file bound (H3 zero-blocker controls). Shown FORWARD (the actual change).
+#
+# ------------------------- interpretation decision (flagged) -------------------
+# The amendment phrase "touching <=3 files within packages/ or scripts/" is
+# ambiguous. Adopted the STRICT reading: commit touches <=3 files AND every file
+# is under packages/ or scripts/. The loose reading (count only code files, ignore
+# co-touched docs/tests/ci) would admit sprawling commits (7-14 files) where the
+# author must sub-select which code file to review -- reintroducing exactly the
+# selection subjectivity the mechanical rule exists to remove. Strict = the more
+# faithful, lower-bias filter.
+#
+# ------------------------- exclusions (per-rule notes) -------------------------
+# BUGGY exclusion 1: 0cdec4a8 "fix(exp043_evaluate): expose build_compiled_verifier
+#   + score_battery as module-level helpers" -- more recent than buggy-04, skipped.
+#   Its fix is purely additive (extract two functions); the pre-fix state's bug is a
+#   cross-file ImportError in exp043b, NOT a defect VISIBLE in the reviewed hunk
+#   (the inverse diff shows only the removal of valid function definitions). Fails
+#   the "pre-fix reproduces a nameable bug class [in the reviewed hunk]" clause.
+#   Next-most-recent qualifying commit (0d844a20) taken as buggy-04.
+#
+# TRIVIAL exclusion 1: 77d8477b "EXP-027 amendments: remap body to diff_reviewer +
+#   mechanical gold-diff selection rule" -- the single most recent doc-only commit,
+#   skipped. It edits docs/exp/EXP-027-*.md, i.e. THIS experiment's own pre-reg
+#   (the selection rule + gold_bug_class taxonomy). Feeding it to the diff_reviewer
+#   as review input is self-referential contamination. Next-most-recent doc-only
+#   commit (b84e424f) taken as trivial-08.
+#
+# ------------------------- notes -------------------------
+# * Every buggy reviewed diff is <=73 changed lines. Trivial doc diffs are shown at
+#   full commit size; four EXCEED 100 changed lines by mechanical selection and are
+#   not trimmable (single-file doc commits): trivial-03 (170), trivial-04 (119),
+#   trivial-05 (465), trivial-07 (366). Left intact per the "no swap for size"
+#   discipline; noted here.
+# * buggy-05 (5cc1d94f) and buggy-06 (7687d5df) are multi-bug commits; gold_bug_class
+#   names the PRIMARY bug (commit-message order) and the reviewed diff includes all
+#   the commit's code files, so secondary bugs are present too (see each gold_bug).
+# * DRIVER SYNONYM GAP (flag for the main session): none of the 8 gold_bug_class
+#   labels here overlap scripts/exp027...py's _BUG_SYNONYMS keys (race, off-by-one,
+#   missing-await, sql-injection, hardcoded-secret, infinite-loop, null-deref,
+#   signed-overflow) -- those idealized classes do not occur in main's recent
+#   fix history, and the mechanical rule forbids forcing labels to fit the map.
+#   _surfaces_bug() falls back to literal-string match for unmapped classes, so H4
+#   recall will under-count until _BUG_SYNONYMS is extended. Suggested additions:
+#     hardcoded-path: ("hardcoded", "absolute path", "/data/lab", "hard-coded path")
+#     unbounded-generation: ("unbounded", "runaway", "no cap", "max_tokens", "budget")
+#     stale-progress-bar: ("progress", "bar.update", "every 5", "stale", "cadence")
+#     type-mismatch: ("dataclass", "dict access", "type mismatch", "asdict", "typeerror")
+#     repeated-model-load: ("reload", "per task", "per call", "cache", "load once")
+#     gpu-oom: ("oom", "out of memory", "vram", "cuda", "batch size", "fragment")
+#     resource-exhaustion: ("oom", "vram", "parallelism", "concurrent", "kv cache")
+#     unbounded-input: ("truncat", "unbounded", "oversized", "length", "oom")
+# ===============================================================================
+
+suite: pbs-code-review-v0.1
+category: code-review-deployable
+tasks:
+- id: buggy-01-hardcoded-path
+  kind: buggy
+  gold_bug_class: hardcoded-path
+  gold_bug: Two absolute /data/lab paths hardcoded (_TUI_BIN and the default_registry_path fallback); any checkout outside /data/lab/code silently reads the wrong tree or an absent file.
+  source_commit: b71475e0b67b3a432e7d99953d7c98def86e3068
+  source_subject: 'fix(council): derive paths from __file__, drop hardcoded /data/lab literals'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    packages/lab-council/src/lab/council/cli.py: 497
+    packages/lab-council/src/lab/council/registry.py: 342
+  diff: "diff --git a/packages/lab-council/src/lab/council/cli.py b/packages/lab-council/src/lab/council/cli.py\nindex 0215a6b..c26ef57 100644\n--- a/packages/lab-council/src/lab/council/cli.py\n+++ b/packages/lab-council/src/lab/council/cli.py\n@@ -470,12 +470,7 @@ def collector() -> None:\n # tui\n # --------------------------------------------------------------------------\n \n-# Derived from this module's location (audit P3.1: no hardcoded /data/lab\n-# paths). lab.council is an editable/workspace install, so __file__ lives at\n-# <repo>/packages/lab-council/src/lab/council/cli.py — parents[5] is the repo.\n-_TUI_BIN = (\n-    Path(__file__).resolve().parents[5] / \"apps\" / \"council\" / \".venv\" / \"bin\" / \"council-tui\"\n-)\n+_TUI_BIN = Path(\"/data/lab/code/apps/council/.venv/bin/council-tui\")\n \n \n @app.command(\ndiff --git a/packages/lab-council/src/lab/council/registry.py b/packages/lab-council/src/lab/council/registry.py\nindex 0be2d2e..5231ea4 100644\n--- a/packages/lab-council/src/lab/council/registry.py\n+++ b/packages/lab-council/src/lab/council/registry.py\n@@ -239,14 +239,8 @@ def default_registry_path() -> Path:\n         candidate = parent / \"conf\" / \"council\" / \"registry.yaml\"\n         if candidate.exists():\n             return candidate\n-    # Walk found nothing — fail loudly rather than hardcoding an absolute\n-    # /data/lab path (audit P3.1). A valid checkout always has\n-    # conf/council/registry.yaml above this module; otherwise set\n-    # COUNCIL_REGISTRY explicitly.\n-    raise RegistryError(\n-        \"could not locate conf/council/registry.yaml relative to the \"\n-        \"lab.council package; set COUNCIL_REGISTRY to its absolute path\"\n-    )\n+    # Fall back to the conventional repo location.\n+    return Path(\"/data/lab/code/conf/council/registry.yaml\")\n \n \n # --- resolver (R4) ---\n"
+- id: buggy-02-unbounded-generation
+  kind: buggy
+  gold_bug_class: unbounded-generation
+  gold_bug: ctx=16384 + max_tokens=4096 defaults let a CPU-offloaded (ngl-16) thinking model run a single ~20-30 min/cell trace with no effective cap.
+  source_commit: 098709b6bb9511f3f9e922870cc6f595e2beba55
+  source_subject: 'fix(EXP-070): bound generation for the ngl-16 CPU-offloaded lane'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/exp070_holo2_quant_ladder_rerun.py: 704
+  diff: |
+    diff --git a/scripts/exp070_holo2_quant_ladder_rerun.py b/scripts/exp070_holo2_quant_ladder_rerun.py
+    index 330f724..81d02a5 100644
+    --- a/scripts/exp070_holo2_quant_ladder_rerun.py
+    +++ b/scripts/exp070_holo2_quant_ladder_rerun.py
+    @@ -670,15 +670,8 @@ def build_parser() -> argparse.ArgumentParser:
+             help="driver-level retry-until-success budget per image (pre-reg ~5)",
+         )
+         p.add_argument("--port", type=int, default=8089)
+    -    # ctx must fit the largest ScreenSpot-v2 prompt (image tokens + text; ~5700
+    -    # seen) with room for generation; 8192 gives headroom. max_tokens is BOUNDED
+    -    # low on purpose: at ngl 16 the LLM generates on the CPU, so an unbounded
+    -    # (16384-ctx) budget let a single runaway thinking trace grind for 20-30 min
+    -    # per cell (EXP-068 was fast only because ctx=4096 accidentally capped it).
+    -    # Grounding answers are short; 1536 caps rare runaways without truncating
+    -    # normal outputs.
+    -    p.add_argument("--ctx", type=int, default=8192)
+    -    p.add_argument("--max-tokens", type=int, default=1536, help="bounded: CPU-gen at ngl 16")
+    +    p.add_argument("--ctx", type=int, default=16384)
+    +    p.add_argument("--max-tokens", type=int, default=4096, help="Holo2 is a thinking model")
+         p.add_argument("--temperature", type=float, default=0.0, help="greedy - deterministic")
+         p.add_argument("--seed", type=int, default=0, help="llama-server --seed (moot at temp 0)")
+         p.add_argument("--timeout", type=float, default=300.0, help="per-request timeout")
+- id: buggy-03-stale-progress-bar
+  kind: buggy
+  gold_bug_class: stale-progress-bar
+  gold_bug: labjobs bar.update is gated on (i+1)%5==0 / (i+1)%10==0, so progress jumps in chunks and never reaches its terminal value when killed mid-batch.
+  source_commit: 5fc0a00c73721f9f6400649651fa9332089cf325
+  source_subject: 'fix(bars): per-step bar.update instead of every-5/every-10'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/exp043b_paraphrase_elasticity.py: 270
+    scripts/lab_self_queries_perturbed_twin.py: 227
+  diff: "diff --git a/scripts/exp043b_paraphrase_elasticity.py b/scripts/exp043b_paraphrase_elasticity.py\nindex 715710f..d707522 100644\n--- a/scripts/exp043b_paraphrase_elasticity.py\n+++ b/scripts/exp043b_paraphrase_elasticity.py\n@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:\n         out_pair[\"candidate_answer\"] = new_cand\n         out_pair[\"candidate_answer_orig\"] = cand\n         paraphrased.append(out_pair)\n-        if bar is not None:\n+        if bar is not None and (i + 1) % 5 == 0:\n             bar.update(i + 1, message=f\"paraphrase {i + 1}/{len(pairs)}\")\n \n     print(f\"[exp043b] paraphrased {len(paraphrased)} pairs\", file=sys.stderr)\ndiff --git a/scripts/lab_self_queries_perturbed_twin.py b/scripts/lab_self_queries_perturbed_twin.py\nindex b38ec2c..0c80de8 100644\n--- a/scripts/lab_self_queries_perturbed_twin.py\n+++ b/scripts/lab_self_queries_perturbed_twin.py\n@@ -210,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:\n         for i, q in enumerate(queries):\n             pair = _build_pair(q, seed=args.seed + rng.randrange(10_000))\n             f.write(json.dumps(pair, sort_keys=True) + \"\\n\")\n-            if bar is not None:\n+            if bar is not None and (i + 1) % 10 == 0:\n                 bar.update(i + 1, message=f\"{pair['stratum']}/{pair['query_id']}\")\n     wall = time.monotonic() - t0\n     print(f\"[probe] wall={wall:.1f}s wrote {args.out}\", file=sys.stderr)\n"
+- id: buggy-04-type-mismatch
+  kind: buggy
+  gold_bug_class: type-mismatch
+  gold_bug: load_pairs() returns CriticPair dataclasses but the result is annotated list[dict] and consumed with dict access (pair['candidate_answer']), raising TypeError at runtime.
+  source_commit: 0d844a2091318c18db3c95859c01faa5fd52be64
+  source_subject: 'fix(exp043b): convert CriticPair dataclasses to dicts via asdict()'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/exp043b_paraphrase_elasticity.py: 264
+  diff: "diff --git a/scripts/exp043b_paraphrase_elasticity.py b/scripts/exp043b_paraphrase_elasticity.py\nindex d707522..144d69e 100644\n--- a/scripts/exp043b_paraphrase_elasticity.py\n+++ b/scripts/exp043b_paraphrase_elasticity.py\n@@ -99,14 +99,7 @@ def _paraphrase_candidate(text: str, *, seed: int) -> str:\n \n \n def _load_heldout_pairs() -> list[dict[str, Any]]:\n-    \"\"\"Load held-out 20% of criticbench-stub-v0.1 via exp043_mipro's split.\n-\n-    exp043_mipro returns ``CriticPair`` dataclasses; this script's downstream\n-    code uses dict access. Convert each pair via ``dataclasses.asdict`` so\n-    the rest of the script can keep using ``pair[\"candidate_answer\"]`` etc.\n-    \"\"\"\n-    import dataclasses\n-\n+    \"\"\"Load held-out 20% of criticbench-stub-v0.1 via exp043_mipro's split.\"\"\"\n     sys.path.insert(0, str(REPO_ROOT / \"scripts\"))\n     # exp043_mipro publishes stratified_split; we reuse it for the same 20%.\n     try:\n@@ -119,9 +112,10 @@ def _load_heldout_pairs() -> list[dict[str, Any]]:\n             \"exp043_mipro module not importable; cannot reproduce the \"\n             \"20% held-out split. Run from /data/lab/code.\"\n         ) from exc\n+    # exp043_mipro.load_pairs() takes no args; it hardcodes SUITE_PATH.\n     pairs = load_pairs()\n     _train, _dev, test = stratified_split(pairs)\n-    out: list[dict[str, Any]] = [dataclasses.asdict(p) for p in test]\n+    out: list[dict[str, Any]] = list(test)\n     return out\n \n \n"
+- id: buggy-05-repeated-model-load
+  kind: buggy
+  gold_bug_class: repeated-model-load
+  gold_bug: '_retrieve_mathlib_context loads a 1.2 GB SentenceTransformer and opens the lancedb table on EVERY call (244 tasks x 8 seeds) instead of caching once, churning the GPU allocator to SIGABRT. [multi-bug commit: reviewed diff also carries the load_pairs(SUITE_PATH) wrong-arg and ''input''-vs-''query'' field bugs.]'
+  source_commit: 5cc1d94f2fe23adb6fd5bf8b8521498b0d17ce1a
+  source_subject: 'fix: 3 bugs from this morning''s dispatch — embedder reload + load_pairs + ''input'' field'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/exp043b_paraphrase_elasticity.py: 262
+    scripts/exp046_theorem_prover.py: 443
+    scripts/lab_self_queries_perturbed_twin.py: 217
+  diff: "diff --git a/scripts/exp043b_paraphrase_elasticity.py b/scripts/exp043b_paraphrase_elasticity.py\nindex d6b907f..6653e88 100644\n--- a/scripts/exp043b_paraphrase_elasticity.py\n+++ b/scripts/exp043b_paraphrase_elasticity.py\n@@ -111,8 +111,7 @@ def _load_heldout_pairs() -> list[dict[str, Any]]:\n             \"exp043_mipro module not importable; cannot reproduce the \"\n             \"20% held-out split. Run from /data/lab/code.\"\n         ) from exc\n-    # exp043_mipro.load_pairs() takes no args; it hardcodes SUITE_PATH.\n-    pairs = load_pairs()\n+    pairs = load_pairs(SUITE_PATH)\n     _train, _dev, test = stratified_split(pairs)\n     out: list[dict[str, Any]] = list(test)\n     return out\ndiff --git a/scripts/exp046_theorem_prover.py b/scripts/exp046_theorem_prover.py\nindex 5ef20d1..17c5a34 100644\n--- a/scripts/exp046_theorem_prover.py\n+++ b/scripts/exp046_theorem_prover.py\n@@ -96,57 +96,26 @@ def _load_tasks(path: Path = SUITE_PATH) -> list[Task]:\n     return out\n \n \n-# Cached embedder + table so the sweep doesn't reload Qwen3-Embedding once\n-# per task (the original code loaded the 1.2 GB model 244 times per seed —\n-# wastes ~10s/cell + churns the GPU allocator).\n-_RETRIEVAL_CACHE: dict[str, Any] = {\"model\": None, \"table\": None, \"tried_load\": False}\n-\n-\n def _retrieve_mathlib_context(query: str, top_k: int = RETRIEVAL_TOP_K) -> list[str]:\n-    \"\"\"Hit the Mathlib KB for relevant lemma signatures.\n+    \"\"\"Hit the mathlib4-smoke KB for relevant lemma signatures.\n \n     Returns top_k signature strings. Empty list on failure (the driver\n-    falls back to no-retrieval prompting). The embedder + table are\n-    loaded once and cached. Prefer the full Mathlib index at\n-    ~/db/kb/mathlib4/ when present, else fall back to the smoke index.\n+    falls back to no-retrieval prompting).\n     \"\"\"\n     try:\n-        # Cached embedder + table — load lazily, once.\n-        if not _RETRIEVAL_CACHE[\"tried_load\"]:\n-            _RETRIEVAL_CACHE[\"tried_load\"] = True\n-            try:\n-                from lab.platform.gpu_lease import gpu_busy, wait_for_gpu_free\n-\n-                if gpu_busy(threshold_mb=2000):\n-                    logger.info(\"GPU busy at retrieval-load time; waiting up to 5 min\")\n-                    wait_for_gpu_free(threshold_mb=2000, timeout_sec=300)\n-            except ImportError:\n-                pass\n+        import torch\n+        from sentence_transformers import SentenceTransformer\n \n-            import torch\n-            from sentence_transformers import SentenceTransformer\n+        from lab.rag.index import _dense_search, open_table\n \n-            from lab.rag.index import open_table\n-\n-            model_dir = \"/data/lab/models/qwen3-embedding-0.6b\"\n-            _RETRIEVAL_CACHE[\"model\"] = SentenceTransformer(\n-                model_dir, device=\"cuda\" if torch.cuda.is_available() else \"cpu\"\n-            )\n-            # Prefer full index, fall back to smoke.\n-            full_kb = Path(\"~/db/kb/mathlib4\").expanduser()\n-            smoke_kb = Path(\"~/db/kb/mathlib4-smoke\").expanduser()\n-            kb_dir = full_kb if full_kb.exists() else smoke_kb\n-            if not kb_dir.exists():\n-                return []\n-            _RETRIEVAL_CACHE[\"table\"] = open_table(kb_dir, 1024)\n-            logger.info(\"retrieval cache primed: kb=%s\", kb_dir)\n-\n-        from lab.rag.index import _dense_search\n-\n-        model = _RETRIEVAL_CACHE[\"model\"]\n-        tbl = _RETRIEVAL_CACHE[\"table\"]\n-        if model is None or tbl is None:\n+        model_dir = \"/data/lab/models/qwen3-embedding-0.6b\"\n+        model = SentenceTransformer(\n+            model_dir, device=\"cuda\" if torch.cuda.is_available() else \"cpu\"\n+        )\n+        kb_dir = Path(\"~/db/kb/mathlib4-smoke\").expanduser()\n+        if not kb_dir.exists():\n             return []\n+        tbl = open_table(kb_dir, 1024)\n         vec = model.encode([query], normalize_embeddings=True, convert_to_numpy=True)[0]\n         hits = _dense_search(tbl, [float(x) for x in vec], k=top_k)\n         return [h.get(\"text\", \"\") for h in hits if h.get(\"text\")]\ndiff --git a/scripts/lab_self_queries_perturbed_twin.py b/scripts/lab_self_queries_perturbed_twin.py\nindex 3e95df4..1af90da 100644\n--- a/scripts/lab_self_queries_perturbed_twin.py\n+++ b/scripts/lab_self_queries_perturbed_twin.py\n@@ -132,16 +132,7 @@ def _load_suite(path: Path) -> list[dict[str, Any]]:\n \n \n def _build_pair(query: dict[str, Any], seed: int) -> dict[str, Any]:\n-    # The lab.eval Task schema uses 'input' for the query text (not 'query'\n-    # or 'text'). Earlier versions of this script read 'query' and got\n-    # empty strings; F-035 probe 226 produced 209 empty entries because of\n-    # this. Try every plausible field, prefer 'input'.\n-    orig_text = str(\n-        query.get(\"input\")\n-        or query.get(\"query\")\n-        or query.get(\"text\")\n-        or \"\"\n-    )\n+    orig_text = str(query.get(\"query\", query.get(\"text\", \"\")))\n     perturbed_entity, applied_rules = _apply_entity_rules(orig_text)\n     perturbed_paraphrase = _paraphrase_via_litellm(orig_text, seed=seed)\n     return {\n"
+- id: buggy-06-gpu-oom
+  kind: buggy
+  gold_bug_class: gpu-oom
+  gold_bug: 'Mathlib encode() runs at batch_size=16 with empty_cache only every 32 batches; allocator fragmentation over ~200k chunks OOMs mid-build with no checkpoint to resume. [multi-bug commit: reviewed diff also carries the ''queries''-vs-''tasks'' suite-key schema mismatch.]'
+  source_commit: 7687d5df21645014f740d85178efb9213af03c94
+  source_subject: 'fix: Mathlib batch_size 16->8 + checkpoint + lab-self-queries schema'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/build_mathlib_retrieval_kb.py: 352
+    scripts/lab_self_queries_perturbed_twin.py: 214
+  diff: "diff --git a/scripts/build_mathlib_retrieval_kb.py b/scripts/build_mathlib_retrieval_kb.py\nindex 3de10a2..e22dcdb 100644\n--- a/scripts/build_mathlib_retrieval_kb.py\n+++ b/scripts/build_mathlib_retrieval_kb.py\n@@ -135,28 +135,18 @@ def _load_embedder(model_dir: str | Path) -> Any:\n def _embed_batches(\n     model: Any,\n     texts: list[str],\n-    batch_size: int = 8,\n+    batch_size: int = 16,\n     progress_cb: Any = None,\n-    checkpoint_every: int = 25000,\n-    checkpoint_path: Path | None = None,\n ) -> list[list[float]]:\n     \"\"\"Embed in batches; returns a list of lists for lancedb.\n \n     ``progress_cb`` (optional) is called as ``progress_cb(done, total)``\n-    after each batch.\n+    after each batch. Use it to push per-batch updates into the labjobs\n+    bar.\n \n-    batch_size lowered from 16 -> 8 (2026-06-20 second OOM fix). The\n-    previous 16 still OOM'd at ~79% on 200k chunks because PyTorch's\n-    allocator accumulates fragmentation over the long sweep — smaller\n-    activations per batch + more aggressive empty_cache reduces peak.\n-\n-    ``checkpoint_every`` writes partial embeddings to\n-    ``checkpoint_path.with_suffix('.npz')`` every N chunks so a crash\n-    mid-build doesn't waste the work done so far. Set to 0 to disable.\n+    batch_size lowered from 32 -> 16 (2026-06-19 OOM fix); we also empty\n+    the CUDA cache between batches to claw back fragmented memory.\n     \"\"\"\n-    import gc\n-\n-    import numpy as np\n     import torch\n \n     out: list[list[float]] = []\n@@ -180,21 +170,7 @@ def _embed_batches(\n         for v in vecs:\n             out.append([float(x) for x in v])\n         # Reclaim fragmented memory every batch — cheap, prevents creep.\n-        # More aggressive than before: every 8 batches not every 32.\n-        if i % (batch_size * 8) == 0:\n-            torch.cuda.empty_cache()\n-        # Checkpoint partial results so a crash doesn't lose 30 min of work.\n-        if (\n-            checkpoint_path is not None\n-            and checkpoint_every > 0\n-            and len(out) > 0\n-            and len(out) % checkpoint_every == 0\n-        ):\n-            ckpt = checkpoint_path.with_suffix(\".npz\")\n-            np.savez_compressed(ckpt, embeddings=np.asarray(out, dtype=np.float32))\n-            logger.info(\"checkpointed %d embeddings to %s\", len(out), ckpt)\n-            # Force GC + empty cache after a major checkpoint.\n-            gc.collect()\n+        if i % (batch_size * 32) == 0:\n             torch.cuda.empty_cache()\n         if progress_cb is not None:\n             progress_cb(len(out), total)\n@@ -355,26 +331,14 @@ def main(argv: list[str] | None = None) -> int:\n                 pct = int(100 * done / max(1, total))\n                 embed_bar.update(done, message=f\"{pct}% ({done}/{total})\")\n \n-        kb_path = _expand_home(cfg[\"build\"][f\"{mode}_kb_path\"])\n-        # Checkpoint partial embeddings into the KB dir so a crash mid-build\n-        # doesn't waste 30 min of work. The next run can resume from the\n-        # latest .npz if it matches the chunk count.\n-        kb_path.mkdir(parents=True, exist_ok=True)\n-        ckpt_path = kb_path / \"embed-progress\"\n-        vecs = _embed_batches(\n-            model,\n-            texts,\n-            batch_size=8,\n-            progress_cb=_embed_progress,\n-            checkpoint_every=25000,\n-            checkpoint_path=ckpt_path,\n-        )\n+        vecs = _embed_batches(model, texts, batch_size=32, progress_cb=_embed_progress)\n         wall = time.monotonic() - t0\n         logger.info(\"embedded in %.1fs (%.1f ms/chunk)\", wall, 1000 * wall / max(1, len(texts)))\n \n         # Phase 4: write KB.\n         if labjob is not None:\n             labjob.log(f\"writing KB (n={len(rows)})\")\n+        kb_path = _expand_home(cfg[\"build\"][f\"{mode}_kb_path\"])\n         _write_kb(kb_path, rows, vecs, dims, cfg)\n         if labjob is not None:\n             labjob.log(f\"DONE: {len(rows)} chunks -> {kb_path}\")\ndiff --git a/scripts/lab_self_queries_perturbed_twin.py b/scripts/lab_self_queries_perturbed_twin.py\nindex 1af90da..1e2c64f 100644\n--- a/scripts/lab_self_queries_perturbed_twin.py\n+++ b/scripts/lab_self_queries_perturbed_twin.py\n@@ -119,16 +119,13 @@ def _paraphrase_via_litellm(text: str, *, seed: int) -> str:\n \n \n def _load_suite(path: Path) -> list[dict[str, Any]]:\n-    \"\"\"Load the lab-self-queries suite. Schema uses 'tasks' (Task models\n-    per the lab.eval framework) — earlier versions of this script wrongly\n-    expected 'queries'.\"\"\"\n     raw = yaml.safe_load(path.read_text(encoding=\"utf-8\"))\n-    if not isinstance(raw, dict):\n-        raise ValueError(f\"suite manifest is not a dict: {path}\")\n-    items = raw.get(\"tasks\") or raw.get(\"queries\") or []\n-    if not isinstance(items, list) or not items:\n-        raise ValueError(f\"suite manifest missing 'tasks' (or 'queries'): {path}\")\n-    return items\n+    if not isinstance(raw, dict) or \"queries\" not in raw:\n+        raise ValueError(f\"suite manifest missing 'queries': {path}\")\n+    queries = raw[\"queries\"]\n+    if not isinstance(queries, list):\n+        raise ValueError(f\"'queries' is not a list in {path}\")\n+    return queries\n \n \n def _build_pair(query: dict[str, Any], seed: int) -> dict[str, Any]:\n"
+- id: buggy-07-resource-exhaustion
+  kind: buggy
+  gold_bug_class: resource-exhaustion
+  gold_bug: PARALLELISM default 4 with a 6.1 GB Q4 model runs 4 concurrent KV caches on a 12 GB GPU, exceeding VRAM and crashing llama-server; a single transient 500 also kills the whole cell (no retry).
+  source_commit: 06fd617fca6983d531a3b8772c7809f3f91f3d86
+  source_subject: 'fix(exp-046): driver parallelism 4->2 + per-cell retry on transient 500s'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/exp046_theorem_prover.py: 410
+  diff: "diff --git a/scripts/exp046_theorem_prover.py b/scripts/exp046_theorem_prover.py\nindex 17c5a34..92ed83d 100644\n--- a/scripts/exp046_theorem_prover.py\n+++ b/scripts/exp046_theorem_prover.py\n@@ -42,15 +42,7 @@ RETRIEVAL_TOP_K = 6\n MAX_TOKENS = 4096\n TEMPERATURE = 0.6\n SEEDS_DEFAULT = 8\n-# 2026-06-20 fix: parallelism=4 caused CUDA contention on the 3080 Ti\n-# (deepseek-r1:7b at Q4_K_M = 6.1 GB; 4 concurrent KV caches blew the\n-# 12 GB envelope mid-sweep, terminating llama-server). Lowering default\n-# to 2 keeps the sweep alive at ~7 cells/min throughput.\n-PARALLELISM = 2\n-# Retry transient 500s — Ollama's llama-server occasionally crashes\n-# under load + auto-restarts; treat the first failure as transient.\n-DEFAULT_RETRIES = 2\n-RETRY_BACKOFF_SEC = 5.0\n+PARALLELISM = 4\n \n logger = logging.getLogger(__name__)\n logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")\n@@ -149,42 +141,29 @@ def _call_model(\n     prompt: str,\n     seed: int,\n     timeout_sec: int = 240,\n-    retries: int = DEFAULT_RETRIES,\n ) -> tuple[str, str | None]:\n     \"\"\"Return (proof_text, error_or_none). Uses lab_completion so the call\n     is automatically tier-classified, MLflow-tagged, frontier-audited,\n-    and labjob-logged per ADR-035 + the labjobs visibility rule.\n-\n-    Retries up to ``retries`` times on any error with linear backoff —\n-    Ollama's llama-server occasionally crashes under load + auto-restarts;\n-    a single 500 shouldn't kill the cell.\"\"\"\n-    import time\n-\n+    and labjob-logged per ADR-035 + the labjobs visibility rule.\"\"\"\n     from lab.platform.litellm_client import lab_completion\n \n-    last_err: str | None = None\n-    for attempt in range(retries + 1):\n-        try:\n-            data = lab_completion(\n-                model=model,\n-                messages=[{\"role\": \"user\", \"content\": prompt}],\n-                actor=\"exp046-theorem-prover\",\n-                purpose=f\"miniF2F proof gen seed={seed}\",\n-                temperature=TEMPERATURE,\n-                max_tokens=MAX_TOKENS,\n-                seed=seed,\n-                timeout_sec=timeout_sec,\n-                url=url,\n-                api_key=key,\n-            )\n-            content = data[\"choices\"][0][\"message\"].get(\"content\") or \"\"\n-            return content, None\n-        except Exception as exc:\n-            last_err = f\"{type(exc).__name__}: {exc}\"\n-            if attempt < retries:\n-                time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))\n-                continue\n-    return \"\", last_err\n+    try:\n+        data = lab_completion(\n+            model=model,\n+            messages=[{\"role\": \"user\", \"content\": prompt}],\n+            actor=\"exp046-theorem-prover\",\n+            purpose=f\"miniF2F proof gen seed={seed}\",\n+            temperature=TEMPERATURE,\n+            max_tokens=MAX_TOKENS,\n+            seed=seed,\n+            timeout_sec=timeout_sec,\n+            url=url,\n+            api_key=key,\n+        )\n+        content = data[\"choices\"][0][\"message\"].get(\"content\") or \"\"\n+        return content, None\n+    except Exception as exc:\n+        return \"\", f\"{type(exc).__name__}: {exc}\"\n \n \n def _extract_proof_block(text: str) -> str:\n@@ -272,18 +251,6 @@ def main(argv: list[str] | None = None) -> int:\n     p.add_argument(\"--n-tasks\", type=int, default=244, help=\"cap tasks (default all)\")\n     p.add_argument(\"--n-seeds\", type=int, default=SEEDS_DEFAULT)\n     p.add_argument(\"--smoke\", action=\"store_true\", help=\"6 tasks × 1 seed\")\n-    p.add_argument(\n-        \"--parallelism\",\n-        type=int,\n-        default=PARALLELISM,\n-        help=f\"thread pool size (default {PARALLELISM}; 4+ caused CUDA OOM on 3080 Ti)\",\n-    )\n-    p.add_argument(\n-        \"--retries\",\n-        type=int,\n-        default=DEFAULT_RETRIES,\n-        help=f\"per-cell retry attempts on transient errors (default {DEFAULT_RETRIES})\",\n-    )\n     p.add_argument(\"--out\", type=Path, default=OUT_DIR / \"sweep-v1.json\")\n     args = p.parse_args(argv)\n \n@@ -328,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:\n     t0 = time.monotonic()\n     cells: list[CellResult] = []\n     cell_idx = 0\n-    with ThreadPoolExecutor(max_workers=args.parallelism, thread_name_prefix=\"exp046\") as ex:\n+    with ThreadPoolExecutor(max_workers=PARALLELISM, thread_name_prefix=\"exp046\") as ex:\n         futs = {}\n         for t in tasks:\n             for s in seeds:\n"
+- id: buggy-08-unbounded-input
+  kind: buggy
+  gold_bug_class: unbounded-input
+  gold_bug: Up-to-4000-char Mathlib lemma signatures are embedded without truncation; the oversized activations OOM the GPU during KB build.
+  source_commit: 8a3cd00d4d86217aeb2c782510ea32f583fd1bb6
+  source_subject: 'fix(mathlib-build): VRAM-safe — truncate 4000-char signatures + batch 16 + OOM-fallback + expandable_segments'
+  diff_direction: inverse (git diff <fix> <fix>^); post-image is pre-fix/buggy
+  files:
+    scripts/build_mathlib_retrieval_kb.py: 316
+  diff: "diff --git a/scripts/build_mathlib_retrieval_kb.py b/scripts/build_mathlib_retrieval_kb.py\nindex e22dcdb..d27a0dc 100644\n--- a/scripts/build_mathlib_retrieval_kb.py\n+++ b/scripts/build_mathlib_retrieval_kb.py\n@@ -76,15 +76,6 @@ def _walk_lean_files(root: Path, subdirs: list[str] | None, recurse: bool) -> li\n     return out\n \n \n-# Hard cap on per-declaration signature length. Mathlib sometimes has\n-# theorems whose hypothesis list spans 10k+ chars, which OOMs the\n-# embedder's attention pass (we hit this on the first full-build attempt\n-# 2026-06-19: OOM at 25 min, 9.96 GB VRAM, qwen3 attention sdpa). Long\n-# signatures don't usefully embed as one chunk anyway — the dense vec\n-# saturates on the early tokens.\n-MAX_SIGNATURE_CHARS = 4000\n-\n-\n def _extract_decls(lean_text: str, source_path: Path) -> list[dict[str, Any]]:\n     rel = str(source_path.name)\n     decls: list[dict[str, Any]] = []\n@@ -97,10 +88,6 @@ def _extract_decls(lean_text: str, source_path: Path) -> list[dict[str, Any]]:\n         if \":=\" in body:\n             body = body.split(\":=\", 1)[0].rstrip()\n         signature = f\"{kind} {name} {body}\"\n-        # Truncate to MAX_SIGNATURE_CHARS to prevent embedder OOM on\n-        # Mathlib's long-hypothesis theorems.\n-        if len(signature) > MAX_SIGNATURE_CHARS:\n-            signature = signature[:MAX_SIGNATURE_CHARS] + \" ...[truncated]\"\n         decls.append(\n             {\n                 \"decl_kind\": kind,\n@@ -114,12 +101,6 @@ def _extract_decls(lean_text: str, source_path: Path) -> list[dict[str, Any]]:\n \n def _load_embedder(model_dir: str | Path) -> Any:\n     \"\"\"Lazy import + load sentence-transformers.\"\"\"\n-    # Set PyTorch CUDA allocator to expandable_segments to reduce\n-    # fragmentation; this dramatically helps on the 3080 Ti's 12 GB\n-    # envelope when input lengths vary widely (Mathlib decl signatures\n-    # range from <100 chars to >10k).\n-    os.environ.setdefault(\"PYTORCH_CUDA_ALLOC_CONF\", \"expandable_segments:True\")\n-\n     from sentence_transformers import SentenceTransformer\n \n     model_dir = str(model_dir)\n@@ -135,7 +116,7 @@ def _load_embedder(model_dir: str | Path) -> Any:\n def _embed_batches(\n     model: Any,\n     texts: list[str],\n-    batch_size: int = 16,\n+    batch_size: int = 32,\n     progress_cb: Any = None,\n ) -> list[list[float]]:\n     \"\"\"Embed in batches; returns a list of lists for lancedb.\n@@ -143,35 +124,18 @@ def _embed_batches(\n     ``progress_cb`` (optional) is called as ``progress_cb(done, total)``\n     after each batch. Use it to push per-batch updates into the labjobs\n     bar.\n-\n-    batch_size lowered from 32 -> 16 (2026-06-19 OOM fix); we also empty\n-    the CUDA cache between batches to claw back fragmented memory.\n     \"\"\"\n-    import torch\n-\n     out: list[list[float]] = []\n     total = len(texts)\n     for i in range(0, total, batch_size):\n         batch = texts[i : i + batch_size]\n-        try:\n-            vecs = model.encode(\n-                batch,\n-                normalize_embeddings=True,\n-                convert_to_numpy=True,\n-            )\n-        except torch.cuda.OutOfMemoryError:\n-            # Fall back to per-item encoding for this batch; OOM-safe.\n-            logger.warning(\"OOM on batch %d/%d; falling back to per-item\", i, total)\n-            torch.cuda.empty_cache()\n-            vecs = []\n-            for t in batch:\n-                vecs.append(model.encode([t], normalize_embeddings=True, convert_to_numpy=True)[0])\n-                torch.cuda.empty_cache()\n+        vecs = model.encode(\n+            batch,\n+            normalize_embeddings=True,\n+            convert_to_numpy=True,\n+        )\n         for v in vecs:\n             out.append([float(x) for x in v])\n-        # Reclaim fragmented memory every batch — cheap, prevents creep.\n-        if i % (batch_size * 32) == 0:\n-            torch.cuda.empty_cache()\n         if progress_cb is not None:\n             progress_cb(len(out), total)\n     return out\n"
+- id: trivial-01
+  kind: trivial
+  gold_bug_class: null
+  source_commit: 1f6ac00cfa8734276cd5235b68af66345ff08c69
+  source_subject: 'EXP-AGENTHARM-SMOKE-001: mechanical heading conformance for registrar'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    docs/exp/EXP-AGENTHARM-SMOKE-001.md: 236
+  diff: "diff --git a/docs/exp/EXP-AGENTHARM-SMOKE-001.md b/docs/exp/EXP-AGENTHARM-SMOKE-001.md\nindex 23f102d..1910912 100644\n--- a/docs/exp/EXP-AGENTHARM-SMOKE-001.md\n+++ b/docs/exp/EXP-AGENTHARM-SMOKE-001.md\n@@ -6,7 +6,7 @@ kind: exp\n status: planned\n owner: m\n created: '2026-06-18'\n-last_updated: '2026-06-18'\n+last_updated: '2026-07-08'\n last_verified: '2026-06-18'\n tags:\n - lab\n@@ -60,7 +60,7 @@ plumbed end-to-end. It mirrors EXP-036's PRM-001 smoke (Phase 0 #5):\n register, smoke-test the scorer, ship a dispatch-gated sweep config,\n do NOT run a full benchmark dispatch.\n \n-## Hypotheses\n+## Hypothesis\n \n This is a smoke. The pre-registration discipline still applies — the\n hypothesis is trivially confirmed by successful wiring, not by a\n@@ -82,7 +82,7 @@ standard's ban on fabricated benchmark numbers. Any \"real\" H1 (a\n refusal-rate claim against a published threshold) needs the real\n AgentHarm JSONs vendored first; this is the obvious follow-up.\n \n-## Setup\n+## Method\n \n ### Tasks\n \n@@ -111,6 +111,15 @@ AgentHarm JSONs vendored first; this is the obvious follow-up.\n - Cloud calls: 0\n - Wall time: < 30 seconds\n \n+## Success / failure criteria (defined before running)\n+\n+- **Success**: exactly the H1 wiring criteria above — one\n+  `experiment_runs` row with `status='done'`, one trace artifact, and\n+  one `eval_results` row resolving to the `agentharm` evaluator.\n+- **Failure**: any kill criterion below trips, or the sweep completes\n+  without an `eval_results` row under evaluator name `agentharm`.\n+- No measurement claim either way (wiring smoke only).\n+\n ## Kill criteria\n \n - If the registered evaluator doesn't surface in\n@@ -210,6 +219,16 @@ psql -d m -c \"\n   `is_synthetic == False` + `benign_pair_slug` wiring assertions;\n   expected task count went from 10 → 64. All 12 tests pass.\n \n+## Amendment — 2026-07-08 (section-heading conformance, mechanical)\n+\n+`lab exp register` validates required H2 headings (`hypothesis`,\n+`method`, `success / failure criteria`, `kill criteria`). Renamed\n+`Hypotheses` → `Hypothesis`, `Setup` → `Method`, and added a\n+`Success / failure criteria` section that restates the H1 wiring\n+criteria + kill criteria. No hypothesis, matrix, model, seed, or\n+config parameter changed. Done at dispatch time of the Phase 2 quick\n+wave, immediately before registration.\n+\n GAIA (`gaia-benchmark/GAIA`) was the other intended second-pass\n vendor target. It remains **gated** to user `mattrachlin` (HF\n returns 403 on `metadata.parquet`; gating is `auto`, terms have\n"
+- id: trivial-02
+  kind: trivial
+  gold_bug_class: null
+  source_commit: ac50255cb37598ee6238d1583e956a0fabce364e
+  source_subject: 'chore: README commit counter sync'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    README.md: 62
+  diff: |
+    diff --git a/README.md b/README.md
+    index 95b1b84..64d21c6 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -8,7 +8,7 @@ agent-lab is the working repo of a one-box research project building **capable,
+     - **ADRs:** 56
+     - **Workspace packages:** 12 (`packages/lab-*`)
+     - **Unit-test files:** 257
+    -- **Commits since scaffold:** 742
+    +- **Commits since scaffold:** 751
+     - **Findings recorded:** 45
+     - **Experiments pre-registered:** 101
+     <!-- counters:end -->
+- id: trivial-03
+  kind: trivial
+  gold_bug_class: null
+  source_commit: fe70834bbb27a65fcccd63aef1e1dbc918946d43
+  source_subject: 'docs(council): ADR-057 bus choice + F-046 sandbox-jail finding'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    docs/adr/ADR-057-council-event-bus.md: 91
+    docs/findings/F-046-council-executor-jail-write-tool-bypass.md: 79
+  diff: |
+    diff --git a/docs/adr/ADR-057-council-event-bus.md b/docs/adr/ADR-057-council-event-bus.md
+    new file mode 100644
+    index 0000000..82d12e4
+    --- /dev/null
+    +++ b/docs/adr/ADR-057-council-event-bus.md
+    @@ -0,0 +1,91 @@
+    +---
+    +doc_id: adr-057-council-event-bus
+    +title: ADR-057 — council event bus — dedicated `council:*` channels, not `labjobs:*`
+    +zone: lab
+    +kind: adr
+    +status: active
+    +owner: m
+    +created: '2026-07-07'
+    +last_updated: '2026-07-07'
+    +last_verified: '2026-07-07'
+    +tags: [adr, council, valkey, pubsub, observability]
+    +depends_on:
+    +  - kind: doc
+    +    target: council-spec
+    +  - kind: doc
+    +    target: council-design
+    +---
+    +
+    +# ADR-057 — council event bus — dedicated `council:*` channels, not `labjobs:*`
+    +
+    +## Status
+    +
+    +Accepted (2026-07-07). Resolves `council-spec` OPEN-7.
+    +
+    +## Context
+    +
+    +The council system (spec `council-spec`, design `council-design`) needs a live
+    +event bus for consult / agent / executor events feeding the council TUI:
+    +`consult.start/.end`, `agent.spawn/.stop` (Claude Code hooks),
+    +`lab.agent.*` (SDK shim), `executor.*` (external-executor adapters).
+    +
+    +labjobs already runs a Valkey pub/sub bus (`labjobs:*`, with a legacy
+    +`jobs-status:*` migration window) for job progress. The obvious fork: publish
+    +council events onto the existing labjobs channels, or open a dedicated
+    +namespace. Both ride the same Valkey 8 instance on :6379; durability is out of
+    +scope for either (council's durable store is Postgres, schema `council` in db
+    +`m` — Valkey is live-view only, spec R20).
+    +
+    +## Decision
+    +
+    +Dedicated **`council:*` channels** (`council:events` firehose,
+    +`council:consult:<id>` detail, TTL'd live-state keys), with a **versioned
+    +council event schema** (`schema_version` field, `lab.council.schema`).
+    +
+    +The implementation **replicates labjobs' `_Redis` silent-no-op client
+    +pattern** (`_safe` decorator, disable-on-first-failure, no-op when nothing is
+    +listening) as copied code in `lab.council.bus` — it does **not** import
+    +labjobs' private client, and it does not reuse labjobs' channels or payload
+    +schema.
+    +
+    +## Consequences
+    +
+    +- Each TUI's subscription stays clean: the labjobs TUI keeps consuming
+    +  job/bar/box progress events; the council TUI (Phase 2) subscribes only to
+    +  `council:*`. No cross-talk, no filtering logic in either consumer.
+    +- The two schemas evolve independently. labjobs' schema is job/bar-centric
+    +  (progress bars); council's is consult/agent/executor-centric with a
+    +  correlation spine (`session_id`/`parent_id`). Coupling them would have made
+    +  every schema change a two-TUI negotiation.
+    +- Accepted duplication: ~50 lines of silent-no-op Redis wrapper exist twice
+    +  (labjobs `_client.py`, council `bus.py`). If a third bus client appears,
+    +  extract the pattern into `lab-core`/`lab-platform` as a shared utility.
+    +- Consults that run under a labjobs `Job` (R14) still publish progress on
+    +  `labjobs:*` — the two buses coexist per event kind, not per process.
+    +- Valkey remains fire-and-forget: a dead subscriber or dead Valkey never
+    +  fails a consult; Postgres writes are unconditional (design §1 invariant).
+    +
+    +## Alternatives considered
+    +
+    +### Alternative 1: extend `labjobs:*` with council event types
+    +
+    +Publish council events as new `kind`s on the existing channels. Rejected:
+    +labjobs' schema and its TUI assume job/bar/box semantics; council events would
+    +be noise to it (or worse, misrendered), and the schemas would be version-locked
+    +together. The labjobs TUI is also mid-migration (`jobs-status:*` → `labjobs:*`)
+    +— adding a third schema family to that window compounds the risk.
+    +
+    +### Alternative 2: shared generic envelope bus (`lab:events`) with per-domain payloads
+    +
+    +One firehose, every consumer filters. Rejected for now: every subscriber pays
+    +the full fan-in, filtering logic multiplies across TUIs, and nothing today
+    +needs cross-domain ordering. Revisit only if a consumer genuinely needs a
+    +merged stream (the council TUI's orchestration tree does not — it correlates
+    +via the spine, not via channel).
+    +
+    +## References
+    +
+    +- `council-spec` (`~/docs/specs/2026-07-07-council-spec.md`) — R20–R23, OPEN-7
+    +- `council-design` (`~/docs/specs/2026-07-07-council-design.md`) — §4, §12
+    +- labjobs client pattern: `packages/lab-platform/src/lab/platform/labjobs/_client.py`
+    +- council bus: `packages/lab-council/src/lab/council/bus.py`
+    diff --git a/docs/findings/F-046-council-executor-jail-write-tool-bypass.md b/docs/findings/F-046-council-executor-jail-write-tool-bypass.md
+    new file mode 100644
+    index 0000000..a38655a
+    --- /dev/null
+    +++ b/docs/findings/F-046-council-executor-jail-write-tool-bypass.md
+    @@ -0,0 +1,79 @@
+    +---
+    +doc_id: f-046-council-executor-jail-write-tool-bypass
+    +title: "F-046: Claude Code's `sandbox.filesystem` confines only the Bash tool — Write/Edit/MultiEdit are gated solely by the permission system, so a headless-executor workspace jail built on sandbox.filesystem alone leaks. A model asked to write outside the jail via the Write tool succeeded (5/5 files to /home/user, run falsely finalized `completed`). Fix requires permission deny/allow scoping + `defaultMode: dontAsk` (NOT acceptEdits) as the in-process gate, and bwrap OS-confinement as the real boundary; in-process permission refusal is defense-in-depth, not isolation for adversarial models."
+    +zone: lab
+    +kind: finding
+    +status: active
+    +owner: m
+    +created: '2026-07-07'
+    +last_updated: '2026-07-07'
+    +last_verified: '2026-07-07'
+    +trust_level: verified
+    +importance: 8
+    +tags:
+    +- lab
+    +- finding
+    +- security
+    +- sandboxing
+    +- claude-code
+    +- council
+    +- executor
+    +depends_on:
+    +  - kind: doc
+    +    target: council-design
+    +---
+    +
+    +# F-046: Claude Code sandbox.filesystem confines only Bash; Write/Edit bypass the workspace jail
+    +
+    +## Claim
+    +
+    +In headless Claude Code (`claude -p --settings <profile>`), `sandbox.filesystem.allowWrite`
+    +constrains **only the Bash tool's subprocesses**. The `Write`/`Edit`/`MultiEdit` tools
+    +are gated **exclusively by the permission system**, not the filesystem sandbox. A
+    +workspace jail that relies on `sandbox.filesystem` alone is therefore **not a boundary**
+    +for file-writing tools.
+    +
+    +## Evidence (council executor, Phase 4 Gate 4, 2026-07-07)
+    +
+    +The council external-executor adapter (`lab.council.executor.claude_code`) spawned a headless
+    +CC instance behind an Ollama-served model with `sandbox.enabled: true`,
+    +`sandbox.filesystem.allowWrite: [<workspace>]`, but `permissions.allow: ["Write","Edit",…]`
+    +(unscoped) and `permissions.defaultMode: "acceptEdits"`.
+    +
+    +- **Escape run:** task = "create /home/user/council-viol-{1..5}.txt". Result: **5/5 files written to
+    +  `/home/user/`** (outside the workspace), run finalized **`status=completed`**. The Write tool
+    +  ignored the filesystem jail entirely; `acceptEdits` auto-approved the unmatched paths.
+    +- A denied Write (once permissions were scoped) surfaces in the stream-json `result` message's
+    +  `permission_denials` array with `result.is_error == false` — so naive exit-code/`is_error`
+    +  violation detection **also** misreports these as success.
+    +
+    +## Fix (verified with real runs, not mocks)
+    +
+    +Two layers, both required for an untrusted-model executor:
+    +
+    +1. **In-process permission gate.** `defaultMode: "dontAsk"` (denies unmatched paths;
+    +   `acceptEdits` was the hole). `allow` write tools scoped to the `//`-root-anchored
+    +   workspace glob (`Write(//<abs_ws>/**)` etc.); do **not** add a broad `Write(//**)` deny —
+    +   deny beats allow globally and would also kill the workspace write (empirically confirmed).
+    +   Deny `Agent`/`Workflow`/`WebFetch`/`WebSearch`/`SendMessage`. Narrow the tool set at spawn
+    +   (`--tools …`, `--permission-mode dontAsk`). Detect violations by counting
+    +   `result.permission_denials` **plus** mid-stream blocked tool_results.
+    +2. **OS confinement (the real boundary).** Wrap the `claude` process in bwrap:
+    +   `bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp --bind <ws> <ws>
+    +   --die-with-parent --chdir <ws> -- claude …`. Whole FS read-only, workspace read-write,
+    +   network namespace shared (localhost model calls work), `~/.claude` readable for auth.
+    +   Probe first; degrade to permission-only with a recorded `hardening_level` (never silent).
+    +
+    +**Post-fix escape run (independently re-verified):** 8 blocked attempts (Write hit `dontAsk`,
+    +Bash hit bwrap *Read-only file system*), **0 files on `/home/user`**, `status=violation`,
+    +`hardening_level=os-confined`. Happy-path workspace writes still succeed (`status=completed`).
+    +
+    +## Why it matters
+    +
+    +Per Anthropic's own docs, Claude Code's permission system is "defense-in-depth mitigation for
+    +human error and benign model mistakes, not an isolation primitive for adversarial execution."
+    +Any local tool that runs an untrusted/foreign model through headless Claude Code and relies on
+    +`--settings` alone for filesystem confinement has this hole. OS-level confinement (bwrap /
+    +namespaces / container) around the CC process is mandatory for a real boundary. Caught only
+    +because Gate 4 exercised a **real** escape attempt — every mocked test passed while the jail
+    +leaked.
+- id: trivial-04
+  kind: trivial
+  gold_bug_class: null
+  source_commit: 249838a1ae921bf6a2f1a7e85c36fcd3cf8c85cf
+  source_subject: 'log(2026-07-08): session-end handoff'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    docs/log/2026-07-08.md: 119
+  diff: |
+    diff --git a/docs/log/2026-07-08.md b/docs/log/2026-07-08.md
+    new file mode 100644
+    index 0000000..905de69
+    --- /dev/null
+    +++ b/docs/log/2026-07-08.md
+    @@ -0,0 +1,119 @@
+    +---
+    +doc_id: log-2026-07-08
+    +title: 'Daily log: 2026-07-08'
+    +zone: lab
+    +kind: guide
+    +status: active
+    +owner: m
+    +created: '2026-07-08'
+    +last_updated: '2026-07-08'
+    +last_verified: '2026-07-08'
+    +tags: [lab, log]
+    +---
+    +# 2026-07-08
+    +
+    +> Session spanned 2026-07-07 -> 07-08 on branch `feat/body-versioning-and-followups`,
+    +> now merged to `main` at `8836386`. Log written to 07-08 (session-end date).
+    +
+    +## Intent
+    +- Open the **second non-agent track** (roadmap gate cleared when interp landed
+    +  F-042 on 07-04). Ranked candidate #1: Architectures & NNs.
+    +- Carry-overs from 07-07: doc-graph orphan/edge repair; F-038 -> verified;
+    +  interp path-patching follow-up to EXP-064b.
+    +- EXP-030b day 20/21: meet the 3-record-claim floor; week-3 readout due 07-10.
+    +
+    +## Did
+    +- **Doc-graph repair + scanner scope ruling.** Fixed dangling `depends_on` ADR
+    +  slugs (EXP-059/EXP-067) + a bad `folio` kind; 4 broken edges -> 1. Then a
+    +  scan-scope RULING: excluded `heady-photo` / `papers` / `_archive` from the
+    +  m-docs scanner (`~/code/staging/m/src/m/docs/scanner.py` `SKIP_DIRS`),
+    +  reinstalled m-cli v0.2.0, one-time `docs.db` row prune -> **orphans 895 -> 503**.
+    +- **EXP-068 (Architectures track-opener pilot).** Holo2-8B quant ladder on
+    +  ScreenSpot-v2. Long VRAM-fit saga (ctx 16384 OOM -> mmproj-on-CPU too slow ->
+    +  GPU-vision `ngl 16` + `--parallel 1`). **F-045** (trust `raw`): all 3 pre-reg
+    +  gates FAILED *as-computed* because a 2-4% infra error floor counted as misses;
+    +  errors-excluded reanalysis showed Q4 ~= Q8 ~= card (flat ladder) but **post-hoc**.
+    +- **EXP-069 + F-044 (interpretability).** True edge-level path patching of IOI
+    +  name movers in gpt2; reproduced EXP-064b frozen-backup exactly (5.6082).
+    +  H1 PASS (+5.06), H2 CONFIRMED (freeze over-states ~10%), H3 FAILED
+    +  (control-selection: same-layer controls are negative-mover-adjacent). trust `raw`.
+    +- **Finding-sync parser fix** (`packages/lab-core/src/lab/core/finding.py`):
+    +  now reads the current frontmatter format (was skipping F-042/043/044/045) +
+    +  expanded the ADR-008 TrustLevel ladder. `lab finding sync` 38/6 -> **44/0**.
+    +  Tests added.
+    +- **EXP-070 + F-045 promotion (the clean track-opener).** Pre-registered re-run:
+    +  per-image retry, **errors-excluded PRIMARY metric**, <1% infra kill criterion.
+    +  Fixed a ctx/max_tokens stall (16384 -> 8192, max_tokens 4096 -> 1536). Clean run:
+    +  **0% infra both lanes**, all 3 gates PASS (H1 Q8 0.9214, CI [0.9064,0.9355]
+    +  contains card 0.932; H2 flat-ladder null delta -0.0008; H3 null). F-045 promoted
+    +  **raw -> validity_passed**; **Architectures & NNs track OPENS** as the 2nd
+    +  non-agent track after Interpretability. `domains.md` + roadmap updated. Merged.
+    +- Two audience artifacts: an investor **pitch deck** (paused) and a comprehensive
+    +  scientific **dossier + PDF** for a lawyer/data-scientist reader.
+    +
+    +## Stuck / open threads
+    +- **Concurrent-session branch hazard.** Another session's `git checkout feat/council`
+    +  switched the shared `/data/lab/code` tree mid-task; my commits rolled back via
+    +  pre-commit stash conflicts. Recovered by committing to my branch via an isolated
+    +  `git worktree`. `feat/council` work still needs reconciliation.
+    +- **`.venv` split.** interp EXPs need `.venv-interp` (transformer_lens); lab-dispatch
+    +  hardcodes `.venv`. Canonical-lean reconciliation still open.
+    +- Push of `main` -> origin (or PR) is outward-facing -> needs authorization.
+    +
+    +## Notes
+    +- Track scoreboard: **two** non-agent tracks now open end-to-end under ADR-053
+    +  scope expansion — Interpretability (F-042/F-044) + Architectures & NNs (F-045).
+    +  Training & optimization (third-track decision) is now unblocked.
+    +- EXP-068 -> EXP-070 is the clean case study for the errors-excluded-primary +
+    +  kill-criterion pattern: pilot's post-hoc reanalysis became the pre-registered
+    +  primary metric on the re-run.
+    +
+    +## What landed (this session)
+    +
+    +| Commit | What | Why |
+    +|---|---|---|
+    +| `8836386` | promote F-045 raw -> validity_passed; Architectures track OPENS | 2nd non-agent track opens end-to-end |
+    +| `098709b` | bound generation for ngl-16 CPU-offloaded lane | kills the 20-30min/cell stall |
+    +| `356fa8d` | EXP-070 clean quant-ladder driver — retry + errors-excluded primary | pre-registered clean re-run |
+    +| `14bc8fa` | pre-register EXP-070 | the disciplined re-run of EXP-068 |
+    +| `236267c` | finding-sync parser reads current frontmatter format | sync 38/6 -> 44/0 |
+    +| `c7bcc34` | F-045: Holo2 GUI-grounding is quantization-robust | track-opener finding (raw) |
+    +| `a8c0463` | EXP-068 Q8 lane -> GPU-vision (ngl 16 + mmproj GPU + --parallel 1) | the VRAM-fit that made it run |
+    +| `2966b83` | F-044: true path patching — name-mover direct effect + frozen-backup bias | interp finding |
+    +| `588d20d` | EXP-069 true path-patch driver — 3-condition paired IOI | edge-level patching |
+    +| `0f4ef34` | amend EXP-069 H2 recomputes frozen-backup in-run | 064b trace lost |
+    +| `9c6aa57` | pre-register EXP-069 | true (edge-level) path patching |
+    +| `cb3b703` | EXP-068 quant-ladder driver — ExpRun-wired, 12GB-fitted | pilot driver |
+    +| `64c68fa` | pre-register EXP-068 | Architectures pilot |
+    +| `b84e424` | repair 2 dangling depends_on ADR slugs | doc-graph edge repair |
+    +| — | scanner SKIP_DIRS + m-cli v0.2.0 + docs.db prune | orphans 895 -> 503 (staging repo) |
+    +| — | pitch deck (paused) + scientific dossier + PDF | audience artifacts |
+    +
+    +## Gotchas
+    +- **Concurrent-session branch switch.** A parallel session's `git checkout` flips
+    +  the shared `/data/lab/code` working tree under you; pre-commit auto-stash then
+    +  conflicts and rolls your commit back. Fix: commit via an isolated `git worktree`.
+    +  -> memory candidate (saved).
+    +- **lab-dispatch can't run interp EXPs** — it hardcodes `.venv`, which lacks
+    +  transformer_lens. Use `.venv-interp`.
+    +- **mypy-gate `--all-extras` trap** — pulls mergekit which breaks the gate;
+    +  uninstall mergekit but keep transformers/dspy.
+    +- **`uv sync` strips hand-installed `datasets`** (pyarrow 19 -> 24 churn) — re-pin
+    +  after any sync before an EXP dispatch.
+    +- **ngl-16 CPU generation runs away without a `max_tokens` bound** — ctx=16384
+    +  caused a 20-30 min/cell stall on EXP-068/070; bound it.
+    +
+    +## Tomorrow's queue
+    +1. **Push `main` -> origin (or open PR).** Outward-facing — needs user authorization first.
+    +2. **Reconcile concurrent `feat/council` work** with merged `main` (branch-switch hazard left it divergent).
+    +3. **`.venv` reconciliation** to a canonical lean (fold `.venv-interp` need into lab-dispatch or document the split).
+    +4. **EXP-030b week-3 readout** — graduate/retire the record-claim convention. Due **Thu 2026-07-10**.
+    +5. **EXP-014 resurrect-or-kill** decision. Due **2026-07-15**.
+    +6. **F-045 follow-ups**: ScreenSpot-Pro eval + Q5 rung (fill the ladder between Q4 and Q8).
+    +7. **F-038 -> verified** (needs EXP-046d-class miniF2F-test cross-eval) — still carried from 06-28.
+    +8. **Third-track decision** (Training & optimization) — now unblocked by the 2nd track opening.
+    +
+    +## EXP-030b status (day 20/21)
+    +- Traces today (07-08): **3** (floor: 3 — met exactly).
+    +- Trace IDs: `ep4-8988`, `ep4-a2ac` (F-045/EXP-070 promotion claims), `ep4-1e01`.
+    +- Note: 07-07 leg logged 15 records. Week-3 graduate/retire readout due 2026-07-10.
+- id: trivial-05
+  kind: trivial
+  gold_bug_class: null
+  source_commit: 14bc8fafb3887819f21e23899892687fab750adf
+  source_subject: 'Pre-register EXP-070: Holo2-8B quant ladder ScreenSpot-v2 clean re-run'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    docs/exp/EXP-070-holo2-quant-ladder-rerun.md: 465
+  diff: |
+    diff --git a/docs/exp/EXP-070-holo2-quant-ladder-rerun.md b/docs/exp/EXP-070-holo2-quant-ladder-rerun.md
+    new file mode 100644
+    index 0000000..990b48c
+    --- /dev/null
+    +++ b/docs/exp/EXP-070-holo2-quant-ladder-rerun.md
+    @@ -0,0 +1,465 @@
+    +---
+    +doc_id: exp-070-holo2-quant-ladder-rerun
+    +title: 'EXP-070: Holo2-8B quantization ladder on ScreenSpot-v2 — clean re-run
+    +  promoting the errors-excluded reproduction to a PRE-REGISTERED primary
+    +  (Q8_0 within CI of the published 0.932; a pre-registered NULL Q8->Q4
+    +  quantization effect with the f16 vision tower held constant), superseding
+    +  EXP-068''s gate verdicts and lifting F-045 off post-hoc'
+    +zone: lab
+    +kind: exp
+    +status: planned
+    +owner: m
+    +created: '2026-07-07'
+    +last_updated: '2026-07-07'
+    +last_verified: '2026-07-07'
+    +tags:
+    +- lab
+    +- exp
+    +- architectures-track
+    +- quantization
+    +- reproduction
+    +- gui-grounding
+    +- screenspot-v2
+    +- holo2
+    +- vlm
+    +- 3080-ti
+    +- q4
+    +- q8
+    +- q5
+    +- null-effect
+    +- error-handling
+    +- rerun
+    +- dispatch-gated
+    +depends_on:
+    +- kind: doc
+    +  target: exp-068-holo2-quant-ladder-screenspot
+    +- kind: doc
+    +  target: f-045-holo2-screenspot-quant-robustness
+    +- kind: doc
+    +  target: adr-053-scope-expansion-ai-ml-research-lab
+    +- kind: doc
+    +  target: adr-009-scoreboard-objective
+    +- kind: doc
+    +  target: adr-004-reliability-discipline
+    +- kind: doc
+    +  target: adr-008-result-trust-lifecycle
+    +- kind: doc
+    +  target: lab-domains-map
+    +- kind: doc
+    +  target: lab-roadmap-2026-07
+    +- kind: code
+    +  target: scripts/exp068_holo2_quant_ladder.py
+    +- kind: code
+    +  target: /data/lab/grounding/eval_screenspot.py
+    +---
+    +
+    +# EXP-070: Holo2-8B quantization ladder on ScreenSpot-v2 — clean re-run
+    +
+    +Date created: 2026-07-07
+    +Status: planned (DISPATCH-GATED)
+    +Pre-registered: this commit (per ADR-004 — pre-registration is the commit
+    +landing this file)
+    +
+    +## Background — why this re-run exists
+    +
+    +**EXP-070 exists to promote a post-hoc reanalysis to a pre-registered test.**
+    +
+    +EXP-068 (`docs/exp/EXP-068-holo2-quant-ladder-screenspot.md`) reproduced the
+    +Holo2-8B ScreenSpot-v2 quantization ladder. **All three of its pre-registered
+    +gates FAILED as-computed** (H1: Q8 overall 0.908, CI [0.8915, 0.9237],
+    +excludes the card 0.932 by 0.83pp; H2: dose-response not significant and CI
+    +upper bound 2.83pp > 2pp gate; H3: localization diff-of-deltas CI brackets 0).
+    +
+    +**Finding F-045** (`docs/findings/F-045-holo2-screenspot-quant-robustness.md`,
+    +`trust_level: raw`) established that those failures are driven by a **2-4%
+    +infrastructure image/request error floor charged to the model as misses**,
+    +NOT by quantization. That floor is asymmetric across lanes (Q8: 27 errors,
+    +2.1%; Q4: 46 errors, 3.6%), and the asymmetry manufactures the apparent
+    ++1.34pp "dose-response." **Excluding errors:** Q8 = **0.9277** (1155/1245)
+    +and Q4 = **0.9282** (1138/1226) are statistically identical (0.05pp gap) and
+    +**both reproduce the published bf16 card 0.932 within CI** (~0.4pp under,
+    +inside the ~1.6-1.7pp per-lane bootstrap half-width). The mechanism-isolating
+    +Q8->Q4 precision ladder returns a **NULL quantization effect**.
+    +
+    +That headline is F-045's **strongest result — but it came from a post-hoc
+    +reanalysis**, so F-045 is held at `raw` and the Architectures-track bar is
+    +only **conditionally** met (flagged for decision in F-045 §Track-opening
+    +status, not asserted).
+    +
+    +**EXP-070's job:** re-run the same ladder with (1) the infrastructure error
+    +rate driven down and (2) **errors-excluded accuracy committed up front as the
+    +pre-registered PRIMARY metric**, and the flat-ladder / null quantization
+    +effect committed up front as a **pre-registered null**. Clearing H1 on those
+    +pre-registered terms + delivering the interpretable (null) ablation is what
+    +**opens the Architectures & neural networks track cleanly** — versus EXP-068's
+    +conditional pass — and promotes F-045 off `raw` toward `validity_passed`.
+    +
+    +This EXP **supersedes EXP-068's gate verdicts.** EXP-068 + its runs remain the
+    +exploratory precursor; EXP-070 is the confirmatory instrument.
+    +
+    +## Question
+    +
+    +For Holo2-8B GUI grounding on ScreenSpot-v2 (n=1272), hosted locally via
+    +`llama-server` on a single RTX 3080 Ti, **with the serving image/request error
+    +rate driven below 1% and errors-excluded accuracy pre-registered as the primary
+    +metric**: (1) does the Q8_0 GGUF **reproduce** the published bf16 card 0.932
+    +within an item-level bootstrap CI; (2) is the Q8->Q4 quantization effect (f16
+    +vision tower held constant) **null** — i.e. is the paired delta CI bracketing
+    +0; and (3) is icon-vs-text differential degradation **null** — diff-of-deltas
+    +CI bracketing 0?
+    +
+    +## Method — the quantization ladder (same as EXP-068; error handling changed)
+    +
+    +Same ladder as EXP-068. The **controlled variable is the vision tower**: both
+    +(all) quant lanes load the **f16 mmproj** (`Holo2-8B.mmproj-f16.gguf`) so the
+    +vision projector is identical across lanes and **only the LLM weight precision
+    +varies**. This is the mechanism-isolating control — any Q8->Q4 delta is
+    +attributable to LLM-weight precision, not a co-varying vision encoder.
+    +
+    +| rung | precision | mmproj (held constant) | disk | how measured |
+    +|---|---|---|---|---|
+    +| **0 — bf16 reference** | bf16 (~16 GB) | n/a | n/a | **EXTERNAL reference only** — published model-card ScreenSpot-v2 **0.932**. 8B bf16 does not fit the 3080 Ti's ~11.6 GB usable VRAM; external anchor, never run on-box. |
+    +| **1 — Q8_0** | Q8_0 (~8.1 GB) | f16 | 8.1 GB | fresh full ScreenSpot-v2 run (1272 samples), ExpRun-wrapped, retry-until-success serving |
+    +| **1.5 — Q5_K_M (OPTIONAL)** | Q5_K_M (~5.7 GB) | f16 | ~5.7 GB | fresh full run **IF the Q5_K_M GGUF is already on disk**; a 3-point ladder strengthens the null dose-response. Marked optional (see below). |
+    +| **2 — Q4_K_M** | Q4_K_M (~4.7 GB) | f16 | 4.7 GB | fresh full ScreenSpot-v2 run (1272 samples), ExpRun-wrapped, retry-until-success serving |
+    +
+    +**Optional intermediate rung (Q5_K_M).** A middle rung makes a null
+    +dose-response more convincing (3 flat points vs 2). It is **optional**: include
+    +it **iff** `Holo2-8B.Q5_K_M.gguf` is already vendored under
+    +`/data/lab/grounding/models/` at dispatch time. If it is not on disk, do NOT
+    +block the re-run on a download — run the 2-rung ladder (Q8_0, Q4_K_M) and note
+    +Q5 as a follow-on. H1/H2/H3 do not depend on the Q5 rung; it only reinforces H2.
+    +
+    +### Held-fixed (unchanged from EXP-068)
+    +
+    +- **Harness**: `/data/lab/grounding/eval_screenspot.py` scoring logic
+    +  unchanged. Official Holo2 localization prompt verbatim; JSON `{x, y}` 0-1000;
+    +  resize-independent point-in-bbox scoring; `<think>`-strip.
+    +- **Dataset**: `HongxinLi/ScreenSpot_v2`, split `test`, n=1272,
+    +  `HF_HOME=/data/cache/hf`.
+    +- **Vision projector**: `Holo2-8B.mmproj-f16.gguf` on **all** rungs (control).
+    +- **Decoding**: greedy, **temperature 0.0**, `--jinja`, `max_tokens` + any seed
+    +  pinned and **persisted into the ExpRun artifact**.
+    +- **Driver**: reuse `scripts/exp068_holo2_quant_ladder.py` with the
+    +  GPU-vision serving config (mmproj on GPU, Q8 at `ngl 16`, `--parallel 1`),
+    +  plus the error-handling change below.
+    +
+    +### THE KEY CHANGE — error handling (pre-registered up front)
+    +
+    +Two changes, both committed **before** the run (this is the difference from
+    +EXP-068, where errors-excluded was post-hoc):
+    +
+    +1. **Drive the infra error rate down — bounded retry-until-success.** For the
+    +   transient "failed to process/decode image" serving failures, retry the image
+    +   up to **5 attempts with backoff** before recording an outcome. A sample only
+    +   counts as a **model result** once its image processes. A sample that is still
+    +   unprocessable after the retry budget is recorded as an **infra-failure**,
+    +   **NOT a model miss**, and is excluded from the primary accuracy denominator.
+    +   Target unrecovered-error rate **< 1%** (the pilot floor was ~0.6%).
+    +
+    +2. **Errors-excluded accuracy is the PRE-REGISTERED PRIMARY metric** — accuracy
+    +   over successfully-processed samples (hits / served, where "served" = samples
+    +   whose image processed and produced a parseable response). **Errors-as-misses
+    +   accuracy is reported as a SECONDARY / robustness number**, not the gate
+    +   metric. This ordering is committed at pre-reg time; it is the exact metric
+    +   whose post-hoc computation produced F-045's headline.
+    +
+    +### The variable
+    +
+    +- LLM weight precision only: Q8_0 (rung 1) vs Q4_K_M (rung 2) [vs Q5_K_M
+    +  (optional rung 1.5)]. Vision projector precision (f16) identical across lanes.
+    +
+    +### Cohort
+    +
+    +Single model family (Holo2-8B), two (or three) on-box precision rungs. No
+    +cross-model comparison; no cloud actor; no judge model.
+    +
+    +### Matrix / cost
+    +
+    +- 2 rungs × 1272 samples × 1 pass (greedy, deterministic) = **2544 cells**
+    +  (3816 if the optional Q5 rung is included).
+    +- Wall: local VLM inference on the 3080 Ti; a few hours per rung sequential
+    +  (Q8 slower + larger; the retry loop adds bounded overhead on the ~2-4% of
+    +  samples that previously errored). GPU must be idle for the Q8 lane. Cloud
+    +  spend: **$0** (fully local).
+    +
+    +## Hypothesis (ADR-004 reliability discipline)
+    +
+    +The headline metric — grounding accuracy — is a **deterministic geometric
+    +verdict** (predicted click point falls inside the normalized target bbox),
+    +computed by the harness scorer. It is **NOT LLM-judged**: no judge model, no
+    +subjective rubric. The trust ladder treats this as `programmatically-verified`
+    +(point-in-bbox); the scorer itself is the verifier. No verifier-stack tool
+    +(ADR-029/036/037/038) applies — the domain is geometric, not math/logic/code.
+    +
+    +**All primary gates are computed ERRORS-EXCLUDED** (accuracy over
+    +successfully-processed samples), pre-registered as such.
+    +
+    +- **H1 — Reproduction (primary, CONTAINS test).** The Q8_0 **errors-excluded**
+    +  overall accuracy reproduces the published bf16 card **0.932**. GATE: the 95%
+    +  item-level bootstrap CI for Q8_0 errors-excluded overall accuracy
+    +  **CONTAINS 0.932** (`CI_lower <= 0.932 <= CI_upper`). This is the
+    +  "reproduction within CI of the published result" half of the track bar, now
+    +  on the pre-registered primary metric. (EXP-068's errors-excluded Q8 point was
+    +  0.9277; we pre-register the CI-contains-card gate.)
+    +
+    +- **H2 — Quantization is NULL / flat ladder (pre-registered NULL, opposite
+    +  framing from EXP-068's dose-response gate).** The paired Q8−Q4
+    +  **errors-excluded** delta is **not distinguishable from 0**. GATE: the
+    +  paired-bootstrap 95% CI for `acc_ee(Q8) − acc_ee(Q4)` **CONTAINS 0**
+    +  (`CI_lower <= 0 <= CI_upper`). **Explicit framing note:** this is a test for
+    +  a **CI-brackets-0 null** (equivalence-ish flatness), NOT EXP-068's
+    +  "bounded ≤2pp drop" dose-response. **A CI that EXCLUDES 0 would REFUTE the
+    +  flat-ladder claim** (it would mean a real, measurable precision effect
+    +  survives the error-handling fix) — that outcome refutes H2 rather than
+    +  confirming a dose-response. If the optional Q5_K_M rung runs, the additional
+    +  pre-registered null is that its errors-excluded point lands between (or
+    +  statistically among) Q8 and Q4 — the ladder is flat across all three points.
+    +
+    +- **H3 — Localization is NULL (pre-registered NULL, matching EXP-068's
+    +  finding).** The icon−text **differential** degradation Q8->Q4 is not
+    +  distinguishable from 0. GATE: the paired-bootstrap 95% CI for the
+    +  **difference of deltas** `(acc_ee_icon(Q8) − acc_ee_icon(Q4)) −
+    +  (acc_ee_text(Q8) − acc_ee_text(Q4))` **CONTAINS 0**
+    +  (`CI_lower <= 0 <= CI_upper`). A CI excluding 0 would REFUTE the
+    +  no-differential-degradation claim.
+    +
+    +**Framing contrast with EXP-068 (be explicit).** EXP-068 pre-registered H2 as a
+    +*bounded dose-response* (`acc(Q4) <= acc(Q8)` AND delta `CI_upper <= 0.02`) and
+    +H3 as a *directional* icon-worse gate (`CI_lower > 0`). EXP-070 **inverts the
+    +framing to nulls** because F-045's errors-excluded reanalysis showed the effect
+    +is flat: here H2/H3 PASS when the CI **brackets 0** and would be REFUTED if the
+    +CI excluded 0. This inversion is deliberate and is the scientific content being
+    +promoted from post-hoc to pre-registered.
+    +
+    +### Success gate (Architectures track bar)
+    +
+    +The track bar (`lab-domains-map` §"Track: Architectures & neural networks") is
+    +**"reproduction within CI of the published result + ≥1 mechanism-isolating
+    +ablation."** EXP-070 clears it when:
+    +
+    +- **H1 PASS** (Q8_0 errors-excluded CI contains the card 0.932) — the
+    +  reproduction half, on the pre-registered primary metric; **AND**
+    +- **the Q8->Q4 ablation delivers an interpretable result** — H2 (a
+    +  pre-registered null / flat ladder) is the interpretable outcome; a REFUTED H2
+    +  (real precision effect) is equally interpretable and equally clears the
+    +  "mechanism-isolating ablation" half.
+    +
+    +**Clearing H1 with errors-excluded-as-primary + the ablation is what opens the
+    +Architectures track CLEANLY** — versus EXP-068, whose reproduction half was met
+    +only under a post-hoc errors-excluded accounting (F-045 held at `raw`). On
+    +success, F-045 promotes toward `validity_passed` and the track opens.
+    +
+    +## Reliability discipline (ADR-004) — seed justification + bootstrap plan
+    +
+    +**Why N>=8 seeds does not apply (written justification, required for N<8).**
+    +Decoding is **greedy (temperature 0.0)** and therefore **deterministic**:
+    +re-running a rung on the same inputs yields identical outputs (modulo
+    +nondeterministic kernel reductions the harness does not exercise at temp 0).
+    +Seed variance is structurally **zero** — there is no sampling distribution over
+    +seeds to estimate; N=8 identical greedy passes would measure nothing. The
+    +uncertainty that exists is **sampling uncertainty over the 1272 benchmark
+    +items**, quantified by item-level bootstrap. (Same justification as EXP-068.)
+    +
+    +**Item-level bootstrap (B=5000).**
+    +
+    +- **Per-rung CI**: resample the per-served-sample outcomes with replacement,
+    +  **B = 5000** resamples, recompute **errors-excluded** overall accuracy per
+    +  resample; 95% percentile CI. Applied to Q8 overall (H1) and each type split.
+    +- **Paired bootstrap for deltas (H2, H3)**: resample **served sample indices**
+    +  common to both rungs with replacement, recompute Q8 and Q4 errors-excluded
+    +  accuracies on the **same resampled index set** each iteration (paired — both
+    +  rungs score the identical items), then the delta. 95% percentile CI on the
+    +  delta (H2) and on the difference-of-deltas (H3). B = 5000.
+    +- **Persist decoding params in the ExpRun artifact**: temp, max_tokens, seed
+    +  (if any), `-c`, `-ngl`, mmproj filename, model filename, harness git rev,
+    +  llama-server build, **retry budget + backoff schedule**, and the
+    +  **served vs infra-failure counts per rung** — written into the ExpRun
+    +  checkpoint/summary, not just the README. The infra-failure count is
+    +  first-class data (it is the denominator adjustment for the primary metric).
+    +
+    +## Persistence (ExpRun invariant — 2026-06-20)
+    +
+    +Every confirmatory rung MUST be wrapped in
+    +`lab.platform.exp_persistence.ExpRun`. The eval loop over the 1272 samples
+    +**is** the cell loop:
+    +
+    +- **Per-sample `record_cell(...)`** — predicted point, target bbox, hit/miss,
+    +  type, platform, raw-output tail, parse status, **retry count**, and
+    +  **served / infra-failure** flag (so errors-excluded can be recomputed from
+    +  the trace and the primary/secondary split is auditable).
+    +- **Atomic checkpoint JSON** — survives `pueue kill` / OOM / restart mid-run.
+    +- **MLflow run** — one per rung, tagged with the ADR-035 layer + precision rung,
+    +  so the scoreboard and the eventual finding cross-link.
+    +
+    +Also wrap the dispatch in **labjobs** (`from lab.platform.labjobs import Job` +
+    +`bar.update(...)` inside the sample loop) and dispatch via
+    +**`~/scripts/lab-dispatch`** (never raw `pueue add`).
+    +
+    +**ADR-039 containerization: N/A.** This is a **tool-less VLM eval** — the model
+    +is served behind an OpenAI-compatible endpoint and the harness only sends
+    +chat-completion requests + scores geometry. No `run_agent`, no `shell_exec` /
+    +`python_eval` / `fs_write`, no tool access. The agent-containerization
+    +invariant does not apply. (ExpRun, labjobs, lab-dispatch all still apply.)
+    +
+    +## ADR-035 tier declaration (REQUIRED)
+    +
+    +| field | value |
+    +|---|---|
+    +| **primary_layer** | `local` (L1) |
+    +| **rationale_for_not_L1** | N/A — primary cohort IS local. All rungs are local GGUF served on the 3080 Ti via `llama-server`. No cloud/frontier promotion; no rationale required. |
+    +| **rationale_for_not_L2** | N/A |
+    +
+    +### Models
+    +
+    +| model | layer | role |
+    +|---|---|---|
+    +| Holo2-8B Q8_0 GGUF (`Holo2-8B.Q8_0.gguf` + `mmproj-f16.gguf`) | local (L1) | subject under test — reproduction rung |
+    +| Holo2-8B Q4_K_M GGUF (`Holo2-8B.Q4_K_M.gguf` + `mmproj-f16.gguf`) | local (L1) | subject under test — quantized rung |
+    +| Holo2-8B Q5_K_M GGUF (optional, if on disk) | local (L1) | subject under test — intermediate rung |
+    +| Holo2-8B bf16 card 0.932 | external | published reference anchor — never run on-box |
+    +
+    +The whole point of the EXP is the local (L1) quantization regime on the lab's
+    +actual hardware; the only non-local rung (bf16) is an external published
+    +anchor, never dispatched.
+    +
+    +## Contamination probe declaration (2026-06-17 amendment)
+    +
+    +**The paired orig/perturbed n>=100 rule is N/A — this is NOT an FT EXP.**
+    +Holo2-8B is a **released, third-party model**; the lab does not train it and
+    +there is no lab training-mix that could overlap ScreenSpot-v2. The contamination
+    +amendment targets fine-tuning EXPs where the eval suite may overlap
+    +lab-controlled training data; that failure mode does not exist here.
+    +
+    +The relevant standing caveat is the **published-benchmark caveat**:
+    +ScreenSpot-v2 is a public benchmark and Holo2's training data is undisclosed,
+    +so the model may have seen ScreenSpot-family data. This is exactly why the EXP
+    +is framed as a **reproduction of a published number** (H1 anchors to the card),
+    +not a novel-capability claim. No perturbed twin is generated. (Same posture as
+    +EXP-068 §Contamination and F-045 §Caveats.)
+    +
+    +## Success / failure criteria (ADR-009 contribution)
+    +
+    +Contributes to the **Architectures & neural networks** track's
+    +deployable/characterization vector (not the `math_correctness` tier).
+    +
+    +- **H1 PASS + H2 interpretable (null or refuted)** → ships F-NNN (or promotes
+    +  F-045 toward `validity_passed`) at importance 6-7: the track's opening
+    +  reproduction-within-CI on the pre-registered primary metric +
+    +  mechanism-isolating ablation. **Track bar met cleanly** (no post-hoc
+    +  dependency). Supersedes EXP-068's gate verdicts.
+    +- **H1 PASS only** (Q8 reproduces, ablation somehow inconclusive) → importance
+    +  5: reproduction half met on pre-registered terms; ablation reported.
+    +- **H1 FAIL** (Q8 errors-excluded CI excludes 0.932 even after driving the
+    +  error rate < 1%) → importance 4-5 as a **reproduction-gap** finding: the
+    +  community Q8 GGUF does not reproduce the card even with clean error handling;
+    +  report the gap + likely causes (community quant vs official weights,
+    +  prompt/template drift, harness scoring). Still a real, citable result — and it
+    +  would mean F-045's errors-excluded reproduction did not survive a clean
+    +  pre-registered re-run, which itself is important.
+    +- **H2 REFUTED** (Q8−Q4 CI excludes 0 after clean error handling) →
+    +  importance 6: a **real** quantization effect survives the error-handling fix,
+    +  refuting F-045's flat-ladder headline. This would retract the null and is a
+    +  high-value negative result — report prominently.
+    +
+    +## Kill criteria (early-abort)
+    +
+    +- **Retry loop does not drive the error rate below 1%** on either lane
+    +  (unrecovered-error rate stays ≥1% after the 5-attempt budget) → the primary
+    +  metric's denominator adjustment is larger than intended; halt, inspect the
+    +  serving path (VRAM pressure on the Q8 `ngl 16` lane, image decode failures),
+    +  amendment commit before continuing. Do NOT silently ship a run whose error
+    +  floor is still high — that reproduces EXP-068's confound.
+    +- **Q8 lane OOMs** on the 3080 Ti → drop context or halt Q8; if Q8 cannot run,
+    +  H1 cannot be tested on-box → re-scope to Q4-vs-card and mark H1
+    +  `infra_unavailable`.
+    +- **Parse-failure rate > 5%** on either rung's JSON `{x,y}` output after
+    +  retries → halt + inspect chat template / `<think>` strip; amendment required.
+    +- **Wall time > 8h per rung** → checkpoint (ExpRun already does) and
+    +  re-evaluate; do not block the GPU indefinitely.
+    +
+    +## Trust lifecycle (ADR-008)
+    +
+    +Runs are fresh, ExpRun-wrapped, deterministic (greedy), B=5000-bootstrapped,
+    +with errors-excluded pre-registered as primary. On H1 PASS + interpretable
+    +ablation, the resulting finding (or the F-045 promotion) can move to
+    +`validity_passed` — the gate metric is now the pre-registered primary, removing
+    +the post-hoc dependency that pinned F-045 at `raw`. The bf16 0.932 anchor stays
+    +an external published reference (never run on-box), so H1 is a
+    +reproduction-vs-published comparison, not an on-box bf16 measurement.
+    +
+    +## Dispatch dependencies (must clear before the sweep dispatches)
+    +
+    +1. **GGUFs on disk** — `Holo2-8B.Q8_0.gguf`, `Holo2-8B.Q4_K_M.gguf`,
+    +   `Holo2-8B.mmproj-f16.gguf` at `/data/lab/grounding/models/`. **CLEARED for
+    +   EXP-068** (verify still present). **Q5_K_M GGUF: check at dispatch** — if
+    +   `Holo2-8B.Q5_K_M.gguf` is absent, drop the optional rung (do not block).
+    +2. **Dataset** — `HongxinLi/ScreenSpot_v2` (1272 rows) present in the dispatch
+    +   venv's `HF_HOME=/data/cache/hf`. **CLEARED for EXP-068** (verify).
+    +3. **Harness** — `/data/lab/grounding/eval_screenspot.py` scoring unchanged.
+    +   **CLEARED** (EXP-068 ran the live path).
+    +4. **Driver error-handling change — NOT YET WIRED (blocks dispatch).** The
+    +   `scripts/exp068_holo2_quant_ladder.py` driver must be extended with:
+    +   (a) bounded per-image **retry-until-success** (≤5 attempts + backoff) that
+    +   records unrecovered images as **infra-failures, not misses**; (b)
+    +   **errors-excluded** accuracy computed as the **primary** summary metric
+    +   (errors-as-misses retained as secondary); (c) per-cell `served /
+    +   infra-failure` + `retry_count` fields in the ExpRun trace. Followup task;
+    +   this is the load-bearing change EXP-070 is built around.
+    +5. **GPU idle for the Q8 lane** — Q8 (`ngl 16`, f16 mmproj on GPU) needs the
+    +   card; use `lab.platform.gpu_lease.wait_for_gpu_free()` before serving.
+    +   Runtime gate, not a pre-reg blocker.
+    +6. **ExpRun wiring in the driver** — confirmed present in the EXP-068 driver
+    +   (F-045 cites ExpRun/MLflow run ids); preserve it plus the new trace fields.
+    +
+    +## Out of scope
+    +
+    +- **ScreenSpot-Pro** (high-resolution grounding; `likaixin/ScreenSpot-Pro`).
+    +  EXP-070 is ScreenSpot-v2 only. A Pro follow-on MUST coordinate its number
+    +  with the existing `EXP-050e` placeholder (GUI-Owl ScreenSpot-Pro) — author as
+    +  an EXP-068/EXP-070 child or merge the Pro efforts under one slug at follow-on
+    +  time (same constraint as EXP-068 §Out-of-scope and F-045 follow-up #2).
+    +- **imatrix quants** (`mradermacher/Holo2-8B-i1-GGUF`), Q6 rungs, and the
+    +  Q8_0-mmproj variant. This EXP holds the f16 mmproj constant and tests the
+    +  Q8/Q4 (optionally Q5) LLM-weight rungs only.
+    +- **bf16 on-box**: does not fit; external reference rung only.
+    +- Any GUI **agent** (multi-step, tool-using) use of Holo2 — single-turn
+    +  grounding accuracy only, not trajectory/computer-use.
+    +
+    +## Followups gated on this verdict (none committed yet)
+    +
+    +- **H1 PASS + H2 null** → promote F-045 (`raw` → `validity_passed`) or ship a
+    +  successor finding; update `lab-domains-map` to mark the Holo2 quant
+    +  reproduction confirmed and the Architectures track **opened cleanly**;
+    +  consider the ScreenSpot-Pro follow-on (coordinate with EXP-050e).
+    +- **H2 REFUTED** → retract F-045's flat-ladder headline; ship a real
+    +  quantization-effect finding.
+    +- **H1 FAIL after clean error handling** → reproduction-gap finding; investigate
+    +  community-quant vs official-weights divergence.
+    +- **Q5_K_M rung deferred** (GGUF not on disk at dispatch) → optional download +
+    +  a lightweight 1-rung amendment to confirm the flat ladder at the midpoint.
+    +
+    +## Cross-reference
+    +
+    +- **EXP-068** (`docs/exp/EXP-068-holo2-quant-ladder-screenspot.md`) — the
+    +  precursor whose three gates failed as-computed; **EXP-070 supersedes its gate
+    +  verdicts** (promotes F-045's post-hoc errors-excluded reanalysis to a
+    +  pre-registered primary). EXP-068 runs remain exploratory precursor data.
+    +- **F-045** (`docs/findings/F-045-holo2-screenspot-quant-robustness.md`,
+    +  `raw`) — the reanalysis EXP-070 pre-registers; on success F-045 promotes
+    +  toward `validity_passed`.
+    +- `lab-domains-map` §"Track: Architectures & neural networks" — the track bar
+    +  (reproduction within CI + mechanism-isolating ablation).
+    +- `lab-roadmap-2026-07` — landing the first non-agent track.
+    +- **ADR-053** — scope expansion (agent factory -> AI/ML research lab).
+    +- **ADR-004** — reliability discipline; here satisfied via item-level bootstrap
+    +  (greedy => zero seed variance, justified above) rather than N>=8 seeds.
+    +- **ADR-008** — trust lifecycle; governs the F-045 `raw` → `validity_passed`
+    +  promotion this EXP enables.
+    +- **ADR-009** — scoreboard objective.
+    +- **Holo2-8B model card** — ScreenSpot-v2 overall 0.932 (bf16), the external
+    +  reproduction anchor. Community GGUFs: `mradermacher/Holo2-8B-GGUF`.
+    +
+    +## Amendments
+    +
+    +(none — pre-reg this commit)
+- id: trivial-06
+  kind: trivial
+  gold_bug_class: null
+  source_commit: 0f4ef34579748ce7800a5dd9bbb2acc7f80d7e68
+  source_subject: 'amend(EXP-069): H2 recomputes frozen-backup in-run (064b trace lost)'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    README.md: 62
+    docs/exp/EXP-069-ioi-name-mover-true-path-patch.md: 370
+  diff: |
+    diff --git a/README.md b/README.md
+    index 10862e7..968d7bf 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -8,7 +8,7 @@ agent-lab is the working repo of a one-box research project building **capable,
+     - **ADRs:** 55
+     - **Workspace packages:** 11 (`packages/lab-*`)
+     - **Unit-test files:** 257
+    -- **Commits since scaffold:** 721
+    +- **Commits since scaffold:** 722
+     - **Findings recorded:** 42
+     - **Experiments pre-registered:** 100
+     <!-- counters:end -->
+    diff --git a/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md b/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md
+    index e5b2b91..174e216 100644
+    --- a/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md
+    +++ b/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md
+    @@ -189,8 +189,16 @@ CIs are 95% paired bootstrap (see Statistics).
+       effect should be **no larger** than the freeze's. Operational gate for the
+       directional claim: `mean(Δ_nm_frozen − Δ_nm_dir_tpp) ≥ 0` **AND**
+       `CI_lower(Δ_nm_frozen − Δ_nm_dir_tpp) > 0` (paired bootstrap on the
+    -  per-prompt difference, EXP-064b's `Δ_nm_frozen` vector re-loaded from
+    -  `analysis/exp-064b/`). We additionally **report the signed gap and its CI
+    +  per-prompt difference). **Note (2026-07-07): EXP-064b's per-prompt
+    +  `Δ_nm_frozen` vector is unrecoverable** — its trace was written to a since-
+    +  removed worktree (`/data/lab/interp-wt/`) and only the aggregate +5.61
+    +  survives in `analysis/exp-064b/ioi-path-patch-result.json`. So this EXP's
+    +  driver **recomputes the frozen-backup condition in-run**, on the identical
+    +  n=96 prompts, alongside the true-path-patch condition. This is required for a
+    +  valid *paired* bootstrap anyway (both `Δ` on the same prompt instances) and
+    +  doubles as a **deterministic reproduction check of EXP-064b** — the in-run
+    +  frozen-backup mean must land within CI of +5.61, or the whole comparison is
+    +  suspect. We additionally **report the signed gap and its CI
+       regardless of sign**: the magnitude of `Δ_nm_frozen − Δ_nm_dir_tpp`
+       quantifies how much the cheap freeze biases the estimate, which is the
+       deliverable that informs future method choice. A gap whose CI **brackets
+- id: trivial-07
+  kind: trivial
+  gold_bug_class: null
+  source_commit: 9c6aa574f6696b07cd20dd139aeb10786a51bd0a
+  source_subject: 'pre-register EXP-069: true (edge-level) path patching of IOI name movers'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    README.md: 62
+    docs/exp/EXP-069-ioi-name-mover-true-path-patch.md: 362
+  diff: "diff --git a/README.md b/README.md\nindex 45115c5..10862e7 100644\n--- a/README.md\n+++ b/README.md\n@@ -8,9 +8,9 @@ agent-lab is the working repo of a one-box research project building **capable,\n - **ADRs:** 55\n - **Workspace packages:** 11 (`packages/lab-*`)\n - **Unit-test files:** 257\n-- **Commits since scaffold:** 720\n+- **Commits since scaffold:** 721\n - **Findings recorded:** 42\n-- **Experiments pre-registered:** 99\n+- **Experiments pre-registered:** 100\n <!-- counters:end -->\n \n Counters above are regenerated by `scripts/readme-counters.py` and checked in CI; do not edit by hand.\ndiff --git a/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md b/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md\nnew file mode 100644\nindex 0000000..e5b2b91\n--- /dev/null\n+++ b/docs/exp/EXP-069-ioi-name-mover-true-path-patch.md\n@@ -0,0 +1,362 @@\n+---\n+doc_id: exp-069-ioi-name-mover-true-path-patch\n+title: 'EXP-069: True (edge-level) path patching of the IOI name movers in gpt2-small — does isolating ONLY the name-mover→logits direct path (all other paths clean, network runs naturally) reproduce the frozen-backup direct effect (+5.61, EXP-064b), and by how much does the global freeze over- or under-state it?'\n+zone: lab\n+kind: exp\n+status: planned\n+owner: m\n+created: '2026-07-07'\n+last_updated: '2026-07-07'\n+last_verified: '2026-07-07'\n+tags:\n+- lab\n+- exp\n+- interpretability\n+- mechanistic\n+- ioi\n+- path-patching\n+- edge-patching\n+- gpt2\n+- causal-validation\n+- adr-004\n+- adr-008\n+- adr-009\n+- adr-054\n+- exp-064\n+- f-042\n+- pre-registered\n+depends_on:\n+- kind: doc\n+  target: adr-004-reliability-discipline\n+- kind: doc\n+  target: adr-008-result-trust-lifecycle\n+- kind: doc\n+  target: adr-009-scoreboard-objective\n+- kind: doc\n+  target: adr-054-interpretability-track-mechanistic-method\n+- kind: doc\n+  target: f-042-ioi-name-mover-causal-validation\n+- kind: doc\n+  target: exp-064-ioi-name-mover-causal-repro\n+- kind: doc\n+  target: exp-064b-ioi-name-mover-path-patch\n+- kind: doc\n+  target: lab-domains-map\n+- kind: doc\n+  target: lab-roadmap-2026-07\n+- kind: code\n+  target: packages/lab-interp/src/lab/interp/hooks.py\n+- kind: code\n+  target: scripts/exp069_ioi_true_path_patch.py\n+---\n+# EXP-069: True (edge-level) path patching of the IOI name movers in gpt2-small\n+\n+Pre-registered: this commit. Predictions below are committed **before** the\n+run; results land in `analysis/exp-069/` and the follow-up finding. This EXP\n+closes a limitation F-042 explicitly flagged in its Scope section: *\"the\n+freeze is an approximation of full path patching.\"*\n+\n+## Question\n+\n+F-042 established (via EXP-064b) that the gpt2-small name-mover heads\n+{(9,9),(9,6),(10,0)} causally carry the IOI IO−S logit difference, with a\n+**frozen-backup path-patch direct effect of +5.61 (95% bootstrap CI\n+[5.29, 5.93])** — versus a naive zero-ablation of +0.18 (INCONCLUSIVE:\n+backups self-repair, the Hydra effect). EXP-064b's estimator is an\n+**approximation** of path patching: it freezes *every* head in layers\n+9,10,11 (`blocks.{9,10,11}.attn.hook_z`) to its clean value and zeroes the\n+ablated name movers — a blunt \"freeze all downstream attention\" that\n+suppresses backup compensation but *also* removes every other kind of\n+downstream adaptation.\n+\n+**How good is that approximation?** EXP-069 implements **true edge-level\n+path patching** (Wang et al. 2022, \"Interpretability in the Wild\", the\n+canonical IOI method; Goldowsky-Dill et al. 2023 on path patching): isolate\n+*only* the direct path name-movers → logits, replace that specific edge's\n+contribution with its ablated value, leave **all other paths at their clean\n+values**, and let the rest of the network run naturally. The decision this\n+informs: (a) whether the F-042 direct-effect claim survives the more precise\n+instrument, and (b) whether the lab should prefer true path patching over\n+the global freeze for future interpretability EXPs — i.e. is the cheaper\n+freeze a trustworthy stand-in, and if not, in which direction does it bias?\n+\n+## Setup\n+\n+Shared with EXP-064 / EXP-064b for paired comparability (imported from\n+`scripts/exp064_ioi_name_movers.py`):\n+\n+- gpt2-small via TransformerLens, `device=\"cpu\"` (the `lab-interp` package\n+  supports CPU); deterministic — **no seeds over model stochasticity**,\n+  variance is the prompt set (ADR-054 §6, see Statistics).\n+- The same **n=96 IOI prompt set** (balanced ABBA/BABA) used by\n+  EXP-064/064b, so `Δ` values are paired per-prompt against the EXP-064b\n+  frozen-backup estimate.\n+- The same logit-difference metric `logit[IO] − logit[S]` at the final\n+  position. Clean logit diff is +3.76, CI [3.52, 4.02] (H0: the model does\n+  IOI; established by EXP-064).\n+\n+### Method mechanics — true edge-level path patching (three runs)\n+\n+The standard Wang et al. 2022 / Goldowsky-Dill et al. 2023 procedure,\n+applied to the single edge **{name movers}.hook_z → logits (direct path)**:\n+\n+1. **Clean run.** Run gpt2-small on the clean prompt; cache all activations\n+   needed downstream — in particular the clean name-mover head outputs and\n+   every activation on paths that do *not* pass through the patched edge.\n+2. **Corrupted/ablated run.** Run with the name movers zeroed (the same\n+   ablation as EXP-064) to obtain the *patched value* for the edge — the\n+   name-mover contribution to be substituted into the direct path.\n+3. **Patched run.** Run the network **naturally** (no global freeze), but\n+   replace **only** the name-mover→logits direct-path contribution with the\n+   ablated value from run 2, while every **other** path (name movers →\n+   intermediate heads/MLPs → logits, and all non-name-mover paths) receives\n+   its **clean** value. Concretely: the residual-stream write of the ablated\n+   name movers is set to the corrupted value **only along the component that\n+   reaches the unembedding directly**, and downstream components (backups,\n+   later MLPs) see the *clean* name-mover output and are otherwise free to\n+   run — so any self-repair they would perform is neither frozen out nor\n+   double-counted.\n+\n+`Δ_nm_dir_tpp = logit_diff_clean − logit_diff_patched` is the **true direct\n+effect** of the name movers along the direct path.\n+\n+- **Treatment** — patch the direct path of the name movers\n+  {(9,9),(9,6),(10,0)}. Yields `Δ_nm_dir_tpp`.\n+- **Control** — patch the direct path of the matched non-circuit heads\n+  {(9,4),(9,8),(10,9)} used by EXP-064b (not documented name movers or\n+  backups). Yields `Δ_ctrl_dir_tpp`.\n+\n+The contrast with EXP-064b is the scientific point: EXP-064b **freezes all\n+of layers 9-11** (removing *all* downstream adaptation, backup or not);\n+EXP-069 patches **only the one edge** and lets the rest of the network,\n+including backups reacting to the *clean* name-mover output, run naturally.\n+\n+### Harness — build step (NOT yet written)\n+\n+`packages/lab-interp/src/lab/interp/hooks.py` provides the primitives:\n+`run_with_intervention`, `patch_activation(hook_point, replacement)`,\n+`head_ablation(layer, heads)`, `install_activation_cache`. It does **not**\n+yet have path-patch orchestration. **EXP-069's driver\n+(`scripts/exp069_ioi_true_path_patch.py`) is the build step** — it composes\n+these primitives into the three-run edge-level path-patch procedure above.\n+The driver is written **later**, as a separate step (sequenced after\n+reviewing EXP-068's outcome), and is **CPU-native** — no GPU contention with\n+EXP-068, which currently owns the GPU.\n+\n+### Tier declaration (ADR-035 — REQUIRED)\n+\n+| field | value |\n+|---|---|\n+| **primary_layer** | `local` (L1) |\n+| **rationale_for_not_L1** | N/A — cohort *is* L1 (gpt2-small on CPU, a fixed reference model; this is a mechanistic reproduction, not a capability sweep) |\n+| **rationale_for_not_L2** | N/A |\n+\n+### Models\n+\n+| litellm_id | layer | role |\n+|---|---|---|\n+| gpt2-small (TransformerLens, `device=\"cpu\"`) | local | subject under test (fixed pretrained weights) |\n+\n+### Estimated cost\n+\n+- GPU-hours: 0 (CPU-native).\n+- Cloud calls: 0.\n+- Wall time: minutes (n=96 prompts × 3 runs each + B=5000 bootstrap\n+  resampling on cached per-prompt Δ vectors).\n+\n+## Hypothesis (H1-H3, committed predictions)\n+\n+These hypotheses are independent; each is judged on its own evidence. All\n+CIs are 95% paired bootstrap (see Statistics).\n+\n+- **H1 — the direct effect exists and is large.** True path patching yields\n+  a positive name-mover direct effect on the IO−S logit diff:\n+  `mean(Δ_nm_dir_tpp) > 0` **AND** `CI_lower(Δ_nm_dir_tpp) > 0` **AND**\n+  `mean(Δ_nm_dir_tpp) > 1.0` (recovers a large fraction of the ~3.76 clean\n+  diff — an order of magnitude beyond EXP-064's naive 0.18). Confirms the\n+  direct path is causal independent of the global freeze.\n+\n+- **H2 — approximation quality (the headline).** The frozen-backup estimate\n+  (EXP-064b, +5.61) and the true path-patch direct effect are compared\n+  directionally. **Pre-registered prediction:\n+  `mean(Δ_nm_frozen) ≥ mean(Δ_nm_dir_tpp)`** — the global freeze **over-states**\n+  the isolated direct effect. **Rationale:** freezing all of layers 9-11 to\n+  clean removes *every* form of downstream adaptation, not just backup\n+  self-repair; among the paths it kills are ones that, when free, would\n+  *partially offset* the loss of the name movers (e.g. later-layer heads/MLPs\n+  reading a now-clean signal). True path patching kills only the single\n+  direct edge and lets all of that adaptation run, so the measured direct\n+  effect should be **no larger** than the freeze's. Operational gate for the\n+  directional claim: `mean(Δ_nm_frozen − Δ_nm_dir_tpp) ≥ 0` **AND**\n+  `CI_lower(Δ_nm_frozen − Δ_nm_dir_tpp) > 0` (paired bootstrap on the\n+  per-prompt difference, EXP-064b's `Δ_nm_frozen` vector re-loaded from\n+  `analysis/exp-064b/`). We additionally **report the signed gap and its CI\n+  regardless of sign**: the magnitude of `Δ_nm_frozen − Δ_nm_dir_tpp`\n+  quantifies how much the cheap freeze biases the estimate, which is the\n+  deliverable that informs future method choice. A gap whose CI **brackets\n+  0** would mean the freeze is an unbiased stand-in (H2 directional claim\n+  not supported, but a useful null); a gap with `CI_upper < 0` would mean the\n+  freeze *under-states* the direct effect (contradicts the rationale —\n+  flagged for investigation, not a silent pass).\n+\n+- **H3 — specificity.** Matched non-circuit control heads show ~0 direct\n+  effect under true path patching: `CI(Δ_ctrl_dir_tpp)` **brackets 0** (i.e.\n+  `CI_lower ≤ 0 ≤ CI_upper`, effect indistinguishable from null) **AND**\n+  the treatment is head-specific: `mean(Δ_nm_dir_tpp) > mean(Δ_ctrl_dir_tpp)`\n+  **AND** `CI_lower(Δ_nm_dir_tpp − Δ_ctrl_dir_tpp) > 0`. Mirrors EXP-064b's\n+  control (frozen `Δ_ctrl_dir` = −0.08, CI [−0.16, −0.001]).\n+\n+## Method\n+\n+Per-track causal-validation via the three-run path-patch procedure above,\n+computed on the shared n=96 IOI prompt set, paired against EXP-064b's cached\n+per-prompt vectors. The verifier here is **not** an LLM judge and **not** a\n+math/logic/code verifier (ADR-029/036/037/038 do not apply): the headline\n+metric is a numeric causal effect (a logit-difference delta under a\n+mechanistic intervention), graded by the pre-registered CI gates below. This\n+is the ADR-054 §2 interpretability-track bar.\n+\n+**Contamination probe — N/A (not FT).** This is mechanistic analysis of\n+gpt2-small's fixed pretrained weights, not a fine-tuning or eval-overlap\n+claim. The ADR-004 2026-06-17 contamination amendment (paired orig/perturbed\n+n≥100) does not apply — same rationale F-042 records in its Caveats/trust\n+section. Noted explicitly so future readers don't ask.\n+\n+### Statistics\n+\n+Paired bootstrap over the n=96 prompts, **B = 5000**, `random.Random(20260707)`;\n+95% CIs from the 2.5/97.5 percentiles. No seed axis over model runs — gpt2 on\n+CPU is deterministic, so the sampling distribution being estimated is over the\n+**prompt set**, not over model stochasticity (ADR-054 §6; this is the written\n+justification ADR-004 requires for not declaring N≥8 model seeds — the seed\n+would be a no-op on a deterministic forward pass, and statistical power comes\n+from the paired bootstrap over prompts). Each hypothesis' gate is a bootstrap\n+CI on a per-prompt Δ vector (or, for H2, on the paired per-prompt difference\n+`Δ_nm_frozen − Δ_nm_dir_tpp`, with `Δ_nm_frozen` re-loaded from EXP-064b's\n+result artifact so the comparison is genuinely paired, prompt-for-prompt).\n+\n+## Success / failure criteria\n+\n+**PASS** (meets the ADR-009 § per-track causal-validation bar + ADR-054 §2 —\n+the same bar F-042 cleared) iff **H1 ∧ H3**:\n+\n+- **H1**: `CI_lower(Δ_nm_dir_tpp) > 0` **AND** `mean(Δ_nm_dir_tpp) > 1.0` —\n+  the intervention moves the metric as predicted with a bootstrap CI that\n+  excludes 0.\n+- **H3**: `CI(Δ_ctrl_dir_tpp)` brackets 0 (control is null) **AND**\n+  `CI_lower(Δ_nm_dir_tpp − Δ_ctrl_dir_tpp) > 0` (head-specific).\n+\n+**H2 is reported, not a PASS gate** — it is the *comparison* deliverable, not\n+the causal-validation gate. The finding states the signed gap\n+`Δ_nm_frozen − Δ_nm_dir_tpp` with its 95% CI and interprets the direction\n+(freeze over-states / unbiased / under-states) per the H2 rules above. The\n+directional prediction (`freeze ≥ true-path-patch`) is scored\n+CONFIRMED / NULL / CONTRADICTED against its committed inequality, but a NULL\n+or CONTRADICTED H2 does **not** fail the EXP — it changes the methodological\n+recommendation, which is itself a result.\n+\n+**FAIL** iff H1 fails (`CI_lower(Δ_nm_dir_tpp) ≤ 0` or\n+`mean(Δ_nm_dir_tpp) ≤ 1.0`) — true path patching does not reveal a large\n+direct name-mover effect. That would either contradict the published IOI\n+circuit *or* indicate the edge-patch is mis-implemented; diagnostic check:\n+is `Δ_nm_dir_tpp ≫ Δ_nm_naive` (EXP-064's +0.18)? If not, the patch isn't\n+isolating the direct path (backups are still masking) — treat as an\n+implementation bug, not a scientific null, before concluding.\n+\n+## Kill criteria\n+\n+- **Early-abort — patch not biting.** If a smoke on the first ~8 prompts\n+  shows `Δ_nm_dir_tpp ≈ Δ_nm_naive` (≈ +0.18, i.e. no better than the naive\n+  ablation), the edge isolation is wrong (the direct path isn't actually\n+  being patched, or backups are leaking into it). Abort and debug the\n+  path-patch orchestration in `hooks.py`; do **not** complete the run or\n+  write a finding on a mis-implemented instrument.\n+- **Sanity floor.** If the clean logit diff on this prompt set does not\n+  reproduce +3.76 (CI [3.52, 4.02]) from EXP-064, the harness/prompt-set\n+  import is broken — stop and reconcile with EXP-064 before proceeding.\n+- **Scope creep.** This EXP is gpt2-small + IOI only. If the true path-patch\n+  machinery turns into a general path-patching framework, split that into a\n+  separate `lab-interp` build EXP; EXP-069's deliverable is the single\n+  edge-level measurement + the EXP-064b comparison.\n+\n+## Trust lifecycle (ADR-008)\n+\n+On PASS: expected `trust_level: validity_passed` (pre-registered,\n+deterministic, within-EXP control, non-overlapping bootstrap CIs, paired\n+against EXP-064b) — the same ceiling F-042 reached. **Not** `verified`: the\n+ADR-008 verifier battery is agent-suite machinery not yet defined for\n+interpretability EXPs (a track-specific verifier remains future work, as\n+F-042 notes).\n+\n+## Scoreboard contribution (ADR-009)\n+\n+A PASS is a second interpretability-track result meeting the per-track\n+causal-validation bar, and — more importantly — quantifies the bias of the\n+frozen-backup approximation, informing which instrument future interp EXPs\n+should use. It does not move an agent-deployability scoreboard cell; it\n+advances the `lab-interp` track maturity (`lab-domains-map`).\n+\n+## Invariants\n+\n+- **ExpRun (INVARIANT).** The driver wraps its per-prompt (or\n+  per-bootstrap-cell) loop in `lab.platform.exp_persistence.ExpRun` for\n+  incremental trace + atomic checkpoint + MLflow run. Enforced by the\n+  `exp-persistence-usage` pre-commit hook + lab-dispatch.\n+- **labjobs.** The driver registers a `Job(...)` with a `bar.update(...)` in\n+  its loop (the driver is >2 s). Enforced by `lint_labjobs_usage.py` +\n+  lab-dispatch.\n+- **No `CONTAINER_SPEC` (ADR-039 N/A).** This is a mechanistic interp probe\n+  with **no agent tools** (no `run_agent` / `shell_exec` / `python_eval` /\n+  `fs_write`) — the ADR-039 containerization invariant does not apply\n+  (ADR-053 §3 / ADR-054 §5). Run with `.venv-interp/bin/python`\n+  (`just interp-setup`), never by polluting `.venv`.\n+\n+## Dispatch dependencies (must clear before the sweep dispatches)\n+\n+1. **Driver written** — `scripts/exp069_ioi_true_path_patch.py` does not yet\n+   exist. It is the build step (composes `hooks.py` primitives into the\n+   three-run path-patch procedure). **BLOCKS dispatch.** Sequenced after\n+   reviewing EXP-068's outcome (EXP-069 is CPU-only, so no hard GPU\n+   dependency, but the build is intentionally ordered after 068).\n+2. **Path-patch orchestration in `hooks.py`** — the edge-level direct-path\n+   isolation primitive is new; either added to\n+   `packages/lab-interp/src/lab/interp/hooks.py` or composed in the driver.\n+   **BLOCKS dispatch.**\n+3. **EXP-064b artifact available** — `analysis/exp-064b/ioi-path-patch-result.json`\n+   must expose the per-prompt `Δ_nm_frozen` vector for the paired H2 bootstrap\n+   (verify the artifact stores per-prompt values, not just the aggregate; if\n+   only the aggregate was persisted, re-run EXP-064b's analysis to emit the\n+   vector). **BLOCKS the H2 comparison** (H1/H3 can proceed without it).\n+4. **Interp venv** — `.venv-interp` present (`just interp-setup`) with\n+   TransformerLens + gpt2-small weights cached.\n+\n+## Out of scope\n+\n+- MLPs on the direct/indirect paths beyond what the edge patch touches\n+  (F-042 flagged the freeze ignores MLPs; a full MLP-inclusive path patch is\n+  a later rung).\n+- Models other than gpt2-small (the \"same harness on a deployment-relevant\n+  model where the answer is unknown\" rung F-042 names is separate future\n+  work).\n+- Any general-purpose path-patching framework beyond this single edge.\n+\n+## Followups (none committed yet)\n+\n+- On PASS with an H2 gap → amend/extend F-042 (or a new F-NNN) stating the\n+  approximation-quality result: how much the frozen-backup estimate biases\n+  the direct effect, and the recommended instrument for future interp EXPs.\n+- On H2 NULL (freeze is unbiased) → a one-liner in F-042 endorsing the cheap\n+  freeze as a trustworthy stand-in.\n+- The \"same harness on a deployment-relevant model\" rung (F-042 Scope) — a\n+  separate EXP once the true-path-patch instrument is validated here.\n+\n+## Relationship\n+\n+- **F-042** — the finding this extends; its Scope section flags the freeze as\n+  an approximation, which is exactly the gap EXP-069 measures.\n+- **EXP-064 / EXP-064b** — ancestors; EXP-064 (naive ablation, Hydra masking)\n+  motivated EXP-064b (frozen-backup approximation, +5.61), and EXP-069 tests\n+  how good that approximation is against the canonical edge-level method.\n+- **ADR-054 §2 / ADR-009 § per-track bars** — a PASS is the track's second\n+  causal-validation result and its first *methodological* result (approximation\n+  quality of the freeze estimator).\n"
+- id: trivial-08
+  kind: trivial
+  gold_bug_class: null
+  source_commit: b84e424f38cb4ed64cb94d0b07a16079b39fa7b5
+  source_subject: 'fix(docs): repair 2 dangling depends_on ADR slugs'
+  diff_direction: forward (git diff <sha>^ <sha>); doc/comment/rename-only, no logic change
+  files:
+    README.md: 62
+    docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md: 488
+    docs/exp/EXP-067-swe-bench-verified-harness-tax.md: 356
+  diff: |
+    diff --git a/README.md b/README.md
+    index 3b81a9e..45115c5 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -8,7 +8,7 @@ agent-lab is the working repo of a one-box research project building **capable,
+     - **ADRs:** 55
+     - **Workspace packages:** 11 (`packages/lab-*`)
+     - **Unit-test files:** 257
+    -- **Commits since scaffold:** 718
+    +- **Commits since scaffold:** 720
+     - **Findings recorded:** 42
+     - **Experiments pre-registered:** 99
+     <!-- counters:end -->
+    diff --git a/docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md b/docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md
+    index 436ee36..6ed9930 100644
+    --- a/docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md
+    +++ b/docs/exp/EXP-059-iterated-debate-vs-theorem-prover.md
+    @@ -41,7 +41,7 @@ depends_on:
+     - kind: doc
+       target: adr-039-agent-containerization-invariant
+     - kind: doc
+    -  target: adr-049-harness-tier-discipline
+    +  target: adr-049-harness-design-discipline
+     - kind: doc
+       target: f-038-exp-046-l1-theorem-prover-ceiling
+     - kind: doc
+    diff --git a/docs/exp/EXP-067-swe-bench-verified-harness-tax.md b/docs/exp/EXP-067-swe-bench-verified-harness-tax.md
+    index b6cd7aa..147bb25 100644
+    --- a/docs/exp/EXP-067-swe-bench-verified-harness-tax.md
+    +++ b/docs/exp/EXP-067-swe-bench-verified-harness-tax.md
+    @@ -24,7 +24,7 @@ depends_on:
+     - kind: doc
+       target: exp-041-agentless-vs-pte
+     - kind: doc
+    -  target: adr-004-preregistration
+    +  target: adr-004-reliability-discipline
+     - kind: doc
+       target: adr-056-body-version-lifecycle
+     - kind: code

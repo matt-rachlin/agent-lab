@@ -1,0 +1,62 @@
+# text-only-litellm.yaml — text-only completions WITH egress to LiteLLM.
+#
+# Most lab experiments make many cloud LLM calls over hours. They need
+# network egress to the LiteLLM proxy (127.0.0.1:4000) and also to a
+# larger time budget than text-only.yaml's 5-min cap.
+#
+# Same security posture as text-only.yaml otherwise: no tools, no shell,
+# no write outside tmpfs.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: text-only-litellm
+  description: |
+    Long-running text-only experiments (EXP-046, F-035 probe, etc).
+    Allowed network: LiteLLM proxy only. Time budget: 12h.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+workdir: /workspace
+
+network:
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm            # LiteLLM proxy on the internal bridge
+
+# Output capture — sweeps need to write per-cell JSON.
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 4096       # larger — sweep results can grow
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 256
+    options: [noexec, nosuid, nodev]
+  # Bind-mount the sweep output dir read-write so results persist.
+  # The host path is filled in at dispatch time by container_runner.
+
+resources:
+  memory_mb: 4096
+  cpu_shares: 1024
+  pids_max: 256
+  time_limit_sec: 43200  # 12h
+
+capabilities:
+  drop: [ALL]
+  add: []

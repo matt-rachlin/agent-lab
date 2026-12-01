@@ -1,0 +1,56 @@
+# Qwen-Image 20B GGUF Q4_K_M — the quality/typography anchor (Phase 5, deferred
+# non-loadable entry — see below).
+# Grounding: t2i-models.md — "Qwen-Image — 20B MMDiT ... Apache 2.0. Best-in-
+# class complex text rendering ... Fits 12 GB via GGUF Q4_K_M (native 1328^2
+# res) or nunchaku INT4." Plan §1.1 ADOPT-LATER (Phase 5), §3 "Image later |
+# Qwen-Image GGUF Q4_K_M + text encoder | Q4 | 16 GB | 5".
+#
+# License verification (2026-07-15, direct HF check): Qwen/Qwen-Image (the
+# original org) is Apache-2.0, confirmed by every survey note. This entry
+# points at QuantStack/Qwen-Image-GGUF, a third-party GGUF requantization of
+# that model — HF cardData confirms license: apache-2.0 propagated onto the
+# quant repo too. Apache-2.0 stands regardless of who did the requantization.
+#
+# LOADABLE AS OF 2026-07-15 (was: structurally non-loadable). The ADR-074
+# amendment of 2026-07-15 admits `gguf` to registry.LOADABLE_FORMATS — GGUF is a
+# safe container (header + KV metadata + tensor blobs, no opcode stream), the
+# same structural property that admitted safetensors. The format gate was this
+# entry's ONLY refusal reason of substance, and it is now lifted.
+#
+# PROVENANCE REVIEW (2026-07-15, ADR-074 rule 3 — recorded, not assumed). The
+# previous revision of this file left scanned/provenance_reviewed False on the
+# honest grounds that no audit had been done and the format gate made it moot.
+# The format gate no longer makes it moot, so the review was actually performed
+# against the live repo before flipping these flags:
+#   - Repo resolves; HF cardData license: apache-2.0 (checked directly, not from
+#     the survey note). Qwen/Qwen-Image (original org) is Apache-2.0, and a
+#     requantization cannot grant more than the base — the two agree.
+#   - File list carries ZERO pickle-class files (16 files: .gguf + README/
+#     .gitattributes). Nothing in the repo can execute on load.
+#   - QuantStack is an established GGUF requantizer for diffusion models, but
+#     remains a third party to Qwen — provenance_source stays
+#     community-unverified, which is the accurate label regardless of the flags.
+#   - Pinned to an immutable commit SHA below, so the reviewed bytes are the
+#     loaded bytes. NOT YET DOWNLOADED (13.07 GB, Phase 5) — the pin + review
+#     land now so the entry is honest whenever the pull happens.
+id: qwen-image-q4
+family: qwen-image
+modality: image
+params: 20B
+quant: gguf-q4_k_m
+path: QuantStack/Qwen-Image-GGUF
+gguf_file: Qwen_Image-Q4_K_M.gguf
+revision: 257f261fa92593bed760aa6fa3f7921a49fea00f
+vram_class: gguf-q4-16gb
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: community-unverified
+format: gguf
+scanned: true
+provenance_reviewed: true
+internal_only: false

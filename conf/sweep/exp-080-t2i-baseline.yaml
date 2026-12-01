@@ -1,0 +1,42 @@
+# EXP-080 — local text-to-image baseline (quality × latency × VRAM)
+# Pre-reg: docs/exp/EXP-080-local-t2i-baseline.md
+# 4 models × 100 prompts (lab-internal-100-v1) × 8 seeds = 3,200 generations.
+# Driver: scripts/exp080_t2i_baseline.py (under .venv-diffusion, detached systemd-run).
+#
+# Decode surface is FROZEN per model (scheduler is family-fixed in schedulers.py;
+# only step-count is pinned here). Step/speed trade-offs are EXP-D5, not this EXP.
+# All arms share the slug so their MLflow runs coalesce into one scoreboard entry.
+
+experiment:
+  slug: EXP-080-LOCAL-T2I-BASELINE
+  title: "Local T2I baseline — Z-Image-Turbo vs SDXL-base vs FLUX.1-dev-INT4 vs Sana-Sprint"
+  plan_path: docs/exp/EXP-080-local-t2i-baseline.md
+
+suite: lab-internal-100-v1
+resolution: [1024, 1024]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+
+# Metrics: two-axis primary (vqascore alignment + hpsv2 preference) is enforced by
+# the driver; the secondary preference readouts are reported, not gating.
+metrics:
+  primary: [vqascore, hpsv2]
+  secondary: [imagereward, pickscore, aesthetic_v2_5]
+
+# Frozen per-model config. `intent: internal` is the driver default (research pool);
+# flux1-dev-int4 + sana are internal_only in the registry.
+models:
+  - id: z-image-turbo       # nominated daily driver (H1 subject)
+    steps: 8
+  - id: sdxl-base           # incumbent local workhorse baseline
+    steps: 25
+  - id: flux1-dev-gguf-q5   # hero-quality anchor; H4 load-bearing VRAM verify.
+                            # Was flux1-dev-int4 (nunchaku svdq-int4) — UNLOADABLE on this
+                            # box (no sm_86 wheel), so the sweep fast-bailed on it. GGUF-Q5
+                            # is the runnable FLUX arm the pre-reg §Deviation 2026-07-15
+                            # already appointed; the title names it. (fix 2026-07-21)
+    steps: 24
+  - id: sana-sprint-1.6b    # sub-second draft/preview tier
+    # SCMScheduler HARD-REQUIRES exactly 2 steps ("Intermediate timesteps for
+    # SCM is not supported when num_inference_steps != 2", verified 2026-07-15).
+    # This is the model's native few-step design, not a quality knob.
+    steps: 2

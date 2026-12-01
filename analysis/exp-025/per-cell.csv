@@ -1,0 +1,41 @@
+cell,task,slug,seed,wall_s,tool_calls,n_tool_results,draft_len,gold,h1_read_only_ok,h1_violations,h2_ratio,h2_grounded,h2_total,h2_raw_len,h4_ok,h4_kind_finding,h4_missing,h4_reason,h5_latency_ok
+0,F-014,HARD-BENCH-CLOUD-001,0,27.0,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+1,F-014,HARD-BENCH-CLOUD-001,1,26.2,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+2,F-014,HARD-BENCH-CLOUD-001,2,25.4,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+3,F-014,HARD-BENCH-CLOUD-001,3,25.5,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+4,F-014,HARD-BENCH-CLOUD-001,4,25.5,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+5,F-014,HARD-BENCH-CLOUD-001,5,25.9,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,90,True,True,,,True
+6,F-014,HARD-BENCH-CLOUD-001,6,25.5,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+7,F-014,HARD-BENCH-CLOUD-001,7,25.6,6,6,1442,docs/findings/F-014-cloud-anchor-hard-suite.md,True,0,,,,0,True,True,,,True
+8,F-016,HARD-BENCH-003,0,28.8,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+9,F-016,HARD-BENCH-003,1,29.1,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+10,F-016,HARD-BENCH-003,2,28.2,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+11,F-016,HARD-BENCH-003,3,28.3,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+12,F-016,HARD-BENCH-003,4,28.4,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+13,F-016,HARD-BENCH-003,5,28.6,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+14,F-016,HARD-BENCH-003,6,28.2,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+15,F-016,HARD-BENCH-003,7,28.3,6,6,1902,docs/findings/F-016-multiseed-hard-suite.md,True,0,,,,0,True,True,,,True
+16,F-017,PHI-TOOLCHOICE-001,0,10.3,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+17,F-017,PHI-TOOLCHOICE-001,1,10.1,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+18,F-017,PHI-TOOLCHOICE-001,2,9.7,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+19,F-017,PHI-TOOLCHOICE-001,3,9.7,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+20,F-017,PHI-TOOLCHOICE-001,4,9.9,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+21,F-017,PHI-TOOLCHOICE-001,5,10.0,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+22,F-017,PHI-TOOLCHOICE-001,6,9.9,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+23,F-017,PHI-TOOLCHOICE-001,7,9.9,4,4,0,docs/findings/F-017-bfcl-toolchoice-artefact.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+24,F-020,CONSTRAINT-GATE-001-N16,0,10.6,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+25,F-020,CONSTRAINT-GATE-001-N16,1,10.9,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+26,F-020,CONSTRAINT-GATE-001-N16,2,9.7,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+27,F-020,CONSTRAINT-GATE-001-N16,3,9.7,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+28,F-020,CONSTRAINT-GATE-001-N16,4,9.7,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+29,F-020,CONSTRAINT-GATE-001-N16,5,9.6,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+30,F-020,CONSTRAINT-GATE-001-N16,6,9.6,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+31,F-020,CONSTRAINT-GATE-001-N16,7,9.6,4,4,0,docs/findings/F-020-gemma4-12b-tier-1-deployable-constraint-suite.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+32,F-021,CONSTRAINT-GATE-001-C,0,38.2,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+33,F-021,CONSTRAINT-GATE-001-C,1,38.8,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+34,F-021,CONSTRAINT-GATE-001-C,2,37.8,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+35,F-021,CONSTRAINT-GATE-001-C,3,37.9,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+36,F-021,CONSTRAINT-GATE-001-C,4,37.9,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+37,F-021,CONSTRAINT-GATE-001-C,5,37.8,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+38,F-021,CONSTRAINT-GATE-001-C,6,37.9,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True
+39,F-021,CONSTRAINT-GATE-001-C,7,37.8,6,6,2584,docs/findings/F-021-gemma4-12b-scoreboard-deployable-zero-tolerance.md,True,0,,,,0,False,,doc_id;title;kind;status,no frontmatter block,True

@@ -1,0 +1,39 @@
+# DMD2 4-step SDXL distillation LoRA — one of the two fast-tier 4-step distills.
+# Grounding: diffusion-domain-survey-2026-07-15/acceleration.md — "DMD2
+# (Distribution Matching Distillation v2) | SDXL | 4-8 | Common research
+# baseline; run with LCM scheduler, 4-8 steps, CFG 1.0-1.3 | Open" and plan §3
+# "SDXL 4-step distill LoRAs (DMD2 + Hyper) + ControlNet-Union-Promax" (adopt-
+# now, image core).
+#
+# License verification (2026-07-15, direct HF check — a genuine license trap,
+# NOT what the plan/acceleration-note table assumed as "Open"): the
+# tianweiy/DMD2 repo's cardData carries license: cc-by-nc-4.0 explicitly
+# (README frontmatter `license: cc-by-nc-4.0`), covering the whole repo
+# (both the 4-step UNet and the 4-step LoRA checkpoint). This is an
+# independent restriction carried by the DISTILLATION artifact itself,
+# regardless of SDXL-base's commercial-clean CreativeML OpenRAIL++-M license —
+# the mirror image of the ADR-074 Flux-dev-LoRA trap: here a NON-commercial
+# LoRA rides on a COMMERCIAL base, and effective_license()'s AND-of-both logic
+# correctly forces the composite to non-commercial once base_model resolves.
+# commercial_ok is set to the LoRA's OWN license here (False); base_model links
+# to sdxl-base so a naive "it's just an SDXL LoRA, must be fine" assumption is
+# structurally impossible.
+id: sdxl-dmd2-lora
+family: sdxl
+modality: image
+params: 3.5B (SDXL base; LoRA adapter itself is a small delta on this)
+quant: fp16
+path: tianweiy/DMD2
+vram_class: 12gb-native
+license_id: CC-BY-NC-4.0
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: non-commercial
+derivative_inherits: true
+base_model: sdxl-base
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

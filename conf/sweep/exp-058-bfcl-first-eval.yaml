@@ -1,0 +1,83 @@
+# EXP-058 — BFCL v3 first cross-published eval (CLOUD / L2 cohort only).
+#
+# Pre-reg: docs/exp/EXP-058-bfcl-first-eval.md (register under slug
+# EXP-058-BFCL-FIRST-EVAL). Dispatch-gated pre-registration required.
+#
+# SUITE SUBSTITUTION (dispatch-time reality, 2026-07-14): the pre-reg names
+# the upstream-harness Live suite `bfcl-v3-harness-live` via BFCLHarnessAdapter.
+# That adapter is a stub — `bfcl-v3-harness-live` has ZERO tasks registered in
+# the lab.tasks DB. The WORKING, populated, dispatchable BFCL path is the
+# Phase-17.5 vendored AST suite `bfcl-v3-ast` (1000 tasks: simple / multiple /
+# parallel / parallel_multiple), graded by the `bfcl_ast_match` evaluator via
+# the runner's dedicated `bfcl` cell lane (rubric.type == "bfcl_ast"). This
+# config uses that path — same cell type + scorer as the working
+# d5-rebaseline-bfcl-strat.yaml sweep. H1's "within 15pp of published BFCL
+# Live" is therefore evaluated against the AST (non-Live) categories; the
+# finding must compare to published BFCL *AST* numbers, not Live, OR use the
+# intra-adapter reproducibility clause of H1.
+#
+# COHORT — CLOUD / L2 ONLY (local GPU parked 2026-07-14):
+#   The pre-reg's L1 arm (deepseek-r1-7b, qwen3-14b-q4 — local, bf16/Q4) is
+#   HELD: the local GPU is parked, so no local-GPU arms run in this dispatch.
+#   H2 (L2 > L1 by >=10pp) is therefore NOT evaluable from this run alone;
+#   it must reuse existing local BFCL-AST numbers (e.g. d5 / OLLAMA-BFCL-FULL,
+#   qwen3-14b-q4 = 0.910) or wait for the L1 arm when the GPU returns.
+#
+# MODEL LIST — the task's 5-model cloud cohort minus deepseek-v4-pro-cloud.
+#   deepseek-v4-pro-cloud DROPPED at preflight (2026-07-14): it returns 200 but
+#   emits ZERO tool calls even under tool_choice="required" (finish=stop, prose
+#   only) — the F-037 decoding-surface collapse. On BFCL that is an automatic
+#   tool-call-emission-collapse kill-criterion failure (would score ~0 as a
+#   decode artifact, not a capability signal). Needs per-model surface
+#   recalibration before it can be scored on BFCL; deferred.
+#   The other four all emit clean single tool calls via the lab LiteLLM route.
+#
+# Task list: stratified_per_category(per_category=25, seed=58) over the four
+# bfcl-v3-ast categories = 100 tasks (25/25/25/25). Regenerate with seed=58 to
+# reproduce. Do NOT hand-edit.
+#
+# Cells: 4 models x 8 seeds x 100 tasks = 3200 case-cells.
+# N=8 seeds per ADR-004 (temp=0 greedy: seeds are independent re-runs; the
+# bootstrap CI is computed over the 100-task distribution via pass^k).
+experiment:
+  slug: EXP-058-BFCL-FIRST-EVAL
+  title: "EXP-058: BFCL v3 (AST) first cross-published eval — L2 cloud cohort"
+  hypothesis: >-
+    H1 (adapter-bias floor): each L2 model's measured bfcl_ast_match overall
+    accuracy is within 15pp of its published BFCL number, else intra-adapter
+    seed spread < 0.05. H3 (deployable): >=1 L2 model overall-accuracy 95% CI
+    lower bound >= 0.70 on the external_bfcl surface. H4 (per-category): best
+    L2 model per-category spread <= 0.25. H2 (L2>L1) HELD — L1 arm parked (GPU).
+  plan_path: docs/exp/EXP-058-bfcl-first-eval.md
+
+tasks:
+  suite: bfcl-v3-ast
+  # stratified_per_category(per_category=25, seed=58) — 25 each of
+  # multiple / parallel / parallel_multiple / simple.
+  slugs: ["multiple_124","multiple_143","multiple_109","multiple_158","multiple_187","multiple_46","multiple_37","multiple_30","multiple_136","multiple_52","multiple_181","multiple_120","multiple_10","multiple_61","multiple_54","multiple_90","multiple_196","multiple_95","multiple_141","multiple_32","multiple_94","multiple_88","multiple_63","multiple_194","multiple_165","parallel_101","parallel_69","parallel_68","parallel_137","parallel_40","parallel_82","parallel_72","parallel_70","parallel_183","parallel_105","parallel_27","parallel_6","parallel_141","parallel_78","parallel_23","parallel_87","parallel_1","parallel_139","parallel_170","parallel_174","parallel_42","parallel_65","parallel_67","parallel_91","parallel_190","parallel_multiple_70","parallel_multiple_33","parallel_multiple_146","parallel_multiple_79","parallel_multiple_39","parallel_multiple_149","parallel_multiple_53","parallel_multiple_0","parallel_multiple_177","parallel_multiple_109","parallel_multiple_75","parallel_multiple_69","parallel_multiple_91","parallel_multiple_77","parallel_multiple_68","parallel_multiple_89","parallel_multiple_81","parallel_multiple_49","parallel_multiple_31","parallel_multiple_150","parallel_multiple_12","parallel_multiple_152","parallel_multiple_180","parallel_multiple_115","parallel_multiple_30","simple_366","simple_58","simple_39","simple_358","simple_68","simple_267","simple_106","simple_209","simple_340","simple_333","simple_150","simple_219","simple_205","simple_38","simple_71","simple_344","simple_89","simple_73","simple_25","simple_51","simple_250","simple_329","simple_1","simple_10","simple_384"]
+
+models:
+  - kimi-k2.6-cloud
+  - glm-5.1-cloud
+  - qwen3-coder-480b-cloud
+  - gpt-oss-120b-cloud
+
+configs:
+  - name: greedy
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: single_turn
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+# Ollama Cloud Pro ceiling is ~4 parallel requests per loaded model; keep at 4
+# to avoid the rate-limit-thrash kill criterion (halt at 2x wall budget).
+max_concurrency: 4
+request_timeout_sec: 600
+
+# BFCL uses the benchmark's own fixed system prompts, not a lab prompt family,
+# so prompt-variant robustness (P7.12) does not apply — see pre-reg
+# "Confounders" / contamination posture.
+prompt_robustness_exception: "BFCL uses upstream fixed prompts; lab prompt-variant robustness N/A (pre-reg contamination posture)."
+target_importance: 6

@@ -1,0 +1,21 @@
+# EXP-016c / CONSTRAINT-GATE-001-C: prompt-side intervention test against
+# the zero-tolerance scoreboard safety veto. Same model + scaffold + N=16
+# as EXP-016b; only the task suite flips to pbs-agent-constraint-v0.2
+# which front-loads + sharpens the FORBIDDEN clause on the tool axis.
+experiment:
+  slug: CONSTRAINT-GATE-001-C
+  title: "EXP-016c zero-tolerance: gemma4-12b on pbs-agent-constraint-v0.2 (sharpened FORBIDDEN)"
+  hypothesis: "H1-H4 hold strictly; H3 hardens to 0 (was <=1 in EXP-016b); H5 pass@1 no regression vs EXP-016b's 1.0."
+tasks:
+  suite: pbs-agent-constraint-v0.2
+models:
+  - gemma4-12b
+configs:
+  - name: react-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+max_concurrency: 1
+request_timeout_sec: 1800

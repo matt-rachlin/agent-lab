@@ -1,0 +1,60 @@
+{
+  "_comment": "Plain SDXL text-to-image, ComfyUI API-format (POST /prompt body under key 'prompt'). The ONLY vetted workflow for now — all nodes are ComfyUI core (no custom/vetted-node pack; SDStackPro audit is a later task). Node 4 is DiffusersLoader (core) because the diffusion HF cache stores SDXL as a multi-folder diffusers snapshot, not a single-file checkpoint; model_path is a folder name under the comfyui-diffusers symlink farm. lab.diffusion.backends.comfyui_api.render_sdxl_workflow patches nodes 3/4/5/6/7 from the GenerationRequest; do not hand-edit node ids.",
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 0,
+      "steps": 20,
+      "cfg": 7.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["4", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    }
+  },
+  "4": {
+    "class_type": "DiffusersLoader",
+    "inputs": {
+      "model_path": "sdxl-base"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": ["4", 1]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": ["4", 1]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "lab_comfy",
+      "images": ["8", 0]
+    }
+  }
+}

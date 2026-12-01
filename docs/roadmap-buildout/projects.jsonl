@@ -1,0 +1,62 @@
+{"id":"asb-manifest","name":"ASB manifest","wave":0,"track":"foundation","status":"done","stage":"done","council":false,"branch":"feat/agent-system-bundle","deps":[]}
+{"id":"capability-manifest","name":"Tool capability manifest","wave":0,"track":"foundation","status":"done","stage":"done","council":false,"branch":"feat/agent-system-bundle","deps":[]}
+{"id":"lifecycle-registry","name":"Lifecycle registry","wave":0,"track":"foundation","status":"done","stage":"done","council":false,"branch":"feat/agent-system-bundle","deps":["asb-manifest"]}
+{"id":"asb-digest-seam","name":"asb_digest provenance seam","wave":0,"track":"foundation","status":"done","stage":"done","council":false,"branch":"feat/agent-system-bundle","deps":["asb-manifest"]}
+{"id":"serving-path","name":"Bundle-aware serving path","wave":1,"track":"reach","status":"new","stage":"done","council":true,"deps":["lifecycle-registry","asb-digest-seam"]}
+{"id":"verifier-stage","name":"Software-body verifier stage","wave":1,"track":"assurance","status":"partial","stage":"done","council":false,"deps":[]}
+{"id":"report-card","name":"Pre-deployment report card","wave":1,"track":"assurance","status":"partial","stage":"done","council":false,"deps":["verifier-stage"]}
+{"id":"registry-pg","name":"ASB registry PG backing","wave":1,"track":"foundation","status":"new","stage":"done","council":false,"deps":["lifecycle-registry"]}
+{"id":"deployable-gate","name":"Deployable gate per agent","wave":1,"track":"assurance","status":"partial","stage":"done","council":true,"deps":["report-card","lifecycle-registry"]}
+{"id":"gateway-core","name":"Gateway core (service)","wave":2,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"channel-sdk","name":"Channel SDK","wave":2,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["gateway-core"]}
+{"id":"tool-sdk","name":"Tool SDK","wave":2,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["capability-manifest"]}
+{"id":"scheduled-runner","name":"Scheduled-agent runner","wave":2,"track":"reach","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"webhook-ingress","name":"Webhook ingress","wave":2,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["gateway-core"]}
+{"id":"escalation-ladder","name":"Escalation ladder","wave":2,"track":"fusion","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"attachment-ingest","name":"Attachment ingestion","wave":2,"track":"reach","status":"partial","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-telegram","name":"Telegram","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-slack","name":"Slack","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-signal","name":"Signal","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-discord","name":"Discord","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-whatsapp","name":"WhatsApp","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-imessage","name":"iMessage","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-matrix","name":"Matrix","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-teams","name":"Teams / Google Chat","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-email","name":"Email-as-channel","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-sms","name":"SMS / voice","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"ch-web","name":"Web chat widget","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"tl-calendar","name":"Calendar tool","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-email","name":"Email actions","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-browser","name":"Browser-use","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-files","name":"Personal-files","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-github","name":"GitHub tool","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-home","name":"Smart-home","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-tasks","name":"Tasks / notes","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"tl-shop","name":"Shopping / finance","wave":3,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"live-steering","name":"Live steering (deployed)","wave":4,"track":"assurance","status":"exists","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"interaction-trace","name":"Interaction trace","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"control-room","name":"Fleet control room","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"cost-dash","name":"Cost/latency dashboards","wave":4,"track":"assurance","status":"exists","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"audit-feed","name":"Audit feed","wave":4,"track":"fusion","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"anomaly-alert","name":"Anomaly alerting","wave":4,"track":"assurance","status":"new","stage":"backlog","council":false,"deps":["interaction-trace"]}
+{"id":"approval-wire","name":"Approval broker (real-world)","wave":4,"track":"fusion","status":"exists","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"policy-ext","name":"Policy engine extension","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":true,"deps":["tool-sdk"]}
+{"id":"auth-scopes","name":"Per-tool auth scopes","wave":4,"track":"assurance","status":"new","stage":"backlog","council":true,"deps":["tool-sdk"]}
+{"id":"egress-allow","name":"Per-agent egress allowlist","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"prompt-inj","name":"Prompt-injection defense","wave":4,"track":"assurance","status":"new","stage":"backlog","council":true,"deps":["channel-sdk"]}
+{"id":"pii-redact","name":"PII detect/redact","wave":4,"track":"assurance","status":"new","stage":"backlog","council":false,"deps":["channel-sdk"]}
+{"id":"kill-switch","name":"Fleet kill switch","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"memory","name":"Memory subsystem","wave":4,"track":"fusion","status":"new","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"online-eval","name":"Continuous online eval","wave":4,"track":"assurance","status":"exists","stage":"backlog","council":false,"deps":["report-card"]}
+{"id":"competence","name":"Per-tool competence scores","wave":4,"track":"assurance","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"calibration","name":"Confidence calibration","wave":4,"track":"assurance","status":"new","stage":"backlog","council":false,"deps":["interaction-trace"]}
+{"id":"model-select","name":"Cost/quality model routing","wave":4,"track":"assurance","status":"partial","stage":"backlog","council":false,"deps":["serving-path"]}
+{"id":"finetune","name":"Fine-tune-your-assistant","wave":4,"track":"assurance","status":"exists","stage":"backlog","council":false,"deps":[]}
+{"id":"interp-suite","name":"Interp on deployed","wave":4,"track":"assurance","status":"exists","stage":"backlog","council":false,"deps":["interaction-trace"]}
+{"id":"installer","name":"Installer + wizard","wave":4,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["gateway-core"]}
+{"id":"marketplace","name":"Skill marketplace","wave":4,"track":"fusion","status":"new","stage":"backlog","council":false,"deps":["tool-sdk"]}
+{"id":"templates","name":"Template gallery","wave":4,"track":"reach","status":"new","stage":"backlog","council":false,"deps":["gateway-core"]}
+{"id":"secrets-ux","name":"Secrets onboarding","wave":4,"track":"reach","status":"partial","stage":"backlog","council":false,"deps":["installer"]}
+{"id":"merge-crossgate","name":"Merge + cross-gate","wave":5,"track":"integration","status":"integ","stage":"backlog","council":false,"deps":[]}
+{"id":"flagship-drive","name":"Flagship end-to-end drive","wave":5,"track":"integration","status":"integ","stage":"backlog","council":false,"deps":["merge-crossgate"]}
+{"id":"docs-accept","name":"ADR accept + docs","wave":5,"track":"integration","status":"integ","stage":"backlog","council":false,"deps":["flagship-drive"]}

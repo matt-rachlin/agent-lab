@@ -1,0 +1,46 @@
+# EXP-082 — diffusion metric reliability on-box (the power-analysis run)
+# Pre-reg: docs/exp/EXP-082-diffusion-metric-reliability.md
+# 2 models × 100 prompts (lab-internal-100-v1) × 8 seeds = 1,600 images.
+# Driver: scripts/exp082_metric_reliability.py (under .venv-diffusion, detached).
+# Runs FIRST in the diffusion GPU e2e batch — cheapest, grounds EXP-080/081 CIs.
+#
+# The two models are INSTRUMENTS, not subjects: a plausibly-real quality gap is the
+# known signal the between-seed noise floor is measured against.
+#
+# PRE-REG DEVIATION (2026-07-20, user-authorised "trim the seed count so it finishes"):
+# seeds 16 → 8. The original N=16 was chosen as double the ADR-004 floor, to extend the
+# CI-width-vs-N curve out to N=16. Three consecutive 3,200-image attempts failed to
+# finish — one paused, two lost to box freezes (MLflow job-runner fork storm; see
+# ~/.claude memory) — and this driver has NO resume path, so every attempt restarted
+# from zero. N=8 halves the run so it can actually complete.
+# What this costs: the CI-width-vs-N curve now ends at N=8 instead of 16, so it can show
+# WHERE significance is reached but not how the curve saturates beyond it; the seed
+# variance component is estimated from 8 rather than 16 draws (wider uncertainty on
+# sigma_seed itself). What it preserves: N=8 is exactly the ADR-004 floor, so the design
+# remains pre-registration-compliant, and the smoke put the zero-crossing at n≈8 — the
+# headline claim ("single-seed diffusion comparisons are unreliable") is still testable.
+# Restore seeds 0..15 for the definitive power-analysis run when a long window is safe.
+
+experiment:
+  slug: EXP-082-METRIC-RELIABILITY
+  title: "Diffusion metric reliability — between-seed variance vs model gap; CMMD stability"
+  plan_path: docs/exp/EXP-082-diffusion-metric-reliability.md
+
+suite: lab-internal-100-v1
+resolution: [1024, 1024]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+
+# Exactly two instrument models (one high-quality, one baseline).
+models:
+  - id: z-image-turbo
+    steps: 8
+  - id: sdxl-base
+    steps: 25
+
+metrics: [vqascore, hpsv2]      # per-image (variance decomposition + CI-vs-N)
+cmmd:
+  clip_model: openai/clip-vit-large-patch14-336
+  subsample_n: 800
+  bootstrap_b: 1000
+  # reference_dir: null → declared fallback (relative CMMD, labelled degradation);
+  # pass --reference-dir at dispatch once the 2,000-image natural-photo set is vendored.

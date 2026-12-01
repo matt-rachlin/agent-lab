@@ -1,0 +1,80 @@
+# DISPATCH-GATED: do not pueue add / lab sweep run until (1) the EXP-071 pre-reg
+# commit is registered via `lab exp register`, (2) the 32-cell smoke passes
+# (tool-call parse >=80% per model; deepseek-r1-7b 500s -> drop that arm; Q6 lane
+# parallel != 0.0), and (3) the GPU is free (gpu_lease). See
+# docs/exp/EXP-071-nemotron-toolcall-battery.md §"Dispatch dependencies".
+#
+# EXP-071 Arm A: Nemotron battery vs incumbent local tool-callers on BFCL v3 AST.
+# N=8 seeds per ADR-004; greedy-1024 / single_turn for EXP-005 / SANITY-NEMOTRON
+# comparability. Per-category readout (simple/multiple/parallel/parallel_multiple)
+# is the point — the parallel-call lane quirk is the known Nemotron risk
+# (AB-NEMOTRON-NANO2-BFCL-001: 0.000 parallel on the llama-server lane;
+# SANITY-NEMOTRON-OLLAMA: 0.778/0.900 on the Ollama lane, seed=1).
+#
+# Task list provenance: verbatim output of
+#   lab.sweep.samplers.stratified_per_category(slugs_by_category, per_category=25, seed=71)
+# over the live bfcl-v3-ast registry (simple/multiple/parallel/parallel_multiple;
+# 400/200/200/200 slugs available). Generated 2026-07-08. Fresh seed (71) so the
+# FT incumbent is NOT re-measured on its own D5 rebaseline sample (seed=7).
+# Do NOT hand-edit — regenerate with seed=71 to reproduce. 25/25/25/25 = 100 tasks.
+experiment:
+  slug: EXP-071-BFCL
+  title: "EXP-071 Arm A: Nemotron 9B-v2 (ollama/q6/llama-server) + 3-Nano-4B vs local incumbents — BFCL v3 AST, N=8"
+  hypothesis: >-
+    H1: best Nemotron matches/beats qwen3-14b-q4 (paired-delta 95% CI upper >= 0,
+    absolute floor 0.85). H2: the 9B-v2 Ollama lane clears the parallel ceiling
+    (pooled parallel cats >= 0.60, CI lower >= 0.40, lane delta vs llama-server
+    >= +0.30 with CI lower > 0). H3 (exploratory): Q6 latency <= 1.2x qwen3-14b-q4.
+  plan_path: docs/exp/EXP-071-nemotron-toolcall-battery.md
+
+tasks:
+  suite: bfcl-v3-ast
+  # !stratified output — stratified_per_category(per_category=25, seed=71).
+  slugs: ["multiple_189","multiple_49","multiple_187","multiple_101","multiple_142","multiple_8","multiple_61","multiple_60","multiple_185","multiple_191","multiple_178","multiple_89","multiple_134","multiple_39","multiple_188","multiple_37","multiple_147","multiple_27","multiple_148","multiple_40","multiple_150","multiple_72","multiple_140","multiple_130","multiple_109","parallel_154","parallel_71","parallel_41","parallel_180","parallel_44","parallel_167","parallel_47","parallel_149","parallel_19","parallel_39","parallel_171","parallel_3","parallel_143","parallel_124","parallel_1","parallel_145","parallel_24","parallel_64","parallel_34","parallel_146","parallel_188","parallel_32","parallel_26","parallel_105","parallel_99","parallel_multiple_177","parallel_multiple_9","parallel_multiple_44","parallel_multiple_92","parallel_multiple_19","parallel_multiple_26","parallel_multiple_106","parallel_multiple_199","parallel_multiple_192","parallel_multiple_98","parallel_multiple_87","parallel_multiple_8","parallel_multiple_127","parallel_multiple_180","parallel_multiple_53","parallel_multiple_159","parallel_multiple_38","parallel_multiple_126","parallel_multiple_10","parallel_multiple_51","parallel_multiple_30","parallel_multiple_186","parallel_multiple_118","parallel_multiple_164","parallel_multiple_47","simple_395","simple_144","simple_331","simple_271","simple_116","simple_135","simple_339","simple_267","simple_346","simple_4","simple_270","simple_188","simple_381","simple_153","simple_365","simple_219","simple_343","simple_99","simple_299","simple_169","simple_105","simple_143","simple_245","simple_156","simple_335"]
+
+# Outer-loop-by-model, smallest first, Ollama arms grouped before the
+# llama-swap lane-control so each blob loads exactly once.
+# deepseek-r1-7b is a CONDITIONAL arm — its Ollama template is expected to 500
+# on the tools schema (see litellm-config comment); if the smoke confirms,
+# delete the row before dispatch and record the drop in the finding.
+# SMOKE-GATE RE-SCOPE (2026-07-10, pre-authorized by the pre-reg's own
+# smoke rules — 3 drops recorded, causes + evidence in EXP-071 doc +
+# EXP-071-SMOKE-001/-002 runs):
+#   - nemotron-nano-9b-v2-q6-ollama: Q6 kill criterion fired HARD — the
+#     runner crashes ("unexpected EOF") on ANY tools-schema request, on
+#     BOTH the pod (fresh 0.30.7 re-pull) and the local lane. Renderer/
+#     llama.cpp diagnosis owed before this lane can run anywhere.
+#   - deepseek-r1-7b: pre-authorized drop (0/4 parse, emits zero tool
+#     calls; accepted the schema without error).
+#   - qwen3-4b-ft-toolcall-q4-latest: 3/4 parse (75% < 80% floor),
+#     DETERMINISTIC 2/2 on simple_395 (greedy) — a regression vs its
+#     FT-EVAL-BFCL-001-N8 number, worth its own followup.
+models:
+  - nemotron-3-nano-4b-official
+  - nemotron-nano-9b-v2-ollama
+  - gemma4-12b
+  - qwen3-14b-q4
+  - nemotron-nano-9b-v2   # llama-swap/llama-server lane — H2 lane-control
+
+configs:
+  - name: greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+
+# Decoding surfaces pinned per model (ADR-041 / F-037): Nemotron arms run
+# reasoning-ON (trained surface; required for native tool calls); Qwen arms
+# run think:false (their measured F-009/F-011 surface); gemma4 has no
+# thinking channel; deepseek-r1's CoT is always-on (no toggle).
+model_defaults:
+  qwen3-14b-q4:
+    extra:
+      think: false
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 1
+request_timeout_sec: 600

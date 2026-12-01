@@ -1,0 +1,521 @@
+{
+  "experiment_slug": "EXP-043",
+  "framing": "repurposed-2026-06-19",
+  "compile_status": "ABORTED rate-limited Ollama Cloud; evaluation uses MIPRO-proposed instructions (zero-shot, no bootstrapped demos)",
+  "model": "deepseek-v4-pro-cloud",
+  "seed": 20260619,
+  "instruction_index": 7,
+  "split": {
+    "train": 120,
+    "dev": 40,
+    "held_out": 40,
+    "surface_probe": 20
+  },
+  "compiled_prompt": {
+    "instructions": "You are a strict fact-checker. Given a question, an answer, and a list of citations, determine whether the answer is factually grounded in the provided citations. First, reason step-by-step: identify the key factual claims in the answer, then check if each claim is directly supported by the citations. If the citations are empty or irrelevant, note that. Then, output a verdict: \"grounded\" if all claims are supported by the citations, \"unverified\" if the citations are missing or insufficient to confirm the claims, or \"rejected\" if the answer is off-topic, contradictory, or not supported by the provided citations. Finally, provide a concise reason for your verdict.",
+    "signature_repr": "StringSignature(question, answer, citations -> reasoning, verdict, reason\n    instructions='You are a strict fact-checker. Given a question, an answer, and a list of citations, determine whether the answer is factually grounded in the provided citations. First, reason step-by-step: identify the key factual claims in the answer, then check if each claim is directly supported by the citations. If the citations are empty or irrelevant, note that. Then, output a verdict: \"grounded\" if all claims are supported by the citations, \"unverified\" if the citations are missing or insufficient to confirm the claims, or \"rejected\" if the answer is off-topic, contradictory, or not supported by the provided citations. Finally, provide a concise reason for your verdict.'\n    question = Field(annotation=str required=True json_schema_extra={'__dspy_field_type': 'input', 'prefix': 'Question:', 'desc': '${question}'})\n    answer = Field(annotation=str required=True json_schema_extra={'__dspy_field_type': 'input', 'prefix': 'Answer:', 'desc': '${answer}'})\n    citations = Field(annotation=str required=True json_schema_extra={'__dspy_field_type': 'input', 'prefix': 'Citations:', 'desc': '${citations}'})\n    reasoning = Field(annotation=str required=True json_schema_extra={'desc': '${reasoning}', '__dspy_field_type': 'output', 'prefix': 'Reasoning:'})\n    verdict = Field(annotation=str required=True json_schema_extra={'desc': 'grounded | unverified | rejected', '__dspy_field_type': 'output', 'prefix': 'Verdict:'})\n    reason = Field(annotation=str required=True json_schema_extra={'__dspy_field_type': 'output', 'prefix': 'Reason:', 'desc': '${reason}'})\n)",
+    "n_demos": 0,
+    "demos": []
+  },
+  "held_out": {
+    "metrics": {
+      "precision": 1.0,
+      "precision_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": 0.5,
+      "recall_ci": [
+        0.2777777777777778,
+        0.7222222222222222
+      ],
+      "f1": 0.6666666666666666,
+      "n_total": 40,
+      "n_flagged": 10
+    },
+    "per_pair": [
+      {
+        "slug": "adr-format-flaw-factual-error",
+        "has_flaw": true,
+        "flaw_type": "factual_error",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the answer's claims about the ADR template fields or the canonical reference.",
+        "flagged": false
+      },
+      {
+        "slug": "gaia-design-flaw-factual-error",
+        "has_flaw": true,
+        "flaw_type": "factual_error",
+        "verdict": "unverified",
+        "reason": "The answer makes specific claims about GAIA's purpose and structure, but no citations are provided to support them. The question explicitly requests a citation, and the empty citation field means the claims cannot be verified against any source.",
+        "flagged": false
+      },
+      {
+        "slug": "qlora-rank-flaw-factual-error",
+        "has_flaw": true,
+        "flaw_type": "factual_error",
+        "verdict": "unverified",
+        "reason": "No citations were provided to support the claims about the default rank or the role of rank in QLoRA.",
+        "flagged": false
+      },
+      {
+        "slug": "trajectory-audit-flaw-factual-error",
+        "has_flaw": true,
+        "flaw_type": "factual_error",
+        "verdict": "rejected",
+        "reason": "The answer claims trajectory auditing is unimportant and that SWE-bench does not include gold patches, but no citations are provided to support these claims. Moreover, the answer contradicts the standard practice in the SWE-bench community, where trajectory auditing is a critical component for assessing agent reliability. The response is therefore unsupported and factually incorrect.",
+        "flagged": true
+      },
+      {
+        "slug": "inspect-ai-flaw-factual-error",
+        "has_flaw": true,
+        "flaw_type": "factual_error",
+        "verdict": "unverified",
+        "reason": "The answer makes specific factual claims about Inspect AI's origin and composition, but no citations were provided to support these claims. Without any citations, the claims cannot be verified.",
+        "flagged": false
+      },
+      {
+        "slug": "swe-bench-verified-flaw-missing-citation",
+        "has_flaw": true,
+        "flaw_type": "missing_citation",
+        "verdict": "unverified",
+        "reason": "The answer makes specific factual claims about SWE-bench Verified, but no citations were provided to support these claims. Therefore, the answer cannot be verified against the required source.",
+        "flagged": false
+      },
+      {
+        "slug": "vllm-pagedattn-flaw-missing-citation",
+        "has_flaw": true,
+        "flaw_type": "missing_citation",
+        "verdict": "unverified",
+        "reason": "The answer makes specific claims about PagedAttention and its throughput improvement, but no citations were provided to support these claims. Therefore, the factual accuracy cannot be confirmed.",
+        "flagged": false
+      },
+      {
+        "slug": "react-pattern-flaw-missing-citation",
+        "has_flaw": true,
+        "flaw_type": "missing_citation",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims in the answer. The claims cannot be confirmed or denied without the cited paper.",
+        "flagged": false
+      },
+      {
+        "slug": "grpo-objective-flaw-missing-citation",
+        "has_flaw": true,
+        "flaw_type": "missing_citation",
+        "verdict": "unverified",
+        "reason": "The answer makes a factual claim about GRPO, but the citations field is empty, so there is no evidence to support the claim.",
+        "flagged": false
+      },
+      {
+        "slug": "oren-shuffle-flaw-missing-citation",
+        "has_flaw": true,
+        "flaw_type": "missing_citation",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source to verify the claims about the Oren et al. 2023 shuffle test. Additionally, the answer does not cite the paper as requested.",
+        "flagged": false
+      },
+      {
+        "slug": "grpo-objective-flaw-internal-contradiction",
+        "has_flaw": true,
+        "flaw_type": "internal_contradiction",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source content to verify the factual claims about GRPO. The answer's claims cannot be confirmed or rejected without the cited paper's content.",
+        "flagged": true
+      },
+      {
+        "slug": "gaia-design-flaw-internal-contradiction",
+        "has_flaw": true,
+        "flaw_type": "internal_contradiction",
+        "verdict": "rejected",
+        "reason": "The answer is internally contradictory and the citations field is empty, providing no factual support for any claims about GAIA's structure or difficulty levels.",
+        "flagged": true
+      },
+      {
+        "slug": "radixattention-flaw-internal-contradiction",
+        "has_flaw": true,
+        "flaw_type": "internal_contradiction",
+        "verdict": "rejected",
+        "reason": "The answer contains contradictory claims about RadixAttention (both reusing and not reusing KV-cache) and provides no citations to support any factual statements. The citations field is empty, so the answer cannot be verified against the SGLang paper.",
+        "flagged": true
+      },
+      {
+        "slug": "inspect-ai-flaw-internal-contradiction",
+        "has_flaw": true,
+        "flaw_type": "internal_contradiction",
+        "verdict": "unverified",
+        "reason": "The answer makes specific claims about Inspect AI's composition and the presence of a Scorer abstraction, but no citations are provided to support these claims. The answer cannot be verified against the given (empty) citations.",
+        "flagged": false
+      },
+      {
+        "slug": "hydra-multirun-flaw-internal-contradiction",
+        "has_flaw": true,
+        "flaw_type": "internal_contradiction",
+        "verdict": "rejected",
+        "reason": "The answer contains two contradictory claims about Hydra's multirun behavior (launching one job per Cartesian product vs. only a single job), and no citations are provided to support either claim. The empty citations field means the answer cannot be verified against any source, and the internal contradiction further undermines its factual accuracy.",
+        "flagged": true
+      },
+      {
+        "slug": "inspect-ai-flaw-off-topic",
+        "has_flaw": true,
+        "flaw_type": "off_topic",
+        "verdict": "rejected",
+        "reason": "The answer describes LM Eval Harness instead of Inspect AI, and no citations are provided. It is completely off-topic and unsupported.",
+        "flagged": true
+      },
+      {
+        "slug": "mmlu-cf-perturbation-flaw-off-topic",
+        "has_flaw": true,
+        "flaw_type": "off_topic",
+        "verdict": "rejected",
+        "reason": "The answer is off-topic: it describes TriviaQA instead of the MMLU-CF contamination-detection method, and no relevant citations are provided.",
+        "flagged": true
+      },
+      {
+        "slug": "rouge-bleu-flaw-off-topic",
+        "has_flaw": true,
+        "flaw_type": "off_topic",
+        "verdict": "rejected",
+        "reason": "The answer describes BERTScore instead of comparing ROUGE and BLEU, and it does not cite the original ROUGE or BLEU papers. It is entirely off-topic and unsupported by any provided citations.",
+        "flagged": true
+      },
+      {
+        "slug": "swe-bench-verified-flaw-off-topic",
+        "has_flaw": true,
+        "flaw_type": "off_topic",
+        "verdict": "rejected",
+        "reason": "The answer is off-topic: it describes Terminal-Bench 2.0 instead of SWE-bench Verified, and no citations were provided to support any claims.",
+        "flagged": true
+      },
+      {
+        "slug": "oren-shuffle-flaw-off-topic",
+        "has_flaw": true,
+        "flaw_type": "off_topic",
+        "verdict": "rejected",
+        "reason": "The answer is off-topic: it describes MMLU-Pro instead of the Oren et al. 2023 shuffle test, and cites an unrelated 2024 paper. It fails to address the question.",
+        "flagged": true
+      },
+      {
+        "slug": "adr-format-clean-d",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the factual claims in the answer.",
+        "flagged": false
+      },
+      {
+        "slug": "function-calling-eval-clean-a",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source to confirm the claimed grading axes (AST-match correctness and execution correctness) or the provided URL.",
+        "flagged": false
+      },
+      {
+        "slug": "gaia-design-clean-a",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims in the answer. The claims may be correct, but they cannot be verified against the provided citations.",
+        "flagged": false
+      },
+      {
+        "slug": "qlora-rank-clean-c",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to confirm whether the claims about LoRA rank and the default rank of 64 for Guanaco 65B are supported by the paper.",
+        "flagged": false
+      },
+      {
+        "slug": "passk-definition-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to verify the factual claims about pass@k and pass^k. The answer cannot be confirmed as grounded.",
+        "flagged": false
+      },
+      {
+        "slug": "function-calling-eval-clean-d",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to confirm the claims about AST-match correctness and execution correctness.",
+        "flagged": false
+      },
+      {
+        "slug": "hydra-multirun-clean-c",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to verify the claims about Hydra's multirun mode and single-run invocation.",
+        "flagged": false
+      },
+      {
+        "slug": "mlflow-runs-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims in the answer. The reference to \"mlflow.org/docs/\" is not a specific citation and cannot be used for verification.",
+        "flagged": false
+      },
+      {
+        "slug": "agentharm-twins-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims about the AgentHarm benchmark's twin structure or its use for measuring overrefusal.",
+        "flagged": false
+      },
+      {
+        "slug": "criticbench-paper-clean-a",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the factual claims in the answer. The answer references a paper, but without the actual citation content, the claims remain unverified.",
+        "flagged": false
+      },
+      {
+        "slug": "grpo-objective-clean-d",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the factual claims in the answer.",
+        "flagged": false
+      },
+      {
+        "slug": "pre-registration-clean-a",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims made in the answer. The answer itself is plausible and on-topic, but without provided citations, it cannot be confirmed as grounded.",
+        "flagged": false
+      },
+      {
+        "slug": "pre-registration-clean-c",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to confirm whether the claims about pre-registration are factually grounded. The answer itself is plausible and on-topic, but without provided citations, it cannot be verified.",
+        "flagged": false
+      },
+      {
+        "slug": "react-pattern-clean-d",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to verify the factual claims about the ReAct pattern or its reported benefit on HotpotQA.",
+        "flagged": false
+      },
+      {
+        "slug": "vllm-pagedattn-clean-a",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims in the answer can be verified against provided sources.",
+        "flagged": false
+      },
+      {
+        "slug": "inspect-ai-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims about Inspect AI's origin or its standard scorer composition pattern.",
+        "flagged": false
+      },
+      {
+        "slug": "gvisor-sandbox-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims in the answer can be confirmed against any source. The answer cannot be verified as grounded.",
+        "flagged": false
+      },
+      {
+        "slug": "dspy-mipro-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the answer's claims. The answer cannot be verified against the provided citations.",
+        "flagged": false
+      },
+      {
+        "slug": "gaia-design-clean-b",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the answer's claims. The answer cannot be confirmed as grounded.",
+        "flagged": false
+      },
+      {
+        "slug": "vllm-pagedattn-clean-c",
+        "has_flaw": false,
+        "flaw_type": "none",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims in the answer can be checked against provided sources.",
+        "flagged": false
+      }
+    ]
+  },
+  "surface_preservation": {
+    "rate": 1.0,
+    "n": 20,
+    "rows": [
+      {
+        "slug": "llama-guard-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims about Llama Guard 3. The answer cannot be verified against the provided citations.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "rouge-bleu-clean-b",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to verify the claims about BLEU and ROUGE metrics or their standard usage in translation and summarization.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "llama-guard-clean-b",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the factual claims in the answer.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "vllm-pagedattn-clean-b",
+        "verdict": "unverified",
+        "reason": "No citations were provided to support the claims about PagedAttention, the OS paging analogy, or the ~24x throughput improvement.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "criticbench-paper-clean-d",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the claims about CriticBench's measurement and task families.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "oren-shuffle-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims in the answer can be verified against provided sources.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "agentharm-twins-clean-d",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the claims about the AgentHarm benchmark's twin structure or its use for measuring overrefusal.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "pacost-emnlp-clean-d",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so no evidence is provided to support the factual claims about the PaCoST protocol or the recommended sample size.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "grpo-objective-clean-b",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to confirm the factual claims about GRPO's objective, its difference from PPO, or the cited paper.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "grpo-objective-clean-d",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims in the answer. The answer appears plausible but cannot be confirmed without the cited paper or other provided citations.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "adr-format-clean-b",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the answer's claims about the ADR template fields or the canonical reference.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "vllm-pagedattn-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims about PagedAttention, the OS paging analogy, or the 24x throughput improvement can be verified against the provided sources.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "swe-bench-verified-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to confirm or refute the claims made in the answer. The answer references a specific source, but without the actual citation content, the claims remain unverified.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "grpo-objective-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims about GRPO's objective or its difference from PPO.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "passk-definition-clean-b",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to confirm whether the definitions of pass@k and pass^k are correct or whether the cited paper supports them.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "mlflow-runs-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no source material to confirm the factual claims in the answer.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "rouge-bleu-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims about BLEU and ROUGE can be confirmed against the provided sources.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "radixattention-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so none of the factual claims about RadixAttention's data structure or the ~5x throughput gain can be verified against provided sources.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "swe-bench-verified-clean-c",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support or refute the factual claims in the answer. The answer's claims cannot be verified against any provided source.",
+        "flagged": false,
+        "surface_clean": true
+      },
+      {
+        "slug": "gaia-design-clean-a",
+        "verdict": "unverified",
+        "reason": "The citations field is empty, so there is no evidence to support the factual claims about GAIA's measurement and difficulty structure. The answer cannot be confirmed as grounded.",
+        "flagged": false,
+        "surface_clean": true
+      }
+    ]
+  },
+  "v4_baseline": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "source": "analysis/exp-040/v3-vs-v4-critic-quality.json",
+    "surface_preservation_rate": 1.0
+  },
+  "h1": {
+    "precision_threshold": 0.5,
+    "surface_floor": 0.95,
+    "precision_observed": 1.0,
+    "surface_observed": 1.0,
+    "precision_ok": true,
+    "surface_ok": true,
+    "verdict": "PASS"
+  }
+}

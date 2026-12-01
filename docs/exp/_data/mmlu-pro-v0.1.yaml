@@ -1,0 +1,4329 @@
+# mmlu-pro-v0.1 — vendored from TIGER-Lab/MMLU-Pro.
+#
+# Source: HF dataset TIGER-Lab/MMLU-Pro (default/test, 12.0K rows total).
+# Vendored: 2026-06-18, first 100 rows stratified by `category` (round-robin
+# across the 14 MMLU-Pro categories). Question text has the A/B/C/...
+# option lines appended so the input is self-contained. Gold answer is
+# the option letter; full option list + answer_index + question_id +
+# category-of-record are kept inside rubric.* for downstream filters.
+suite: mmlu-pro-v0.1
+category: knowledge-mc
+tasks:
+- slug: mmlu-pro-70
+  category: business
+  input: 'Typical advertising regulatory bodies suggest, for example that adverts must not: encourage
+    _________, cause unnecessary ________ or _____, and must not cause _______ offence.
+
+
+    A. Safe practices, Fear, Jealousy, Trivial
+
+    B. Unsafe practices, Distress, Joy, Trivial
+
+    C. Safe practices, Wants, Jealousy, Trivial
+
+    D. Safe practices, Distress, Fear, Trivial
+
+    E. Unsafe practices, Wants, Jealousy, Serious
+
+    F. Safe practices, Distress, Jealousy, Serious
+
+    G. Safe practices, Wants, Fear, Serious
+
+    H. Unsafe practices, Wants, Fear, Trivial
+
+    I. Unsafe practices, Distress, Fear, Serious'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 70
+    options:
+    - Safe practices, Fear, Jealousy, Trivial
+    - Unsafe practices, Distress, Joy, Trivial
+    - Safe practices, Wants, Jealousy, Trivial
+    - Safe practices, Distress, Fear, Trivial
+    - Unsafe practices, Wants, Jealousy, Serious
+    - Safe practices, Distress, Jealousy, Serious
+    - Safe practices, Wants, Fear, Serious
+    - Unsafe practices, Wants, Fear, Trivial
+    - Unsafe practices, Distress, Fear, Serious
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-business_ethics
+  gold_answer: I
+- slug: mmlu-pro-71
+  category: business
+  input: 'Managers are entrusted to run the company in the best interest of ________. Specifically, they
+    have a duty to act for the benefit of the company, as well as a duty of ________ and of _______.
+
+
+    A. Shareholders, Diligence, Self-interest
+
+    B. Shareholders, Self-interest, Care and Skill
+
+    C. Stakeholders, Care and skill, Self-interest
+
+    D. Stakeholders, Diligence, Care and Skill
+
+    E. Customers, Care and Skill, Diligence
+
+    F. Shareholders, Care and Skill, Diligence
+
+    G. Shareholders, Self-interest, Diligence
+
+    H. Employees, Care and Skill, Diligence
+
+    I. Stakeholders, Self-interest, Diligence
+
+    J. Stakeholder, Care and Skill, Diligence'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 71
+    options:
+    - Shareholders, Diligence, Self-interest
+    - Shareholders, Self-interest, Care and Skill
+    - Stakeholders, Care and skill, Self-interest
+    - Stakeholders, Diligence, Care and Skill
+    - Customers, Care and Skill, Diligence
+    - Shareholders, Care and Skill, Diligence
+    - Shareholders, Self-interest, Diligence
+    - Employees, Care and Skill, Diligence
+    - Stakeholders, Self-interest, Diligence
+    - Stakeholder, Care and Skill, Diligence
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-business_ethics
+  gold_answer: F
+- slug: mmlu-pro-72
+  category: business
+  input: 'There are two main issues associated with _____ sizing. _______ is a key issue as due to the
+    information policy of the corporation it can be argued that employees have a right to know if they
+    are being made redundant. _______ is a second issue, particularly the ________ package that employees
+    receive when laid off.
+
+
+    A. Down, Autonomy, Remuneration, Benefit
+
+    B. Down, Involvement, Independence, Benefit
+
+    C. Up, Independence, Involvement, Benefit
+
+    D. Down, Privacy, Autonomy, Benefit
+
+    E. Up, Involvement, Autonomy, Compensation
+
+    F. Down, Independence, Autonomy, Compensation
+
+    G. Up, Involvement, Remuneration, Severance
+
+    H. Up, Privacy, Remuneration, Severance
+
+    I. Up, Autonomy, Remuneration, Compensation
+
+    J. Down, Involvement, Remuneration, Compensation'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 72
+    options:
+    - Down, Autonomy, Remuneration, Benefit
+    - Down, Involvement, Independence, Benefit
+    - Up, Independence, Involvement, Benefit
+    - Down, Privacy, Autonomy, Benefit
+    - Up, Involvement, Autonomy, Compensation
+    - Down, Independence, Autonomy, Compensation
+    - Up, Involvement, Remuneration, Severance
+    - Up, Privacy, Remuneration, Severance
+    - Up, Autonomy, Remuneration, Compensation
+    - Down, Involvement, Remuneration, Compensation
+    answer: J
+    answer_index: 9
+    src: ori_mmlu-business_ethics
+  gold_answer: J
+- slug: mmlu-pro-73
+  category: business
+  input: '_______ locate morality beyond the sphere of rationality in an emotional ''moral impulse'' towards
+    others.
+
+
+    A. Ethical egoism
+
+    B. Ethics of duty
+
+    C. Postmodern ethics
+
+    D. Consequentialist ethics
+
+    E. Utilitarian ethics
+
+    F. Deontological ethics
+
+    G. Virtue ethics
+
+    H. Ethics of care
+
+    I. Ethics of rights
+
+    J. Relativist ethics'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 73
+    options:
+    - Ethical egoism
+    - Ethics of duty
+    - Postmodern ethics
+    - Consequentialist ethics
+    - Utilitarian ethics
+    - Deontological ethics
+    - Virtue ethics
+    - Ethics of care
+    - Ethics of rights
+    - Relativist ethics
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-business_ethics
+  gold_answer: C
+- slug: mmlu-pro-74
+  category: business
+  input: ' Some of key differences between Islamic finance and conventional finance include - prohibition
+    of charging and paying _______, prohibition on ______ and ______ transactions, prohibition of sinful
+    investment and requirement for all financial products to be backed by __________.
+
+
+    A. Interest, Certain, Assured, Both tangible and intangible assets
+
+    B. Interest, Uncertain, Assured, Both tangible and intangible assets
+
+    C. Interest, Uncertain, Speculative, Intangible assets
+
+    D. Interest, Certain, Assured, Tangible assets
+
+    E. Interest, Uncertain, Assured, Intangible assets
+
+    F. Profit, Uncertain, Speculative, Tangible assets
+
+    G. Interest, Uncertain, Speculative, Tangible assets
+
+    H. Interest, Certain, Speculative, Intangible assets
+
+    I. Profit, Certain, Assured, Tangible assets
+
+    J. Interest, Certain, Speculative, Both tangible and intangible assets'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 74
+    options:
+    - Interest, Certain, Assured, Both tangible and intangible assets
+    - Interest, Uncertain, Assured, Both tangible and intangible assets
+    - Interest, Uncertain, Speculative, Intangible assets
+    - Interest, Certain, Assured, Tangible assets
+    - Interest, Uncertain, Assured, Intangible assets
+    - Profit, Uncertain, Speculative, Tangible assets
+    - Interest, Uncertain, Speculative, Tangible assets
+    - Interest, Certain, Speculative, Intangible assets
+    - Profit, Certain, Assured, Tangible assets
+    - Interest, Certain, Speculative, Both tangible and intangible assets
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-business_ethics
+  gold_answer: G
+- slug: mmlu-pro-75
+  category: business
+  input: ' Which of the following are the three broad groups of organizational characteristics segmentation
+    criteria?
+
+
+    A. Organizational size, industry type, and geographical location.
+
+    B. Organizational size, industry type, and age of company.
+
+    C. Organizational size, industry type, and customer base.
+
+    D. Organizational size, industry type, and annual revenue.
+
+    E. Organizational size, industry type, and business strategy.
+
+    F. None of the above.
+
+    G. Organizational size, industry type, and gender.
+
+    H. Organizational size, industry type, and number of branches.
+
+    I. Psychographics, purchaser, and behavioural criteria.
+
+    J. Organizational size, industry type, and number of employees.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 75
+    options:
+    - Organizational size, industry type, and geographical location.
+    - Organizational size, industry type, and age of company.
+    - Organizational size, industry type, and customer base.
+    - Organizational size, industry type, and annual revenue.
+    - Organizational size, industry type, and business strategy.
+    - None of the above.
+    - Organizational size, industry type, and gender.
+    - Organizational size, industry type, and number of branches.
+    - Psychographics, purchaser, and behavioural criteria.
+    - Organizational size, industry type, and number of employees.
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-marketing
+  gold_answer: A
+- slug: mmlu-pro-76
+  category: business
+  input: ' Pine and Gilmore (1999) derive four distinct realms of experience, based on two dimensions.
+    What are these dimensions?
+
+
+    A. Customer participation and environmental acquisition.
+
+    B. Environmental acquisition and environmental relationship.
+
+    C. Customer retention and environmental relationship.
+
+    D. Customer participation and environmental relationship.
+
+    E. Customer acquisition and customer retention.
+
+    F. Customer participation and customer relationship.
+
+    G. Customer acquisition and environmental participation.
+
+    H. Environmental participation and customer relationship.
+
+    I. Customer retention and customer relationship.
+
+    J. Customer acquisition and environmental relationship.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 76
+    options:
+    - Customer participation and environmental acquisition.
+    - Environmental acquisition and environmental relationship.
+    - Customer retention and environmental relationship.
+    - Customer participation and environmental relationship.
+    - Customer acquisition and customer retention.
+    - Customer participation and customer relationship.
+    - Customer acquisition and environmental participation.
+    - Environmental participation and customer relationship.
+    - Customer retention and customer relationship.
+    - Customer acquisition and environmental relationship.
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-marketing
+  gold_answer: D
+- slug: mmlu-pro-77
+  category: business
+  input: ' Which type of research methods are designed to elicit responses to predetermined, standardized
+    questions from many respondents?
+
+
+    A. Non-probability.
+
+    B. Cross-sectional.
+
+    C. Qualitative.
+
+    D. Ethnographic.
+
+    E. Longitudinal.
+
+    F. Experimental.
+
+    G. Probability.
+
+    H. Observational.
+
+    I. Case Study.
+
+    J. Quantitative.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 77
+    options:
+    - Non-probability.
+    - Cross-sectional.
+    - Qualitative.
+    - Ethnographic.
+    - Longitudinal.
+    - Experimental.
+    - Probability.
+    - Observational.
+    - Case Study.
+    - Quantitative.
+    answer: J
+    answer_index: 9
+    src: ori_mmlu-marketing
+  gold_answer: J
+- slug: mmlu-pro-866
+  category: law
+  input: 'A woman was standing in the aisle of a subway car and put her purse on the seat next to her.
+    A man approached the woman from behind and grabbed the purse off the seat. He then pushed the woman
+    out of the way and ran out of the subway car while carrying the purse. The man was apprehended on
+    the subway platform while in possession of the purse. In a jurisdiction that follows the common law
+    with respect to criminal offenses, of what crime can the man properly be convicted?
+
+
+    A. Fraud, because he took the purse without the woman''s consent.
+
+    B. Larceny, because he took the purse without the woman''s permission.
+
+    C. Burglary, because he entered the subway car with the intention of committing a theft.
+
+    D. Robbery, because he used force in leaving with the purse.
+
+    E. Robbery, because he used force to take possession of the purse.
+
+    F. Robbery, because he used force to remove the woman from the purse''s vicinity.
+
+    G. Larceny, because force was not used until after he took the purse.
+
+    H. Assault, because he pushed the woman out of the way.
+
+    I. Larceny, because he made no threat to use force.
+
+    J. Robbery, because he physically took the purse from the woman''s presence.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 866
+    options:
+    - Fraud, because he took the purse without the woman's consent.
+    - Larceny, because he took the purse without the woman's permission.
+    - Burglary, because he entered the subway car with the intention of committing a theft.
+    - Robbery, because he used force in leaving with the purse.
+    - Robbery, because he used force to take possession of the purse.
+    - Robbery, because he used force to remove the woman from the purse's vicinity.
+    - Larceny, because force was not used until after he took the purse.
+    - Assault, because he pushed the woman out of the way.
+    - Larceny, because he made no threat to use force.
+    - Robbery, because he physically took the purse from the woman's presence.
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-professional_law
+  gold_answer: D
+- slug: mmlu-pro-867
+  category: law
+  input: 'A federal grand jury was investigating a corporation whose tanker ship had spilled crude oil
+    into environmentally sensitive waters. The grand jury issued a subpoena requiring the corporation
+    to produce all emails and internal documents regarding the corporation''s knowledge of the risks of
+    an oil spill. The corporation has objected, citing its Fifth Amendment privilege against self-incrimination.
+    Can the subpoena be enforced?
+
+
+    A. Yes, because the Fifth Amendment privilege only applies to personal testimonies.
+
+    B. Yes, because a corporation has no Fifth Amendment privilege.
+
+    C. No, because the corporation was not granted use-and-derivative-use immunity.
+
+    D. No, because the corporation was not granted transactional immunity.
+
+    E. Yes, because the Fifth Amendment privilege does not apply to the compelled production of documents.
+
+    F. No, because the documents are protected under attorney-client privilege.
+
+    G. No, because a corporation has the same Fifth Amendment rights as an individual.
+
+    H. No, because the subpoena violates the corporation''s Fourth Amendment rights.
+
+    I. Yes, because the documents are not self-incriminating.
+
+    J. Yes, because the subpoena is part of a lawful investigation.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 867
+    options:
+    - Yes, because the Fifth Amendment privilege only applies to personal testimonies.
+    - Yes, because a corporation has no Fifth Amendment privilege.
+    - No, because the corporation was not granted use-and-derivative-use immunity.
+    - No, because the corporation was not granted transactional immunity.
+    - Yes, because the Fifth Amendment privilege does not apply to the compelled production of documents.
+    - No, because the documents are protected under attorney-client privilege.
+    - No, because a corporation has the same Fifth Amendment rights as an individual.
+    - No, because the subpoena violates the corporation's Fourth Amendment rights.
+    - Yes, because the documents are not self-incriminating.
+    - Yes, because the subpoena is part of a lawful investigation.
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-professional_law
+  gold_answer: B
+- slug: mmlu-pro-868
+  category: law
+  input: 'A state has recently enacted a statute requiring all prospective voters in state elections who
+    wish to write-in a candidate to print the candidate''s full name, and designate the office for which
+    the candidate is running. The statute provides that such information must be written on the ballot
+    in ink inan appropriate space. A write-in candidate is a German-American and is of the opinion that
+    he needs a large turnout of German voters in order to win the election. As a result, his campaign
+    manager decides to mail to every registered German voter a tear-off sticker, which bears the candidate''s
+    name and office for which he is running. Since many native German people are not proficient in reading
+    and writing English, the campaign manager believes that many of the voters will have difficulty writing
+    the candidate''s name and office on the ballot. As a result, the campaign manager has mounted an extensive
+    media campaign to inform voters on how to apply the stickers to the ballot. Five months prior to the
+    election an election official notifies the candidate''s campaign committee that the tear-off stickers
+    do not comply with the state statute. In her letter, the official explains that state election officials
+    are of the opinion that it is necessary for potential voters to write the candidate''s name in ink.
+    Therefore, she concludes that the stickers do not comply with statutory requirements. Three weeks
+    later, the candidate filed suit in federal district court against state election officials, claiming
+    that their interpretation of the state statute violates the U. S. Constitution. Which of the following
+    sets forth the strongest constitutional argument the candidate could make against the interpretation
+    of the statute by the state officials?
+
+
+    A. It unreasonably discriminates against German voters who lack a proficiency in the English language.
+
+    B. It unreasonably interferes with the exclusive federal election power as embodied in the Fifteenth
+    Amendment.
+
+    C. It goes against the spirit of the Twenty-fourth Amendment by effectively imposing a "literacy tax."
+
+    D. It unreasonably discriminates against non-English speaking voters in general.
+
+    E. It violates the Equal Protection Clause by treating write-in candidates differently.
+
+    F. It unreasonably discriminates against write-in candidates for public office.
+
+    G. It unreasonably limits the means by which a candidate can campaign, infringing on democratic practices.
+
+    H. It unreasonably restricts freedom of speech as guaranteed by the First Amendment.
+
+    I. It unreasonably interferes with the 1965 Voting Rights Act outlawing literacy tests.
+
+    J. It interferes with the right to vote as guaranteed by the Nineteenth Amendment.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 868
+    options:
+    - It unreasonably discriminates against German voters who lack a proficiency in the English language.
+    - It unreasonably interferes with the exclusive federal election power as embodied in the Fifteenth
+      Amendment.
+    - It goes against the spirit of the Twenty-fourth Amendment by effectively imposing a "literacy tax."
+    - It unreasonably discriminates against non-English speaking voters in general.
+    - It violates the Equal Protection Clause by treating write-in candidates differently.
+    - It unreasonably discriminates against write-in candidates for public office.
+    - It unreasonably limits the means by which a candidate can campaign, infringing on democratic practices.
+    - It unreasonably restricts freedom of speech as guaranteed by the First Amendment.
+    - It unreasonably interferes with the 1965 Voting Rights Act outlawing literacy tests.
+    - It interferes with the right to vote as guaranteed by the Nineteenth Amendment.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-professional_law
+  gold_answer: F
+- slug: mmlu-pro-869
+  category: law
+  input: 'The defendant was walking down the street when he saw a woman struggling with a man over a briefcase.
+    Unbeknownst to the defendant, the woman had just stolen the briefcase from the man on the street.
+    Believing the woman to be the victim of an attack, the defendant intervened and punched the man until
+    the woman was able to get away with the briefcase. Confused as to why he wasn''t being hailed as a
+    hero by the woman, the defendant eventually realized that he had been an unwitting accomplice to the
+    woman''s theft. The defendant apologized profusely to the man and went home. According to the alter
+    ego rule, which of the following statements is correct with respect to the amount of force that the
+    defendant was entitled to use in the woman''s defense?
+
+
+    A. Not knowing the true facts, the defendant was not justified in using force to protect the woman
+    because the man was privileged to recapture his briefcase.
+
+    B. The defendant was justified in using any amount of force necessary in the woman''s defense, since
+    he believed she was in immediate danger.
+
+    C. The defendant was not justified in using force, regardless of his belief about the situation, because
+    the woman was attempting to steal the man''s briefcase.
+
+    D. The defendant was not justified in using force because he did not personally know the woman.
+
+    E. Since the defendant did not stand in any personal relationship with the woman, he was not justified
+    in using force in her defense.
+
+    F. The defendant was justified in using force in the woman''s defense, as he was acting in good faith
+    and did not know the true circumstances.
+
+    G. The defendant could use force in the woman''s defense, provided that he did not cause more harm
+    to the man than the woman was suffering.
+
+    H. The defendant was justified in using reasonable force in the woman''s defense, since his belief
+    that she was in immediate danger of unlawful bodily harm from the man was both objectively and subjectively
+    reasonable.
+
+    I. The defendant was justified in using reasonable force in the woman''s defense, since he reasonably
+    believed she was in immediate danger of unlawful bodily harm from the man.
+
+    J. The defendant was justified in using force, even if the woman was in the wrong, because he believed
+    she was in danger.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 869
+    options:
+    - Not knowing the true facts, the defendant was not justified in using force to protect the woman
+      because the man was privileged to recapture his briefcase.
+    - The defendant was justified in using any amount of force necessary in the woman's defense, since
+      he believed she was in immediate danger.
+    - The defendant was not justified in using force, regardless of his belief about the situation, because
+      the woman was attempting to steal the man's briefcase.
+    - The defendant was not justified in using force because he did not personally know the woman.
+    - Since the defendant did not stand in any personal relationship with the woman, he was not justified
+      in using force in her defense.
+    - The defendant was justified in using force in the woman's defense, as he was acting in good faith
+      and did not know the true circumstances.
+    - The defendant could use force in the woman's defense, provided that he did not cause more harm to
+      the man than the woman was suffering.
+    - The defendant was justified in using reasonable force in the woman's defense, since his belief that
+      she was in immediate danger of unlawful bodily harm from the man was both objectively and subjectively
+      reasonable.
+    - The defendant was justified in using reasonable force in the woman's defense, since he reasonably
+      believed she was in immediate danger of unlawful bodily harm from the man.
+    - The defendant was justified in using force, even if the woman was in the wrong, because he believed
+      she was in danger.
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-professional_law
+  gold_answer: A
+- slug: mmlu-pro-870
+  category: law
+  input: 'Two college students were members of the same fraternity. During a fraternity party, the defendant
+    pulled out a gun, pointed it at the other student and said, "Beg for your life, sucker. " The student,
+    who knew that the defendant had a reputation as a practical joker, said, "Get lost, you jerk. " The
+    defendant then pulled the trigger and shot the student to death. A statute in this jurisdiction provides:
+    "Any intentional and premeditated killing with malice aforethought is murder in the first degree.
+    Murder in the second degree is any killing that occurs during the commission or attempted commission
+    of a serious or inherently dangerous felony. Manslaughter includes all other types of unlawftil homicide
+    and unjustifiable killings. "The defendant was subsequently prosecuted for killing the student. At
+    trial, the defendant testified that a fellow fraternity member gave him the gun before the shooting
+    and told him that it was unloaded. If the jury believes the defendant, it should find him
+
+
+    A. guilty of assault, but not murder or manslaughter.
+
+    B. guilty of second-degree murder.
+
+    C. guilty of second-degree murder, due to the commission of a dangerous act.
+
+    D. guilty of first-degree murder.
+
+    E. guilty of manslaughter.
+
+    F. not guilty due to lack of intent.
+
+    G. not guilty, as he was misinformed about the gun being loaded.
+
+    H. guilty of first-degree murder, due to malice aforethought.
+
+    I. guilty of homicide, but not manslaughter or murder.
+
+    J. guilty of assault and manslaughter.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 870
+    options:
+    - guilty of assault, but not murder or manslaughter.
+    - guilty of second-degree murder.
+    - guilty of second-degree murder, due to the commission of a dangerous act.
+    - guilty of first-degree murder.
+    - guilty of manslaughter.
+    - not guilty due to lack of intent.
+    - not guilty, as he was misinformed about the gun being loaded.
+    - guilty of first-degree murder, due to malice aforethought.
+    - guilty of homicide, but not manslaughter or murder.
+    - guilty of assault and manslaughter.
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-professional_law
+  gold_answer: E
+- slug: mmlu-pro-871
+  category: law
+  input: 'It was raining hard one evening as a cab driver was looking for one last passenger. A passenger
+    flagged him down and directed him to take her home. The cab driver recognized the passenger as a former
+    girlfriend, and the passenger invited him into her house when they arrived. Unknown to the cab driver,
+    the passenger was an undercover police officer who worked in the sex crimes unit. When they were inside
+    the passenger''s house, the cab driver made sexual advances toward the passenger, who responded by
+    kissing him and holding his hand. The cab driver was about to kiss the passenger again, when she got
+    up to answer the phone in the kitchen. If the cab driver is subsequently arrested and charged with
+    the attempted rape of the passenger, he should be found
+
+
+    A. not guilty, if he was predisposed to commit thecrime.
+
+    B. guilty, if he continued his advances after she got up.
+
+    C. not guilty.
+
+    D. guilty, based on the passenger''s account.
+
+    E. not guilty, if he raises the proper alibi defense.
+
+    F. guilty, if his advances were unwelcome.
+
+    G. not guilty, if he can prove his intentions were not malicious.
+
+    H. guilty, if the passenger felt threatened.
+
+    I. not guilty, solely because he was entrapped.
+
+    J. not guilty, if he did not use force or threats.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 871
+    options:
+    - not guilty, if he was predisposed to commit thecrime.
+    - guilty, if he continued his advances after she got up.
+    - not guilty.
+    - guilty, based on the passenger's account.
+    - not guilty, if he raises the proper alibi defense.
+    - guilty, if his advances were unwelcome.
+    - not guilty, if he can prove his intentions were not malicious.
+    - guilty, if the passenger felt threatened.
+    - not guilty, solely because he was entrapped.
+    - not guilty, if he did not use force or threats.
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-professional_law
+  gold_answer: C
+- slug: mmlu-pro-872
+  category: law
+  input: 'A widower was the record owner of a lemon grove, a 30-acre parcel of land in a suburb. The widower
+    lived in a farmhouse on the lemon grove and used the property to raise produce. Adjoining the lemon
+    grove directly to the west was a 10-acre farm that was owned in fee simple by a farmer. There was
+    a four-lane highway that adjoined the lemon grove directly to the east. The widower, by way of gift,
+    executed a deed naming his daughter as grantee. The deed granted to the daughter and her heirs an
+    antebellum mansion located near the southern edge of the lemon grove. The antebellum mansion was accessible
+    by a little- used road that ran west to east from the farmlgrove border to the four-lane highway along
+    the southern boundary of the grove. The daughter recorded her deed and took immediate possession of
+    the property. A short while later, the daughter and the farmer fell in love and began seeing each
+    other quite frequently. In order for the farmer to reach the daughter''s house, it was necessary for
+    him to travel over the little-used road across the lemon grove. Many years later, the farmer, who
+    was still having an affair with the daughter, met her father at a Rotary Club meeting. They struck
+    up a conversation, and the widower asked the farmer, "Have you been driving your pickup along that
+    little-used back road on my property?" The farmer, who was afraid to tell the widower about his love
+    affair with the daughter, responded with a half-truth, "Yes, I''ve been using it as a shortcut to
+    the four-lane highway. " Unaware that the farmer was also using the path to get to the antebellum
+    mansion to see the daughter, the widower said, "No problem, I just wanted to be sure that it was you
+    who was using the road. "Thereafter, the widower found out about his daughter''s relationship with
+    the farmer. Infuriated, the widower confronted the farmer and told him, "Listen, you lying sneak,
+    if I catch you on my property again, I''m going to have you arrested for trespass. " The farmer replied,
+    "Sorry, Pops, but I''ve acquired an easement over that roadway, and I''ll continue to use it anytime
+    I want. "Then, the widower institutes an appropriate action to enjoin the farmer from using the roadway
+    across the lemon grove. If the widower prevails, it will be because the farmer''s use was
+
+
+    A. not for a necessary purpose.
+
+    B. not open and notorious.
+
+    C. not hostile.
+
+    D. fraudulent.
+
+    E. not continuous.
+
+    F. not under claim of right.
+
+    G. permissive.
+
+    H. not for a legal purpose.
+
+    I. not exclusive.
+
+    J. under implied permission.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 872
+    options:
+    - not for a necessary purpose.
+    - not open and notorious.
+    - not hostile.
+    - fraudulent.
+    - not continuous.
+    - not under claim of right.
+    - permissive.
+    - not for a legal purpose.
+    - not exclusive.
+    - under implied permission.
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-professional_law
+  gold_answer: G
+- slug: mmlu-pro-873
+  category: law
+  input: 'A patient who had surgery to repair a rupture in her spleen followed up with a full body MRI
+    due to excruciating pain that had developed. During the MRI, the technicians saw at least two identifiable
+    sponges that had been left in her body. She had to be hospitalized for additional surgery. The patient
+    sued the hospital and doctor for medical malpractice. She did not produce the printouts of the MRI.
+    Instead, she attempted to testify to what she observed on the MRI scan. The defense objected and insisted
+    that she must produce the actual MRI printouts. What is the most likely ruling of the trial judge
+    with respect to the objection?
+
+
+    A. She does not have to produce the MRI scan because her testimony is enough to prove negligence.
+
+    B. She must produce the MRI scan as it is a tangible evidence and can be examined by the court.
+
+    C. She must produce the MRI scan because the jury needs to see the physical evidence.
+
+    D. She does not have to produce the MRI scan because it is the hospital''s responsibility to provide
+    the evidence.
+
+    E. She must produce the MRI records because it represents the best evidence under the best evidence
+    rule.
+
+    F. She does not have to produce the MRI scan because she can testify as to the content of her own
+    medical records.
+
+    G. She does have to produce the MRI scan because a layperson cannot testify to personal observations.
+
+    H. She does not have to produce the MRI scan because a layperson can testify to things of common knowledge,
+    such as what a sponge looks like.
+
+    I. She does not have to produce the MRI scan because the hospital already admitted to leaving the
+    sponges in her body.
+
+    J. She must produce the MRI scan because only a medical professional can interpret the results.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 873
+    options:
+    - She does not have to produce the MRI scan because her testimony is enough to prove negligence.
+    - She must produce the MRI scan as it is a tangible evidence and can be examined by the court.
+    - She must produce the MRI scan because the jury needs to see the physical evidence.
+    - She does not have to produce the MRI scan because it is the hospital's responsibility to provide
+      the evidence.
+    - She must produce the MRI records because it represents the best evidence under the best evidence
+      rule.
+    - She does not have to produce the MRI scan because she can testify as to the content of her own medical
+      records.
+    - She does have to produce the MRI scan because a layperson cannot testify to personal observations.
+    - She does not have to produce the MRI scan because a layperson can testify to things of common knowledge,
+      such as what a sponge looks like.
+    - She does not have to produce the MRI scan because the hospital already admitted to leaving the sponges
+      in her body.
+    - She must produce the MRI scan because only a medical professional can interpret the results.
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-professional_law
+  gold_answer: E
+- slug: mmlu-pro-1986
+  category: psychology
+  input: 'A person who received a Level 4 rating on the Rancho Los Amigos Scale of Cognitive Functioning:
+
+
+    A. is unresponsive to all stimuli but shows signs of basic physiological functioning such as breathing
+    and heartbeat.
+
+    B. is highly responsive and coherent, but cannot remember or integrate past and recent events.
+
+    C. is functioning at an intellectual level that is average for his/her age, education, and demographic
+    background.
+
+    D. is responsive to stimuli but cannot remember or integrate past and recent events, and exhibits
+    impaired judgment.
+
+    E. is confused and incoherent, may exhibit bizarre behavior, and is unable to care for him/herself.
+
+    F. is functioning at an intellectual level that is superior for his/her age, education, and demographic
+    background.
+
+    G. is nonresponsive to visual or auditory stimuli and seems to be in a state of deep sleep.
+
+    H. is alert and oriented and can remember and integrate remote and recent events but may have some
+    impairment in judgment, planning, and abstract reasoning.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1986
+    options:
+    - is unresponsive to all stimuli but shows signs of basic physiological functioning such as breathing
+      and heartbeat.
+    - is highly responsive and coherent, but cannot remember or integrate past and recent events.
+    - is functioning at an intellectual level that is average for his/her age, education, and demographic
+      background.
+    - is responsive to stimuli but cannot remember or integrate past and recent events, and exhibits impaired
+      judgment.
+    - is confused and incoherent, may exhibit bizarre behavior, and is unable to care for him/herself.
+    - is functioning at an intellectual level that is superior for his/her age, education, and demographic
+      background.
+    - is nonresponsive to visual or auditory stimuli and seems to be in a state of deep sleep.
+    - is alert and oriented and can remember and integrate remote and recent events but may have some
+      impairment in judgment, planning, and abstract reasoning.
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-professional_psychology
+  gold_answer: E
+- slug: mmlu-pro-1987
+  category: psychology
+  input: 'You receive a phone call from Hermann H., age 28, who says he is “totally miserable” because
+    of the recent breakup with his girlfriend and that he would like to begin therapy with you. During
+    the first session with Hermann, you find out that his political views are completely repugnant to
+    you, and you feel that you would not enjoy working with him. As an ethical psychologist, you should:
+
+
+    A. Discuss your discomfort with Hermann''s political views in the first session.
+
+    B. Ignore your personal feelings and continue therapy without discussing the difference in political
+    views.
+
+    C. discuss the difference in political views with Hermann only if they become relevant to the psychotherapy
+    process.
+
+    D. Suggest Hermann to find a psychologist who shares his political views.
+
+    E. Decline Hermann''s request for therapy because of the difference in political views.
+
+    F. see Hermann in therapy until his current crisis is over and then make a referral if necessary.
+
+    G. Tell Hermann outright that his political views are repugnant and continue the therapy.
+
+    H. Offer to treat Hermann only if he changes his political views.
+
+    I. provide Hermann with appropriate referrals.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1987
+    options:
+    - Discuss your discomfort with Hermann's political views in the first session.
+    - Ignore your personal feelings and continue therapy without discussing the difference in political
+      views.
+    - discuss the difference in political views with Hermann only if they become relevant to the psychotherapy
+      process.
+    - Suggest Hermann to find a psychologist who shares his political views.
+    - Decline Hermann's request for therapy because of the difference in political views.
+    - see Hermann in therapy until his current crisis is over and then make a referral if necessary.
+    - Tell Hermann outright that his political views are repugnant and continue the therapy.
+    - Offer to treat Hermann only if he changes his political views.
+    - provide Hermann with appropriate referrals.
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-professional_psychology
+  gold_answer: I
+- slug: mmlu-pro-1988
+  category: psychology
+  input: 'During the second stage of Kohlberg’s preconventional level of moral development, children obey
+    rules because:
+
+
+    A. they are taught that rules are unbreakable.
+
+    B. they enjoy following the rules.
+
+    C. they are rewarded for following rules.
+
+    D. they feel they have a personal duty to uphold rules and laws.
+
+    E. doing so helps them satisfy their personal needs.
+
+    F. they understand the concept of fairness and justice.
+
+    G. doing so helps them avoid punishment.
+
+    H. """everyone else is doing it."""
+
+    I. they believe in the inherent goodness of rules.
+
+    J. they fear societal disapproval.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1988
+    options:
+    - they are taught that rules are unbreakable.
+    - they enjoy following the rules.
+    - they are rewarded for following rules.
+    - they feel they have a personal duty to uphold rules and laws.
+    - doing so helps them satisfy their personal needs.
+    - they understand the concept of fairness and justice.
+    - doing so helps them avoid punishment.
+    - '"""everyone else is doing it."""'
+    - they believe in the inherent goodness of rules.
+    - they fear societal disapproval.
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-professional_psychology
+  gold_answer: E
+- slug: mmlu-pro-1989
+  category: psychology
+  input: 'The mental retardation associated with PKU is preventable with:
+
+
+    A. hormone replacement therapy.
+
+    B. surgical intervention.
+
+    C. psychotherapy.
+
+    D. vitamin supplements.
+
+    E. blood transfusions.
+
+    F. removal of environmental toxins.
+
+    G. gene therapy.
+
+    H. antibiotics.
+
+    I. regular exercise.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1989
+    options:
+    - hormone replacement therapy.
+    - surgical intervention.
+    - psychotherapy.
+    - vitamin supplements.
+    - blood transfusions.
+    - removal of environmental toxins.
+    - gene therapy.
+    - antibiotics.
+    - regular exercise.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-professional_psychology
+  gold_answer: F
+- slug: mmlu-pro-1990
+  category: psychology
+  input: 'Which of the following item difficulty (p) levels maximizes the differentiation of examinees
+    into high- and low-performing groups:
+
+
+    A. 0
+
+    B. 0.5
+
+    C. 0.8
+
+    D. 0.3
+
+    E. 1.2
+
+    F. 0.2
+
+    G. 0.9
+
+    H. 1.0
+
+    I. 0.7
+
+    J. 1.5'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1990
+    options:
+    - '0'
+    - '0.5'
+    - '0.8'
+    - '0.3'
+    - '1.2'
+    - '0.2'
+    - '0.9'
+    - '1.0'
+    - '0.7'
+    - '1.5'
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-professional_psychology
+  gold_answer: B
+- slug: mmlu-pro-1991
+  category: psychology
+  input: 'A person is most likely to be helped in an emergency situation when:
+
+
+    A. there is no one else around.
+
+    B. there are several bystanders.
+
+    C. there are several bystanders, all of whom are busy with their own tasks.
+
+    D. there are several bystanders of the same gender.
+
+    E. there are several bystanders of the opposite gender.
+
+    F. there are several bystanders who are strangers.
+
+    G. there is a single bystander.
+
+    H. there are several bystanders of varying genders.
+
+    I. there are several bystanders who are medical professionals.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1991
+    options:
+    - there is no one else around.
+    - there are several bystanders.
+    - there are several bystanders, all of whom are busy with their own tasks.
+    - there are several bystanders of the same gender.
+    - there are several bystanders of the opposite gender.
+    - there are several bystanders who are strangers.
+    - there is a single bystander.
+    - there are several bystanders of varying genders.
+    - there are several bystanders who are medical professionals.
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-professional_psychology
+  gold_answer: G
+- slug: mmlu-pro-1992
+  category: psychology
+  input: 'The _______ is the least developed area of the brain at birth.
+
+
+    A. occipital lobe
+
+    B. temporal lobe
+
+    C. parietal lobe
+
+    D. cerebral cortex
+
+    E. limbic system
+
+    F. hypothalamus
+
+    G. thalamus
+
+    H. cerebellum
+
+    I. brain stem'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 1992
+    options:
+    - occipital lobe
+    - temporal lobe
+    - parietal lobe
+    - cerebral cortex
+    - limbic system
+    - hypothalamus
+    - thalamus
+    - cerebellum
+    - brain stem
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-professional_psychology
+  gold_answer: D
+- slug: mmlu-pro-2804
+  category: biology
+  input: 'Which of the following would most likely provide examples of mitotic cell divisions?
+
+
+    A. cross section of muscle tissue
+
+    B. longitudinal section of a shoot tip
+
+    C. longitudinal section of a leaf vein
+
+    D. cross section of a fruit
+
+    E. cross section of a leaf
+
+    F. longitudinal section of a petal
+
+    G. longitudinal section of a seed
+
+    H. cross section of an anther (site of pollen production in a flower)'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2804
+    options:
+    - cross section of muscle tissue
+    - longitudinal section of a shoot tip
+    - longitudinal section of a leaf vein
+    - cross section of a fruit
+    - cross section of a leaf
+    - longitudinal section of a petal
+    - longitudinal section of a seed
+    - cross section of an anther (site of pollen production in a flower)
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_biology
+  gold_answer: B
+- slug: mmlu-pro-2805
+  category: biology
+  input: 'The light reactions of photosynthesis supply the Calvin cycle with which of the following?
+
+
+    A. CO2 released by the light-dependent reactions provides the raw material for the Calvin cycle.
+
+    B. The light reactions provide oxygen for the light-independent reactions.
+
+    C. Water entering the plant through the roots provides hydrogen directly to the Calvin cycle.
+
+    D. ATP and NADPH provide the power and raw materials for the Calvin cycle.
+
+    E. The light reactions provide nitrogen to the Calvin cycle for protein synthesis.
+
+    F. Glucose and fructose are supplied to the Calvin cycle by the light reactions.
+
+    G. The light reactions supply the Calvin cycle with sunlight directly.
+
+    H. ATP and NADPH are broken down in the light reactions to supply the Calvin cycle with energy.
+
+    I. The light reactions provide carbon dioxide for the light-independent reactions.
+
+    J. The light reactions supply the Calvin cycle with water and oxygen.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2805
+    options:
+    - CO2 released by the light-dependent reactions provides the raw material for the Calvin cycle.
+    - The light reactions provide oxygen for the light-independent reactions.
+    - Water entering the plant through the roots provides hydrogen directly to the Calvin cycle.
+    - ATP and NADPH provide the power and raw materials for the Calvin cycle.
+    - The light reactions provide nitrogen to the Calvin cycle for protein synthesis.
+    - Glucose and fructose are supplied to the Calvin cycle by the light reactions.
+    - The light reactions supply the Calvin cycle with sunlight directly.
+    - ATP and NADPH are broken down in the light reactions to supply the Calvin cycle with energy.
+    - The light reactions provide carbon dioxide for the light-independent reactions.
+    - The light reactions supply the Calvin cycle with water and oxygen.
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-high_school_biology
+  gold_answer: D
+- slug: mmlu-pro-2806
+  category: biology
+  input: 'In minks, the gene for brown fur (B) is dominant over the gene for silver fur (b). Which set
+    of genotypes represents a cross that could produce offspring with silver fur from parents that both
+    have brown fur?
+
+
+    A. bb bb
+
+    B. Bb BB
+
+    C. Bb Bb
+
+    D. Bb bb
+
+    E. BB Bb
+
+    F. bb Bb
+
+    G. BB BB
+
+    H. Bb Bb Bb
+
+    I. BB bb'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2806
+    options:
+    - bb bb
+    - Bb BB
+    - Bb Bb
+    - Bb bb
+    - BB Bb
+    - bb Bb
+    - BB BB
+    - Bb Bb Bb
+    - BB bb
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-high_school_biology
+  gold_answer: C
+- slug: mmlu-pro-2807
+  category: biology
+  input: 'In reference to a segment of DNA, which of the following molecules contains the fewest number
+    of nucleotides?
+
+
+    A. the tRNA transcript from the original DNA
+
+    B. a single strand of the original DNA segment after a substitution mutation
+
+    C. the final processed mRNA made from the original DNA
+
+    D. the primary RNA transcript (after splicing) from the original DNA
+
+    E. a single strand of the original DNA segment after a duplication mutation
+
+    F. the primary RNA transcript (before splicing) from the original DNA
+
+    G. a single strand of the original DNA segment after a deletion mutation
+
+    H. a single strand of the original DNA segment
+
+    I. a single strand of complementary DNA (cDNA) made from the original DNA
+
+    J. a single strand of the original DNA segment after a point mutation'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2807
+    options:
+    - the tRNA transcript from the original DNA
+    - a single strand of the original DNA segment after a substitution mutation
+    - the final processed mRNA made from the original DNA
+    - the primary RNA transcript (after splicing) from the original DNA
+    - a single strand of the original DNA segment after a duplication mutation
+    - the primary RNA transcript (before splicing) from the original DNA
+    - a single strand of the original DNA segment after a deletion mutation
+    - a single strand of the original DNA segment
+    - a single strand of complementary DNA (cDNA) made from the original DNA
+    - a single strand of the original DNA segment after a point mutation
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-high_school_biology
+  gold_answer: I
+- slug: mmlu-pro-2808
+  category: biology
+  input: 'Which group is composed entirely of individuals who maintained that species are fixed (i.e.,
+    unchanging)?
+
+
+    A. Aristotle, Darwin, and Lamarck
+
+    B. Aristotle, Lyell, and Darwin
+
+    C. Aristotle, Linnaeus, and Cuvier
+
+    D. Aristotle, Cuvier, and Lamarck
+
+    E. Linnaeus, Darwin, and Lamarck
+
+    F. Linnaeus, Cuvier, and Lamarck
+
+    G. Darwin, Cuvier, and Lamarck
+
+    H. Lyell, Cuvier, and Darwin
+
+    I. Lyell, Linnaeus, and Lamarck
+
+    J. Lyell, Lamarck, and Darwin'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2808
+    options:
+    - Aristotle, Darwin, and Lamarck
+    - Aristotle, Lyell, and Darwin
+    - Aristotle, Linnaeus, and Cuvier
+    - Aristotle, Cuvier, and Lamarck
+    - Linnaeus, Darwin, and Lamarck
+    - Linnaeus, Cuvier, and Lamarck
+    - Darwin, Cuvier, and Lamarck
+    - Lyell, Cuvier, and Darwin
+    - Lyell, Linnaeus, and Lamarck
+    - Lyell, Lamarck, and Darwin
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-high_school_biology
+  gold_answer: C
+- slug: mmlu-pro-2809
+  category: biology
+  input: 'Which of the following statements is NOT correct about apoptosis?
+
+
+    A. Apoptosis, a special type of cell division, requires multiple cell signaling.
+
+    B. The fact that apoptosis is widespread across several kingdoms is evidence that it evolved early
+    in the evolution of eukaryotes.
+
+    C. Apoptosis plays a crucial role in the development of fingers in embryonic development.
+
+    D. Apoptosis prevents an aging and dying cell from damaging neighboring cells.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2809
+    options:
+    - Apoptosis, a special type of cell division, requires multiple cell signaling.
+    - The fact that apoptosis is widespread across several kingdoms is evidence that it evolved early
+      in the evolution of eukaryotes.
+    - Apoptosis plays a crucial role in the development of fingers in embryonic development.
+    - Apoptosis prevents an aging and dying cell from damaging neighboring cells.
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_biology
+  gold_answer: A
+- slug: mmlu-pro-2810
+  category: biology
+  input: 'The theory of evolution is most accurately described as
+
+
+    A. a universally accepted fact about the origin and development of all species.
+
+    B. a hypothesis in the process of being tested and verified.
+
+    C. a disproven theory about the development of species over time.
+
+    D. a speculation about possible changes in populations over time.
+
+    E. an opinion that some scientists hold about how living things change over time.
+
+    F. an overarching explanation, supported by much evidence, for how populations change over time.
+
+    G. one possible explanation, among several scientific alternatives, about how species have come into
+    existence.
+
+    H. an educated guess about how species originate.
+
+    I. an assumption based on observations of a few species.
+
+    J. a religious belief about the origin of species.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 2810
+    options:
+    - a universally accepted fact about the origin and development of all species.
+    - a hypothesis in the process of being tested and verified.
+    - a disproven theory about the development of species over time.
+    - a speculation about possible changes in populations over time.
+    - an opinion that some scientists hold about how living things change over time.
+    - an overarching explanation, supported by much evidence, for how populations change over time.
+    - one possible explanation, among several scientific alternatives, about how species have come into
+      existence.
+    - an educated guess about how species originate.
+    - an assumption based on observations of a few species.
+    - a religious belief about the origin of species.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-high_school_biology
+  gold_answer: F
+- slug: mmlu-pro-3526
+  category: chemistry
+  input: 'An unknown substance is found to have a high melting point. In addition, it is a poor conductor
+    of electricity and does not dissolve in water. The substance most likely contains
+
+
+    A. dipole-dipole bonding
+
+    B. ionic bonding
+
+    C. covalent network bonding
+
+    D. nonpolar covalent bonding
+
+    E. coordinate covalent bonding
+
+    F. London dispersion bonding
+
+    G. van der Waals bonding
+
+    H. metallic bonding
+
+    I. hydrogen bonding
+
+    J. polar covalent bonding'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3526
+    options:
+    - dipole-dipole bonding
+    - ionic bonding
+    - covalent network bonding
+    - nonpolar covalent bonding
+    - coordinate covalent bonding
+    - London dispersion bonding
+    - van der Waals bonding
+    - metallic bonding
+    - hydrogen bonding
+    - polar covalent bonding
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: C
+- slug: mmlu-pro-3527
+  category: chemistry
+  input: 'Which of the following has an octet of electrons around the central atom?
+
+
+    A. BF3
+
+    B. BeF2
+
+    C. PF5
+
+    D. NH4+
+
+    E. SF6'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3527
+    options:
+    - BF3
+    - BeF2
+    - PF5
+    - NH4+
+    - SF6
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: D
+- slug: mmlu-pro-3528
+  category: chemistry
+  input: 'How many milliliters of 0.250 M KOH does it take to neutralize completely 50.0 mL of 0.150 M
+    H3PO4?
+
+
+    A. 75.0 mL
+
+    B. 90.0 mL
+
+    C. 60.0 mL
+
+    D. 120 mL
+
+    E. 30.0 mL
+
+    F. 180 mL
+
+    G. 270 mL
+
+    H. 100 mL
+
+    I. 27 mL
+
+    J. 150 mL'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3528
+    options:
+    - 75.0 mL
+    - 90.0 mL
+    - 60.0 mL
+    - 120 mL
+    - 30.0 mL
+    - 180 mL
+    - 270 mL
+    - 100 mL
+    - 27 mL
+    - 150 mL
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: B
+- slug: mmlu-pro-3529
+  category: chemistry
+  input: 'Consider the Lewis structures for the following molecules: CO2, CO32-, NO2-, and NO3-. Which
+    molecule or molecules exhibit sp2 hybridization around the central atom?
+
+
+    A. NO2- only
+
+    B. CO2 and CO32-
+
+    C. CO2 only
+
+    D. CO2 and NO3-
+
+    E. NO2- and NO3-
+
+    F. CO32- and NO3-
+
+    G. NO3- only
+
+    H. CO2 and NO2-
+
+    I. CO32- only
+
+    J. CO32-, NO2- and NO3-'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3529
+    options:
+    - NO2- only
+    - CO2 and CO32-
+    - CO2 only
+    - CO2 and NO3-
+    - NO2- and NO3-
+    - CO32- and NO3-
+    - NO3- only
+    - CO2 and NO2-
+    - CO32- only
+    - CO32-, NO2- and NO3-
+    answer: J
+    answer_index: 9
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: J
+- slug: mmlu-pro-3530
+  category: chemistry
+  input: 'Which net ionic equation below represents a possible reaction that takes place when a strip
+    of magnesium metal is oxidized by a solution of chromium (III) nitrate?
+
+
+    A. 4Mg(s) + 3Cr(NO3)3(aq) → 4Mg2+(aq) + 3Cr(s) + 3NO3-(aq)
+
+    B. 3Mg(s) + 2Cr(NO3)3(aq) → 3Mg2+(aq) + 2Cr(s) + NO3-(aq)
+
+    C. 2Mg(s) + Cr3+ → 2Mg2+ + Cr(s)
+
+    D. Mg(s) + 2Cr(NO3)3(aq) → Mg2+(aq) + 2Cr(s) + 2NO3-(aq)
+
+    E. 3Mg(s) + 2Cr3+ → 3Mg2+ + 2Cr(s)
+
+    F. 3Mg(s) + Cr3+ → 3Mg2+ + Cr(NO3)3(aq)
+
+    G. Mg(s) + Cr(NO3)3(aq) → Mg2+(aq) + Cr(s) + 3NO3-(aq)
+
+    H. Mg(s) + Cr3+ → Mg2+ + Cr(s)
+
+    I. 2Mg(s) + 2Cr(NO3)3(aq) → 2Mg2+(aq) + 2Cr(s) + 2NO3-(aq)
+
+    J. Mg(s) + Cr(NO3)3(aq) → Mg2+(aq) + Cr3+(aq) + 3NO3-(aq)'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3530
+    options:
+    - 4Mg(s) + 3Cr(NO3)3(aq) → 4Mg2+(aq) + 3Cr(s) + 3NO3-(aq)
+    - 3Mg(s) + 2Cr(NO3)3(aq) → 3Mg2+(aq) + 2Cr(s) + NO3-(aq)
+    - 2Mg(s) + Cr3+ → 2Mg2+ + Cr(s)
+    - Mg(s) + 2Cr(NO3)3(aq) → Mg2+(aq) + 2Cr(s) + 2NO3-(aq)
+    - 3Mg(s) + 2Cr3+ → 3Mg2+ + 2Cr(s)
+    - 3Mg(s) + Cr3+ → 3Mg2+ + Cr(NO3)3(aq)
+    - Mg(s) + Cr(NO3)3(aq) → Mg2+(aq) + Cr(s) + 3NO3-(aq)
+    - Mg(s) + Cr3+ → Mg2+ + Cr(s)
+    - 2Mg(s) + 2Cr(NO3)3(aq) → 2Mg2+(aq) + 2Cr(s) + 2NO3-(aq)
+    - Mg(s) + Cr(NO3)3(aq) → Mg2+(aq) + Cr3+(aq) + 3NO3-(aq)
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: E
+- slug: mmlu-pro-3531
+  category: chemistry
+  input: 'The simplest alkene has
+
+
+    A. cis-trans isomers
+
+    B. at least four sigma bonds
+
+    C. no sigma bonds
+
+    D. a trigonal planar configuration
+
+    E. a tetrahedral configuration
+
+    F. at least three pi bonds
+
+    G. at least two pi bonds
+
+    H. aromatic properties
+
+    I. at least six sigma bonds'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3531
+    options:
+    - cis-trans isomers
+    - at least four sigma bonds
+    - no sigma bonds
+    - a trigonal planar configuration
+    - a tetrahedral configuration
+    - at least three pi bonds
+    - at least two pi bonds
+    - aromatic properties
+    - at least six sigma bonds
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: B
+- slug: mmlu-pro-3532
+  category: chemistry
+  input: 'Hypochlorous acid is an unstable compound, and one of the decomposition products is chlorine
+    gas, Cl2. The decomposition of the acid lowers its concentration over time. What effect will the decomposition
+    of one-fourth of the acid have on the agreement between the endpoint of the titration and the equivalence
+    point during a titration with standard sodium hydroxide?
+
+
+    A. The endpoint would be before the ideal equivalence point.
+
+    B. The endpoint would be after the ideal equivalence point.
+
+    C. The endpoint would be significantly far from the ideal equivalence point.
+
+    D. It is impossible to determine.
+
+    E. The endpoint and equivalence point will coincide.
+
+    F. The endpoint would still remain near the ideal equivalence point.
+
+    G. The endpoint would be exactly at the ideal equivalence point.
+
+    H. The titration would become invalid due to the decomposition.
+
+    I. The decomposition will have no effect on the endpoint.
+
+    J. The endpoint would be at the midpoint of the titration.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 3532
+    options:
+    - The endpoint would be before the ideal equivalence point.
+    - The endpoint would be after the ideal equivalence point.
+    - The endpoint would be significantly far from the ideal equivalence point.
+    - It is impossible to determine.
+    - The endpoint and equivalence point will coincide.
+    - The endpoint would still remain near the ideal equivalence point.
+    - The endpoint would be exactly at the ideal equivalence point.
+    - The titration would become invalid due to the decomposition.
+    - The decomposition will have no effect on the endpoint.
+    - The endpoint would be at the midpoint of the titration.
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_chemistry
+  gold_answer: A
+- slug: mmlu-pro-4669
+  category: history
+  input: 'One of the less obvious reasons for the Inca to fight so many wars may have been:
+
+
+    A. to demonstrate their military prowess to potential allies and enemies.
+
+    B. to expand their empire''s territory.
+
+    C. to unite their own population through a common enemy.
+
+    D. to identify and cultivate talented leaders.
+
+    E. to gain control of vital resources.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4669
+    options:
+    - to demonstrate their military prowess to potential allies and enemies.
+    - to expand their empire's territory.
+    - to unite their own population through a common enemy.
+    - to identify and cultivate talented leaders.
+    - to gain control of vital resources.
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-prehistory
+  gold_answer: D
+- slug: mmlu-pro-4670
+  category: history
+  input: 'The most obvious material symbols of ancient state societies are:
+
+
+    A. pottery fragments.
+
+    B. irrigation canals.
+
+    C. jewelry artifacts.
+
+    D. monumental works.
+
+    E. pyramids.
+
+    F. hieroglyphics.
+
+    G. agricultural tools.
+
+    H. ancient weaponry.
+
+    I. cave paintings.
+
+    J. stone tablets.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4670
+    options:
+    - pottery fragments.
+    - irrigation canals.
+    - jewelry artifacts.
+    - monumental works.
+    - pyramids.
+    - hieroglyphics.
+    - agricultural tools.
+    - ancient weaponry.
+    - cave paintings.
+    - stone tablets.
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-prehistory
+  gold_answer: D
+- slug: mmlu-pro-4671
+  category: history
+  input: 'The ancient city of Cahokia contained more than _______ and a population of around _______.
+
+
+    A. 40 residential complexes; 40,000
+
+    B. 50 religious monuments; 5,000
+
+    C. 120 earthen mounds; 10,000
+
+    D. 70 public squares; 7,000
+
+    E. 80 ceremonial mounds; 50,000
+
+    F. 200 pyramidal mounds; 200,000
+
+    G. 60 burial mounds; 2,000
+
+    H. 30 agricultural terraces; 30,000
+
+    I. 150 defensive walls; 15,000
+
+    J. 100 trading posts; 1,000'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4671
+    options:
+    - 40 residential complexes; 40,000
+    - 50 religious monuments; 5,000
+    - 120 earthen mounds; 10,000
+    - 70 public squares; 7,000
+    - 80 ceremonial mounds; 50,000
+    - 200 pyramidal mounds; 200,000
+    - 60 burial mounds; 2,000
+    - 30 agricultural terraces; 30,000
+    - 150 defensive walls; 15,000
+    - 100 trading posts; 1,000
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-prehistory
+  gold_answer: C
+- slug: mmlu-pro-4672
+  category: history
+  input: 'What did the Moche build at the heart of their urban center?
+
+
+    A. the Temple of the Feathered Serpent
+
+    B. an enormous walled-in precinct of elite residences
+
+    C. the Palace of the Painted Walls
+
+    D. a complex irrigation system
+
+    E. the Pyramid of the Sun
+
+    F. the Tower of Moche
+
+    G. an extensive library of their written records
+
+    H. a central marketplace for trade
+
+    I. a vast complex of temples and artisan workshops
+
+    J. an amphitheater for gladiatorial combats'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4672
+    options:
+    - the Temple of the Feathered Serpent
+    - an enormous walled-in precinct of elite residences
+    - the Palace of the Painted Walls
+    - a complex irrigation system
+    - the Pyramid of the Sun
+    - the Tower of Moche
+    - an extensive library of their written records
+    - a central marketplace for trade
+    - a vast complex of temples and artisan workshops
+    - an amphitheater for gladiatorial combats
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-prehistory
+  gold_answer: E
+- slug: mmlu-pro-4673
+  category: history
+  input: 'The Shang Dynasty laid the foundation for a coherent development of Chinese civilization that
+    lasted well into the:
+
+
+    A. 17th century.
+
+    B. 14th century.
+
+    C. 18th century.
+
+    D. 21st century.
+
+    E. 5th century.
+
+    F. 13th century.
+
+    G. 20th century.
+
+    H. 8th century.
+
+    I. 15th century.
+
+    J. 10th century.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4673
+    options:
+    - 17th century.
+    - 14th century.
+    - 18th century.
+    - 21st century.
+    - 5th century.
+    - 13th century.
+    - 20th century.
+    - 8th century.
+    - 15th century.
+    - 10th century.
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-prehistory
+  gold_answer: G
+- slug: mmlu-pro-4674
+  category: history
+  input: 'Recent discoveries of Homo naledi fossils in the Dinaledi Chamber of the Rising Star cave system
+    in South Africa suggest a mixture of post-cranial morphologies or mosaic of hominid traits. One of
+    the reasons this new species is controversial is that:
+
+
+    A. the Homo naledi fossils were found in the same layer as modern human fossils, suggesting they lived
+    at the same time.
+
+    B. the Homo naledi fossils have traits that do not fit into the current understanding of hominid evolution.
+
+    C. paleoanthropologists did not make the discovery and it was found in an inaccessible cave in South
+    Africa.
+
+    D. the fossils were found in a region previously thought to be inhabited by a different species of
+    Homo.
+
+    E. the Homo naledi fossils show traits of both Homo and Australopithecus, suggesting a potential hybrid
+    species.
+
+    F. the methods used to extract the fossils from the cave were controversial and potentially damaging
+    to the specimens.
+
+    G. there is, as yet, no firm date that can be applied to the specimens.
+
+    H. the Homo naledi fossils have been shown to pre-date the earliest known hominid fossils by millions
+    of years.
+
+    I. there are already two well-known species of Homo and it is unlikely there were more than two species
+    at one time.
+
+    J. the researchers who discovered the fossils have been accused of falsifying their findings.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4674
+    options:
+    - the Homo naledi fossils were found in the same layer as modern human fossils, suggesting they lived
+      at the same time.
+    - the Homo naledi fossils have traits that do not fit into the current understanding of hominid evolution.
+    - paleoanthropologists did not make the discovery and it was found in an inaccessible cave in South
+      Africa.
+    - the fossils were found in a region previously thought to be inhabited by a different species of
+      Homo.
+    - the Homo naledi fossils show traits of both Homo and Australopithecus, suggesting a potential hybrid
+      species.
+    - the methods used to extract the fossils from the cave were controversial and potentially damaging
+      to the specimens.
+    - there is, as yet, no firm date that can be applied to the specimens.
+    - the Homo naledi fossils have been shown to pre-date the earliest known hominid fossils by millions
+      of years.
+    - there are already two well-known species of Homo and it is unlikely there were more than two species
+      at one time.
+    - the researchers who discovered the fossils have been accused of falsifying their findings.
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-prehistory
+  gold_answer: G
+- slug: mmlu-pro-4675
+  category: history
+  input: 'In primates, the location of which of the following determines if it is a quadruped or biped?
+
+
+    A. the foramen magnum
+
+    B. the skull
+
+    C. the feet
+
+    D. the femur
+
+    E. the spine
+
+    F. the pelvis
+
+    G. the clavicle
+
+    H. the vertebrae
+
+    I. the ulna
+
+    J. the radius'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 4675
+    options:
+    - the foramen magnum
+    - the skull
+    - the feet
+    - the femur
+    - the spine
+    - the pelvis
+    - the clavicle
+    - the vertebrae
+    - the ulna
+    - the radius
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-prehistory
+  gold_answer: A
+- slug: mmlu-pro-5059
+  category: other
+  input: 'What was the significance of the Gulf of Tonkin resolution?
+
+
+    A. It triggered a global protest against US involvement in Vietnam
+
+    B. It resulted in a significant reduction of US troops in Vietnam
+
+    C. It allowed the US to intensify its involvement in Vietnam
+
+    D. It illustrated the influence of public opinion on US foreign policy
+
+    E. It marked the beginning of diplomatic negotiations with Vietnam
+
+    F. It enhanced Congressional control over the Vietnam War
+
+    G. It curtailed US involvement in Vietnam
+
+    H. It established the neutrality of the United States in the Vietnam War
+
+    I. It isolated the US from its allies during the Vietnam War
+
+    J. It led to the immediate end of the Vietnam War'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5059
+    options:
+    - It triggered a global protest against US involvement in Vietnam
+    - It resulted in a significant reduction of US troops in Vietnam
+    - It allowed the US to intensify its involvement in Vietnam
+    - It illustrated the influence of public opinion on US foreign policy
+    - It marked the beginning of diplomatic negotiations with Vietnam
+    - It enhanced Congressional control over the Vietnam War
+    - It curtailed US involvement in Vietnam
+    - It established the neutrality of the United States in the Vietnam War
+    - It isolated the US from its allies during the Vietnam War
+    - It led to the immediate end of the Vietnam War
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-us_foreign_policy
+  gold_answer: C
+- slug: mmlu-pro-5060
+  category: other
+  input: 'Which statement is true about focus group research?
+
+
+    A. The participants should be selected at random.
+
+    B. The information can be generalized to describe a larger population.
+
+    C. The findings generate qualitative data that can be used to develop surveys.
+
+    D. It is an example of a formal research tool for practitioners.
+
+    E. The information collected cannot be used in decision making.
+
+    F. It is exclusively used for market research.
+
+    G. All participants in the focus group should have similar backgrounds and experiences.
+
+    H. It is the most efficient way to gather quantitative data.
+
+    I. The facilitator''s role is to observe, not guide the discussion.
+
+    J. The group must consist of at least 20 participants for valid results.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5060
+    options:
+    - The participants should be selected at random.
+    - The information can be generalized to describe a larger population.
+    - The findings generate qualitative data that can be used to develop surveys.
+    - It is an example of a formal research tool for practitioners.
+    - The information collected cannot be used in decision making.
+    - It is exclusively used for market research.
+    - All participants in the focus group should have similar backgrounds and experiences.
+    - It is the most efficient way to gather quantitative data.
+    - The facilitator's role is to observe, not guide the discussion.
+    - The group must consist of at least 20 participants for valid results.
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-public_relations
+  gold_answer: C
+- slug: mmlu-pro-5061
+  category: other
+  input: 'As the single-person public relations staff of a public transit agency, you are tasked with
+    increasing the number of people who ride your buses each month. Your target audiences are lower-income
+    individuals, college students, people with basic educations and people for whom English is a Second
+    Language. When preparing to craft a primary message, what should you do first?
+
+
+    A. Consider which mediums would most effectively reach all of the target audiences.
+
+    B. Consider how riding the bus could similarly affect all of the target audiences.
+
+    C. Consider the public perception of bus transportation among the target audiences.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5061
+    options:
+    - Consider which mediums would most effectively reach all of the target audiences.
+    - Consider how riding the bus could similarly affect all of the target audiences.
+    - Consider the public perception of bus transportation among the target audiences.
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-public_relations
+  gold_answer: B
+- slug: mmlu-pro-5062
+  category: other
+  input: 'Newsletters generally fall in to which writing category?
+
+
+    A. Creative writing
+
+    B. Academic writing
+
+    C. Legal writing
+
+    D. Scientific writing
+
+    E. Technical writing
+
+    F. Personal writing
+
+    G. Promotional writing'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5062
+    options:
+    - Creative writing
+    - Academic writing
+    - Legal writing
+    - Scientific writing
+    - Technical writing
+    - Personal writing
+    - Promotional writing
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-public_relations
+  gold_answer: G
+- slug: mmlu-pro-5063
+  category: other
+  input: 'You seek the counsel of one of your peers who designed and implemented a communication program
+    that resulted in the successful permitting of an automotive recycling center, despite strong opposition
+    from community organizations. You have to design a program to win approval for a similar project proposed
+    by your company. Your peer gives you a brief piece of advice that succinctly describes the foundation
+    of his successful program. What is most likely your peer''s advice for a successful communication
+    program?
+
+
+    A. Kill them with kindness
+
+    B. Ignore their concerns
+
+    C. Expose them to ridicule
+
+    D. Bribe them into agreement
+
+    E. Use aggressive tactics
+
+    F. Solve their problems
+
+    G. Manipulate their emotions
+
+    H. Overwhelm them with facts
+
+    I. Overpower them with authority
+
+    J. Intimidate them with legal jargon'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5063
+    options:
+    - Kill them with kindness
+    - Ignore their concerns
+    - Expose them to ridicule
+    - Bribe them into agreement
+    - Use aggressive tactics
+    - Solve their problems
+    - Manipulate their emotions
+    - Overwhelm them with facts
+    - Overpower them with authority
+    - Intimidate them with legal jargon
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-public_relations
+  gold_answer: F
+- slug: mmlu-pro-5064
+  category: other
+  input: 'Which traditional news criterion would you expect to be most important in public relations messages
+    distributed through the mass media?
+
+
+    A. Sensationalism
+
+    B. Uniqueness
+
+    C. Humor
+
+    D. Relevance
+
+    E. Impact
+
+    F. Timeliness
+
+    G. Prominence
+
+    H. Controversy
+
+    I. Proximity
+
+    J. Predictability'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5064
+    options:
+    - Sensationalism
+    - Uniqueness
+    - Humor
+    - Relevance
+    - Impact
+    - Timeliness
+    - Prominence
+    - Controversy
+    - Proximity
+    - Predictability
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-public_relations
+  gold_answer: E
+- slug: mmlu-pro-5065
+  category: other
+  input: 'According to The Federalist Papers, federalism has which of the following effects on political
+    factions?
+
+
+    A. It eliminates any opportunity for factions to form.
+
+    B. It allows factions to dominate state governments while limiting their influence on the national
+    level.
+
+    C. It results in a two-party system, limiting the number of factions.
+
+    D. It encourages the formation of more factions to create a balance of power.
+
+    E. It guarantees equal representation for all factions in the government.
+
+    F. It limits the dangers of factionalism by diluting political power.
+
+    G. It completely suppresses the formation of factions.
+
+    H. It promotes a single dominant faction at the national level.
+
+    I. It allows factions to dominate on the national level while limiting their influence on state governments.
+
+    J. It provides a structured environment in which factions may flourish.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 5065
+    options:
+    - It eliminates any opportunity for factions to form.
+    - It allows factions to dominate state governments while limiting their influence on the national
+      level.
+    - It results in a two-party system, limiting the number of factions.
+    - It encourages the formation of more factions to create a balance of power.
+    - It guarantees equal representation for all factions in the government.
+    - It limits the dangers of factionalism by diluting political power.
+    - It completely suppresses the formation of factions.
+    - It promotes a single dominant faction at the national level.
+    - It allows factions to dominate on the national level while limiting their influence on state governments.
+    - It provides a structured environment in which factions may flourish.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-high_school_government_and_politics
+  gold_answer: F
+- slug: mmlu-pro-6001
+  category: health
+  input: 'Polio can be eradicated by which of the following?
+
+
+    A. Herbal remedies
+
+    B. Use of antibiotics
+
+    C. Regular intake of vitamins
+
+    D. Administration of tetanus vaccine
+
+    E. Attention to sewage control and hygiene
+
+    F. Natural immunity acquired through exposure
+
+    G. Use of antiviral drugs'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6001
+    options:
+    - Herbal remedies
+    - Use of antibiotics
+    - Regular intake of vitamins
+    - Administration of tetanus vaccine
+    - Attention to sewage control and hygiene
+    - Natural immunity acquired through exposure
+    - Use of antiviral drugs
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-virology
+  gold_answer: E
+- slug: mmlu-pro-6002
+  category: health
+  input: 'Which disease do polyomaviruses predominantly cause?
+
+
+    A. Tumours
+
+    B. Brain pathology
+
+    C. No disease at all
+
+    D. Kidney infections'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6002
+    options:
+    - Tumours
+    - Brain pathology
+    - No disease at all
+    - Kidney infections
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-virology
+  gold_answer: C
+- slug: mmlu-pro-6003
+  category: health
+  input: 'Who discovered the first virus?
+
+
+    A. The microscopist Antonie van Leeuwenhoek
+
+    B. The virologist Jonas Salk
+
+    C. The physician Edward Jenner
+
+    D. The microbiologist Louis Pasteur
+
+    E. The bacteriologist Charles Chamberland
+
+    F. The biologist Robert Hooke
+
+    G. The biologist Gregor Mendel
+
+    H. The geneticist James Watson
+
+    I. The botanist Dmitri Iwanowsky
+
+    J. The physicist Albert Einstein'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6003
+    options:
+    - The microscopist Antonie van Leeuwenhoek
+    - The virologist Jonas Salk
+    - The physician Edward Jenner
+    - The microbiologist Louis Pasteur
+    - The bacteriologist Charles Chamberland
+    - The biologist Robert Hooke
+    - The biologist Gregor Mendel
+    - The geneticist James Watson
+    - The botanist Dmitri Iwanowsky
+    - The physicist Albert Einstein
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-virology
+  gold_answer: I
+- slug: mmlu-pro-6004
+  category: health
+  input: 'Poliovirus can most easily become more virulent by which of the following processes?
+
+
+    A. Altering its mode of transmission
+
+    B. Increasing its replication speed
+
+    C. Recombining with another enterovirus
+
+    D. Multiple nucleotide deletions and substitutions
+
+    E. Developing resistance to antiviral medications
+
+    F. Mutation of the RNA genome at only a few positions
+
+    G. Developing a secondary protein coat
+
+    H. Increasing the complexity of its RNA genome
+
+    I. Altering its protein coat
+
+    J. Merging with a bacteriophage'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6004
+    options:
+    - Altering its mode of transmission
+    - Increasing its replication speed
+    - Recombining with another enterovirus
+    - Multiple nucleotide deletions and substitutions
+    - Developing resistance to antiviral medications
+    - Mutation of the RNA genome at only a few positions
+    - Developing a secondary protein coat
+    - Increasing the complexity of its RNA genome
+    - Altering its protein coat
+    - Merging with a bacteriophage
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-virology
+  gold_answer: F
+- slug: mmlu-pro-6005
+  category: health
+  input: 'How do viruses of the calcivirus family replicate?
+
+
+    A. By integrating their DNA into the host cell''s genome
+
+    B. As negative strand RNA viruses
+
+    C. Via DNA replication
+
+    D. As positive strand RNA viruses
+
+    E. Using genetic reassortment
+
+    F. Through binary fission
+
+    G. As single-stranded DNA viruses
+
+    H. Retroviruses
+
+    I. As double-stranded RNA viruses
+
+    J. Through a process called transduction'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6005
+    options:
+    - By integrating their DNA into the host cell's genome
+    - As negative strand RNA viruses
+    - Via DNA replication
+    - As positive strand RNA viruses
+    - Using genetic reassortment
+    - Through binary fission
+    - As single-stranded DNA viruses
+    - Retroviruses
+    - As double-stranded RNA viruses
+    - Through a process called transduction
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-virology
+  gold_answer: D
+- slug: mmlu-pro-6006
+  category: health
+  input: 'Viruses have encouraged us to change our world, as we have now:
+
+
+    A. Developed a universal vaccine for all types of flu
+
+    B. Eradicated polio
+
+    C. Created a vaccine for the common cold
+
+    D. Found a cure for all types of cancer
+
+    E. Eradicated smallpox
+
+    F. Completely stopped the spread of all infectious diseases
+
+    G. Developed immunity to all types of viruses
+
+    H. Eradicated HIV/AIDS'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6006
+    options:
+    - Developed a universal vaccine for all types of flu
+    - Eradicated polio
+    - Created a vaccine for the common cold
+    - Found a cure for all types of cancer
+    - Eradicated smallpox
+    - Completely stopped the spread of all infectious diseases
+    - Developed immunity to all types of viruses
+    - Eradicated HIV/AIDS
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-virology
+  gold_answer: E
+- slug: mmlu-pro-6007
+  category: health
+  input: 'Which of the following releases most energy when completely oxidised in the body?
+
+
+    A. One gram of glycerol
+
+    B. One gram of lactose
+
+    C. One gram of fructose
+
+    D. One gram of palmitic acid
+
+    E. One gram of cellulose
+
+    F. One gram of glucose
+
+    G. One gram of alcohol
+
+    H. One gram of leucine'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6007
+    options:
+    - One gram of glycerol
+    - One gram of lactose
+    - One gram of fructose
+    - One gram of palmitic acid
+    - One gram of cellulose
+    - One gram of glucose
+    - One gram of alcohol
+    - One gram of leucine
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-college_medicine
+  gold_answer: D
+- slug: mmlu-pro-6826
+  category: economics
+  input: 'Which of the following would be classified under C when calculating GDP?
+
+
+    A. The purchase of a new car by a car rental company
+
+    B. The purchase of a new construction crane by a construction company
+
+    C. A company buying a new office building
+
+    D. A homeowner mowing her own lawn
+
+    E. Flour purchased by a baker to make donuts
+
+    F. The purchase of new computer software by an accounting firm
+
+    G. $50.00 spent eating out at a restaurant
+
+    H. A barber cutting his own hair'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6826
+    options:
+    - The purchase of a new car by a car rental company
+    - The purchase of a new construction crane by a construction company
+    - A company buying a new office building
+    - A homeowner mowing her own lawn
+    - Flour purchased by a baker to make donuts
+    - The purchase of new computer software by an accounting firm
+    - $50.00 spent eating out at a restaurant
+    - A barber cutting his own hair
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: G
+- slug: mmlu-pro-6827
+  category: economics
+  input: 'The aggregate demand curve is
+
+
+    A. not found by adding product demand curves horizontally or vertically
+
+    B. a vertical summation of market demand curves
+
+    C. found by adding product demand curves both horizontally and vertically
+
+    D. a horizontal subtraction of firm demand curves
+
+    E. a simple aggregation of demand curves for individual goods
+
+    F. a vertical subtraction of market demand curves
+
+    G. a simple aggregation of supply curves for individual goods
+
+    H. a horizontal summation of firm demand curves
+
+    I. a horizontal summation of market demand curves
+
+    J. a vertical summation of firm demand curves'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6827
+    options:
+    - not found by adding product demand curves horizontally or vertically
+    - a vertical summation of market demand curves
+    - found by adding product demand curves both horizontally and vertically
+    - a horizontal subtraction of firm demand curves
+    - a simple aggregation of demand curves for individual goods
+    - a vertical subtraction of market demand curves
+    - a simple aggregation of supply curves for individual goods
+    - a horizontal summation of firm demand curves
+    - a horizontal summation of market demand curves
+    - a vertical summation of firm demand curves
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: A
+- slug: mmlu-pro-6828
+  category: economics
+  input: 'Which of the following is a tool used by the Fed to increase the money supply?
+
+
+    A. Decreasing government spending.
+
+    B. A lower discount rate.
+
+    C. A higher corporate tax rate.
+
+    D. Selling foreign exchange reserves.
+
+    E. Selling Treasury securities to commercial banks.
+
+    F. Decreasing the minimum wage.
+
+    G. Selling government bonds to the public.
+
+    H. Increasing interest rates.
+
+    I. A lower personal income tax rate.
+
+    J. A higher reserve ratio.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6828
+    options:
+    - Decreasing government spending.
+    - A lower discount rate.
+    - A higher corporate tax rate.
+    - Selling foreign exchange reserves.
+    - Selling Treasury securities to commercial banks.
+    - Decreasing the minimum wage.
+    - Selling government bonds to the public.
+    - Increasing interest rates.
+    - A lower personal income tax rate.
+    - A higher reserve ratio.
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: B
+- slug: mmlu-pro-6829
+  category: economics
+  input: 'If the world price of copper exceeds the domestic (U.S.) price of copper we would expect
+
+
+    A. the demand for U.S. copper to fall.
+
+    B. the United States to impose a tariff on imported copper to protect domestic producers.
+
+    C. the United States to subsidize domestic copper producers.
+
+    D. the United States to import more copper.
+
+    E. a decrease in the U.S. production of copper.
+
+    F. the demand for imported copper in the U.S. to fall.
+
+    G. a growing trade deficit in the United States in goods and services.
+
+    H. the domestic price of copper to increase.
+
+    I. the United States to be a net exporter of copper.
+
+    J. the United States to impose quotas on copper exports.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6829
+    options:
+    - the demand for U.S. copper to fall.
+    - the United States to impose a tariff on imported copper to protect domestic producers.
+    - the United States to subsidize domestic copper producers.
+    - the United States to import more copper.
+    - a decrease in the U.S. production of copper.
+    - the demand for imported copper in the U.S. to fall.
+    - a growing trade deficit in the United States in goods and services.
+    - the domestic price of copper to increase.
+    - the United States to be a net exporter of copper.
+    - the United States to impose quotas on copper exports.
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: I
+- slug: mmlu-pro-6830
+  category: economics
+  input: 'The natural rate of unemployment
+
+
+    A. includes structural and frictional unemployment
+
+    B. includes only structural and cyclical unemployment but not frictional
+
+    C. only includes cyclical unemployment
+
+    D. includes only cyclical and frictional unemployment but not structural
+
+    E. includes structural frictional and cyclical unemployment
+
+    F. only includes frictional unemployment
+
+    G. includes cyclical and frictional unemployment
+
+    H. includes structural and cyclical unemployment
+
+    I. does not include structural, frictional, or cyclical unemployment
+
+    J. only includes structural unemployment'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6830
+    options:
+    - includes structural and frictional unemployment
+    - includes only structural and cyclical unemployment but not frictional
+    - only includes cyclical unemployment
+    - includes only cyclical and frictional unemployment but not structural
+    - includes structural frictional and cyclical unemployment
+    - only includes frictional unemployment
+    - includes cyclical and frictional unemployment
+    - includes structural and cyclical unemployment
+    - does not include structural, frictional, or cyclical unemployment
+    - only includes structural unemployment
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: A
+- slug: mmlu-pro-6831
+  category: economics
+  input: 'Which of the following would shift the aggregate demand curve to the right?
+
+
+    A. An increase in unemployment rates
+
+    B. A decrease in government spending
+
+    C. A decrease in the supply of money
+
+    D. An increase in savings
+
+    E. An increase in interest rates
+
+    F. Depreciation in the international value of the dollar
+
+    G. An increase in the price level
+
+    H. A decrease in consumer confidence
+
+    I. An increase in personal income tax rates'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6831
+    options:
+    - An increase in unemployment rates
+    - A decrease in government spending
+    - A decrease in the supply of money
+    - An increase in savings
+    - An increase in interest rates
+    - Depreciation in the international value of the dollar
+    - An increase in the price level
+    - A decrease in consumer confidence
+    - An increase in personal income tax rates
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: F
+- slug: mmlu-pro-6832
+  category: economics
+  input: 'Crowding out
+
+
+    A. occurs when interest rates fall due to government borrowing.
+
+    B. occurs when consumers and firms spend less offsetting expansionary fiscal policy.
+
+    C. occurs when the government reduces its spending in response to inflation.
+
+    D. is a consequence of contractionary fiscal policy.
+
+    E. is one reason fiscal policy is so effective.
+
+    F. is when expansionary fiscal policy leads to a decrease in interest rates.
+
+    G. happens when the government increases taxes to reduce the budget deficit.
+
+    H. causes the aggregate demand curve to shift to the right.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 6832
+    options:
+    - occurs when interest rates fall due to government borrowing.
+    - occurs when consumers and firms spend less offsetting expansionary fiscal policy.
+    - occurs when the government reduces its spending in response to inflation.
+    - is a consequence of contractionary fiscal policy.
+    - is one reason fiscal policy is so effective.
+    - is when expansionary fiscal policy leads to a decrease in interest rates.
+    - happens when the government increases taxes to reduce the budget deficit.
+    - causes the aggregate demand curve to shift to the right.
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_macroeconomics
+  gold_answer: B
+- slug: mmlu-pro-7687
+  category: math
+  input: 'Statement 1 | A ring homomorphism is one to one if and only if the kernel is {0}. Statement
+    2 | Q is an ideal in R.
+
+
+    A. True, False
+
+    B. Not Given, Not Given
+
+    C. False, False
+
+    D. Not Given, True
+
+    E. True, Not Given
+
+    F. Not Given, False
+
+    G. True, True
+
+    H. False, True
+
+    I. False, Not Given'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7687
+    options:
+    - True, False
+    - Not Given, Not Given
+    - False, False
+    - Not Given, True
+    - True, Not Given
+    - Not Given, False
+    - True, True
+    - False, True
+    - False, Not Given
+    answer: H
+    answer_index: 7
+    src: ori_mmlu-abstract_algebra
+  gold_answer: H
+- slug: mmlu-pro-7688
+  category: math
+  input: 'Statement 1 | R is a splitting field of some polynomial over Q. Statement 2 | There is a field
+    with 60 elements.
+
+
+    A. Statement 1 is True, Statement 2 is Not Given
+
+    B. Statement 1 is Not Given, Statement 2 is False
+
+    C. True, False
+
+    D. Both Statements are True and False respectively
+
+    E. True, True
+
+    F. Statement 1 is Not Given, Statement 2 is True
+
+    G. False, True
+
+    H. False, False
+
+    I. Statement 1 is False, Statement 2 is Not Given
+
+    J. Both statements are Not Given'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7688
+    options:
+    - Statement 1 is True, Statement 2 is Not Given
+    - Statement 1 is Not Given, Statement 2 is False
+    - True, False
+    - Both Statements are True and False respectively
+    - True, True
+    - Statement 1 is Not Given, Statement 2 is True
+    - False, True
+    - False, False
+    - Statement 1 is False, Statement 2 is Not Given
+    - Both statements are Not Given
+    answer: H
+    answer_index: 7
+    src: ori_mmlu-abstract_algebra
+  gold_answer: H
+- slug: mmlu-pro-7689
+  category: math
+  input: 'Statement 1 | Any set of two vectors in R^2 is linearly independent. Statement 2 | If V = span(v1,
+    ... , vk) and {v1, ... , vk} are linearly independent, then dim(V) = k.
+
+
+    A. False, False
+
+    B. True, False
+
+    C. False, True
+
+    D. Cannot determine, False
+
+    E. True, True
+
+    F. Cannot determine, Cannot determine
+
+    G. False, Cannot determine
+
+    H. True, Cannot determine
+
+    I. Cannot determine, True
+
+    J. False, False, but there are exceptions'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7689
+    options:
+    - False, False
+    - True, False
+    - False, True
+    - Cannot determine, False
+    - True, True
+    - Cannot determine, Cannot determine
+    - False, Cannot determine
+    - True, Cannot determine
+    - Cannot determine, True
+    - False, False, but there are exceptions
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-abstract_algebra
+  gold_answer: C
+- slug: mmlu-pro-7690
+  category: math
+  input: 'Statement 1 | Every permutation is a cycle. Statement 2 | Every cycle is a permutation.
+
+
+    A. Not enough information, False
+
+    B. False, False
+
+    C. Not enough information, True
+
+    D. True, True
+
+    E. True, False
+
+    F. True, Not enough information
+
+    G. Not enough information, Not enough information
+
+    H. False, True
+
+    I. False, Not enough information
+
+    J. Both statements are partially true'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7690
+    options:
+    - Not enough information, False
+    - False, False
+    - Not enough information, True
+    - True, True
+    - True, False
+    - True, Not enough information
+    - Not enough information, Not enough information
+    - False, True
+    - False, Not enough information
+    - Both statements are partially true
+    answer: H
+    answer_index: 7
+    src: ori_mmlu-abstract_algebra
+  gold_answer: H
+- slug: mmlu-pro-7691
+  category: math
+  input: 'Find all c in Z_3 such that Z_3[x]/(x^3 + x^2 + c) is a field.
+
+
+    A. -2
+
+    B. 2
+
+    C. 1
+
+    D. -1
+
+    E. -3
+
+    F. 0
+
+    G. 3
+
+    H. 4
+
+    I. 6
+
+    J. 5'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7691
+    options:
+    - '-2'
+    - '2'
+    - '1'
+    - '-1'
+    - '-3'
+    - '0'
+    - '3'
+    - '4'
+    - '6'
+    - '5'
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-abstract_algebra
+  gold_answer: B
+- slug: mmlu-pro-7692
+  category: math
+  input: 'Statement 1 | Every group of order 159 is cyclic. Statement 2 | Every group of order 102 has
+    a nontrivial proper normal subgroup.
+
+
+    A. False, Cannot be determined
+
+    B. False, False
+
+    C. False, True
+
+    D. True, True
+
+    E. True, False
+
+    F. Cannot be determined, True
+
+    G. True, Cannot be determined
+
+    H. Cannot be determined, Cannot be determined
+
+    I. Cannot be determined, False
+
+    J. False, True, Cannot be determined'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7692
+    options:
+    - False, Cannot be determined
+    - False, False
+    - False, True
+    - True, True
+    - True, False
+    - Cannot be determined, True
+    - True, Cannot be determined
+    - Cannot be determined, Cannot be determined
+    - Cannot be determined, False
+    - False, True, Cannot be determined
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-abstract_algebra
+  gold_answer: D
+- slug: mmlu-pro-7693
+  category: math
+  input: 'A subset H of a group (G,*) is a group if
+
+
+    A. a,b in H => a / b in H
+
+    B. a,b in H => a + b in H
+
+    C. a,b in H=> a - b^-1 in H
+
+    D. H contains the identity element
+
+    E. a in H => a^-1 in H
+
+    F. a,b in H=> a * b in H
+
+    G. a in H => a^2 in H
+
+    H. a in H => a * a^-1 in H
+
+    I. H contains the zero element
+
+    J. a,b in H=> a * b^-1 in H'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 7693
+    options:
+    - a,b in H => a / b in H
+    - a,b in H => a + b in H
+    - a,b in H=> a - b^-1 in H
+    - H contains the identity element
+    - a in H => a^-1 in H
+    - a,b in H=> a * b in H
+    - a in H => a^2 in H
+    - a in H => a * a^-1 in H
+    - H contains the zero element
+    - a,b in H=> a * b^-1 in H
+    answer: J
+    answer_index: 9
+    src: ori_mmlu-abstract_algebra
+  gold_answer: J
+- slug: mmlu-pro-9044
+  category: physics
+  input: 'What is the significance of the 1:2:4 resonance in the Jupiter''s moons system?
+
+
+    A. It causes the three moons to always be in a straight line.
+
+    B. It causes Io to rotate on its axis faster than it orbits Jupiter
+
+    C. It creates a gap with no asteriods between the orbits.
+
+    D. It results in the formation of a visible ring around Jupiter.
+
+    E. It prevents the moons from colliding with each other.
+
+    F. It causes a gravitational pull that affects Jupiter''s orbit around the sun.
+
+    G. It results in a uniform gravitational pull on all three moons.
+
+    H. It prevents formation of the ring material into other moons.
+
+    I. It makes the orbit of Io slightly elliptical.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9044
+    options:
+    - It causes the three moons to always be in a straight line.
+    - It causes Io to rotate on its axis faster than it orbits Jupiter
+    - It creates a gap with no asteriods between the orbits.
+    - It results in the formation of a visible ring around Jupiter.
+    - It prevents the moons from colliding with each other.
+    - It causes a gravitational pull that affects Jupiter's orbit around the sun.
+    - It results in a uniform gravitational pull on all three moons.
+    - It prevents formation of the ring material into other moons.
+    - It makes the orbit of Io slightly elliptical.
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-astronomy
+  gold_answer: I
+- slug: mmlu-pro-9045
+  category: physics
+  input: 'We were first able to accurately measure the diameter of Pluto from:
+
+
+    A. Lunar-based observations made during NASA''s Apollo missions
+
+    B. The Voyager 2 spacecraft flyby in the 1980s
+
+    C. Observations made by the Chandra X-ray Observatory
+
+    D. brightness measurements made during mutual eclipses of Pluto and Charon
+
+    E. The Mars Rover''s telescope observations of Pluto
+
+    F. radar observations made by the Arecibo telescope
+
+    G. Observations made by the Spitzer Space Telescope
+
+    H. Hubble Space Telescope images that resolved Pluto''s disk
+
+    I. a New Horizons flyby in the 1990s
+
+    J. Images captured by the Kepler Space Telescope'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9045
+    options:
+    - Lunar-based observations made during NASA's Apollo missions
+    - The Voyager 2 spacecraft flyby in the 1980s
+    - Observations made by the Chandra X-ray Observatory
+    - brightness measurements made during mutual eclipses of Pluto and Charon
+    - The Mars Rover's telescope observations of Pluto
+    - radar observations made by the Arecibo telescope
+    - Observations made by the Spitzer Space Telescope
+    - Hubble Space Telescope images that resolved Pluto's disk
+    - a New Horizons flyby in the 1990s
+    - Images captured by the Kepler Space Telescope
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-astronomy
+  gold_answer: D
+- slug: mmlu-pro-9046
+  category: physics
+  input: 'What about asteroids makes them stand out in sky surveys searching for them?
+
+
+    A. They reflect enough of the sun''s light to make them brighter than most background stars
+
+    B. Asteroids rotate at a high speed, making them stand out
+
+    C. Asteroids are larger than most celestial bodies, hence easier to spot
+
+    D. Asteroids have substantial motion relative to the background stars
+
+    E. Asteroids have a distinct color that makes them stand out
+
+    F. Asteroids emit a lot of their own radiation
+
+    G. They emit a high amount of heat, making them detectable
+
+    H. They emit a unique sound frequency that can be detected
+
+    I. Asteroids emit pulsed radiation'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9046
+    options:
+    - They reflect enough of the sun's light to make them brighter than most background stars
+    - Asteroids rotate at a high speed, making them stand out
+    - Asteroids are larger than most celestial bodies, hence easier to spot
+    - Asteroids have substantial motion relative to the background stars
+    - Asteroids have a distinct color that makes them stand out
+    - Asteroids emit a lot of their own radiation
+    - They emit a high amount of heat, making them detectable
+    - They emit a unique sound frequency that can be detected
+    - Asteroids emit pulsed radiation
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-astronomy
+  gold_answer: D
+- slug: mmlu-pro-9047
+  category: physics
+  input: 'Approximately how far away is the Andromeda Galaxy?
+
+
+    A. 5 million light years
+
+    B. 2.5 million light years
+
+    C. 2.1 million light years
+
+    D. 1.9 million light years
+
+    E. 3.2 million light years
+
+    F. 4 million light years
+
+    G. 1.7 million light years
+
+    H. 3.5 million light years
+
+    I. 1.2 million light years
+
+    J. 2.8 million light years'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9047
+    options:
+    - 5 million light years
+    - 2.5 million light years
+    - 2.1 million light years
+    - 1.9 million light years
+    - 3.2 million light years
+    - 4 million light years
+    - 1.7 million light years
+    - 3.5 million light years
+    - 1.2 million light years
+    - 2.8 million light years
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-astronomy
+  gold_answer: B
+- slug: mmlu-pro-9048
+  category: physics
+  input: 'What is the source of the material that causes meteor showers?
+
+
+    A. Large meteorites disintegrate in the Earth''s atmosphere, creating smaller particles that cause
+    a meteor shower.
+
+    B. Near-Earth asteroids gradually disintegrate and spread out along their orbital paths. When the
+    Earth passes through the orbit of an asteroid we are bombarded by sand-sized particles that cause
+    a meteor shower.
+
+    C. Asteroid impacts elsewhere in the solar system throw sand-sized particles into space and occasionally
+    the Earth passes through a cloud of these particles which burn up in our atmosphere and cause a meteor
+    shower.
+
+    D. Meteor showers are caused by the Earth passing through a cloud of dust and debris left behind by
+    the disintegration of planets in our solar system.
+
+    E. The gravitational pull of the moon causes rocks on its surface to be ejected into space. These
+    rocks then enter Earth''s atmosphere and cause a meteor shower.
+
+    F. Meteor showers are caused by the Earth passing through the tail of a comet, where dust and ice
+    particles are left behind.
+
+    G. Meteor showers are caused by the Earth passing through a cloud of dust and debris left behind by
+    the disintegration of distant stars.
+
+    H. Near-Earth asteroids disintegrate as they enter Earth''s atmosphere creating hundreds of bright
+    meteors that appear to radiate from a single location in the sky.
+
+    I. Meteor showers are caused by the disintegration of satellites and space debris as they re-enter
+    the Earth''s atmosphere.
+
+    J. The nuclei of comets gradually disintegrate and spread out along their orbital paths. When the
+    Earth passes through the orbit of an comet we are bombarded by sand-sized particles that cause a meteor
+    shower.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9048
+    options:
+    - Large meteorites disintegrate in the Earth's atmosphere, creating smaller particles that cause a
+      meteor shower.
+    - Near-Earth asteroids gradually disintegrate and spread out along their orbital paths. When the Earth
+      passes through the orbit of an asteroid we are bombarded by sand-sized particles that cause a meteor
+      shower.
+    - Asteroid impacts elsewhere in the solar system throw sand-sized particles into space and occasionally
+      the Earth passes through a cloud of these particles which burn up in our atmosphere and cause a
+      meteor shower.
+    - Meteor showers are caused by the Earth passing through a cloud of dust and debris left behind by
+      the disintegration of planets in our solar system.
+    - The gravitational pull of the moon causes rocks on its surface to be ejected into space. These rocks
+      then enter Earth's atmosphere and cause a meteor shower.
+    - Meteor showers are caused by the Earth passing through the tail of a comet, where dust and ice particles
+      are left behind.
+    - Meteor showers are caused by the Earth passing through a cloud of dust and debris left behind by
+      the disintegration of distant stars.
+    - Near-Earth asteroids disintegrate as they enter Earth's atmosphere creating hundreds of bright meteors
+      that appear to radiate from a single location in the sky.
+    - Meteor showers are caused by the disintegration of satellites and space debris as they re-enter
+      the Earth's atmosphere.
+    - The nuclei of comets gradually disintegrate and spread out along their orbital paths. When the Earth
+      passes through the orbit of an comet we are bombarded by sand-sized particles that cause a meteor
+      shower.
+    answer: J
+    answer_index: 9
+    src: ori_mmlu-astronomy
+  gold_answer: J
+- slug: mmlu-pro-9049
+  category: physics
+  input: 'How does the greenhouse effect work?
+
+
+    A. Ozone absorbs infrared light from the Sun and then re-emits it, heating the atmosphere and the
+    surface.
+
+    B. Greenhouse gases absorb ultraviolet light from the Sun which then heats the atmosphere and the
+    surface.
+
+    C. Ozone transmits visible light allowing it to heat the surface but then absorbs most of the infrared
+    heat trapping the heat near the surface.
+
+    D. Greenhouse gases absorb visible light and prevent it from heating the surface, but allow infrared
+    light from Earth to escape into space.
+
+    E. Greenhouse gases absorb X-rays and ultraviolet light from the Sun which then heat the atmosphere
+    and the surface.
+
+    F. Greenhouse gases transmit visible light allowing it to heat the surface but then absorb infrared
+    light from Earth trapping the heat near the surface.
+
+    G. Ozone absorbs visible light, preventing it from heating the surface and then emits infrared heat
+    into space.
+
+    H. Greenhouse gases absorb infrared light from the Sun which then heats the atmosphere and the surface.
+
+    I. Greenhouse gases absorb all light from the Sun, causing the atmosphere and the surface to heat
+    up.
+
+    J. Ozone transmits visible light allowing it to heat the surface but then emits most of the infrared
+    heat into space.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9049
+    options:
+    - Ozone absorbs infrared light from the Sun and then re-emits it, heating the atmosphere and the surface.
+    - Greenhouse gases absorb ultraviolet light from the Sun which then heats the atmosphere and the surface.
+    - Ozone transmits visible light allowing it to heat the surface but then absorbs most of the infrared
+      heat trapping the heat near the surface.
+    - Greenhouse gases absorb visible light and prevent it from heating the surface, but allow infrared
+      light from Earth to escape into space.
+    - Greenhouse gases absorb X-rays and ultraviolet light from the Sun which then heat the atmosphere
+      and the surface.
+    - Greenhouse gases transmit visible light allowing it to heat the surface but then absorb infrared
+      light from Earth trapping the heat near the surface.
+    - Ozone absorbs visible light, preventing it from heating the surface and then emits infrared heat
+      into space.
+    - Greenhouse gases absorb infrared light from the Sun which then heats the atmosphere and the surface.
+    - Greenhouse gases absorb all light from the Sun, causing the atmosphere and the surface to heat up.
+    - Ozone transmits visible light allowing it to heat the surface but then emits most of the infrared
+      heat into space.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-astronomy
+  gold_answer: F
+- slug: mmlu-pro-9050
+  category: physics
+  input: 'White light is normally incident on a puddle of water (index of refraction 1.33). A thin (500
+    nm) layer of oil (index of refraction 1.5) floats on the surface of the puddle. Of the following,
+    the most strongly reflected wavelength is
+
+
+    A. 750 nm
+
+    B. 350 nm
+
+    C. 450 nm
+
+    D. 650 nm
+
+    E. 550 nm
+
+    F. 500 nm
+
+    G. 600 nm
+
+    H. 400 nm
+
+    I. 700 nm
+
+    J. 800 nm'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 9050
+    options:
+    - 750 nm
+    - 350 nm
+    - 450 nm
+    - 650 nm
+    - 550 nm
+    - 500 nm
+    - 600 nm
+    - 400 nm
+    - 700 nm
+    - 800 nm
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-college_physics
+  gold_answer: G
+- slug: mmlu-pro-10356
+  category: computer science
+  input: 'A method is to be written to search an array for a value that is larger than a given item and
+    return its index. The problem specification does not indicate what should be returned if there are
+    several such values in the array. Which of the following actions would be best?
+
+
+    A. The method should return an error if more than one larger value is found.
+
+    B. The specification should be modified to indicate what should be done if there is more than one
+    index of larger values.
+
+    C. The method should be written to output a message if more than one larger value is found.
+
+    D. The method should be written so as to return the index of every occurrence of a larger value.
+
+    E. The method should be written to return the last occurrence of a larger value.
+
+    F. The method should return a random index of a larger value.
+
+    G. The method should be written to return the largest index among larger values.
+
+    H. The method should be written on the assumption that there is only one value in the array that is
+    larger than the given item.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10356
+    options:
+    - The method should return an error if more than one larger value is found.
+    - The specification should be modified to indicate what should be done if there is more than one index
+      of larger values.
+    - The method should be written to output a message if more than one larger value is found.
+    - The method should be written so as to return the index of every occurrence of a larger value.
+    - The method should be written to return the last occurrence of a larger value.
+    - The method should return a random index of a larger value.
+    - The method should be written to return the largest index among larger values.
+    - The method should be written on the assumption that there is only one value in the array that is
+      larger than the given item.
+    answer: B
+    answer_index: 1
+    src: ori_mmlu-high_school_computer_science
+  gold_answer: B
+- slug: mmlu-pro-10357
+  category: computer science
+  input: "In the program below, y is a positive integer (e.g. l, 2, 3, ...).\n result ← 0\n REPEAT 3 TIMES\
+    \ {\n REPEAT y TIMES {\n result ← result + 1\n }\n }\n\nA. 3y\nB. 3/y\nC. y+2\nD. 3^y\nE. 2y\nF. y+3\n\
+    G. y^2\nH. y-3\nI. y^3\nJ. 9y"
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10357
+    options:
+    - 3y
+    - 3/y
+    - y+2
+    - 3^y
+    - 2y
+    - y+3
+    - y^2
+    - y-3
+    - y^3
+    - 9y
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_computer_science
+  gold_answer: A
+- slug: mmlu-pro-10358
+  category: computer science
+  input: 'Which of the following has the greatest potential for compromising a user''s personal privacy?
+
+
+    A. A group of cookies stored by the user''s Web browser
+
+    B. The Wi-Fi network the user is connected to
+
+    C. The user''s search engine history
+
+    D. The Internet Protocol (IP) address of the user''s computer
+
+    E. The operating system of the user''s computer
+
+    F. The user''s public key used for encryption
+
+    G. The brand of the user''s computer
+
+    H. The user''s phone number
+
+    I. The user''s e-mail address
+
+    J. The user''s social media username'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10358
+    options:
+    - A group of cookies stored by the user's Web browser
+    - The Wi-Fi network the user is connected to
+    - The user's search engine history
+    - The Internet Protocol (IP) address of the user's computer
+    - The operating system of the user's computer
+    - The user's public key used for encryption
+    - The brand of the user's computer
+    - The user's phone number
+    - The user's e-mail address
+    - The user's social media username
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-high_school_computer_science
+  gold_answer: A
+- slug: mmlu-pro-10359
+  category: computer science
+  input: 'Which of the following is NOT a property of bitmap graphics?
+
+
+    A. They can support millions of colors
+
+    B. Realistic lighting and shading can be done.
+
+    C. Bitmaps can be made transparent
+
+    D. Fast hardware exists to move blocks of pixels efficiently.
+
+    E. Bitmap graphics can be created in multiple layers
+
+    F. All line segments can be displayed as straight.
+
+    G. Polygons can be filled with solid colors and textures.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10359
+    options:
+    - They can support millions of colors
+    - Realistic lighting and shading can be done.
+    - Bitmaps can be made transparent
+    - Fast hardware exists to move blocks of pixels efficiently.
+    - Bitmap graphics can be created in multiple layers
+    - All line segments can be displayed as straight.
+    - Polygons can be filled with solid colors and textures.
+    answer: F
+    answer_index: 5
+    src: ori_mmlu-college_computer_science
+  gold_answer: F
+- slug: mmlu-pro-10360
+  category: computer science
+  input: 'Two expressions E and F are said to be unifiable if there are substitutions for the variables
+    of E and F that make the expressions lexically identical. In the following three expressions, only
+    w, x, y, and z are variables.
+
+    I. f(w,w)
+
+    II. f(x,1)
+
+    III. f(y,g(z))
+
+    Which pairs of these expressions is (are) pairs of unifiable expressions?
+
+
+    A. (I, III) and (II, III) only
+
+    B. (II, III) only
+
+    C. (I, II) and (I, III) only
+
+    D. (I, II) only
+
+    E. Only single expressions are unifiable, not pairs
+
+    F. None of the pairs are unifiable
+
+    G. (I, II), (I, III), and (II, III)
+
+    H. All three expressions are unifiable
+
+    I. (I, II) and (II, III) only
+
+    J. (I, III) only'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10360
+    options:
+    - (I, III) and (II, III) only
+    - (II, III) only
+    - (I, II) and (I, III) only
+    - (I, II) only
+    - Only single expressions are unifiable, not pairs
+    - None of the pairs are unifiable
+    - (I, II), (I, III), and (II, III)
+    - All three expressions are unifiable
+    - (I, II) and (II, III) only
+    - (I, III) only
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-college_computer_science
+  gold_answer: C
+- slug: mmlu-pro-10361
+  category: computer science
+  input: 'A particular disk unit uses a bit string to record the occupancy or vacancy of its tracks, with
+    O denoting vacant and 1 denoting occupied. A 32-bit segment of this string has the hexadecimal value
+    D4FE2003. The percentage of occupied tracks for the corresponding part of the disk, to the nearest
+    percent, is
+
+
+    A. 69%
+
+    B. 38%
+
+    C. 12%
+
+    D. 50%
+
+    E. 25%
+
+    F. 75%
+
+    G. 44%
+
+    H. 62%
+
+    I. 56%
+
+    J. 81%'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10361
+    options:
+    - 69%
+    - 38%
+    - 12%
+    - 50%
+    - 25%
+    - 75%
+    - 44%
+    - 62%
+    - 56%
+    - 81%
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-college_computer_science
+  gold_answer: G
+- slug: mmlu-pro-10362
+  category: computer science
+  input: "Array A contains 256 elements of 4 bytes each. Its first element is stored at physical address\
+    \ 4,096.\nArray B contains 512 elements of 4 bytes each. Its first element is stored at physical address\
+    \ 8,192.\nAssume that only arrays A and B can be cached in an initially empty, physically addressed,\
+    \ physically tagged, direct-mapped, 2K-byte cache with an 8-byte block size. The following loop is\
+    \ then executed.\nfor (i = 0; i < 256; i++)\n        A[i] = A[i] + B[2*i];\nDuring the execution of\
+    \ the loop, how many bytes will be written to memory if the cache has a write-through policy?\n\n\
+    A. 1024\nB. 512\nC. 1536\nD. 2048\nE. 0\nF. 16384\nG. 3072\nH. 4096\nI. 8192\nJ. 256"
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10362
+    options:
+    - '1024'
+    - '512'
+    - '1536'
+    - '2048'
+    - '0'
+    - '16384'
+    - '3072'
+    - '4096'
+    - '8192'
+    - '256'
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-college_computer_science
+  gold_answer: A
+- slug: mmlu-pro-10774
+  category: philosophy
+  input: 'Select the best translation into predicate logic. David teaches Chris. (c: Chris; d: David;
+    Txy: x teaches y)
+
+
+    A. Tdc
+
+    B. Tcc
+
+    C. cTd
+
+    D. cTc
+
+    E. dTdc
+
+    F. dTc
+
+    G. Tcd
+
+    H. Tdd
+
+    I. dTcd
+
+    J. cTdd'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10774
+    options:
+    - Tdc
+    - Tcc
+    - cTd
+    - cTc
+    - dTdc
+    - dTc
+    - Tcd
+    - Tdd
+    - dTcd
+    - cTdd
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-formal_logic
+  gold_answer: A
+- slug: mmlu-pro-10775
+  category: philosophy
+  input: ' Construct a complete truth table for the following pairs of propositions. Then, using the truth
+    tables, determine whether the statements are logically equivalent or contradictory. If neither, determine
+    whether they are consistent or inconsistent. Justify your answers.
+
+    (~M ⊃ ~N) ∨ (O ≡ N) and (~M · N) · [(~O ∨ ~N) · (O ∨ N)]
+
+
+    A. Both logically equivalent and consistent
+
+    B. Both consistent and contradictory
+
+    C. Both logically equivalent and contradictory
+
+    D. Contradictory
+
+    E. Neither logically equivalent nor contradictory, but inconsistent
+
+    F. Logically equivalent
+
+    G. Both inconsistent and contradictory
+
+    H. Inconsistent
+
+    I. Neither logically equivalent nor contradictory, but consistent
+
+    J. Neither logically equivalent nor inconsistent, but contradictory'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10775
+    options:
+    - Both logically equivalent and consistent
+    - Both consistent and contradictory
+    - Both logically equivalent and contradictory
+    - Contradictory
+    - Neither logically equivalent nor contradictory, but inconsistent
+    - Logically equivalent
+    - Both inconsistent and contradictory
+    - Inconsistent
+    - Neither logically equivalent nor contradictory, but consistent
+    - Neither logically equivalent nor inconsistent, but contradictory
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-formal_logic
+  gold_answer: D
+- slug: mmlu-pro-10776
+  category: philosophy
+  input: ' Which of the following propositions is an immediate (one-step) consequence in PL of the given
+    premises?
+
+    U ⊃ W
+
+    W ⊃ (X ≡ ~Y)
+
+    (X ≡ ~Y) ⊃ Z
+
+    ~Z
+
+
+    A. ~W ∨ Z
+
+    B. U ⊃ Z
+
+    C. ~W
+
+    D. ~U
+
+    E. U ∨ W
+
+    F. ~(U ⊃ W)
+
+    G. Z ∨ W
+
+    H. ~Z ⊃ W
+
+    I. ~(X ≡ ~Y)
+
+    J. (X ≡ ~Y) ∨ Z'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10776
+    options:
+    - ~W ∨ Z
+    - U ⊃ Z
+    - ~W
+    - ~U
+    - U ∨ W
+    - ~(U ⊃ W)
+    - Z ∨ W
+    - ~Z ⊃ W
+    - ~(X ≡ ~Y)
+    - (X ≡ ~Y) ∨ Z
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-formal_logic
+  gold_answer: I
+- slug: mmlu-pro-10777
+  category: philosophy
+  input: 'Select the best translation into predicate logic. Holly loves Frances. (f: Frances; h: Holly;
+    Lxy: x loves y)
+
+
+    A. Lhf
+
+    B. hLf
+
+    C. hLh
+
+    D. Lfh
+
+    E. LfLh
+
+    F. fLhL
+
+    G. fLf
+
+    H. hLfL
+
+    I. fLh
+
+    J. LfhL'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10777
+    options:
+    - Lhf
+    - hLf
+    - hLh
+    - Lfh
+    - LfLh
+    - fLhL
+    - fLf
+    - hLfL
+    - fLh
+    - LfhL
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-formal_logic
+  gold_answer: A
+- slug: mmlu-pro-10778
+  category: philosophy
+  input: 'Select the best translation into predicate logic. Earth isn''t bigger than Jupiter. (e: Earth;
+    j: Jupiter; Bxy: x is bigger than y)
+
+
+    A. j~Be
+
+    B. Be~j
+
+    C. Bej
+
+    D. ~eBj
+
+    E. ~Bej
+
+    F. e~Bj
+
+    G. ~Bje
+
+    H. B~ej
+
+    I. ~jBe
+
+    J. Bje~'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10778
+    options:
+    - j~Be
+    - Be~j
+    - Bej
+    - ~eBj
+    - ~Bej
+    - e~Bj
+    - ~Bje
+    - B~ej
+    - ~jBe
+    - Bje~
+    answer: E
+    answer_index: 4
+    src: ori_mmlu-formal_logic
+  gold_answer: E
+- slug: mmlu-pro-10779
+  category: philosophy
+  input: ' Select the best translation into predicate logic. All birds live in some nest. (Bx: x is a
+    bird; Nx: x is a nest; Lxy: x lives in y)
+
+
+    A. (∃x)[Bx ⊃ (∃y)(Ny • Lxy)]
+
+    B. (∀x)[(Bx • Ny) ⊃ Lxy]
+
+    C. (∀x)(∃y)[(Bx • Ny) ⊃ Lxy]
+
+    D. (∃x)(∀y)[(Bx • Ny) ⊃ Lxy]
+
+    E. (∀x)(∃y)[(Bx ⊃ Ny) • Lxy]
+
+    F. (∀x)[(∃y)(Bx • Ny) ⊃ Lxy]
+
+    G. (∀x)(∀y)[(Bx • Ny) ⊃ Lxy]
+
+    H. (∀x)[(∃y)(Ny • Bx) ⊃ Lxy]
+
+    I. (∀x)[Bx ⊃ (∃y)(Ny • Lxy)]
+
+    J. (∀x)[Bx ⊃ (∀y)(Ny • Lxy)]'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10779
+    options:
+    - (∃x)[Bx ⊃ (∃y)(Ny • Lxy)]
+    - (∀x)[(Bx • Ny) ⊃ Lxy]
+    - (∀x)(∃y)[(Bx • Ny) ⊃ Lxy]
+    - (∃x)(∀y)[(Bx • Ny) ⊃ Lxy]
+    - (∀x)(∃y)[(Bx ⊃ Ny) • Lxy]
+    - (∀x)[(∃y)(Bx • Ny) ⊃ Lxy]
+    - (∀x)(∀y)[(Bx • Ny) ⊃ Lxy]
+    - (∀x)[(∃y)(Ny • Bx) ⊃ Lxy]
+    - (∀x)[Bx ⊃ (∃y)(Ny • Lxy)]
+    - (∀x)[Bx ⊃ (∀y)(Ny • Lxy)]
+    answer: I
+    answer_index: 8
+    src: ori_mmlu-formal_logic
+  gold_answer: I
+- slug: mmlu-pro-10780
+  category: philosophy
+  input: ' Use indirect truth tables to determine whether the following argument is valid. If the argument
+    is invalid, choose an option which presents a counterexample. (There may be other counterexamples
+    as well.)
+
+    L ⊃ [(M ∨ ~N) ⊃ O]
+
+    (N ⊃ O) ⊃ (~P ⊃ Q)
+
+    R ⊃ ~Q / L ⊃ (R ⊃ P)
+
+
+    A. Valid
+
+    B. Invalid. Counterexample when L, M, O, Q, and R are true and N and P are false
+
+    C. Invalid. Counterexample when L, N, O, Q, and R are true and M and P are false
+
+    D. Invalid. Counterexample when L, N, and R are true and M, O, P, and Q are false'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 10780
+    options:
+    - Valid
+    - Invalid. Counterexample when L, M, O, Q, and R are true and N and P are false
+    - Invalid. Counterexample when L, N, O, Q, and R are true and M and P are false
+    - Invalid. Counterexample when L, N, and R are true and M, O, P, and Q are false
+    answer: D
+    answer_index: 3
+    src: ori_mmlu-formal_logic
+  gold_answer: D
+- slug: mmlu-pro-11285
+  category: engineering
+  input: 'What will be the number of lamps, each having 300 lumens, required to obtain an average illuminance
+    of 50 lux on a 4m * 3m rectangular room?
+
+
+    A. 6
+
+    B. 1
+
+    C. 2
+
+    D. 5
+
+    E. 7
+
+    F. 3
+
+    G. 9
+
+    H. 10
+
+    I. 8
+
+    J. 4'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11285
+    options:
+    - '6'
+    - '1'
+    - '2'
+    - '5'
+    - '7'
+    - '3'
+    - '9'
+    - '10'
+    - '8'
+    - '4'
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-electrical_engineering
+  gold_answer: C
+- slug: mmlu-pro-11286
+  category: engineering
+  input: 'Stack is also known as
+
+
+    A. FIFO memory
+
+    B. Flash memory
+
+    C. LIFO memory
+
+    D. LILO memory'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11286
+    options:
+    - FIFO memory
+    - Flash memory
+    - LIFO memory
+    - LILO memory
+    answer: C
+    answer_index: 2
+    src: ori_mmlu-electrical_engineering
+  gold_answer: C
+- slug: mmlu-pro-11287
+  category: engineering
+  input: 'The errors mainly caused by human mistakes are
+
+
+    A. gross error.
+
+    B. instrumental error.
+
+    C. systematic error.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11287
+    options:
+    - gross error.
+    - instrumental error.
+    - systematic error.
+    answer: A
+    answer_index: 0
+    src: ori_mmlu-electrical_engineering
+  gold_answer: A
+- slug: mmlu-pro-11288
+  category: engineering
+  input: 'Power dissipation in ideal inductor is
+
+
+    A. Negative
+
+    B. Maximum
+
+    C. Infinite
+
+    D. Minimum
+
+    E. Half of the total power
+
+    F. Dependent on the resistance
+
+    G. A finite value
+
+    H. Zero
+
+    I. Twice the total power
+
+    J. Equal to the power of the source'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11288
+    options:
+    - Negative
+    - Maximum
+    - Infinite
+    - Minimum
+    - Half of the total power
+    - Dependent on the resistance
+    - A finite value
+    - Zero
+    - Twice the total power
+    - Equal to the power of the source
+    answer: H
+    answer_index: 7
+    src: ori_mmlu-electrical_engineering
+  gold_answer: H
+- slug: mmlu-pro-11289
+  category: engineering
+  input: 'In force-current analogy, electrical analogous quantity for displacement (x) is
+
+
+    A. inductance.
+
+    B. resistance.
+
+    C. impedance.
+
+    D. voltage.
+
+    E. capacitance.
+
+    F. electromagnetic field.
+
+    G. charge.
+
+    H. power.
+
+    I. flux.
+
+    J. current.'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11289
+    options:
+    - inductance.
+    - resistance.
+    - impedance.
+    - voltage.
+    - capacitance.
+    - electromagnetic field.
+    - charge.
+    - power.
+    - flux.
+    - current.
+    answer: G
+    answer_index: 6
+    src: ori_mmlu-electrical_engineering
+  gold_answer: G
+- slug: mmlu-pro-11290
+  category: engineering
+  input: 'An air-vapor mixture, initially at 60°F and 55 percent relative humidity, is heated until its
+    temperature reaches 85°F. Determine (a) the initial and final specifichumidities, (b) the final relative
+    humidity, and (c) the amount of heat added perlbmof dry air. Assume the mixture to be at a pressure
+    of 14.7psia.
+
+
+    A. Initial and final specific humidities: 0.00802lbm vapor/lbm dry air, Final relative humidity: 22.64
+    percent, Heat added: 5.1 Btu/lbm of dry air
+
+    B. Initial and final specific humidities: 0.00602lbm vapor/lbm dry air, Final relative humidity: 23.64
+    percent, Heat added: 6.1 Btu/lbm of dry air
+
+    C. Initial specific humidity: 0.00602lbm vapor/lbm dry air, Final specific humidity: 0.00502lbm vapor/lbm
+    dry air, Final relative humidity: 26.50 percent, Heat added: 6.5 Btu/lbm of dry air
+
+    D. Initial specific humidity: 0.00752lbm vapor/lbm dry air, Final specific humidity: 0.00702lbm vapor/lbm
+    dry air, Final relative humidity: 27.50 percent, Heat added: 7.4 Btu/lbm of dry air
+
+    E. Initial specific humidity: 0.00802lbm vapor/lbm dry air, Final specific humidity: 0.00902lbm vapor/lbm
+    dry air, Final relative humidity: 21.64 percent, Heat added: 8.1 Btu/lbm of dry air
+
+    F. Initial specific humidity: 0.00702lbm vapor/lbm dry air, Final specific humidity: 0.00852lbm vapor/lbm
+    dry air, Final relative humidity: 20.64 percent, Heat added: 7.8 Btu/lbm of dry air
+
+    G. Initial and final specific humidities: 0.00652lbm vapor/lbm dry air, Final relative humidity: 25.14
+    percent, Heat added: 6.0 Btu/lbm of dry air
+
+    H. Initial and final specific humidities: 0.00702lbm vapor/lbm dry air, Final relative humidity: 24.64
+    percent, Heat added: 7.1 Btu/lbm of dry air
+
+    I. Initial and final specific humidities: 0.00652lbm vapor/lbm dry air, Final relative humidity: 23.14
+    percent, Heat added: 6.6 Btu/lbm of dry air
+
+    J. Initial specific humidity: 0.00502lbm vapor/lbm dry air, Final specific humidity: 0.00602lbm vapor/lbm
+    dry air, Final relative humidity: 28.64 percent, Heat added: 5.5 Btu/lbm of dry air'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11290
+    options:
+    - 'Initial and final specific humidities: 0.00802lbm vapor/lbm dry air, Final relative humidity: 22.64
+      percent, Heat added: 5.1 Btu/lbm of dry air'
+    - 'Initial and final specific humidities: 0.00602lbm vapor/lbm dry air, Final relative humidity: 23.64
+      percent, Heat added: 6.1 Btu/lbm of dry air'
+    - 'Initial specific humidity: 0.00602lbm vapor/lbm dry air, Final specific humidity: 0.00502lbm vapor/lbm
+      dry air, Final relative humidity: 26.50 percent, Heat added: 6.5 Btu/lbm of dry air'
+    - 'Initial specific humidity: 0.00752lbm vapor/lbm dry air, Final specific humidity: 0.00702lbm vapor/lbm
+      dry air, Final relative humidity: 27.50 percent, Heat added: 7.4 Btu/lbm of dry air'
+    - 'Initial specific humidity: 0.00802lbm vapor/lbm dry air, Final specific humidity: 0.00902lbm vapor/lbm
+      dry air, Final relative humidity: 21.64 percent, Heat added: 8.1 Btu/lbm of dry air'
+    - 'Initial specific humidity: 0.00702lbm vapor/lbm dry air, Final specific humidity: 0.00852lbm vapor/lbm
+      dry air, Final relative humidity: 20.64 percent, Heat added: 7.8 Btu/lbm of dry air'
+    - 'Initial and final specific humidities: 0.00652lbm vapor/lbm dry air, Final relative humidity: 25.14
+      percent, Heat added: 6.0 Btu/lbm of dry air'
+    - 'Initial and final specific humidities: 0.00702lbm vapor/lbm dry air, Final relative humidity: 24.64
+      percent, Heat added: 7.1 Btu/lbm of dry air'
+    - 'Initial and final specific humidities: 0.00652lbm vapor/lbm dry air, Final relative humidity: 23.14
+      percent, Heat added: 6.6 Btu/lbm of dry air'
+    - 'Initial specific humidity: 0.00502lbm vapor/lbm dry air, Final specific humidity: 0.00602lbm vapor/lbm
+      dry air, Final relative humidity: 28.64 percent, Heat added: 5.5 Btu/lbm of dry air'
+    answer: B
+    answer_index: 1
+    src: stemez-Thermodynamics
+  gold_answer: B
+- slug: mmlu-pro-11291
+  category: engineering
+  input: 'A tank contains saturated air-vapor mixture at 240°F and 55 psia. If the mixture contains 1
+    lb of dry air, calculate the volume of the tank and the mass of water vapor in the mixture.
+
+
+    A. 8.0 ft^3, 0.600 lbm
+
+    B. 10.0 ft^3, 0.650 lbm
+
+    C. 7.2 ft^3, 0.450 lbm
+
+    D. 7.5 ft^3, 0.528 lbm
+
+    E. 9.5 ft^3, 0.550 lbm
+
+    F. 8.62 ft^3, 0.600 lbm
+
+    G. 8.62 ft^3, 0.528 lbm
+
+    H. 7.5 ft^3, 0.600 lbm
+
+    I. 8.62 ft^3, 0.480 lbm
+
+    J. 9.0 ft^3, 0.500 lbm'
+  rubric:
+    type: exact_match
+    source_dataset: TIGER-Lab/MMLU-Pro
+    question_id: 11291
+    options:
+    - 8.0 ft^3, 0.600 lbm
+    - 10.0 ft^3, 0.650 lbm
+    - 7.2 ft^3, 0.450 lbm
+    - 7.5 ft^3, 0.528 lbm
+    - 9.5 ft^3, 0.550 lbm
+    - 8.62 ft^3, 0.600 lbm
+    - 8.62 ft^3, 0.528 lbm
+    - 7.5 ft^3, 0.600 lbm
+    - 8.62 ft^3, 0.480 lbm
+    - 9.0 ft^3, 0.500 lbm
+    answer: G
+    answer_index: 6
+    src: stemez-Thermodynamics
+  gold_answer: G

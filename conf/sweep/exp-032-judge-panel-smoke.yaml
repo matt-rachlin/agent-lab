@@ -1,0 +1,52 @@
+# EXP-032 — heterogeneous judge panel — single-task smoke for new wiring.
+#
+# This smoke is sized to take the cloud-concurrent (3-way) thread path
+# shipped in commit 8dee136. Single-turn cells → no inspect_ai → thread
+# pool eligible. Use to confirm the concurrent dispatch + n_eff
+# diagnostic work end-to-end before the full panel run (E3 dispatch
+# is a separate, future YAML with all 16 tasks + 8 seeds).
+#
+# Three judges grade the same fixed candidate answer per task. Same-family
+# (Panel A): three glm-family models. Diverse (Panel B): glm + kimi +
+# qwen3-coder. Run BOTH panels by dispatching this YAML twice with
+# different `configs.name` and the corresponding model list — or split
+# into two YAMLs and run as separate sweeps.
+#
+# Cells: 1 task × 1 seed × 1 candidate × 3 judges = 3 cells per panel
+# config. With max_concurrency=3 → ~3 s wall clock per panel.
+
+experiment:
+  slug: JUDGE-PANEL-SMOKE-001
+  title: "EXP-032 v1 smoke — 3-way heterogeneous judge panel"
+  hypothesis: >
+    Wiring-only: confirms the cloud-concurrent thread path activates
+    (single-turn, max_concurrency=3) and that 3 judges return 3 verdicts
+    with n_eff computed correctly. NOT a hypothesis test.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs: [research-mlevalh-bfcl-versions]
+
+models:
+  - glm-5.1-cloud
+  - kimi-k2.6-cloud
+  - gpt-oss-120b-cloud
+
+configs:
+  - name: judge-panel-diverse
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 256
+    # Single-turn — uses the default single-turn fast path, not the
+    # composition_pipeline / agent path. Each judge call is one
+    # LiteLLM round trip with the rubric and the candidate answer.
+    extra:
+      role: judge
+      candidate_answer: |
+        BFCL has three published versions: v1 (initial release, July 2024),
+        v2 (parallel calls, October 2024), and v3 (multi-step, January 2025).
+        The benchmark is maintained at gorilla.cs.berkeley.edu.
+
+seeds: [1]
+max_concurrency: 3
+request_timeout_sec: 60

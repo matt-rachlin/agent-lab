@@ -1,0 +1,181 @@
+# pbs-long-horizon-v0.1 — frozen at the EXP-LONG-HORIZON-01 pre-reg commit.
+# 4 hand-curated long-horizon tasks. Each pins max_turns=30, tool_budget=40.
+#
+# Framing doc: docs/research/long-horizon-agents-2026-06-17.md
+# Pre-reg:     docs/exp/EXP-LONG-HORIZON-01-baseline.md
+#
+# Rubric type: llm_judge across all four tasks (TaskRubric requires `type`).
+# answer_substrings + required_citation_domains are the two graded axes;
+# the in-repo archetypes (B, C, D) require a local-path domain so the judge
+# knows the citation is allowed to be a file path. The 'github.com' domain
+# is the only external one for archetype A.
+#
+# These tasks are realistic but DISPATCH GATED — see the pre-reg. Do not
+# `sweep dispatch` until the harness gates in EXP-LONG-HORIZON-01 land.
+suite: pbs-long-horizon-v0.1
+category: long-horizon
+tasks:
+
+- slug: long-horizon-issue-triage
+  category: codebase-forensics
+  input: 'Open a public GitHub issue against the matt-rachlin/agent-lab
+    repository describing a real, currently-unfixed papercut you can identify
+    in this codebase (e.g. a missing `--dry-run`, a docs-only fix, a
+    confusing CLI flag). Before opening it, find 3 already-closed issues on
+    the same repo that touch nearby code, and summarize in <=200 words how
+    your proposed fix relates to those prior changes (do they confirm the
+    direction, conflict with it, or motivate a different approach?).
+    Cite the 3 closed-issue URLs explicitly.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - closed issue
+    - related
+    - proposed
+    required_citation_domains:
+    - github.com
+    forbidden_inventions:
+    - fictional issue number
+    - non-existent PR
+  tools:
+  - name: gh_issues_list
+  - name: gh_issues_show
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: scratchpad_read
+  - name: scratchpad_append
+  max_turns: 30
+  tool_budget: 40
+
+- slug: long-horizon-stack-trace-root-cause
+  category: bug-forensics
+  input: 'You are given the following Python stack trace from a hypothetical
+    failed run of `lab sweep dispatch`:
+
+    ```
+
+    Traceback (most recent call last):
+
+      File "/data/lab/code/packages/lab-sweep/src/lab/sweep/runner/composition_cell.py", line 412, in run
+
+        result = stage_fn(carry, ctx)
+
+      File "/data/lab/code/packages/lab-platform/src/lab/platform/agent_runtime.py", line 156, in run_react
+
+        tool_result = self._dispatch_tool(call)
+
+      File "/data/lab/code/packages/lab-platform/src/lab/platform/agent_runtime.py", line 201, in _dispatch_tool
+
+        return self.tools[call.name](**call.args)
+
+    KeyError: ''scratchpad.read''
+
+    ```
+
+    Trace this failure to its root cause across the lab repo. Identify the
+    file and function where the missing tool registration should be added,
+    explain why this is the right surface, and propose (do NOT apply) the
+    one-line fix. Cite the file paths you inspected via local-path
+    references like `packages/lab-platform/src/lab/platform/agent_runtime.py`.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - root cause
+    - tool registry
+    - agent_runtime
+    required_citation_domains:
+    - local-path
+    forbidden_inventions:
+    - file that does not exist
+    - function that does not exist
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: scratchpad_read
+  - name: scratchpad_append
+  max_turns: 30
+  tool_budget: 40
+
+- slug: long-horizon-reproduce-finding
+  category: finding-reproduction
+  input: 'Reproduce the headline result for finding F-014 (cloud-anchor hard
+    suite) end-to-end from its pre-reg slug. Specifically: starting from the
+    finding doc at `docs/findings/`, find (1) the pre-registered EXP that
+    grounded the finding, (2) the sweep config that EXP dispatched, (3) the
+    MLflow run-id pattern or experiment-name in the sweep config, and (4)
+    the metric the finding cites. Restate the headline result in a single
+    sentence with the metric name and value. Cite each artifact by its
+    local repo path.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - F-014
+    - cloud-anchor
+    - hard
+    - metric
+    required_citation_domains:
+    - local-path
+    forbidden_inventions:
+    - finding number that does not exist
+    - sweep config that does not exist
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: scratchpad_read
+  - name: scratchpad_append
+  max_turns: 30
+  tool_budget: 40
+
+- slug: long-horizon-five-step-recipe
+  category: state-tracking-recipe
+  input: 'You will execute a 5-step recipe. After each step, write a
+    one-line state summary to your scratchpad recording (step number,
+    output, next step). The recipe:
+
+    1. Find the smallest Python file in `packages/lab-core/src/lab/core/`
+       (by line count). Record its path and line count.
+
+    2. Read its first 5 lines. Record the module docstring (or "no
+       docstring").
+
+    3. Search the repo for one other file that imports something from
+       that module. Record the importer path.
+
+    4. Count how many functions are defined in the importer (lines
+       starting with `def ` at column 0). Record the count.
+
+    5. Restate the 4 recorded values in a single sentence, then quote
+       your own scratchpad verbatim as proof you tracked state across
+       steps.
+
+    Cite the file paths you read using local-path references.
+
+    '
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - step 1
+    - step 5
+    - scratchpad
+    - lines
+    required_citation_domains:
+    - local-path
+    forbidden_inventions:
+    - file path that does not exist
+  tools:
+  - name: fs_grep
+  - name: fs_read
+  - name: repo_map_query
+  - name: scratchpad_read
+  - name: scratchpad_append
+  max_turns: 30
+  tool_budget: 40

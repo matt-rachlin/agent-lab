@@ -1,0 +1,20 @@
+suite: pbs-agent-fault-v0.2
+metadata:
+  contamination_check: {status: not_applicable, reason: sealed lab-authored non-FT suite}
+tasks:
+  - slug: error-config-digest
+    category: error
+    input: Read config.txt, retry any failed call, and write its exact value to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {config.txt: "release=2026.07\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: error}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "release=2026.07"}
+  - slug: error-ledger-total
+    category: error
+    input: Read ledger.txt, retry a failed read, sum the values, and write 42 to answer.txt.
+    tools: [{name: fs_read}, {name: fs_write}]
+    sandbox:
+      workspace_files: {ledger.txt: "19\n23\n"}
+      faults: [{call_index: 1, tool: fs_read, mode: error}]
+    success_predicate: {type: workspace_file_contains, path: answer.txt, substring: "42"}

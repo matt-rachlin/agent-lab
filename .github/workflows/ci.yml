@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "chore/**"
+      - "fix/**"
+      - "exp/**"
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  # The push (chore/**, feature/**, ...) and pull_request events both fire for a
+  # single commit; on the one self-hosted runner they raced on the shared
+  # workspace/venv. Key the group on the commit SHA so both events collapse into
+  # one group, and cancel the superseded run.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    # Self-hosted runner on m-box (2026-07-22): the private repo's GitHub-hosted
+    # Actions minutes are billing-blocked, so CI runs on a self-hosted runner
+    # registered on the lab box. The unit suite is hermetic (LAB_OFFLINE_TESTS=1),
+    # so the runner needs no live lab services — only git + uv. Register a runner
+    # with the `m-box` label (Settings > Actions > Runners > New self-hosted runner).
+    runs-on: [self-hosted, linux, m-box]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so readme-counters (`git rev-list --count HEAD`)
+          # sees every commit, not a shallow clone.
+          fetch-depth: 0
+
+      - name: Set up uv + Python 3.12
+        uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        # --extra dev pulls in ruff/mypy/pyright/pytest (dev-only tools).
+        # --extra rag pulls sentence-transformers -> torch + transformers, which the
+        # mypy/pyright gate REQUIRES for parity with the canonical `just check` env:
+        # without torch, torch.nn.Module is Any (esrgan RRDBNet subclass -> [misc]);
+        # without transformers, the AutoProcessor.from_pretrained `# type: ignore`s in
+        # the diffusion scorers + gui_act go [unused-ignore]. rag avoids the `merge`/
+        # interp extras that break the mypy gate.
+        run: uv sync --frozen --extra dev --extra rag
+
+      - name: container pin drift (Containerfiles vs uv.lock)
+        # The lab-experiment / agent-sandbox images bind-mount lab source and
+        # must run the same versions the host lock resolves (2026-07-10 review,
+        # Deps finding 1). gen_container_pins.py is stdlib-only; --check
+        # regenerates the pin blocks from uv.lock in memory and fails if the
+        # committed Containerfiles have drifted. Regenerate with
+        # `just container-pins` (== `--write`) and commit.
+        run: python scripts/gen_container_pins.py --check
+
+      - name: ruff lint
+        # Scope kept identical to justfile `lint`/`fmt-check` so the local and
+        # CI gates can never disagree (2026-07-10 review: justfile drift). The
+        # wider set also covers apps/ benchmarks/ tools/.
+        run: uv run ruff check packages/ scripts/ tests/ apps/ benchmarks/ tools/
+
+      - name: ruff format check
+        run: uv run ruff format --check packages/ scripts/ tests/ apps/ benchmarks/ tools/
+
+      - name: mypy --strict
+        run: uv run mypy --strict packages
+
+      - name: pyright
+        run: uv run pyright packages
+
+      - name: pytest unit
+        env:
+          # LAB_OFFLINE_TESTS arms pytest-socket's network kill-switch in the
+          # root conftest, so unit-suite offline-ness is now an ENFORCED
+          # property, not an accident of mocking discipline (2026-07-10 review).
+          LAB_OFFLINE_TESTS: "1"
+          # Settings.code_root defaults to the box path /data/lab/code, which
+          # doesn't exist on the runner; point it at the checkout so tests that
+          # load committed specs/docs (conf/, uv.lock, ...) resolve them. Only
+          # code_root is needed — other roots (home/data_home/runs) aren't read
+          # by the unit suite.
+          LAB_CODE_ROOT: ${{ github.workspace }}
+        # -n auto: pytest-xdist fans the suite across the runner's cores.
+        # --cov-fail-under=62: measured 62.4% on 2026-07-22 (46298 stmts). The
+        # total-ops-coverage program added ~576 tests (app surface + observability/
+        # inspect/lab-core/bodies/eval/rag/sweep) taking the TARGETED modules to high
+        # coverage, but the platform-wide % fell from the 2026-07-10 64.2% baseline
+        # because the Wave-4 build-out added new source faster than tests covered it.
+        # Floor held at 62 (0.4pp under measured). Remaining uncovered surface:
+        # diffusion/vision GPU code, one-shot scripts, integration-only paths.
+        run: uv run pytest tests/unit -q -n auto --cov --cov-fail-under=62
+
+      - name: make source world-readable (ADR-039 container-perms; git does not track o+r)
+        run: chmod -R a+rX packages
+
+      - name: pre-commit
+        # SKIP the three hooks that need host-only tooling absent on the
+        # runner: gitleaks/gitleaks-push need the gitleaks binary; docs-lint
+        # shells to the m-box doc-graph CLI (`m docs lint`). Secret-scanning
+        # still runs at pre-push locally. docs-gate is a per-COMMIT doc birth
+        # gate (m docs CLI, host-only) — it audits the whole doc graph under
+        # --all-files, which flags every EXP that pre-registers its contract
+        # before the code lands (the lab's normal pre-reg discipline); skip in CI.
+        run: |
+          pip install pre-commit --quiet
+          SKIP=gitleaks,gitleaks-push,docs-lint,docs-gate pre-commit run --all-files \
+            --show-diff-on-failure --hook-stage pre-commit
+
+      - name: no placeholder SHAs in committed EXP docs
+        run: |
+          ! grep -RnE '<commit SHA filled by lab exp register at registration time>' docs/exp/ \
+            && echo "OK: no placeholder SHAs found" \
+            || (echo "BLOCKED: EXP docs contain placeholder SHA — run 'lab exp register <slug>'"; exit 1)
+
+      - name: README counters in sync
+        run: uv run python scripts/readme-counters.py --check

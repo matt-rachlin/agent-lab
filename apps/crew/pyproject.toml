@@ -1,0 +1,30 @@
+[project]
+name = "crew-tui"
+version = "0.1.0"
+description = "TUI to view/manage crew cross-session coordination: roster, claims (collisions), live event stream, messages."
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8,<9",
+    "rich>=14.2,<15",
+    "redis>=5.0",
+    "psycopg[binary]>=3.2",
+]
+
+[project.scripts]
+crew-tui = "crew_tui.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crew_tui"]
+
+[tool.uv]
+# TUI version island — see apps/_common-constraints.txt (ISLAND-8).
+constraint-dependencies = ["textual>=8,<9", "rich>=14.2,<15"]

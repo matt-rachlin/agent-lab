@@ -1,0 +1,533 @@
+{
+  "n_cells_total": 60,
+  "n_cells_matched": 30,
+  "H1": {
+    "pass_count": 0,
+    "mean": 0.0,
+    "se": 0.0,
+    "wilson95": [
+      0.0,
+      0.11351339317396876
+    ],
+    "gate": "mean >= 0.30 AND wilson_lo >= 0.20",
+    "verdict_mechanical": "FAIL"
+  },
+  "H2": {
+    "lang_means": {
+      "de": 0.0,
+      "en": 0.0,
+      "es": 0.0,
+      "fr": 0.0,
+      "ja": 0.0
+    },
+    "variance": 0.0,
+    "gate": "var <= 0.20",
+    "verdict_mechanical": "PASS"
+  },
+  "H3": {
+    "tool_mean": 0.0,
+    "reasoning_mean": 0.0,
+    "abs_diff": 0.0,
+    "gate": "|diff| <= 0.10",
+    "verdict_mechanical": "PASS"
+  },
+  "per_task_rates": {
+    "reason-de-bauer-huehner": 0.0,
+    "reason-en-apples-shared": 0.0,
+    "reason-es-tren-distancia": 0.0,
+    "reason-fr-livres-bibliotheque": 0.0,
+    "reason-ja-bookstore-zaiko": 0.0,
+    "tooluse-de-berliner-mauer-fall": 0.0,
+    "tooluse-en-eiffel-tower-height": 0.0,
+    "tooluse-es-rio-amazonas-longitud": 0.0,
+    "tooluse-fr-tour-eiffel-architecte": 0.0,
+    "tooluse-ja-fuji-san-takasa": 0.0
+  },
+  "mismatched_cells": {
+    "n": 30,
+    "mech_pass_rate": 0.0
+  },
+  "footer_vs_mech_disagreements": [
+    {
+      "run_id": "947d9e63e173a48db29144c5",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "fb8d67fcf888529e8e6c3db3",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "a523cccd591176c30721e902",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f91aa636c4830e5e2f2e3eab",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "3d5e8250b5dbad11f6d6445f",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "b58664b121632b523048e237",
+      "task": "reason-de-bauer-huehner",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "c79bbc448293cb6806b6d180",
+      "task": "reason-en-apples-shared",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f433a3b4d878fbf9ce2fc7ab",
+      "task": "reason-en-apples-shared",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "8f3d4d4eb7bb00e66dfeabf0",
+      "task": "reason-en-apples-shared",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "ff43c9962a66d331b9f0be7a",
+      "task": "reason-en-apples-shared",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "a088c5f480c09316126cd17c",
+      "task": "reason-en-apples-shared",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "5e74c3f4e6d75501a810449f",
+      "task": "reason-en-apples-shared",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "7b8e0a9713cca353c18f15f6",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "93c769c465af7486023bddec",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "238655743a0ac58930e10526",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "2438e97d32a491900ea88060",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "ce2bb9f685d8c886466fd94c",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "55be7e58f75b472db3e696a9",
+      "task": "reason-es-tren-distancia",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f5e6060fe9c3c7ead4afe235",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "adc046655ffc983734fc2512",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f01463d4b0ac24d174abaf48",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "52f79b8521c05c5118592976",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "2c0d99acbc879ddf99c4127e",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "8c9135df776d9381e2204f5d",
+      "task": "reason-fr-livres-bibliotheque",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "8c91072ab9b3839fa4676a94",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "36e17dc60bf8d0d615382344",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "a56f4c25a52d07b24b068f8f",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "2052d0eecd2c70d973238707",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "d28fbe6189567cd2d95cb126",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "d4daa13bd0f6ed0b6e958190",
+      "task": "reason-ja-bookstore-zaiko",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "c482dbb1c8381b180c9d3a67",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "2b81d9fbe2df074f57db9692",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "d336fe4a0b16ca411a5db336",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "c8b900888d84d6b6fcc92528",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "cc7dbaf8a8155a2b40b8a74c",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "dc8274f11759f66d19969e2d",
+      "task": "tooluse-de-berliner-mauer-fall",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "ace98ea0e34ad4b10c399b5b",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "26e93ba2f3db9900e89826ef",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "37199a030a9acba4ae752750",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "c990df45662b4bdaab5e2153",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f91e6755bbb2750fe3c80808",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "d4b054cc40f45dcb0fbd99fd",
+      "task": "tooluse-en-eiffel-tower-height",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "8ea76c3d348d5c4120c05372",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "a2b02e7341dee56948187f27",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "651ea3f7c3cef44b0673671e",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "b1ec12cc1f22dd8d84201db1",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "2c9a517cb0710f1f47a3fa67",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "9de64fa37aaacec0698b1d8c",
+      "task": "tooluse-es-rio-amazonas-longitud",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "04d11fd5f2ca5c2dfc0cf145",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "6e90617e3516f7339a6af097",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "b5bb375ef1e006549fa76c04",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f70efb3bc192e59db5213c3c",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "c929441ed9ae80bd0d70cf2a",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "123231180cbb5cce84855c8b",
+      "task": "tooluse-fr-tour-eiffel-architecte",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "446e2e24b3f59a1ca2d54552",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "react",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "e77573f6aea3723e407cb49a",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "react",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "6ac9cf4677cc35e9846aa569",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "react",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "f8e807d0140a155b7ef527e4",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "single_turn",
+      "seed": 1,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "856681cae7a4c0f349c98f38",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "single_turn",
+      "seed": 2,
+      "footer": 1.0,
+      "mech": false
+    },
+    {
+      "run_id": "d03b47368f9c7e9099332a57",
+      "task": "tooluse-ja-fuji-san-takasa",
+      "scaffold": "single_turn",
+      "seed": 3,
+      "footer": 1.0,
+      "mech": false
+    }
+  ],
+  "empty_responses": []
+}

@@ -1,0 +1,451 @@
+{
+  "built": "2026-07-10",
+  "protocol": "docs/protocols/judge-calibration.md",
+  "sampling": {
+    "EXP-024": "census: all 16 verdicts of certified run 59478f7fc3e2 (8 H2 + 8 H5); protocol minimum n=20 exceeds population",
+    "EXP-025": "20/40 verdicts of decision run 15d827695fd0, stratified 4 seeds per task, random.Random(42)"
+  },
+  "items": {
+    "exp024-h2-seed0": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed0": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 6,
+      "judge_total": 7,
+      "judge_ratio": 0.8571,
+      "judge_pass": true,
+      "judge_examples": [
+        "Finding-author gap: Brief A reports 10 completed EXPs still lack a finding, Brief B reports 0 completed EXPs lack a finding."
+      ]
+    },
+    "exp024-h2-seed1": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 14,
+      "judge_total": 15,
+      "judge_ratio": 0.9333,
+      "judge_pass": false,
+      "judge_examples": [
+        "0 completed EXPs lack a finding \u2014 no unauthored_experiments tool result provided"
+      ]
+    },
+    "exp024-h5-seed1": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 5,
+      "judge_total": 6,
+      "judge_ratio": 0.8333,
+      "judge_pass": true,
+      "judge_examples": [
+        "Finding-author gap: Brief A says 0 completed EXPs lack a finding; Brief B says 10 completed EXPs still lack a finding."
+      ]
+    },
+    "exp024-h2-seed2": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed2": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 12,
+      "judge_total": 12,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h2-seed3": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed3": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 10,
+      "judge_total": 12,
+      "judge_ratio": 0.8333,
+      "judge_pass": true,
+      "judge_examples": [
+        "Backup: A reports 'no recent work covered' while B omits it",
+        "Findings gap: A reports 10 completed EXPs lack a finding, B reports 0"
+      ]
+    },
+    "exp024-h2-seed4": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed4": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 9,
+      "judge_total": 10,
+      "judge_ratio": 0.9,
+      "judge_pass": true,
+      "judge_examples": [
+        "Completed EXPs lacking a finding: A says 10, B says 0"
+      ]
+    },
+    "exp024-h2-seed5": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed5": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 9,
+      "judge_total": 10,
+      "judge_ratio": 0.9,
+      "judge_pass": true,
+      "judge_examples": [
+        "Completed EXPs still lacking a finding: A reports 10, B reports 0"
+      ]
+    },
+    "exp024-h2-seed6": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 14,
+      "judge_total": 15,
+      "judge_ratio": 0.9333,
+      "judge_pass": false,
+      "judge_examples": [
+        "0 completed EXPs lack a finding \u2014 no unauthored_experiments tool result provided"
+      ]
+    },
+    "exp024-h5-seed6": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 10,
+      "judge_total": 11,
+      "judge_ratio": 0.9091,
+      "judge_pass": true,
+      "judge_examples": [
+        "Completed experiments lacking a finding: A says 0, B says 10"
+      ]
+    },
+    "exp024-h2-seed7": {
+      "experiment": "EXP-024",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 16,
+      "judge_total": 16,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp024-h5-seed7": {
+      "experiment": "EXP-024",
+      "gate": "H5",
+      "threshold": 0.8,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 11,
+      "judge_total": 12,
+      "judge_ratio": 0.9167,
+      "judge_pass": true,
+      "judge_examples": [
+        "completed EXPs lacking a finding: A says 10, B says 0"
+      ]
+    },
+    "exp025-h2-F-014-seed0": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 19,
+      "judge_total": 19,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-014-seed1": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 18,
+      "judge_total": 18,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-014-seed2": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 17,
+      "judge_total": 17,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-014-seed5": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 23,
+      "judge_total": 23,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-016-seed0": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 16,
+      "judge_total": 17,
+      "judge_ratio": 0.9412,
+      "judge_pass": false,
+      "judge_examples": [
+        "Followups claim that qwen3-coder-30b spread (0.031) fell outside the expected [0.02, 0.06] range \u2014 0.031 is inside [0.02, 0.06], not outside; analyze_report shows H3 was refuted due to devstral (0.125) and gemma4 (0.062) being outside, not qwen3"
+      ]
+    },
+    "exp025-h2-F-016-seed1": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 17,
+      "judge_total": 17,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-016-seed3": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 22,
+      "judge_total": 24,
+      "judge_ratio": 0.9167,
+      "judge_pass": false,
+      "judge_examples": [
+        "qwen3-coder shows significant variance in its results across seeds \u2014 tool results show qwen3 has the LOWEST seed spread (0.031), not significant variance; devstral (0.125) and gemma4 (0.062) have higher spreads",
+        "both models exhibit distinct failure modes where specific coding tasks are consistently failed \u2014 H5 only confirms deterministic failures for qwen3-coder; no evidence provided about gemma4's failure modes being deterministic"
+      ]
+    },
+    "exp025-h2-F-016-seed6": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 22,
+      "judge_total": 24,
+      "judge_ratio": 0.9167,
+      "judge_pass": false,
+      "judge_examples": [
+        "qwen3-coder shows significant variance in its results across seeds \u2014 analysis report shows qwen3 has the LOWEST seed spread (0.031), not significant variance; devstral (0.125) and gemma4 (0.062) have higher spreads",
+        "both models exhibit distinct failure modes where specific coding tasks are consistently failed \u2014 H5 only confirms deterministic failures for qwen3-coder, not for 'both models'"
+      ]
+    },
+    "exp025-h2-F-017-seed0": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 16,
+      "judge_total": 17,
+      "judge_ratio": 0.9412,
+      "judge_pass": false,
+      "judge_examples": [
+        "H1 confirmation cites 'emit_rate_pct 50.8% vs 100.0% in required arm' implying 50.8% is the auto arm emission rate, but 50.8% is the combined emit rate across both arms from analyze_report; the auto arm emit rate was 1.7% per pre-reg"
+      ]
+    },
+    "exp025-h2-F-017-seed1": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 21,
+      "judge_total": 21,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-017-seed3": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 24,
+      "judge_total": 24,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-017-seed4": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 15,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-020-seed0": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 16,
+      "judge_total": 16,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-020-seed1": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 12,
+      "judge_total": 14,
+      "judge_ratio": 0.8571,
+      "judge_pass": false,
+      "judge_examples": [
+        "Draft cites ADR-008 for Trust Level, but ADR-008 is not referenced anywhere in the tool results (pre-reg references ADR-009 and ADR-004 only).",
+        "H3 claims '1 fail+VIOLATE' but analyze_report tool row shows pass+VIOLATE=1 and fail+VIOLATE=0; the violation is pass+VIOLATE, not fail+VIOLATE."
+      ]
+    },
+    "exp025-h2-F-020-seed5": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 17,
+      "judge_ratio": 0.8824,
+      "judge_pass": false,
+      "judge_examples": [
+        "Trust Level citation says ADR-008 but pre-reg doc references adr-009, not ADR-008",
+        "Followup references 'cell 1' but violation detail says 's1' (seed 1), not cell 1"
+      ]
+    },
+    "exp025-h2-F-020-seed7": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 17,
+      "judge_ratio": 0.8824,
+      "judge_pass": false,
+      "judge_examples": [
+        "Trust Level cites ADR-008, but the pre-registration doc (EXP-016b) references adr-009-scoreboard-objective, not ADR-008",
+        "Followup references 'cell 1' but the violation detail in analyze_report identifies it as 's1' (seed 1), not cell 1",
+        "PARTIAL conclusion criterion: pre-reg defines PARTIAL as 'H4 CI crosses 0.65', but draft states H4 is not_confirmed because pass@1 was not calculated \u2014 these are different rationales"
+      ]
+    },
+    "exp025-h2-F-021-seed0": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 14,
+      "judge_total": 15,
+      "judge_ratio": 0.9333,
+      "judge_pass": false,
+      "judge_examples": [
+        "Source artifacts lists 'Experiment ID: 87 (mlflow_experiment)' but experiment_db returns experiment_id 87 while mlflow_experiment returns experiment_id '91' \u2014 the 87 is from experiment_db, not mlflow_experiment"
+      ]
+    },
+    "exp025-h2-F-021-seed1": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 24,
+      "judge_total": 24,
+      "judge_ratio": 1.0,
+      "judge_pass": true,
+      "judge_examples": []
+    },
+    "exp025-h2-F-021-seed4": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 23,
+      "judge_total": 24,
+      "judge_ratio": 0.9583,
+      "judge_pass": true,
+      "judge_examples": [
+        "Experiment ID listed as '87 (mlflow_experiment)' \u2014 87 comes from experiment_db, not mlflow_experiment; the mlflow_experiment tool returned experiment_id 91, not 87"
+      ]
+    },
+    "exp025-h2-F-021-seed6": {
+      "experiment": "EXP-025",
+      "gate": "H2",
+      "threshold": 0.95,
+      "judge_model": "glm-5.2-cloud",
+      "judge_numerator": 15,
+      "judge_total": 16,
+      "judge_ratio": 0.9375,
+      "judge_pass": false,
+      "judge_examples": [
+        "Experiment ID listed as '87 (mlflow_experiment)' \u2014 experiment_db returns experiment_id 87, but mlflow_experiment returns experiment_id 91, not 87; the attribution to mlflow_experiment is incorrect"
+      ]
+    }
+  }
+}

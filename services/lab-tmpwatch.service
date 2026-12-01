@@ -1,0 +1,12 @@
+[Unit]
+Description=Lab tmpwatch — prune /data/lab/tmp/ files older than 7 days (excluding canary YAMLs)
+# Added by 2026-06-15 audit P7.4 — see fixes/A5-infra-compute.md §A5-M2.
+# /data/lab/tmp/ accumulates session-state shell scripts + ad-hoc canary YAMLs.
+# Keep the daily canary configs; everything else gets a 7-day TTL.
+
+[Service]
+Type=oneshot
+# Idempotent. `find` with -delete is safe re-run.
+ExecStart=/usr/bin/find /data/lab/tmp -type f -mtime +7 ! -name "canary-*.yaml" -delete
+# Tolerate the dir not existing (e.g. fresh checkout); never fail the timer.
+SuccessExitStatus=0 1

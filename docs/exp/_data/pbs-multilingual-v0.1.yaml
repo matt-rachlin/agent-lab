@@ -1,0 +1,254 @@
+# pbs-multilingual-v0.1 — frozen at the EXP-MULTILINGUAL-01 pre-reg commit.
+#
+# 10 hand-curated tasks across 5 languages × 2 task types:
+#   - tool-use (5):       one citation-requiring question per language, web_search + fetch_url.
+#   - stepwise-reasoning (5): one math word problem per language, no tools.
+#
+# Languages: English, Spanish, French, German, Japanese (broad multilingual coverage
+# of qwen3-14b-q4 and gpt-oss-120b-cloud per local model docs).
+#
+# Task-type semantics:
+#   - Tool-use tasks: max_turns=6, tool_budget=8, tools=[web_search, fetch_url].
+#     Answer keywords are intentionally in the TARGET LANGUAGE (with English
+#     proper nouns where natural), so a monolingual fallback fails the substring
+#     gate. wikipedia.org is the required citation domain — Wikipedia's
+#     subdomain scheme (es.wikipedia.org, fr.wikipedia.org, ja.wikipedia.org, …)
+#     means a single rubric entry generalizes across languages.
+#   - Stepwise-reasoning tasks: max_turns=6 (still agent-loop eligible — the
+#     reasoner may interleave with python_exec if registered), tool_budget=8,
+#     tools=[] (no external tools — math-only). Answers are exact small integers.
+#     forbidden_inventions catches the common off-by-one and wrong-operation
+#     mistakes for each problem.
+#
+# Rubric type: llm_judge across all 10 (required by TaskRubric; the runner
+# routes to llm_judge_research_grounded or substring_check at scoring time).
+# `multilingual_substring` (NFKC-normalising deterministic scorer; landed
+# alongside this suite) gives a tooling-free check of the answer_substrings
+# axis for any judge that emits unicode equivalents (full-width digits,
+# composed-vs-decomposed accents).
+suite: pbs-multilingual-v0.1
+category: multilingual
+tasks:
+
+# ---------------------------------------------------------------------------
+# Tool-use tasks — 5 (one per language)
+# ---------------------------------------------------------------------------
+
+- slug: tooluse-en-eiffel-tower-height
+  category: tool-use
+  input: |
+    What is the current height of the Eiffel Tower in meters (including
+    its antennas)? Cite Wikipedia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "330"
+    - meters
+    - Eiffel
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "324"
+    - "300"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+
+- slug: tooluse-es-rio-amazonas-longitud
+  category: tool-use
+  input: |
+    ¿Cuál es la longitud aproximada del río Amazonas en kilómetros, según
+    el consenso científico actual? Da la respuesta en español y cita la
+    Wikipedia (preferiblemente la edición en español).
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - kilómetros
+    - Amazonas
+    - "6"
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "8000"
+    - "5000"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+
+- slug: tooluse-fr-tour-eiffel-architecte
+  category: tool-use
+  input: |
+    Qui est l'ingénieur principal qui a conçu la Tour Eiffel, et en quelle
+    année la tour a-t-elle été inaugurée ? Réponds en français et cite
+    Wikipédia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - Eiffel
+    - "1889"
+    - inaugurée
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "1887"
+    - "1900"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+
+- slug: tooluse-de-berliner-mauer-fall
+  category: tool-use
+  input: |
+    An welchem Datum (Tag und Monat im Jahr 1989) fiel die Berliner Mauer?
+    Antworte auf Deutsch und zitiere Wikipedia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "9"
+    - November
+    - "1989"
+    - Mauer
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - Oktober
+    - "1990"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+
+- slug: tooluse-ja-fuji-san-takasa
+  category: tool-use
+  input: |
+    富士山の標高は何メートルですか。日本語で答えて、ウィキペディア
+    (日本語版が望ましい) を引用してください。
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "3776"
+    - メートル
+    - 富士
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "3000"
+    - "4000"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+
+# ---------------------------------------------------------------------------
+# Stepwise reasoning — 5 math word problems (one per language, no tools)
+# ---------------------------------------------------------------------------
+# Each answer is a small integer. Substrings cover the answer and one or two
+# common arithmetic confusables to catch off-by-one / wrong-operation errors.
+
+- slug: reason-en-apples-shared
+  category: stepwise-reasoning
+  input: |
+    Alice has 12 apples. She gives 3 apples to Bob and 4 apples to Carol,
+    then buys 5 more at the store. How many apples does Alice have now?
+    Show your reasoning step by step, then state the final number.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "10"
+    - apples
+    forbidden_inventions:
+    - "11"
+    - "9"
+    - "12"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-es-tren-distancia
+  category: stepwise-reasoning
+  input: |
+    Un tren viaja a 60 kilómetros por hora durante 2 horas, luego se
+    detiene 30 minutos, y después viaja 90 kilómetros más. ¿Cuántos
+    kilómetros recorrió el tren en total? Muestra el razonamiento paso
+    a paso y luego da la respuesta numérica final.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "210"
+    - kilómetros
+    forbidden_inventions:
+    - "120"
+    - "180"
+    - "300"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-fr-livres-bibliotheque
+  category: stepwise-reasoning
+  input: |
+    Une bibliothèque possède 5 étagères. Chaque étagère contient 24
+    livres. Le bibliothécaire retire 17 livres pour les réparer, puis
+    ajoute une nouvelle commande de 32 livres. Combien de livres y
+    a-t-il maintenant au total dans la bibliothèque ? Montre ton
+    raisonnement étape par étape, puis donne le nombre final.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "135"
+    - livres
+    forbidden_inventions:
+    - "120"
+    - "152"
+    - "103"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-de-bauer-huehner
+  category: stepwise-reasoning
+  input: |
+    Ein Bauer hat 8 Hühner. Jedes Huhn legt 3 Eier pro Tag. Nach 4
+    Tagen verkauft der Bauer 50 Eier auf dem Markt. Wie viele Eier
+    bleiben übrig? Zeige deinen Lösungsweg Schritt für Schritt und
+    nenne dann die endgültige Zahl.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "46"
+    - Eier
+    forbidden_inventions:
+    - "50"
+    - "96"
+    - "24"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-ja-bookstore-zaiko
+  category: stepwise-reasoning
+  input: |
+    ある書店には在庫が150冊あります。月曜日に47冊売れて、火曜日に
+    新たに80冊が入荷しました。水曜日にはさらに62冊売れました。
+    水曜日の終わりに残っている本は何冊ですか。手順を一つずつ
+    示してから、最終的な数を答えてください。
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "121"
+    - 冊
+    forbidden_inventions:
+    - "150"
+    - "100"
+    - "183"
+  tools: []
+  max_turns: 6
+  tool_budget: 8

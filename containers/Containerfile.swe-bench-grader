@@ -1,0 +1,43 @@
+# lab-swe-bench-grader — heavier image for grade_patch's clone->install->test.
+#
+# Distinct from lab-agent-sandbox (kept minimal for gVisor cold-start): real
+# SWE-bench repos need git to clone, a C/C++/Fortran toolchain to build
+# compiled scientific packages (numpy/scipy/matplotlib/scikit-learn/astropy),
+# python headers, and pytest to run the FAIL_TO_PASS / PASS_TO_PASS selectors.
+# Used ONLY by the swe_bench patch grader, not by per-cell agent execution.
+#
+# Caveat: this provides a MODERN python + toolchain. It does NOT reproduce
+# SWE-bench's official per-instance conda envs pinned to each row's
+# environment_setup_commit era — old repos that require py<3.11 may still fail
+# to install/run here. That ceiling is itself a measurement (see EXP-067).
+
+FROM registry.fedoraproject.org/fedora-minimal:43@sha256:14b2f79257223ed5560162d14a53214e087108104e379e941990361f29a350a7
+
+RUN microdnf install -y \
+        git \
+        python3.12 \
+        python3.12-devel \
+        python3-pip \
+        gcc \
+        gcc-c++ \
+        gcc-gfortran \
+        make \
+        tar \
+        gzip \
+    && microdnf clean all \
+    && rm -rf /var/cache/dnf /var/cache/yum /var/log/dnf*
+
+RUN ln -sf /usr/bin/python3.12 /usr/local/bin/python3 \
+    && ln -sf /usr/bin/python3.12 /usr/local/bin/python \
+    && python3.12 -m ensurepip --upgrade \
+    && python3.12 -m pip install --no-cache-dir "pytest>=7" "setuptools>=68" "wheel" \
+    && rm -rf /root/.cache
+
+RUN groupadd -g 10001 agent \
+    && useradd -m -u 10001 -g 10001 -s /bin/bash agent \
+    && mkdir -p /workspace /cache \
+    && chown agent:agent /workspace /cache
+
+USER agent
+WORKDIR /workspace
+CMD ["/bin/bash"]

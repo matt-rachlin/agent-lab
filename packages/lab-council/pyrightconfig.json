@@ -1,0 +1,10 @@
+{
+  "extraPaths": [
+    "src",
+    "../lab-core/src",
+    "../lab-platform/src",
+    "../lab-observability/src"
+  ],
+  "venvPath": ".",
+  "venv": ".venv"
+}

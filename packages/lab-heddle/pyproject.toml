@@ -1,0 +1,46 @@
+[project]
+name = "lab-heddle"
+version = "0.0.1"
+description = "Heddle: the lab's agent-operation SUBSTRATE — the absorbed Loom event-sourced backbone, CQRS steering/control plane, approval broker, lab-body bridge, and headless pipelines (ADR-071 absorbs Loom into Heddle). SHIPPED covers the substrate + execution parity; the operator INTERFACE (apps/heddle) is a separate design track, not part of the substrate contract."
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+dependencies = [
+    "lab-core",
+    "lab-platform",
+    "lab-bodies",
+    "lab-eval",
+    "lab-sweep",
+    "lab-rag",
+    "pydantic>=2.9.0",
+    "psycopg[binary,pool]>=3.2.0",
+    "redis>=5.1.0",
+    "python-ulid>=2.7.0",
+    "typer>=0.15.0",
+    "httpx>=0.27.0",
+    "textual>=0.80.0",
+    "mcp>=1.2.0",
+    "jsonschema>=4.20.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "watchfiles>=0.24.0",
+]
+
+[project.scripts]
+heddle = "lab.heddle.cli:app"
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+lab-platform = { workspace = true }
+lab-bodies = { workspace = true }
+lab-eval = { workspace = true }
+lab-sweep = { workspace = true }
+lab-rag = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab"]

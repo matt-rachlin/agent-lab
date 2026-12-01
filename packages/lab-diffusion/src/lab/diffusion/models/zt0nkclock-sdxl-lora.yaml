@@ -1,0 +1,34 @@
+# Trained LoRA registry entry — zt0nkclock-sdxl-lora (base_model: sdxl-base).
+# Emitted 2026-07-16 by lab.diffusion.training.registry_entry (Phase 6, EXP-083).
+# License is INHERITED from the base via effective_license() (ADR-074 rule 5):
+#   base sdxl-base → license_id=CreativeML-OpenRAIL++-M, commercial_ok=True.
+#   safetensors sha256: cbae36b07f89af5a87b220f9003c3343f75a3e138d3af190d7d094d60e57cb46
+#   ai-toolkit commit: 741aeb9ce0c4f0dc70bf729bd4e6a09eeafcbfe9
+#   train images: 9
+#   steps: 200
+#   trigger word: zt0nkclock
+#   EXP: lora-track-bringup
+id: zt0nkclock-sdxl-lora
+family: sdxl
+modality: image
+params: 3.5B base; LoRA adapter (small delta)
+quant: fp16
+path: /home/user/lora-work/out/zt0nkclock-sdxl/zt0nkclock-sdxl.safetensors
+vram_class: 12gb-native
+revision: null
+license_id: CreativeML-OpenRAIL++-M
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: sdxl-base
+jurisdiction_exclusions: []
+provenance_source: community-unverified
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false
+base_repo: null
+base_revision: null
+gguf_file: null
+single_file: null

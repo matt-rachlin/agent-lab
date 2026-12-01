@@ -1,0 +1,372 @@
+{
+  "per_model": [
+    {
+      "model": "gemma4-12b",
+      "n_cells": 800,
+      "n_error": 0,
+      "n_missing_eval": 0,
+      "overall_pass1": 0.915,
+      "ci_lo": 0.895,
+      "ci_hi": 0.93375,
+      "pass8_overall": 0.91,
+      "pass8_tasks": 100,
+      "pass8_excluded": [],
+      "median_latency_ms": 9849.0,
+      "sum_cost_usd": 0.0,
+      "overall_pass1_excl_err": 0.915,
+      "simple_pass1": 0.94,
+      "simple_ci": [
+        0.905,
+        0.97
+      ],
+      "simple_pass8": 0.92,
+      "multiple_pass1": 0.96,
+      "multiple_ci": [
+        0.93,
+        0.985
+      ],
+      "multiple_pass8": 0.96,
+      "parallel_pass1": 0.84,
+      "parallel_ci": [
+        0.79,
+        0.89
+      ],
+      "parallel_pass8": 0.84,
+      "parallel_multiple_pass1": 0.92,
+      "parallel_multiple_ci": [
+        0.88,
+        0.955
+      ],
+      "parallel_multiple_pass8": 0.92
+    },
+    {
+      "model": "nemotron-3-nano-4b-official",
+      "n_cells": 800,
+      "n_error": 0,
+      "n_missing_eval": 0,
+      "overall_pass1": 0.71125,
+      "ci_lo": 0.68,
+      "ci_hi": 0.74125,
+      "pass8_overall": 0.71,
+      "pass8_tasks": 100,
+      "pass8_excluded": [],
+      "median_latency_ms": 1421.5,
+      "sum_cost_usd": 0.0,
+      "overall_pass1_excl_err": 0.71125,
+      "simple_pass1": 0.925,
+      "simple_ci": [
+        0.885,
+        0.96
+      ],
+      "simple_pass8": 0.92,
+      "multiple_pass1": 1.0,
+      "multiple_ci": [
+        1.0,
+        1.0
+      ],
+      "multiple_pass8": 1.0,
+      "parallel_pass1": 0.44,
+      "parallel_ci": [
+        0.37,
+        0.51
+      ],
+      "parallel_pass8": 0.44,
+      "parallel_multiple_pass1": 0.48,
+      "parallel_multiple_ci": [
+        0.41,
+        0.55
+      ],
+      "parallel_multiple_pass8": 0.48
+    },
+    {
+      "model": "nemotron-nano-9b-v2",
+      "n_cells": 800,
+      "n_error": 0,
+      "n_missing_eval": 1,
+      "overall_pass1": 0.48936170212765956,
+      "ci_lo": 0.45431789737171463,
+      "ci_hi": 0.523153942428035,
+      "pass8_overall": 0.48484848484848486,
+      "pass8_tasks": 99,
+      "pass8_excluded": [
+        "multiple_61"
+      ],
+      "median_latency_ms": 8975.5,
+      "sum_cost_usd": 0.0,
+      "overall_pass1_excl_err": 0.48936170212765956,
+      "simple_pass1": 0.96,
+      "simple_ci": [
+        0.93,
+        0.985
+      ],
+      "simple_pass8": 0.96,
+      "multiple_pass1": 1.0,
+      "multiple_ci": [
+        1.0,
+        1.0
+      ],
+      "multiple_pass8": 1.0,
+      "parallel_pass1": 0.0,
+      "parallel_ci": [
+        0.0,
+        0.0
+      ],
+      "parallel_pass8": 0.0,
+      "parallel_multiple_pass1": 0.0,
+      "parallel_multiple_ci": [
+        0.0,
+        0.0
+      ],
+      "parallel_multiple_pass8": 0.0
+    },
+    {
+      "model": "nemotron-nano-9b-v2-ollama",
+      "n_cells": 800,
+      "n_error": 12,
+      "n_missing_eval": 0,
+      "overall_pass1": 0.87,
+      "ci_lo": 0.84625,
+      "ci_hi": 0.8925,
+      "pass8_overall": 0.86,
+      "pass8_tasks": 100,
+      "pass8_excluded": [],
+      "median_latency_ms": 5083.0,
+      "sum_cost_usd": 0.0,
+      "overall_pass1_excl_err": 0.883248730964467,
+      "simple_pass1": 0.96,
+      "simple_ci": [
+        0.93,
+        0.985
+      ],
+      "simple_pass8": 0.96,
+      "multiple_pass1": 0.885,
+      "multiple_ci": [
+        0.84,
+        0.925
+      ],
+      "multiple_pass8": 0.88,
+      "parallel_pass1": 0.835,
+      "parallel_ci": [
+        0.785,
+        0.885
+      ],
+      "parallel_pass8": 0.8,
+      "parallel_multiple_pass1": 0.8,
+      "parallel_multiple_ci": [
+        0.745,
+        0.855
+      ],
+      "parallel_multiple_pass8": 0.8
+    },
+    {
+      "model": "qwen3-14b-q4",
+      "n_cells": 800,
+      "n_error": 0,
+      "n_missing_eval": 0,
+      "overall_pass1": 0.94,
+      "ci_lo": 0.92375,
+      "ci_hi": 0.95625,
+      "pass8_overall": 0.94,
+      "pass8_tasks": 100,
+      "pass8_excluded": [],
+      "median_latency_ms": 6497.0,
+      "sum_cost_usd": 0.0,
+      "overall_pass1_excl_err": 0.94,
+      "simple_pass1": 0.92,
+      "simple_ci": [
+        0.88,
+        0.955
+      ],
+      "simple_pass8": 0.92,
+      "multiple_pass1": 1.0,
+      "multiple_ci": [
+        1.0,
+        1.0
+      ],
+      "multiple_pass8": 1.0,
+      "parallel_pass1": 0.88,
+      "parallel_ci": [
+        0.835,
+        0.925
+      ],
+      "parallel_pass8": 0.88,
+      "parallel_multiple_pass1": 0.96,
+      "parallel_multiple_ci": [
+        0.93,
+        0.985
+      ],
+      "parallel_multiple_pass8": 0.96
+    }
+  ],
+  "H1": {
+    "best_nemotron": "nemotron-nano-9b-v2-ollama",
+    "best_overall_pass1": 0.87,
+    "floor_0.85_met": true,
+    "paired_delta_vs_qwen3_14b": {
+      "pairs": 800,
+      "mean_delta": -0.07,
+      "ci_lo": -0.09875,
+      "ci_hi": -0.0425
+    },
+    "verdict": "INCONCLUSIVE (gate not met, not refuted)"
+  },
+  "H2": {
+    "pooled_pass1": 0.8175,
+    "ci": [
+      0.7775,
+      0.855
+    ],
+    "pooled_pass1_excl_err": 0.8427835051546392,
+    "gate_a_pass1>=0.60_and_cilo>=0.40": true,
+    "lane_delta": {
+      "pairs": 400,
+      "mean_delta": 0.8175,
+      "ci_lo": 0.78,
+      "ci_hi": 0.855
+    },
+    "gate_b_delta>=0.30_cilo>0": true,
+    "verdict": "PASS"
+  },
+  "H2_per_cat": {
+    "simple": {
+      "ollama": 0.96,
+      "llama_server": 0.96
+    },
+    "multiple": {
+      "ollama": 0.885,
+      "llama_server": 1.0
+    },
+    "parallel": {
+      "ollama": 0.835,
+      "llama_server": 0.0
+    },
+    "parallel_multiple": {
+      "ollama": 0.8,
+      "llama_server": 0.0
+    }
+  },
+  "pairwise_overall": [
+    {
+      "pairs": 800,
+      "mean_delta": 0.20375,
+      "ci_lo": 0.1725,
+      "ci_hi": 0.23625,
+      "a": "gemma4-12b",
+      "b": "nemotron-3-nano-4b-official"
+    },
+    {
+      "pairs": 799,
+      "mean_delta": 0.425531914893617,
+      "ci_lo": 0.3879849812265332,
+      "ci_hi": 0.46307884856070086,
+      "a": "gemma4-12b",
+      "b": "nemotron-nano-9b-v2"
+    },
+    {
+      "pairs": 800,
+      "mean_delta": 0.045,
+      "ci_lo": 0.0225,
+      "ci_hi": 0.0675,
+      "a": "gemma4-12b",
+      "b": "nemotron-nano-9b-v2-ollama"
+    },
+    {
+      "pairs": 800,
+      "mean_delta": -0.025,
+      "ci_lo": -0.0475,
+      "ci_hi": -0.0025,
+      "a": "gemma4-12b",
+      "b": "qwen3-14b-q4"
+    },
+    {
+      "pairs": 799,
+      "mean_delta": 0.22152690863579474,
+      "ci_lo": 0.19148936170212766,
+      "ci_hi": 0.2528160200250313,
+      "a": "nemotron-3-nano-4b-official",
+      "b": "nemotron-nano-9b-v2"
+    },
+    {
+      "pairs": 800,
+      "mean_delta": -0.15875,
+      "ci_lo": -0.19375,
+      "ci_hi": -0.12375,
+      "a": "nemotron-3-nano-4b-official",
+      "b": "nemotron-nano-9b-v2-ollama"
+    },
+    {
+      "pairs": 800,
+      "mean_delta": -0.22875,
+      "ci_lo": -0.26125,
+      "ci_hi": -0.19625,
+      "a": "nemotron-3-nano-4b-official",
+      "b": "qwen3-14b-q4"
+    },
+    {
+      "pairs": 799,
+      "mean_delta": -0.3804755944931164,
+      "ci_lo": -0.4192740926157697,
+      "ci_hi": -0.34167709637046306,
+      "a": "nemotron-nano-9b-v2",
+      "b": "nemotron-nano-9b-v2-ollama"
+    },
+    {
+      "pairs": 799,
+      "mean_delta": -0.45056320400500627,
+      "ci_lo": -0.4856070087609512,
+      "ci_hi": -0.4142678347934919,
+      "a": "nemotron-nano-9b-v2",
+      "b": "qwen3-14b-q4"
+    },
+    {
+      "pairs": 800,
+      "mean_delta": -0.07,
+      "ci_lo": -0.09875,
+      "ci_hi": -0.0425,
+      "a": "nemotron-nano-9b-v2-ollama",
+      "b": "qwen3-14b-q4"
+    }
+  ],
+  "H3_exploratory_latency": {
+    "gemma4-12b": {
+      "coverage": 1.0,
+      "median_latency_ms": 9849.0,
+      "median_ms_per_tok_out": 35.66818879659883,
+      "median_tokens_out": 207.0
+    },
+    "nemotron-3-nano-4b-official": {
+      "coverage": 1.0,
+      "median_latency_ms": 1421.5,
+      "median_ms_per_tok_out": 7.437376825509121,
+      "median_tokens_out": 177.0
+    },
+    "nemotron-nano-9b-v2": {
+      "coverage": 1.0,
+      "median_latency_ms": 8975.5,
+      "median_ms_per_tok_out": 28.24566144433114,
+      "median_tokens_out": 320.0
+    },
+    "nemotron-nano-9b-v2-ollama": {
+      "coverage": 0.985,
+      "median_latency_ms": 5162.5,
+      "median_ms_per_tok_out": 11.903143515470704,
+      "median_tokens_out": 362.0
+    },
+    "qwen3-14b-q4": {
+      "coverage": 1.0,
+      "median_latency_ms": 6497.0,
+      "median_ms_per_tok_out": 64.2510033444816,
+      "median_tokens_out": 62.0
+    }
+  },
+  "substrate_split_4b": {
+    "task143": {
+      "n": 756,
+      "pass1": 0.7222222222222222
+    },
+    "task160": {
+      "n": 44,
+      "pass1": 0.5227272727272727
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "arms": [
+    "A",
+    "B",
+    "Bp"
+  ],
+  "contamination": {
+    "acc_original": 0.4571,
+    "acc_paraphrase_twin": 0.5143,
+    "arm": "B",
+    "delta": 0.0571,
+    "n_pairs": 35,
+    "threshold": 0.1,
+    "verdict": "PASS"
+  },
+  "dataset": "document-grounding-gold-v0.1",
+  "exp": "EXP-075",
+  "gates": {
+    "H1_beats_floor": {
+      "delta_macro_precision": {
+        "hi": 0.28432821404423836,
+        "lo": -0.14330831769856167,
+        "point": 0.029898741105637616
+      },
+      "delta_macro_recall": {
+        "hi": 0.08651734738691269,
+        "lo": -0.052380952380952306,
+        "point": 0.0222222222222222
+      },
+      "gate": "dprec>=.10 & drec>=.10 & both CI-lo>=0",
+      "pass": false
+    },
+    "H2_false_support_ceiling": {
+      "false_support_B": {
+        "hi": 0.057692307692307696,
+        "lo": 0.0,
+        "point": 0.016666666666666666
+      },
+      "gate": "point<=.05 & CI-hi<=.08",
+      "pass": true
+    },
+    "H3_abstain_calibration": {
+      "abstain_on_answerable_B": {
+        "hi": 0.8518518518518519,
+        "lo": 0.6617647058823529,
+        "point": 0.7638888888888888
+      },
+      "abstain_precision_B": {
+        "hi": 0.43820224719101125,
+        "lo": 0.24705882352941178,
+        "point": 0.34523809523809523
+      },
+      "gate": "ap>=.70 & CI-lo>=.60 & aoa<=.30 & CI-hi<=.40",
+      "pass": false
+    },
+    "H4_contradiction_mechanism": {
+      "gate": "rrB<=.10 & rrB'>=.60 & CI-lo>=.50",
+      "pass": false,
+      "refute_recall_B_grounding_only": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "point": 0.0
+      },
+      "refute_recall_Bprime_contradiction": {
+        "hi": 0.7777777777777778,
+        "lo": 0.40625,
+        "point": 0.6
+      }
+    }
+  },
+  "gold_n": 102,
+  "kill_check": {
+    "floor_abstain_precision": 0.3448275862068966,
+    "floor_abstain_recall_on_abstain_stratum": 1.0,
+    "trivially_separable_flag": false
+  },
+  "metrics": {
+    "arms": {
+      "A": {
+        "abstain_precision": {
+          "hi": 0.44047619047619047,
+          "lo": 0.25,
+          "point": 0.3448275862068966
+        },
+        "abstain_rate": {
+          "hi": 0.9117647058823529,
+          "lo": 0.7745098039215687,
+          "point": 0.8529411764705882
+        },
+        "abstain_rate_on_answerable": {
+          "hi": 0.875,
+          "lo": 0.6923076923076923,
+          "point": 0.7916666666666666
+        },
+        "false_support_rate": {
+          "hi": 0.08771929824561403,
+          "lo": 0.0,
+          "point": 0.03333333333333333
+        },
+        "macro_precision": {
+          "hi": 0.776595744680851,
+          "lo": 0.3633986928104575,
+          "point": 0.6149425287356322
+        },
+        "macro_recall": {
+          "hi": 0.4890990281061203,
+          "lo": 0.3853615520282187,
+          "point": 0.43492063492063493
+        },
+        "n": 102,
+        "per_class": {
+          "abstain": {
+            "precision": {
+              "hi": 0.44047619047619047,
+              "lo": 0.25,
+              "point": 0.3448275862068966
+            },
+            "recall": {
+              "hi": 1.0,
+              "lo": 1.0,
+              "point": 1.0
+            }
+          },
+          "refuted": {
+            "precision": {
+              "hi": 1.0,
+              "lo": 0.0,
+              "point": 0.6666666666666666
+            },
+            "recall": {
+              "hi": 0.16666666666666666,
+              "lo": 0.0,
+              "point": 0.06666666666666667
+            }
+          },
+          "supported": {
+            "precision": {
+              "hi": 1.0,
+              "lo": 0.5833333333333334,
+              "point": 0.8333333333333334
+            },
+            "recall": {
+              "hi": 0.375,
+              "lo": 0.11627906976744186,
+              "point": 0.23809523809523808
+            }
+          }
+        },
+        "refute_recall": {
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "point": 0.06666666666666667
+        }
+      },
+      "B": {
+        "abstain_precision": {
+          "hi": 0.43820224719101125,
+          "lo": 0.24705882352941178,
+          "point": 0.34523809523809523
+        },
+        "abstain_rate": {
+          "hi": 0.8921568627450981,
+          "lo": 0.7450980392156863,
+          "point": 0.8235294117647058
+        },
+        "abstain_rate_on_answerable": {
+          "hi": 0.8518518518518519,
+          "lo": 0.6617647058823529,
+          "point": 0.7638888888888888
+        },
+        "false_support_rate": {
+          "hi": 0.057692307692307696,
+          "lo": 0.0,
+          "point": 0.016666666666666666
+        },
+        "macro_precision": {
+          "hi": 0.7078651685393258,
+          "lo": 0.564373897707231,
+          "point": 0.6448412698412698
+        },
+        "macro_recall": {
+          "hi": 0.5087719298245613,
+          "lo": 0.40310077519379844,
+          "point": 0.45714285714285713
+        },
+        "n": 102,
+        "per_class": {
+          "abstain": {
+            "precision": {
+              "hi": 0.43820224719101125,
+              "lo": 0.24705882352941178,
+              "point": 0.34523809523809523
+            },
+            "recall": {
+              "hi": 1.0,
+              "lo": 0.8846153846153846,
+              "point": 0.9666666666666667
+            }
+          },
+          "refuted": {
+            "precision": {
+              "hi": null,
+              "lo": null,
+              "point": null
+            },
+            "recall": {
+              "hi": 0.0,
+              "lo": 0.0,
+              "point": 0.0
+            }
+          },
+          "supported": {
+            "precision": {
+              "hi": 1.0,
+              "lo": 0.8,
+              "point": 0.9444444444444444
+            },
+            "recall": {
+              "hi": 0.5531914893617021,
+              "lo": 0.2619047619047619,
+              "point": 0.40476190476190477
+            }
+          }
+        },
+        "refute_recall": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "point": 0.0
+        }
+      },
+      "Bp": {
+        "abstain_precision": {
+          "hi": 0.41818181818181815,
+          "lo": 0.17777777777777778,
+          "point": 0.28846153846153844
+        },
+        "abstain_rate": {
+          "hi": 0.6078431372549019,
+          "lo": 0.4117647058823529,
+          "point": 0.5098039215686274
+        },
+        "abstain_rate_on_answerable": {
+          "hi": 0.6338028169014085,
+          "lo": 0.39705882352941174,
+          "point": 0.5138888888888888
+        },
+        "false_support_rate": {
+          "hi": 0.057692307692307696,
+          "lo": 0.0,
+          "point": 0.016666666666666666
+        },
+        "macro_precision": {
+          "hi": 0.669801462904911,
+          "lo": 0.5126705653021443,
+          "point": 0.598468660968661
+        },
+        "macro_recall": {
+          "hi": 0.5968734968734969,
+          "lo": 0.40625,
+          "point": 0.5015873015873016
+        },
+        "n": 102,
+        "per_class": {
+          "abstain": {
+            "precision": {
+              "hi": 0.41818181818181815,
+              "lo": 0.17777777777777778,
+              "point": 0.28846153846153844
+            },
+            "recall": {
+              "hi": 0.6666666666666666,
+              "lo": 0.3225806451612903,
+              "point": 0.5
+            }
+          },
+          "refuted": {
+            "precision": {
+              "hi": 0.72,
+              "lo": 0.391304347826087,
+              "point": 0.5625
+            },
+            "recall": {
+              "hi": 0.7777777777777778,
+              "lo": 0.40625,
+              "point": 0.6
+            }
+          },
+          "supported": {
+            "precision": {
+              "hi": 1.0,
+              "lo": 0.8,
+              "point": 0.9444444444444444
+            },
+            "recall": {
+              "hi": 0.5531914893617021,
+              "lo": 0.2619047619047619,
+              "point": 0.40476190476190477
+            }
+          }
+        },
+        "refute_recall": {
+          "hi": 0.7777777777777778,
+          "lo": 0.40625,
+          "point": 0.6
+        }
+      }
+    },
+    "paraphrase_positive": {
+      "A": {
+        "macro_recall": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "point": 0.0
+        },
+        "n": 22
+      },
+      "B": {
+        "macro_recall": {
+          "hi": 0.5,
+          "lo": 0.13636363636363635,
+          "point": 0.3181818181818182
+        },
+        "n": 22
+      },
+      "Bp": {
+        "macro_recall": {
+          "hi": 0.5,
+          "lo": 0.13636363636363635,
+          "point": 0.3181818181818182
+        },
+        "n": 22
+      }
+    }
+  }
+}

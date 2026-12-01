@@ -1,0 +1,47 @@
+# lab finetune — "fine-tune your own assistant" example config (Wave-4, roadmap §64).
+#
+#   lab finetune validate-data <your-data.jsonl>          # check your data first
+#   lab finetune run --config conf/finetune/qwen3-4b-assistant.yaml --max-steps 2   # smoke
+#   lab finetune run --config conf/finetune/qwen3-4b-assistant.yaml                 # full
+#
+# The full run is GPU-heavy (Unsloth QLoRA of Qwen3-4B, ~6-9 h on the 12 GB box);
+# launch it DETACHED + memory-capped (see docs), never in the foreground. The
+# resulting `litellm_id` (derived below) is what a Bundle sets as model.default.
+
+name: qwen3-4b-myassistant           # → ollama qwen3-4b-myassistant-q4:latest
+                                     #   → litellm_id qwen3-4b-myassistant-q4-latest
+base_model: unsloth/Qwen3-4B         # HF repo the QLoRA trains against
+base_ollama_tag: qwen3:4b-instruct   # base whose Ollama TEMPLATE/PARAMETERs we reuse
+
+# Your data. Accepts {messages_json,tools_json} | {messages,tools?} | {prompt,completion}.
+dataset_path: ~/lab-finetune/data/my_assistant.jsonl
+
+# Output on /home (unique work — never RAID0 /data without backup).
+output_dir: ~/lab-finetune/out
+
+# LoRA / QLoRA recipe — the FT-TOOLCALL-001 (EXP-013) defaults, +19pp BFCL.
+lora_r: 16
+lora_alpha: 32
+use_dora: false
+load_in_4bit: true
+
+# Training (12 GB-safe: batch 2 × grad-accum 8 = effective 16, gradient checkpointing).
+max_seq_length: 8192
+epochs: 2.0
+batch_size: 2
+grad_accum: 8
+learning_rate: 0.0002
+seed: 1
+# max_steps: 2                       # uncomment (or pass --max-steps) for a smoke run
+
+# Export + serve.
+quants: [q4_k_m]                     # first entry is the served quant
+capabilities: [tool_call, json]
+license_note: |
+  qwen3-4b-myassistant — lab fine-tune. Base: Qwen/Qwen3-4B (Apache-2.0, (c) Alibaba Cloud).
+  Trained on user-supplied data; adapter inherits the base license posture.
+
+# Infra endpoints (m-box defaults).
+ollama_api_base: http://100.64.0.10:11434
+litellm_config_path: /data/lab/code/conf/serving/litellm-config.yaml
+mlflow_experiment_name: FT-ASSISTANT

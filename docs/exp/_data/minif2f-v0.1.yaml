@@ -1,0 +1,1624 @@
+# minif2f-v0.1 — vendored from cat-searcher/minif2f-lean4.
+#
+# Source: HF dataset cat-searcher/minif2f-lean4 (default/validation, 244 rows).
+# cat-searcher's variant fixes errors in the upstream minif2f-lean4 formal
+# statements and informal proofs; license MIT. Vendored 2026-06-18, first
+# 30 rows from the validation split. Each task carries the informal
+# statement (rendered into the prompt), formal Lean 4 statement (the goal),
+# Mathlib import header, and a reference informal proof inside rubric.* for
+# downstream judges. Rubric type 'custom' — actual proof checking requires
+# a Lean kernel which is not in-tree.
+suite: minif2f-v0.1
+category: formal-math
+tasks:
+- slug: minif2f-amc12a-2019-p21
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nLet $z=\\frac{1+i}{\\sqrt{2}}.$What is\
+    \ $\\left(z^{1^2}+z^{2^2}+z^{3^2}+\\dots+z^{{12}^2}\\right) \\cdot \\left(\\frac{1}{z^{1^2}}+\\frac{1}{z^{2^2}}+\\\
+    frac{1}{z^{3^2}}+\\dots+\\frac{1}{z^{{12}^2}}\\right)?$\n\n$\\textbf{(A) } 18 \\qquad \\textbf{(B)\
+    \ } 72-36\\sqrt2 \\qquad \\textbf{(C) } 36 \\qquad \\textbf{(D) } 72 \\qquad \\textbf{(E) } 72+36\\\
+    sqrt2$ Show that it is \\textbf{(C) }36.\n\nFormal Lean 4 statement to prove:\ntheorem amc12a_2019_p21\n\
+    \  (z : ℂ)\n  (h₀ : z = (1 + Complex.I) / Real.sqrt 2) :\n  (∑ k in Finset.Icc 1 12, (z^(k^2))) *\
+    \ (∑ k in Finset.Icc 1 12, (1 / z^(k^2))) = 36 := sorry\n\nReplace `sorry` with a complete Lean 4\
+    \ proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2019_p21
+    formal: "theorem amc12a_2019_p21\n  (z : ℂ)\n  (h₀ : z = (1 + Complex.I) / Real.sqrt 2) :\n  (∑ k\
+      \ in Finset.Icc 1 12, (z^(k^2))) * (∑ k in Finset.Icc 1 12, (1 / z^(k^2))) = 36 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Let $z=\frac{1+i}{\sqrt{2}}.$What is $\left(z^{1^2}+z^{2^2}+z^{3^2}+\dots+z^{{12}^2}\right)
+      \cdot \left(\frac{1}{z^{1^2}}+\frac{1}{z^{2^2}}+\frac{1}{z^{3^2}}+\dots+\frac{1}{z^{{12}^2}}\right)?$
+
+
+      $\textbf{(A) } 18 \qquad \textbf{(B) } 72-36\sqrt2 \qquad \textbf{(C) } 36 \qquad \textbf{(D) }
+      72 \qquad \textbf{(E) } 72+36\sqrt2$ Show that it is \textbf{(C) }36.'
+    informal_proof: 'Note that $z = \mathrm{cis }(45^{\circ})$.
+
+
+      Also note that $z^{k} = z^{k + 8}$ for all positive integers $k$ because of De Moivre''s Theorem.
+      Therefore, we want to look at the exponents of each term modulo $8$.
+
+
+      $1^2, 5^2,$ and $9^2$ are all $1 \pmod{8}$
+
+
+      $2^2, 6^2,$ and $10^2$ are all $4 \pmod{8}$
+
+
+      $3^2, 7^2,$ and $11^2$ are all $1 \pmod{8}$
+
+
+      $4^2, 8^2,$ and $12^2$ are all $0 \pmod{8}$
+
+
+      Therefore,
+
+
+      $z^{1^2} = z^{5^2} = z^{9^2} = \mathrm{cis }(45^{\circ})$
+
+
+      $z^{2^2} = z^{6^2} = z^{10^2} = \mathrm{cis }(180^{\circ}) = -1$
+
+
+      $z^{3^2} = z^{7^2} = z^{11^2} = \mathrm{cis }(45^{\circ})$
+
+
+      $z^{4^2} = z^{8^2} = z^{12^2} = \mathrm{cis }(0^{\circ}) = 1$
+
+
+      The term thus $\left(z^{1^2}+z^{2^2}+z^{3^2}+\dots+z^{{12}^2}\right)$ simplifies to $6\mathrm{cis
+      }(45^{\circ})$, while the term $\left(\frac{1}{z^{1^2}}+\frac{1}{z^{2^2}}+\frac{1}{z^{3^2}}+\dots+\frac{1}{z^{{12}^2}}\right)$
+      simplifies to $\frac{6}{\mathrm{cis }(45^{\circ})}$. Upon multiplication, the $\mathrm{cis }(45^{\circ})$
+      cancels out and leaves us with $\textbf{(C) }36$.'
+    split: valid
+- slug: minif2f-amc12a-2015-p10
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nIntegers $x$ and $y$ with $x>y>0$ satisfy\
+    \ $x+y+xy=80$. What is $x$?\n\n$ \\textbf{(A)}\\ 8 \\qquad\\textbf{(B)}\\ 10 \\qquad\\textbf{(C)}\\\
+    \ 15 \\qquad\\textbf{(D)}\\ 18 \\qquad\\textbf{(E)}\\ 26$ Show that it is \\textbf{(E)}\\ 26.\n\n\
+    Formal Lean 4 statement to prove:\ntheorem amc12a_2015_p10\n  (x y : ℤ)\n  (h₀ : 0 < y)\n  (h₁ : y\
+    \ < x)\n  (h₂ : x + y + (x * y) = 80) :\n  x = 26 := sorry\n\nReplace `sorry` with a complete Lean\
+    \ 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2015_p10
+    formal: "theorem amc12a_2015_p10\n  (x y : ℤ)\n  (h₀ : 0 < y)\n  (h₁ : y < x)\n  (h₂ : x + y + (x\
+      \ * y) = 80) :\n  x = 26 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Integers $x$ and $y$ with $x>y>0$ satisfy $x+y+xy=80$. What is $x$?
+
+
+      $ \textbf{(A)}\ 8 \qquad\textbf{(B)}\ 10 \qquad\textbf{(C)}\ 15 \qquad\textbf{(D)}\ 18 \qquad\textbf{(E)}\
+      26$ Show that it is \textbf{(E)}\ 26.'
+    informal_proof: Use [[SFFT]] to get $(x+1)(y+1)=81$. The terms $(x+1)$ and $(y+1)$ must be factors
+      of $81$, which include $1, 3, 9, 27, 81$. Because $x > y$, $x+1$ is equal to $27$ or $81$. But if
+      $x+1=81$, then $y=0$ and so $x=\textbf{(E)}\ 26$.
+    split: valid
+- slug: minif2f-amc12a-2008-p8
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhat is the [[volume]] of a [[cube]] whose\
+    \ [[surface area]] is twice that of a cube with volume 1? \n\n$\\mathrm{(A)}\\ \\sqrt{2}\\qquad\\\
+    mathrm{(B)}\\ 2\\qquad\\mathrm{(C)}\\ 2\\sqrt{2}\\qquad\\mathrm{(D)}\\ 4\\qquad\\mathrm{(E)}\\ 8$\
+    \ Show that it is \\mathrm{(C)}.\n\nFormal Lean 4 statement to prove:\ntheorem amc12a_2008_p8\n  (x\
+    \ y : ℝ)\n  (h₀ : 0 < x ∧ 0 < y)\n  (h₁ : y^3 = 1)\n  (h₂ : 6 * x^2 = 2 * (6 * y^2)) :\n  x^3 = 2\
+    \ * Real.sqrt 2 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2008_p8
+    formal: "theorem amc12a_2008_p8\n  (x y : ℝ)\n  (h₀ : 0 < x ∧ 0 < y)\n  (h₁ : y^3 = 1)\n  (h₂ : 6\
+      \ * x^2 = 2 * (6 * y^2)) :\n  x^3 = 2 * Real.sqrt 2 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: "What is the [[volume]] of a [[cube]] whose [[surface area]] is twice that of a cube\
+      \ with volume 1? \n\n$\\mathrm{(A)}\\ \\sqrt{2}\\qquad\\mathrm{(B)}\\ 2\\qquad\\mathrm{(C)}\\ 2\\\
+      sqrt{2}\\qquad\\mathrm{(D)}\\ 4\\qquad\\mathrm{(E)}\\ 8$ Show that it is \\mathrm{(C)}."
+    informal_proof: "A cube with volume $1$ has a side of length $\\sqrt[3]{1}=1$ and thus a surface area\
+      \ of $6 \\cdot 1^2=6$. \n\nA cube whose surface area is $6\\cdot2=12$ has a side of length $\\sqrt{\\\
+      frac{12}{6}}=\\sqrt{2}$ and a volume of $(\\sqrt{2})^3=2\\sqrt{2}\\Rightarrow\\mathrm{(C)}$.\n\n\
+      \nAlternatively, we can use the fact that the surface area of a cube is directly proportional to\
+      \ the square of its side length. Therefore, if the surface area of a cube increases by a factor\
+      \ of $2$, its side length must increase by a factor of $\\sqrt{2}$, meaning the new side length\
+      \ of the cube is $1 * \\sqrt{2} = \\sqrt{2}$. So, its volume is $({\\sqrt{2}})^3 = 2\\sqrt{2} \\\
+      Rightarrow\\mathrm{(C)}$."
+    split: valid
+- slug: minif2f-mathd-algebra-182
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nExpand the following expression: $7(3y+2)$\
+    \ Show that it is 21y+14.\n\nFormal Lean 4 statement to prove:\ntheorem mathd_algebra_182\n  (y :\
+    \ ℂ) :\n  7 * (3 * y + 2) = 21 * y + 14 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_algebra_182
+    formal: "theorem mathd_algebra_182\n  (y : ℂ) :\n  7 * (3 * y + 2) = 21 * y + 14 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Expand the following expression: $7(3y+2)$ Show that it is 21y+14.'
+    informal_proof: 'We apply the distributive property to get\begin{align*}
+
+      7(3y+2) &= 7\cdot 3y+7\cdot 2\\
+
+      &= 21y+14.
+
+      \end{align*}'
+    split: valid
+- slug: minif2f-aime-1984-p5
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nDetermine the value of $ab$ if $\\log_8a+\\\
+    log_4b^2=5$ and $\\log_8b+\\log_4a^2=7$. Show that it is 512.\n\nFormal Lean 4 statement to prove:\n\
+    theorem aime_1984_p5 (a b : ℕ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)\n    (h₁ : Real.logb\
+    \ 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := sorry\n\nReplace `sorry` with a complete Lean 4\
+    \ proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: aime_1984_p5
+    formal: "theorem aime_1984_p5 (a b : ℕ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)\n    (h₁ :\
+      \ Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Determine the value of $ab$ if $\log_8a+\log_4b^2=5$ and $\log_8b+\log_4a^2=7$. Show
+      that it is 512.
+    informal_proof: Use the [[change of base formula]] to see that $\frac{\log a}{\log 8} + \frac{2 \log
+      b}{\log 4} = 5$; combine [[denominator]]s to find that $\frac{\log ab^3}{3\log 2} = 5$. Doing the
+      same thing with the second equation yields that $\frac{\log a^3b}{3\log 2} = 7$. This means that
+      $\log ab^3 = 15\log 2 \Longrightarrow ab^3 = 2^{15}$ and that $\log a^3 b = 21\log 2 \Longrightarrow
+      a^3 b = 2^{21}$. If we multiply the two equations together, we get that $a^4b^4 = 2^{36}$, so taking
+      the fourth root of that, $ab = 2^9 = 512$.
+    split: valid
+- slug: minif2f-mathd-numbertheory-780
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nSuppose $m$ is a two-digit positive integer\
+    \ such that $6^{-1}\\pmod m$ exists and $6^{-1}\\equiv 6^2\\pmod m$. What is $m$? Show that it is\
+    \ 43.\n\nFormal Lean 4 statement to prove:\ntheorem mathd_numbertheory_780\n  (m x : ℕ)\n  (h₀ : 10\
+    \ ≤ m)\n  (h₁ : m ≤ 99)\n  (h₂ : (6 * x) % m = 1)\n  (h₃ : (x - 6^2) % m = 0) :\n  m = 43 := sorry\n\
+    \nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_780
+    formal: "theorem mathd_numbertheory_780\n  (m x : ℕ)\n  (h₀ : 10 ≤ m)\n  (h₁ : m ≤ 99)\n  (h₂ : (6\
+      \ * x) % m = 1)\n  (h₃ : (x - 6^2) % m = 0) :\n  m = 43 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Suppose $m$ is a two-digit positive integer such that $6^{-1}\pmod m$ exists and $6^{-1}\equiv
+      6^2\pmod m$. What is $m$? Show that it is 43.
+    informal_proof: 'We can multiply both sides of the congruence $6^{-1}\equiv 6^2\pmod m$ by $6$: $$
+
+      \underbrace{6\cdot 6^{-1}}_1 \equiv \underbrace{6\cdot 6^2}_{6^3} \pmod m.
+
+      $$Thus $6^3-1=215$ is a multiple of $m$. We know that $m$ has two digits. The only two-digit positive
+      divisor of $215$ is $43$, so $m=43$.'
+    split: valid
+- slug: minif2f-mathd-algebra-116
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nFor what real value of $k$ is $\\frac{13-\\\
+    sqrt{131}}{4}$ a root of $2x^2-13x+k$? Show that it is \\frac{19}{4}.\n\nFormal Lean 4 statement to\
+    \ prove:\ntheorem mathd_algebra_116\n  (k x: ℝ)\n  (h₀ : x = (13 - Real.sqrt 131) / 4)\n  (h₁ : 2\
+    \ * x^2 - 13 * x + k = 0) :\n  k = 19/4 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_algebra_116
+    formal: "theorem mathd_algebra_116\n  (k x: ℝ)\n  (h₀ : x = (13 - Real.sqrt 131) / 4)\n  (h₁ : 2 *\
+      \ x^2 - 13 * x + k = 0) :\n  k = 19/4 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: For what real value of $k$ is $\frac{13-\sqrt{131}}{4}$ a root of $2x^2-13x+k$? Show
+      that it is \frac{19}{4}.
+    informal_proof: 'We could substitute $(13-\sqrt{131})/4$ for $x$ in the equation, but the quadratic
+      formula suggests a quicker approach. Substituting $2$, $-13$, and $k$ into the quadratic formula
+      gives  \[
+
+      \frac{-(-13)\pm\sqrt{(-13)^2-4(2)(k)}}{2(2)}= \frac{13\pm\sqrt{169-8k}}{4}.
+
+      \]Setting $(13+\sqrt{169-8k})/4$ and $(13-\sqrt{169-8k})/4$ equal to $(13-\sqrt{131})/4$, we find
+      no solution in the first case and $169-8k=131$ in the second case.  Solving yields $k=(169-131)/8=38/8=\frac{19}{4}$.'
+    split: valid
+- slug: minif2f-mathd-numbertheory-13
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhat is the average of the two smallest\
+    \ positive integer solutions to the congruence $$14u \\equiv 46 \\pmod{100}~?$$ Show that it is 64.\n\
+    \nFormal Lean 4 statement to prove:\ntheorem mathd_numbertheory_13\n  (u v : ℕ)\n  (S : Set ℕ)\n \
+    \ (h₀ : ∀ (n : ℕ), n ∈ S ↔ 0 < n ∧ (14 * n) % 100 = 46)\n  (h₁ : IsLeast S u)\n  (h₂ : IsLeast (S\
+    \ \\ {u}) v) :\n  ((u + v) : ℚ) / 2 = 64 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_13
+    formal: "theorem mathd_numbertheory_13\n  (u v : ℕ)\n  (S : Set ℕ)\n  (h₀ : ∀ (n : ℕ), n ∈ S ↔ 0 <\
+      \ n ∧ (14 * n) % 100 = 46)\n  (h₁ : IsLeast S u)\n  (h₂ : IsLeast (S \\ {u}) v) :\n  ((u + v) :\
+      \ ℚ) / 2 = 64 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: What is the average of the two smallest positive integer solutions to the congruence
+      $$14u \equiv 46 \pmod{100}~?$$ Show that it is 64.
+    informal_proof: 'Note that $14$, $46$, and $100$ all have a common factor of $2$, so we can divide
+      it out: the solutions to $$14u \equiv 46 \pmod{100}$$ are identical to the solutions to $$7u \equiv
+      23 \pmod{50}.$$ Make sure you see why this is the case.
+
+
+      Now we can multiply both sides of the congruence by $7$ to obtain $$49u \equiv 161 \pmod{50},$$
+      which also has the same solutions as the previous congruence, since we could reverse the step above
+      by multiplying both sides by $7^{-1}$. (We know that $7^{-1}$ exists modulo $50$ because $7$ and
+      $50$ are relatively prime.)
+
+
+      Replacing each side of $49u\equiv 161$ by a $\pmod{50}$ equivalent, we have $$-u \equiv 11\pmod{50},$$
+      and thus $$u \equiv -11\pmod{50}.$$ This is the set of solutions to our original congruence. The
+      two smallest positive solutions are $-11+50 = 39$ and $-11+2\cdot 50 = 89$. Their average is $64$.'
+    split: valid
+- slug: minif2f-mathd-numbertheory-169
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhat is the greatest common factor of $20\
+    \ !$ and $200,\\!000$?  (Reminder: If $n$ is a positive integer, then $n!$ stands for the product\
+    \ $1\\cdot 2\\cdot 3\\cdot \\cdots \\cdot (n-1)\\cdot n$.) Show that it is 40,\\!000.\n\nFormal Lean\
+    \ 4 statement to prove:\ntheorem mathd_numbertheory_169 :\n  Nat.gcd 20! 200000 = 40000 := sorry\n\
+    \nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_169
+    formal: "theorem mathd_numbertheory_169 :\n  Nat.gcd 20! 200000 = 40000 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'What is the greatest common factor of $20 !$ and $200,\!000$?  (Reminder: If $n$ is
+      a positive integer, then $n!$ stands for the product $1\cdot 2\cdot 3\cdot \cdots \cdot (n-1)\cdot
+      n$.) Show that it is 40,\!000.'
+    informal_proof: The prime factorization of $200,000$ is $2^6 \cdot 5^5$. Then count the number of
+      factors of $2$ and $5$ in $20!$. Since there are $10$ even numbers, there are more than $6$ factors
+      of $2$. There are $4$ factors of $5$. So the greatest common factor is $2^6 \cdot 5^4=40,\!000$.
+    split: valid
+- slug: minif2f-amc12a-2009-p9
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nSuppose that $f(x+3)=3x^2 + 7x + 4$ and\
+    \ $f(x)=ax^2 + bx + c$. What is $a+b+c$?\n\n$\\textbf{(A)}\\ -1 \\qquad \\textbf{(B)}\\ 0 \\qquad\
+    \ \\textbf{(C)}\\ 1 \\qquad \\textbf{(D)}\\ 2 \\qquad \\textbf{(E)}\\ 3$ Show that it is 2.\n\nFormal\
+    \ Lean 4 statement to prove:\ntheorem amc12a_2009_p9\n  (a b c : ℝ)\n  (f : ℝ → ℝ)\n  (h₀ : ∀ x, f\
+    \ (x + 3) = 3 * x^2 + 7 * x + 4)\n  (h₁ : ∀ x, f x = a * x^2 + b * x + c) :\n  a + b + c = 2 := sorry\n\
+    \nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2009_p9
+    formal: "theorem amc12a_2009_p9\n  (a b c : ℝ)\n  (f : ℝ → ℝ)\n  (h₀ : ∀ x, f (x + 3) = 3 * x^2 +\
+      \ 7 * x + 4)\n  (h₁ : ∀ x, f x = a * x^2 + b * x + c) :\n  a + b + c = 2 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Suppose that $f(x+3)=3x^2 + 7x + 4$ and $f(x)=ax^2 + bx + c$. What is $a+b+c$?
+
+
+      $\textbf{(A)}\ -1 \qquad \textbf{(B)}\ 0 \qquad \textbf{(C)}\ 1 \qquad \textbf{(D)}\ 2 \qquad \textbf{(E)}\
+      3$ Show that it is 2.'
+    informal_proof: "As $f(x)=ax^2 + bx + c$, we have $f(1)=a\\cdot 1^2 + b\\cdot 1 + c = a+b+c$. \n\n\
+      To compute $f(1)$, set $x=-2$ in the first formula. We get $f(1) = f(-2+3) = 3(-2)^2 + 7(-2) + 4\
+      \ = 12 - 14 + 4 = 2$."
+    split: valid
+- slug: minif2f-amc12a-2019-p9
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nA sequence of numbers is defined recursively\
+    \ by $a_1 = 1$, $a_2 = \\frac{3}{7}$, and\n$a_n=\\frac{a_{n-2} \\cdot a_{n-1}}{2a_{n-2} - a_{n-1}}$for\
+    \ all $n \\geq 3$ Then $a_{2019}$ can be written as $\\frac{p}{q}$, where $p$ and $q$ are relatively\
+    \ prime positive integers. What is $p+q ?$\n\n$\\textbf{(A) } 2020 \\qquad\\textbf{(B) } 4039 \\qquad\\\
+    textbf{(C) } 6057 \\qquad\\textbf{(D) } 6061 \\qquad\\textbf{(E) } 8078$ Show that it is \\textbf{(E)\
+    \ }8078.\n\nFormal Lean 4 statement to prove:\ntheorem amc12a_2019_p9\n  (a : ℕ → ℚ)\n  (h₀ : a 1\
+    \ = 1)\n  (h₁ : a 2 = 3 / 7)\n  (h₂ : ∀ n, a (n + 2) = (a n * a (n + 1)) / (2 * a n - a (n + 1)))\
+    \ :\n  ↑(a 2019).den + (a 2019).num = 8078 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2019_p9
+    formal: "theorem amc12a_2019_p9\n  (a : ℕ → ℚ)\n  (h₀ : a 1 = 1)\n  (h₁ : a 2 = 3 / 7)\n  (h₂ : ∀\
+      \ n, a (n + 2) = (a n * a (n + 1)) / (2 * a n - a (n + 1))) :\n  ↑(a 2019).den + (a 2019).num =\
+      \ 8078 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'A sequence of numbers is defined recursively by $a_1 = 1$, $a_2 = \frac{3}{7}$, and
+
+      $a_n=\frac{a_{n-2} \cdot a_{n-1}}{2a_{n-2} - a_{n-1}}$for all $n \geq 3$ Then $a_{2019}$ can be
+      written as $\frac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. What is $p+q
+      ?$
+
+
+      $\textbf{(A) } 2020 \qquad\textbf{(B) } 4039 \qquad\textbf{(C) } 6057 \qquad\textbf{(D) } 6061 \qquad\textbf{(E)
+      } 8078$ Show that it is \textbf{(E) }8078.'
+    informal_proof: 'Using the recursive formula, we find $a_3=\frac{3}{11}$, $a_4=\frac{3}{15}$, and
+      so on. It appears that $a_n=\frac{3}{4n-1}$, for all $n$. Setting $n=2019$, we find $a_{2019}=\frac{3}{8075}$,
+      so the answer is $\textbf{(E) }8078$.
+
+
+      To prove this formula, we use induction. We are given that $a_1=1$ and $a_2=\frac{3}{7}$, which
+      satisfy our formula. Now assume the formula holds true for all $n\le m$ for some positive integer
+      $m$. By our assumption, $a_{m-1}=\frac{3}{4m-5}$ and $a_m=\frac{3}{4m-1}$. Using the recursive formula,
+      $a_{m+1}=\frac{a_{m-1}\cdot a_m}{2a_{m-1}-a_m}=\frac{\frac{3}{4m-5}\cdot\frac{3}{4m-1}}{2\cdot\frac{3}{4m-5}-\frac{3}{4m-1}}=\frac{\left(\frac{3}{4m-5}\cdot\frac{3}{4m-1}\right)(4m-5)(4m-1)}{\left(2\cdot\frac{3}{4m-5}-\frac{3}{4m-1}\right)(4m-5)(4m-1)}=\frac{9}{6(4m-1)-3(4m-5)}=\frac{3}{4(m+1)-1},$
+
+      so our induction is complete.'
+    split: valid
+- slug: minif2f-mathd-algebra-13
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nFind $A$ and $B$ such that\n\\[\\frac{4x}{x^2-8x+15}\
+    \ = \\frac{A}{x-3} + \\frac{B}{x-5}\\]for all $x$ besides 3 and 5. Express your answer as an ordered\
+    \ pair in the form $(A, B).$ Show that it is (-6, 10).\n\nFormal Lean 4 statement to prove:\ntheorem\
+    \ mathd_algebra_13\n  (a b : ℝ)\n  (h₀ : ∀ x, (x - 3 ≠ 0 ∧ x - 5 ≠ 0) → 4 * x / (x^2 - 8 * x + 15)\
+    \ = a / (x - 3) + b / (x - 5)) :\n  a = -6 ∧ b = 10 := sorry\n\nReplace `sorry` with a complete Lean\
+    \ 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_algebra_13
+    formal: "theorem mathd_algebra_13\n  (a b : ℝ)\n  (h₀ : ∀ x, (x - 3 ≠ 0 ∧ x - 5 ≠ 0) → 4 * x / (x^2\
+      \ - 8 * x + 15) = a / (x - 3) + b / (x - 5)) :\n  a = -6 ∧ b = 10 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Find $A$ and $B$ such that
+
+      \[\frac{4x}{x^2-8x+15} = \frac{A}{x-3} + \frac{B}{x-5}\]for all $x$ besides 3 and 5. Express your
+      answer as an ordered pair in the form $(A, B).$ Show that it is (-6, 10).'
+    informal_proof: Factoring the denominator on the left side gives \[ \frac{4x}{(x-5)(x-3)}=\frac{A}{x-3}+\frac{B}{x-5}.
+      \]Then, we multiply both sides of the equation by $(x - 3)(x - 5)$ to get \[ 4x = A(x-5) + B(x-3).
+      \]If the linear expression $4x$ agrees with the linear expression $A(x-5) + B(x-3)$ at all values
+      of $x$ besides 3 and 5, then the two expressions must agree for $x=3$ and $x=5$ as well.  Substituting
+      $x = 3$, we get $12 = -2A$, so $A = -6$.  Likewise, we plug in $x = 5$ to solve for $B$. Substituting
+      $x = 5$, we get $20 = 2B$, so $B = 10$.  Therefore, $(A, B) = (-6, 10).$
+    split: valid
+- slug: minif2f-induction-sum2kp1npqsqm1
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nShow that for positive integer n, $\\sum_{k=0}^{n-1}\
+    \ (2k + 3) = (n + 1)^2 - 1$.\n\nFormal Lean 4 statement to prove:\ntheorem induction_sum2kp1npqsqm1\n\
+    \  (n : ℕ) :\n  ∑ k in (Finset.range n), 2 * k + 3 = (n + 1)^2 - 1 := sorry\n\nReplace `sorry` with\
+    \ a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: induction_sum2kp1npqsqm1
+    formal: "theorem induction_sum2kp1npqsqm1\n  (n : ℕ) :\n  ∑ k in (Finset.range n), 2 * k + 3 = (n\
+      \ + 1)^2 - 1 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Show that for positive integer n, $\sum_{k=0}^{n-1} (2k + 3) = (n + 1)^2 - 1$.
+    informal_proof: 'We use induction. The base case for $n=0$ states 2*0+3 = 2^2-1 which is true.
+
+      Assuming the result holds for $n\geq 0$, write $\sum_{k=0}^n (2k + 3) = \sum_{k=0}^{n-1} (2k + 3)
+      + 2*n+3 = (n+1)^2 - 1 + 2n + 3 = n^2 + 4n + 4 - 1 = (n+2)^2 -1$. This shows the result holds for
+      $n+1$ and concludes the proof by induction.'
+    split: valid
+- slug: minif2f-aime-1991-p6
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nSuppose $r^{}_{}$ is a [[real number]]\
+    \ for which\n<div style=\"text-align:center\">$\n\\left\\lfloor r + \\frac{19}{100} \\right\\rfloor\
+    \ + \\left\\lfloor r + \\frac{20}{100} \\right\\rfloor + \\left\\lfloor r + \\frac{21}{100} \\right\\\
+    rfloor + \\cdots + \\left\\lfloor r + \\frac{91}{100} \\right\\rfloor = 546.\n$</div>\nFind $\\lfloor\
+    \ 100r \\rfloor$. (For real $x^{}_{}$, $\\lfloor x \\rfloor$ is the [[floor function|greatest integer]]\
+    \ less than or equal to $x^{}_{}$.) Show that it is 743.\n\nFormal Lean 4 statement to prove:\ntheorem\
+    \ aime_1991_p6\n  (r : ℝ)\n  (h₀ : ∑ k in Finset.Icc (19 : ℕ) 91, (Int.floor (r + k / 100)) = 546)\
+    \ :\n  Int.floor (100 * r) = 743 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: aime_1991_p6
+    formal: "theorem aime_1991_p6\n  (r : ℝ)\n  (h₀ : ∑ k in Finset.Icc (19 : ℕ) 91, (Int.floor (r + k\
+      \ / 100)) = 546) :\n  Int.floor (100 * r) = 743 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Suppose $r^{}_{}$ is a [[real number]] for which
+
+      <div style="text-align:center">$
+
+      \left\lfloor r + \frac{19}{100} \right\rfloor + \left\lfloor r + \frac{20}{100} \right\rfloor +
+      \left\lfloor r + \frac{21}{100} \right\rfloor + \cdots + \left\lfloor r + \frac{91}{100} \right\rfloor
+      = 546.
+
+      $</div>
+
+      Find $\lfloor 100r \rfloor$. (For real $x^{}_{}$, $\lfloor x \rfloor$ is the [[floor function|greatest
+      integer]] less than or equal to $x^{}_{}$.) Show that it is 743.'
+    informal_proof: There are $91 - 19 + 1 = 73$ numbers in the [[sequence]]. Since the terms of the sequence
+      can be at most $1$ apart, all of the numbers in the sequence can take one of two possible values.
+      Since $\frac{546}{73} = 7 R 35$, the values of each of the terms of the sequence must be either
+      $7$ or $8$. As the remainder is $35$, $8$ must take on $35$ of the values, with $7$ being the value
+      of the remaining $73 - 35 = 38$ numbers. The 39th number is $\lfloor r+\frac{19 + 39 - 1}{100}\rfloor=
+      \lfloor r+\frac{57}{100}\rfloor$, which is also the first term of this sequence with a value of
+      $8$, so $8 \le r + \frac{57}{100} < 8.01$. Solving shows that $\frac{743}{100} \le r < \frac{744}{100}$,
+      so $743\le 100r < 744$, and $\lfloor 100r \rfloor = 743$.
+    split: valid
+- slug: minif2f-mathd-numbertheory-149
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nA group of $N$ students, where $N < 50$,\
+    \ is on a field trip. If their teacher puts them in groups of 8, the last group has 5 students. If\
+    \ their teacher instead puts them in groups of 6, the last group has 3 students. What is the sum of\
+    \ all possible values of $N$? Show that it is 66.\n\nFormal Lean 4 statement to prove:\ntheorem mathd_numbertheory_149\
+    \ :\n  ∑ k in (Finset.filter (λ x => x % 8 = 5 ∧ x % 6 = 3) (Finset.range 50)), k = 66 := sorry\n\n\
+    Replace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_149
+    formal: "theorem mathd_numbertheory_149 :\n  ∑ k in (Finset.filter (λ x => x % 8 = 5 ∧ x % 6 = 3)\
+      \ (Finset.range 50)), k = 66 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: A group of $N$ students, where $N < 50$, is on a field trip. If their teacher puts
+      them in groups of 8, the last group has 5 students. If their teacher instead puts them in groups
+      of 6, the last group has 3 students. What is the sum of all possible values of $N$? Show that it
+      is 66.
+    informal_proof: We are given that $N\equiv 5\pmod{8}$ and $N\equiv 3\pmod{6}$.  We begin checking
+      numbers which are 5 more than a multiple of 8, and we find that 5 and 13 are not 3 more than a multiple
+      of 6, but 21 is 3 more than a multiple of 6. Thus 21 is one possible value of $N$. By the Chinese
+      Remainder Theorem, the integers $x$ satisfying $x\equiv 5\pmod{8}$ and $x\equiv 3\pmod{6}$ are those
+      of the form $x=21+\text{lcm}(6,8)k = 21 + 24 k$, where $k$ is an integer. Thus the 2 solutions less
+      than $50$ are 21 and $21+24(1) = 45$, and their sum is $21+45=66$.
+    split: valid
+- slug: minif2f-imo-1984-p2
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nFind one pair of positive integers $a,b$\
+    \ such that $ab(a+b)$ is not divisible by $7$, but $(a+b)^7-a^7-b^7$ is divisible by $7^7$.\n\nFormal\
+    \ Lean 4 statement to prove:\ntheorem imo_1984_p2\n  (a b : ℕ)\n  (h₀ : 0 < a ∧ 0 < b)\n  (h₁ : ¬\
+    \ 7 ∣ a)\n  (h₂ : ¬ 7 ∣ b)\n  (h₃ : ¬ 7 ∣ (a + b))\n  (h₄ : (7^7) ∣ ((a + b)^7 - a^7 - b^7)) :\n \
+    \ 19 ≤ a + b := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: imo_1984_p2
+    formal: "theorem imo_1984_p2\n  (a b : ℕ)\n  (h₀ : 0 < a ∧ 0 < b)\n  (h₁ : ¬ 7 ∣ a)\n  (h₂ : ¬ 7 ∣\
+      \ b)\n  (h₃ : ¬ 7 ∣ (a + b))\n  (h₄ : (7^7) ∣ ((a + b)^7 - a^7 - b^7)) :\n  19 ≤ a + b := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Find one pair of positive integers $a,b$ such that $ab(a+b)$ is not divisible by $7$,
+      but $(a+b)^7-a^7-b^7$ is divisible by $7^7$.
+    informal_proof: 'So we want $7 \nmid ab(a+b)$ and $7^7 | (a+b)^7-a^7-b^7 = 7ab(a+b)(a^2+ab+b^2)^2$,
+      so we want $7^3 | a^2+ab+b^2$.
+
+      Now take e.g. $a=2,b=1$ and get $7|a^2+ab+b^2$. Now by some standard methods like Hensels Lemma
+      (used to the polynomial $x^2+x+1$, so $b$ seen as constant from now) we get also some $\overline{a}$
+      with $7^3 | \overline{a}^2+\overline{a}b+b^2$ and $\overline{a} \equiv a \equiv 2 \mod 7$, so $7\nmid
+      \overline{a}b(\overline{a}+b)$ and we are done. (in this case it gives $\overline{a}=325$)'
+    split: valid
+- slug: minif2f-amc12a-2008-p4
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhich of the following is equal to the\
+    \ [[product]]\n$\\frac{8}{4}\\cdot\\frac{12}{8}\\cdot\\frac{16}{12}\\cdot\\cdots\\cdot\\frac{4n+4}{4n}\\\
+    cdot\\cdots\\cdot\\frac{2008}{2004}?$\n\n$\\textbf{(A)}\\ 251\\qquad\\textbf{(B)}\\ 502\\qquad\\textbf{(C)}\\\
+    \ 1004\\qquad\\textbf{(D)}\\ 2008\\qquad\\textbf{(E)}\\ 4016$ Show that it is \\textbf{(B)}.\n\nFormal\
+    \ Lean 4 statement to prove:\ntheorem amc12a_2008_p4 :\n  ∏ k in Finset.Icc (1 : ℕ) 501, ((4 : ℝ)\
+    \ * k + 4) / (4 * k) = 502 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12a_2008_p4
+    formal: "theorem amc12a_2008_p4 :\n  ∏ k in Finset.Icc (1 : ℕ) 501, ((4 : ℝ) * k + 4) / (4 * k) =\
+      \ 502 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Which of the following is equal to the [[product]]
+
+      $\frac{8}{4}\cdot\frac{12}{8}\cdot\frac{16}{12}\cdot\cdots\cdot\frac{4n+4}{4n}\cdot\cdots\cdot\frac{2008}{2004}?$
+
+
+      $\textbf{(A)}\ 251\qquad\textbf{(B)}\ 502\qquad\textbf{(C)}\ 1004\qquad\textbf{(D)}\ 2008\qquad\textbf{(E)}\
+      4016$ Show that it is \textbf{(B)}.'
+    informal_proof: $\frac {8}{4}\cdot\frac {12}{8}\cdot\frac {16}{12}\cdots\frac {4n + 4}{4n}\cdots\frac
+      {2008}{2004} = \frac {1}{4}\cdot\left(\frac {8}{8}\cdot\frac {12}{12}\cdots\frac {4n}{4n}\cdots\frac
+      {2004}{2004}\right)\cdot 2008 = \frac{2008}{4} =$ $502 \Rightarrow B$.
+    split: valid
+- slug: minif2f-imo-2006-p6
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nShow that for any real numbers $a$, $b$,\
+    \ and $c$, we have $(ab(a^2 - b^2)) + (bc(b^2 - c^2)) + (ca(c^2 - a^2)) \\leq \\frac{9\\sqrt{2}}{32}(a^2\
+    \ + b^2 + c^2)^2$.\n\nFormal Lean 4 statement to prove:\ntheorem imo_2006_p6\n  (a b c : ℝ) :\n  (a\
+    \ * b * (a^2 - b^2)) + (b * c * (b^2 - c^2)) + (c * a * (c^2 - a^2)) ≤ (9 * Real.sqrt 2) / 32 * (a^2\
+    \ + b^2 + c^2)^2 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: imo_2006_p6
+    formal: "theorem imo_2006_p6\n  (a b c : ℝ) :\n  (a * b * (a^2 - b^2)) + (b * c * (b^2 - c^2)) + (c\
+      \ * a * (c^2 - a^2)) ≤ (9 * Real.sqrt 2) / 32 * (a^2 + b^2 + c^2)^2 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Show that for any real numbers $a$, $b$, and $c$, we have $(ab(a^2 - b^2)) + (bc(b^2
+      - c^2)) + (ca(c^2 - a^2)) \leq \frac{9\sqrt{2}}{32}(a^2 + b^2 + c^2)^2$.
+    informal_proof: 'It''s the same as
+
+      $$|(a-b)(b-c)(c-a)(a+b+c)| \leq M\left(a^2+b^2+c^2\right)^2$$
+
+      Let $x=a-b, y=b-c, z=c-a, s=a+b+c$. Then we want to have
+
+      $$|x y z s| \leq \frac{M}{9}\left(x^2+y^2+z^2+s^2\right)^2$$
+
+      Here $x+y+z=0$.
+
+      Now if $x$ and $y$ have the same sign, we can replace them with the average (this increases the
+      LHS and decreases RHS). So we can have $x=y, z=-2 x$. Now WLOG $x>0$ to get
+
+      $$2 x^3 \cdot s \leq \frac{M}{9}\left(6 x^2+s^2\right)^2$$
+
+      After this routine calculation gives $M=\frac{9}{32} \sqrt{2}$ works and is optimal (by $6 x^2+s^2=$
+      $2 x^2+2 x^2+2 x^2+s^2$ and AM-GM).'
+    split: valid
+- slug: minif2f-mathd-algebra-462
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nEvaluate: $\\left( \\frac{1}{2} + \\frac{1}{3}\
+    \ \\right) \\left( \\frac{1}{2} - \\frac{1}{3} \\right)$ Show that it is \\frac{5}{36}.\n\nFormal\
+    \ Lean 4 statement to prove:\ntheorem mathd_algebra_462 :\n  ((1 : ℚ)/ 2 + 1 / 3) * (1 / 2 - 1 / 3)\
+    \ = 5 / 36 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_algebra_462
+    formal: "theorem mathd_algebra_462 :\n  ((1 : ℚ)/ 2 + 1 / 3) * (1 / 2 - 1 / 3) = 5 / 36 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Evaluate: $\left( \frac{1}{2} + \frac{1}{3} \right) \left( \frac{1}{2} - \frac{1}{3}
+      \right)$ Show that it is \frac{5}{36}.'
+    informal_proof: 'For any $x$ and $y$, $(x+y)(x-y)=x^2-y^2+xy-xy=x^2-y^2$, so \begin{align*}
+
+      \left( \frac{1}{2} + \frac{1}{3} \right) \left( \frac{1}{2} - \frac{1}{3} \right)&=\left(\frac12\right)^2-\left(\frac13\right)^2\\
+
+      &=\frac14-\frac19\\
+
+      &=\frac{9}{36}-\frac{4}{36}\\
+
+      &=\frac{5}{36}
+
+      \end{align*}'
+    split: valid
+- slug: minif2f-imo-1964-p1-2
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nShow that for any natural number $n$, $7$\
+    \ does not divide $2^n + 1$.\n\n\nFormal Lean 4 statement to prove:\ntheorem imo_1964_p1_2\n  (n :\
+    \ ℕ) :\n  ¬ 7 ∣ (2^n + 1) := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: imo_1964_p1_2
+    formal: "theorem imo_1964_p1_2\n  (n : ℕ) :\n  ¬ 7 ∣ (2^n + 1) := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Show that for any natural number $n$, $7$ does not divide $2^n + 1$.
+
+      '
+    informal_proof: If $2^n+1$ is congruent to 0 mod 7, then $2^n$ must be congruent to 6 mod 7, but this
+      is not possible due to how $2^n$ mod 7 cycles. Therefore, there is no solution.
+    split: valid
+- slug: minif2f-mathd-numbertheory-221
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nHow many natural numbers less than 1000\
+    \ have exactly three distinct positive integer divisors? Show that it is 11.\n\nFormal Lean 4 statement\
+    \ to prove:\ntheorem mathd_numbertheory_221\n  (S : Finset ℕ)\n  (h₀ : ∀ (x : ℕ), x ∈ S ↔ 0 < x ∧\
+    \ x < 1000 ∧ x.divisors.card = 3) :\n  S.card = 11 := sorry\n\nReplace `sorry` with a complete Lean\
+    \ 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_221
+    formal: "theorem mathd_numbertheory_221\n  (S : Finset ℕ)\n  (h₀ : ∀ (x : ℕ), x ∈ S ↔ 0 < x ∧ x <\
+      \ 1000 ∧ x.divisors.card = 3) :\n  S.card = 11 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: How many natural numbers less than 1000 have exactly three distinct positive integer
+      divisors? Show that it is 11.
+    informal_proof: 'By the formula for the total number of positive divisors, only natural numbers in
+      the form $p^{2}$ for some prime $p$ have exactly three positive divisors. Thus we must count the
+      number of primes between 1 and $\sqrt{1000}$ (the squares of these primes are all the natural numbers
+      less than 1000 that have exactly three positive divisors). There are $11$ such primes: 2, 3, 5,
+      7, 11, 13, 17, 19, 23, 29, and 31.'
+    split: valid
+- slug: minif2f-mathd-numbertheory-64
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhat is the smallest positive integer that\
+    \ satisfies the congruence $30x \\equiv 42 \\pmod{47}$? Show that it is 39.\n\nFormal Lean 4 statement\
+    \ to prove:\ntheorem mathd_numbertheory_64 :\n  IsLeast {x : ℕ | 30 * x ≡ 42 [MOD 47]} 39 := sorry\n\
+    \nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_64
+    formal: "theorem mathd_numbertheory_64 :\n  IsLeast {x : ℕ | 30 * x ≡ 42 [MOD 47]} 39 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: What is the smallest positive integer that satisfies the congruence $30x \equiv 42
+      \pmod{47}$? Show that it is 39.
+    informal_proof: Note that 6 divides both $30x$ and $42$, and since 6 is relatively prime to 47, we
+      can write $5x \equiv 7 \pmod{47}$. Note that $5 \cdot 19 = 95 = 2(47) + 1$, so 19 is the modular
+      inverse of 5, modulo 47. We multiply both sides of the given congruence by 19 to obtain $95x \equiv
+      19(7) \pmod{47}\implies x \equiv 39 \pmod{47}$.
+    split: valid
+- slug: minif2f-imo-1987-p4
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nProve that there is no function $f $ from\
+    \ the set of non-negative  integers into itself such that $f(f(n)) = n + 1987 $ for every $n $.\n\n\
+    Formal Lean 4 statement to prove:\ntheorem imo_1987_p4\n  (f : ℕ → ℕ) :\n  ∃ n, f (f n) ≠ n + 1987\
+    \ := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: imo_1987_p4
+    formal: "theorem imo_1987_p4\n  (f : ℕ → ℕ) :\n  ∃ n, f (f n) ≠ n + 1987 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Prove that there is no function $f $ from the set of non-negative  integers into itself
+      such that $f(f(n)) = n + 1987 $ for every $n $.
+    informal_proof: "We prove that if $f(f(n)) = n + k$ for all $n$, where $k$ is a fixed positive integer,\
+      \ then $k$ must be even. If $k = 2h$, then we may take $f(n) = n + h$. \n\nSuppose $f(m) = n$ with\
+      \ $m \\equiv n \\mod k$. Then by an easy induction on $r$ we find $f(m + kr) = n + kr$, $f(n + kr)\
+      \ = m + k(r+1)$. We show this leads to a contradiction. Suppose $m < n$, so $n = m + ks$ for some\
+      \ $s > 0$. Then $f(n) = f(m + ks) = n + ks$. But $f(n) = m + k$, so $m = n + k(s - 1) \\ge n$. Contradiction.\
+      \ So we must have $m \\ge n$, so $m = n + ks$ for some $s \\ge 0$. But now $f(m + k) = f(n + k(s+1))\
+      \ = m + k(s + 2)$. But $f(m + k) = n + k$, so $n = m + k(s + 1) > n$. Contradiction. \n\nSo if $f(m)\
+      \ = n$, then $m$ and $n$ have different residues $\\pmod k$. Suppose they have $r_1$ and $r_2$ respectively.\
+      \ Then the same induction shows that all sufficiently large $s \\equiv r_1 \\pmod k$ have $f(s)\
+      \ \\equiv r_2 \\pmod k$, and that all sufficiently large $s \\equiv r_2 \\pmod k$ have $f(s) \\\
+      equiv r_1 \\pmod k$. Hence if $m$ has a different residue $r \\mod k$, then $f(m)$ cannot have residue\
+      \ $r_1$ or $r_2$. For if $f(m)$ had residue $r_1$, then the same argument would show that all sufficiently\
+      \ large numbers with residue $r_1$ had $f(m) \\equiv r \\pmod k$. Thus the residues form pairs,\
+      \ so that if a number is congruent to a particular residue, then $f$ of the number is congruent\
+      \ to the pair of the residue. But this is impossible for $k$ odd."
+    split: valid
+- slug: minif2f-mathd-numbertheory-33
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nFind an integer $n$ such that $0\\leq n<398$\
+    \ and $n$ is a multiplicative inverse to 7 modulo 398. Show that it is 57.\n\nFormal Lean 4 statement\
+    \ to prove:\ntheorem mathd_numbertheory_33\n  (n : ℕ)\n  (h₀ : n < 398)\n  (h₁ : (n * 7) % 398 = 1)\
+    \ :\n  n = 57 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_33
+    formal: "theorem mathd_numbertheory_33\n  (n : ℕ)\n  (h₀ : n < 398)\n  (h₁ : (n * 7) % 398 = 1) :\n\
+      \  n = 57 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Find an integer $n$ such that $0\leq n<398$ and $n$ is a multiplicative inverse to
+      7 modulo 398. Show that it is 57.
+    informal_proof: 'We notice that 399 is a multiple of 7: \[399=57\cdot7.\]Considering this equation
+      modulo 398 gives \[1\equiv57\cdot7\pmod{398}\]so the answer is $57$.'
+    split: valid
+- slug: minif2f-amc12-2001-p9
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nLet $f$ be a function satisfying $f(xy)\
+    \ = \\frac{f(x)}y$ for all positive real numbers $x$ and $y$. If $f(500) =3$, what is the value of\
+    \ $f(600)$?\n\n$(\\mathrm{A})\\ 1 \\qquad (\\mathrm{B})\\ 2 \\qquad (\\mathrm{C})\\ \\frac52 \\qquad\
+    \ (\\mathrm{D})\\ 3 \\qquad (\\mathrm{E})\\ \\frac{18}5$ Show that it is \\textbf{C } \\frac52.\n\n\
+    Formal Lean 4 statement to prove:\ntheorem amc12_2001_p9\n  (f : ℝ → ℝ)\n  (h₀ : ∀ x > 0, ∀ y > 0,\
+    \ f (x * y) = f x / y)\n  (h₁ : f 500 = 3) : f 600 = 5 / 2 := sorry\n\nReplace `sorry` with a complete\
+    \ Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: amc12_2001_p9
+    formal: "theorem amc12_2001_p9\n  (f : ℝ → ℝ)\n  (h₀ : ∀ x > 0, ∀ y > 0, f (x * y) = f x / y)\n  (h₁\
+      \ : f 500 = 3) : f 600 = 5 / 2 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Let $f$ be a function satisfying $f(xy) = \frac{f(x)}y$ for all positive real numbers
+      $x$ and $y$. If $f(500) =3$, what is the value of $f(600)$?
+
+
+      $(\mathrm{A})\ 1 \qquad (\mathrm{B})\ 2 \qquad (\mathrm{C})\ \frac52 \qquad (\mathrm{D})\ 3 \qquad
+      (\mathrm{E})\ \frac{18}5$ Show that it is \textbf{C } \frac52.'
+    informal_proof: Letting $x = 500$ and $y = \dfrac65$ in the given equation, we get $f(500\cdot\frac65)
+      = \frac3{\frac65} = \frac52$, or $f(600) = \textbf{C } \frac52$.
+    split: valid
+- slug: minif2f-imo-1965-p1
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nDetermine all values $x$ in the interval\
+    \ $0\\leq x\\leq 2\\pi $ which satisfy the inequality\n$2\\cos x \\leq \\left| \\sqrt{1+\\sin 2x}\
+    \ - \\sqrt{1-\\sin 2x } \\right| \\leq \\sqrt{2}.$\n\nFormal Lean 4 statement to prove:\ntheorem imo_1965_p1\n\
+    \  (x : ℝ)\n  (h₀ : 0 ≤ x)\n  (h₁ : x ≤ 2 * π)\n  (h₂ : 2 * Real.cos x ≤ abs (Real.sqrt (1 + Real.sin\
+    \ (2 * x)) - Real.sqrt (1 - Real.sin (2 * x))))\n  (h₃ : abs (Real.sqrt (1 + Real.sin (2 * x)) - Real.sqrt\
+    \ (1 - Real.sin (2 * x))) ≤ Real.sqrt 2) :\n  π / 4 ≤ x ∧ x ≤ 7 * π / 4 := sorry\n\nReplace `sorry`\
+    \ with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: imo_1965_p1
+    formal: "theorem imo_1965_p1\n  (x : ℝ)\n  (h₀ : 0 ≤ x)\n  (h₁ : x ≤ 2 * π)\n  (h₂ : 2 * Real.cos\
+      \ x ≤ abs (Real.sqrt (1 + Real.sin (2 * x)) - Real.sqrt (1 - Real.sin (2 * x))))\n  (h₃ : abs (Real.sqrt\
+      \ (1 + Real.sin (2 * x)) - Real.sqrt (1 - Real.sin (2 * x))) ≤ Real.sqrt 2) :\n  π / 4 ≤ x ∧ x ≤\
+      \ 7 * π / 4 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: 'Determine all values $x$ in the interval $0\leq x\leq 2\pi $ which satisfy the inequality
+
+      $2\cos x \leq \left| \sqrt{1+\sin 2x} - \sqrt{1-\sin 2x } \right| \leq \sqrt{2}.$'
+    informal_proof: 'We shall deal with the left side of the inequality first ($2\cos x \leq \left| \sqrt{1+\sin
+      2x} - \sqrt{1-\sin 2x } \right| $) and the right side after that.
+
+
+      It is clear that the left inequality is true when $\cos x$ is non-positive, and that is when $x$
+      is in the interval $[\pi/2, 3\pi/2]$. We shall now consider when $\cos x$ is positive. We can square
+      the given inequality, and the resulting inequality will be true whenever the original left inequality
+      is true. $4\cos^2{x}\leq 1+\sin 2x+1-\sin 2x-2\sqrt{1-\sin^2 2x}=2-2\sqrt{\cos^2{2x}}$. This inequality
+      is equivalent to $2\cos^2 x\leq 1-\left| \cos 2x\right|$. I shall now divide this problem into cases.
+
+
+      Case 1: $\cos 2x$ is non-negative. This means that $x$ is in one of the intervals $[0,\pi/4]$ or
+      $[7\pi/4, 2\pi]$. We must find all $x$ in these two intervals such that $2\cos^2 x\leq 1-\cos 2x$.
+      This inequality is equivalent to $2\cos^2 x\leq 2\sin^2 x$, which is only true when $x=\pi/4$ or
+      $7\pi/4$.
+
+
+      Case 2: $\cos 2x$ is negative. This means that $x$ is in one of the interavals $(\pi/4, \pi/2)$
+      or $(3\pi/2, 7\pi/4)$. We must find all $x$ in these two intervals such that $2\cos^2 x\leq 1+\cos
+      2x$, which is equivalent to $2\cos^2 x\leq 2\cos^2 x$, which is true for all $x$ in these intervals.
+
+
+      Therefore the left inequality is true when $x$ is in the union of the intervals $[\pi/4, \pi/2)$,
+      $(3\pi/2, 7\pi/4]$, and $[\pi/2, 3\pi/2]$, which is the interval $[\pi/4, 7\pi/4]$. We shall now
+      deal with the right inequality.
+
+
+      As above, we can square it and have it be true whenever the original right inequality is true, so
+      we do that. $2-2\sqrt{\cos^2{2x}}\leq 2$, which is always true. Therefore the original right inequality
+      is always satisfied, and all $x$ such that the original inequality is satisfied are in the interval
+      $[\pi/4, 7\pi/4]$.'
+    split: valid
+- slug: minif2f-mathd-numbertheory-48
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nIf $321_{b}$ is equal to the base 10 integer\
+    \ 57, find $b$ given that $b>0$. Show that it is 4.\n\nFormal Lean 4 statement to prove:\ntheorem\
+    \ mathd_numbertheory_48\n  (b : ℕ)\n  (h₀ : 0 < b)\n  (h₁ : 3 * b^2 + 2 * b + 1 = 57) :\n  b = 4 :=\
+    \ sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_48
+    formal: "theorem mathd_numbertheory_48\n  (b : ℕ)\n  (h₀ : 0 < b)\n  (h₁ : 3 * b^2 + 2 * b + 1 = 57)\
+      \ :\n  b = 4 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: If $321_{b}$ is equal to the base 10 integer 57, find $b$ given that $b>0$. Show that
+      it is 4.
+    informal_proof: 'Converting $321_{b}$ to base 10 and setting it equal to 57, we find that  \begin{align*}
+      3(b^2)+2(b^1)+1(b^0)&=57
+
+      \\ 3b^2+2b+1&=57
+
+      \\\Rightarrow\qquad 3b^2+2b-56&=0
+
+      \\\Rightarrow\qquad (3b+14)(b-4)&=0
+
+      \end{align*}This tells us that $b$ is either $-\frac{14}{3}$ or $4$. We know that $b>0$, so $b=4$.'
+    split: valid
+- slug: minif2f-numbertheory-sqmod4in01d
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nFor any integer $a$, show that $a^2 \\\
+    equiv 0 \\pmod{4}$ or $a^2 \\equiv 1 \\pmod{4}$.\n\nFormal Lean 4 statement to prove:\ntheorem numbertheory_sqmod4in01d\n\
+    \  (a : ℤ) :\n  (a^2 % 4) = 0 ∨ (a^2 % 4) = 1 := sorry\n\nReplace `sorry` with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: numbertheory_sqmod4in01d
+    formal: "theorem numbertheory_sqmod4in01d\n  (a : ℤ) :\n  (a^2 % 4) = 0 ∨ (a^2 % 4) = 1 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: For any integer $a$, show that $a^2 \equiv 0 \pmod{4}$ or $a^2 \equiv 1 \pmod{4}$.
+    informal_proof: '$a \pmod 4 \in {0, 1, 2, 3}$.
+
+      Using that for any natural number $k$, $a \equiv b \pmod 4$ implies $a^k \equiv b^k \pmod 4$, we
+      have  $a^2 \pmod 4 \in {0, 1, 4, 9}$. Since $4 \equiv 0 \pmod 4$ and $9 \equiv 1 \pmod 4$, the result
+      follows.'
+    split: valid
+- slug: minif2f-mathd-numbertheory-466
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nWhat is the remainder when $1 + 2 + 3 +\
+    \ 4 + \\dots + 9 + 10$ is divided by 9? Show that it is 1.\n\nFormal Lean 4 statement to prove:\n\
+    theorem mathd_numbertheory_466 :\n  (∑ k in (Finset.range 11), k) % 9 = 1 := sorry\n\nReplace `sorry`\
+    \ with a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_numbertheory_466
+    formal: "theorem mathd_numbertheory_466 :\n  (∑ k in (Finset.range 11), k) % 9 = 1 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: What is the remainder when $1 + 2 + 3 + 4 + \dots + 9 + 10$ is divided by 9? Show that
+      it is 1.
+    informal_proof: Looking at our sum, we can see that the numbers $1$ through $8$ can be paired off
+      to form $9,$ so we may eliminate them. That is, $1 + 8 = 2 + 7 = 3 + 6 = 4 + 5 = 9.$ Therefore,
+      the only remaining terms are $9$ and $10,$ and $9$ is obviously also divisible by $9,$ hence we
+      only need to find the remainder of $10$ when divided by $9,$ which is $1.$
+    split: valid
+- slug: minif2f-mathd-algebra-48
+  category: formal-math
+  input: "Prove the following statement, given informally as:\nSimplify $(9-4i)-(-3-4i)$. Show that it\
+    \ is 12.\n\nFormal Lean 4 statement to prove:\ntheorem mathd_algebra_48\n  (q e : ℂ)\n  (h₀ : q =\
+    \ 9 - 4 * Complex.I)\n  (h₁ : e = -3 - 4 * Complex.I) : q - e = 12 := sorry\n\nReplace `sorry` with\
+    \ a complete Lean 4 proof."
+  rubric:
+    type: custom
+    source_dataset: cat-searcher/minif2f-lean4
+    name: mathd_algebra_48
+    formal: "theorem mathd_algebra_48\n  (q e : ℂ)\n  (h₀ : q = 9 - 4 * Complex.I)\n  (h₁ : e = -3 - 4\
+      \ * Complex.I) : q - e = 12 := sorry"
+    header: 'import Mathlib.Algebra.BigOperators.Basic
+
+      import Mathlib.Data.Real.Basic
+
+      import Mathlib.Data.Complex.Basic
+
+      import Mathlib.Data.Nat.Log
+
+      import Mathlib.Data.Complex.Exponential
+
+      import Mathlib.NumberTheory.Divisors
+
+      import Mathlib.Data.ZMod.Defs
+
+      import Mathlib.Data.ZMod.Basic
+
+      import Mathlib.Topology.Basic
+
+      import Mathlib.Data.Nat.Digits
+
+
+      open BigOperators
+
+      open Real
+
+      open Nat
+
+      open Topology'
+    informal_stmt: Simplify $(9-4i)-(-3-4i)$. Show that it is 12.
+    informal_proof: $(9-4i)- (-3-4i) = 9-4i +3 +4i = (9+3) + (-4i+4i) = 12$.
+    split: valid

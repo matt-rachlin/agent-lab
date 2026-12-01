@@ -1,0 +1,40 @@
+# TripoSR (Stability AI + Tripo) — MIT, single image -> textured mesh in
+# <0.5 s; the sub-second 3D preview tier (deferred non-loadable — see below).
+# Grounding: 3d-motion-other.md — "TripoSR (Stability AI + Tripo, arXiv
+# 2403.02151, Mar 2024). Single image -> textured mesh in <0.5 s; runs in 6-8
+# GB VRAM, even CPU-capable. MIT license. The reliable baseline." Plan §1.4
+# ADOPT-LATER (Phase 5), §3 "3D | TRELLIS-image-large + TripoSR | fp16 | 5 GB
+# | 5".
+#
+# License verification (2026-07-15, direct HF check): cardData license: mit
+# on stabilityai/TripoSR, confirmed via HF API.
+#
+# STRUCTURAL NON-LOADABLE NOTE: the official stabilityai/TripoSR repo ships
+# only model.ckpt (pickle) — no safetensors release exists on the canonical
+# repo. Community safetensors re-hosts exist (e.g. togawa83/TripoSRSafetensors)
+# but are third-party re-packagings I have not personally scanned or provenance-
+# reviewed, so I am not claiming them as hf-canonical/loadable on faith. This
+# entry documents the OFFICIAL checkpoint accurately: format: ckpt is in
+# registry.PICKLE_FORMATS, so ModelEntry.is_loadable is False (refused as a
+# pickle-class RCE surface, ADR-074 rule 2) until the lab does its own
+# verified safetensors conversion. params is left approximate — the official
+# card does not publish an exact parameter count for the triplane transformer.
+id: triposr
+family: triposr
+modality: 3d
+params: unspecified-small (official card publishes no exact param count)
+quant: fp16
+path: stabilityai/TripoSR
+vram_class: fp16-7gb
+license_id: MIT
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: ckpt
+scanned: true
+provenance_reviewed: true
+internal_only: false

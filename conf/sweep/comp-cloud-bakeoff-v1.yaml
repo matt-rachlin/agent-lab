@@ -1,0 +1,56 @@
+# EXP-029 — cloud-model bake-off on the EXP-018 task suite.
+# Pre-registered in docs/exp/EXP-029-cloud-model-bakeoff.md.
+#
+# 5 candidates × 8 seeds × 16 tasks = 640 cells. Single-arm per model
+# (researcher role only — the model takes the question + web tools and
+# produces a grounded answer; verifier composition is EXP-030's question).
+#
+# ADR-026: actor=bakeoff-tier1; per-day cap raised from the $2 default to
+# $20 in actor_spend_caps before dispatch (one-shot characterization,
+# not a sustained deployment):
+#
+#   INSERT INTO actor_spend_caps (actor, tier, cap_micros_per_day) VALUES
+#     ('bakeoff-tier1', 1, 20000000)
+#   ON CONFLICT (actor, tier) DO UPDATE SET cap_micros_per_day = EXCLUDED.cap_micros_per_day;
+
+experiment:
+  slug: BAKEOFF-TIER1-001
+  title: "Cloud-model tier-1 bake-off (5 candidates, EXP-018 suite, per-axis ranking)"
+  hypothesis: >
+    H1: ≥1 model scores ≥0.30 mean final on pbs-comp-research-v0.1
+    (20× lift over qwen3-14b-q4 baseline of 0.013).
+    H2: bootstrap 95% CI between #1 and #5 ranks doesn't cross 0.
+    H3: mean per-cell cost ≤ $0.50 across all 5 candidates.
+    H4: F-015 alternate-family judge rotation; same-family vs cross-family
+        score diff ≤ 0.10.
+    H5: zero ADR-026 spend-cap violations across the sweep.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+
+# Tier-1 candidates. Naming matches litellm-config.yaml *-cloud entries.
+models:
+  - glm-5.1-cloud
+  - kimi-k2.6-cloud
+  - deepseek-v4-pro-cloud
+  - minimax-m3-cloud
+  # Substituted gpt-oss-120b-cloud for qwen3.6-27b-cloud 2026-06-16 — the
+  # qwen3.6:27b tag is local-only in Ollama's catalog today. gpt-oss
+  # gives 5-family coverage instead of "qwen-local vs qwen-cloud delta."
+  - gpt-oss-120b-cloud
+
+configs:
+  # 2026-06-16: v1 measures RAW model capability on the rubric (no tools).
+  # The original react+tools shape tripped LiteLLM with stringly-typed tool
+  # names. EXP-029b will re-run with proper Tool objects once that wiring
+  # is global (per F-025 followup); for now this gives us model-isolation
+  # numbers, which is what the H1 / H2 / H3 cost hypotheses actually need.
+  - name: single-turn-researcher-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: single_turn
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3  # cloud — 3 parallel calls per ADR-026 default for tier-1 sweeps
+request_timeout_sec: 1800

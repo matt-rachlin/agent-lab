@@ -1,0 +1,195 @@
+# text-only-litellm-with-lab.yaml — text-only experiments with full lab access.
+#
+# This is the profile most lab experiment scripts use: makes LiteLLM
+# completions, writes results, reports to labjobs via Redis. The script
+# imports lab.platform.* / lab.agent.tools.lean_check (called directly,
+# NOT exposed to the model) etc.
+#
+# Mounts the lab repo + venv read-only into the container. The script
+# runs as uid 10001 but reads code from the host's /data/lab/code.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: text-only-litellm-with-lab
+  description: |
+    Standard text-only experiment with lab code + Redis + LiteLLM
+    access. Used by EXP-046, F-035 probe, exp043b, and other
+    completion-based sweeps.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  name: runsc
+  flags: [ignore-cgroups]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+# workdir at /lab/code so relative paths (--out analysis/...) resolve to
+# the bind-mounted analysis dir.
+workdir: /lab/code
+
+network:
+  # EGRESS IS CONTAINED (2026-07-13, external-audit SEC-1 remediation).
+  #
+  # This spec now joins `lab-egress-internal`, a podman network with
+  # `internal: true` — netavark gives it NO route off-box, so `default: deny`
+  # is finally enforced by the bridge itself rather than merely asserted.
+  # (Previously: `services_default`, which is `internal: false` — the deny was
+  # inert and the container had open internet egress. That was the exfiltration
+  # leg of the audit's T1 finding.)
+  #
+  # Everything the agent needs is reachable BY NAME on this network:
+  #   lab-litellm:4000   model calls (scoped virtual key; see env)
+  #   lab-pg:5432        host Postgres via the socat forwarder (ADR-013 audit log)
+  #   lab-valkey:6379    labjobs progress events
+  #   lab-mlflow:5000    host MLflow :5050 via socat forwarder (ExpRun tracking)
+  #   lab-ollama:11434   host Ollama via socat forwarder (lab.rag.embedder)
+  # An internal network cannot route to the host tailnet IP, which is exactly
+  # why those forwarders exist (services/compose.yml).
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm
+    - lab-valkey
+    - lab-pg
+    - lab-mlflow
+    - lab-ollama
+    - lab-searxng   # host SearXNG for web_search / scout tools (internal net).
+
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 4096
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 256
+    options: [nosuid, nodev]
+  # Lab repo (code + .venv).
+  - type: bind
+    source: /data/lab/code
+    target: /lab/code
+    readonly: true
+  # Analysis output dir — writable so experiments can persist results
+  # back to the host. Distinct from /lab/code so the rest of the repo
+  # stays ro.
+  - type: bind
+    source: /data/lab/code/analysis
+    target: /lab/code/analysis
+    readonly: false
+  # Models — mounted at host's canonical path so hardcoded /data/lab/models
+  # paths work without modification.
+  - type: bind
+    source: /data/lab/models
+    target: /data/lab/models
+    readonly: true
+  # KB dir (Mathlib, lab-self).
+  - type: bind
+    source: /home/user/db/kb
+    target: /db/kb
+    readonly: true
+  # NOTE: the doc-graph SQLite is NOT a direct bind — the host file is mode
+  # 0640 (uid-1000 only), so a userns-mapped container uid gets EACCES on a
+  # direct mount. It is provided instead as a world-readable file-copy snapshot
+  # at LAB_DOCS_DB (see lab_container_run._HOST_FILE_SNAPSHOTS). The steward's
+  # doc_health tool reads $LAB_DOCS_DB and opens with immutable=1 (WAL-mode DB
+  # from a ro copy without writable -wal/-shm sidecars). HOME=/home/agent
+  # in-container, so ~/db/m/docs.db was absent and the tool was starved in the
+  # EXP-024 INVALID-HARNESS run.
+
+env:
+  # kb_query tool resolves LAB_KB_ROOT to /db/kb inside the container
+  # (mirrors research-assistant.yaml — added 2026-07-05 when EXP-065b
+  # found this spec mounted the KB but never pointed LAB_KB_ROOT at it,
+  # so any KB-querying body would silently get zero retrieval hits).
+  LAB_KB_ROOT: "/db/kb"
+  # kb_query's dense-retrieval half embeds the query via Ollama. localhost /
+  # host.containers.internal don't reach the host's Ollama from a
+  # pasta-networked container (same gotcha already handled for MLflow in
+  # with-lean.yaml) — route via the tailnet IP. Added 2026-07-05 when the
+  # KB bodies (research_pipeline/synthesizer) were found to get zero lab-self
+  # hits in-container: partly unreadable KB perms (chunks.lance was 750;
+  # fixed host-side), partly this missing embed endpoint. lab-self's
+  # embedder is qwen3-embedding:8b-q8_0 (4096-dim) which MATCHES the tool's
+  # DEFAULT_EMBED_MODEL, so enabling dense retrieval here is correct (unlike
+  # mathlib4, whose 1024-dim index would mismatch — that KB needs its own
+  # dense-only path, out of scope here).
+  #
+  # NOTE (2026-07-13, SEC-1): these host services were previously addressed by
+  # the tailnet IP (100.64.0.10), which an `internal: true` network cannot
+  # route to. They are now reached through the socat bridge forwarders on
+  # lab-egress-internal (services/compose.yml: lab-ollama / lab-pg / lab-mlflow),
+  # which is what lets egress be closed without breaking them.
+  OLLAMA_HOST: "http://lab-ollama:11434"
+  # Scoped Postgres role (2026-07-13, N-1): the container connects as the
+  # least-privilege lab_agent_runtime role. The password is injected at
+  # dispatch time from cs (LAB_AGENT_RUNTIME_PG_PASSWORD); it is never
+  # committed in this file.
+  LAB_PG_DSN: "postgresql://lab_agent_runtime@lab-pg:5432/lab"
+  LAB_MLFLOW_URL: "http://lab-mlflow:5000"
+  # MLflow client URL the steward/drafter tools read directly (recent_mlflow /
+  # mlflow_experiment default to 127.0.0.1:5050, refused in-container — the
+  # EXP-024/025 INVALID-HARNESS bug). Pin the bridge forwarder explicitly.
+  MLFLOW_TRACKING_URI: "http://lab-mlflow:5000"
+  # SearXNG for web_search / scout tools (synthesizer/research_pipeline). The
+  # default localhost:8888 is unreachable in-container (Errno 111 Connection
+  # refused); reach the host SearXNG by name on the internal net instead.
+  LAB_SEARXNG_URL: "http://lab-searxng:8080"
+  # Doc-graph DB: world-readable file-copy snapshot at this path (produced by
+  # lab_container_run since the 0640 host file is unreadable to the container
+  # uid). doc_health reads this and opens immutable=1.
+  LAB_DOCS_DB: "/db/m/docs.db"
+  # Host read-only snapshots (ADR-039 posture-preserving). pueue's unix socket
+  # (uid-1000, 0700) and the GPU device are unreachable from a userns-mapped,
+  # gVisor'd, non-root container. lab_container_run snapshots `pueue status
+  # --json` and `nvidia-smi` on the HOST before launch and bind-mounts the
+  # output ro at these paths; pueue_status/gpu_state read them when the live
+  # binary is absent. The container gets ZERO socket/device access.
+  LAB_PUEUE_SNAPSHOT: "/lab/snapshots/pueue.json"
+  LAB_GPU_SNAPSHOT: "/lab/snapshots/gpu.csv"
+  # PYTHONPATH: lab packages + host venv's site-packages (same libc/python).
+  # lab-heddle added 2026-07-21 (R4): the ASB serve path (serve_bundle → certify →
+  # lab.analyze.scoreboard) runs INSIDE the container because run_agent refuses to
+  # run a tool surface uncontainerized (ADR-039), so heddle must be importable here.
+  PYTHONPATH: "/lab/code/packages/lab-platform/src:/lab/code/packages/lab-agent/src:/lab/code/packages/lab-core/src:/lab/code/packages/lab-rag/src:/lab/code/packages/lab-eval/src:/lab/code/packages/lab-bodies/src:/lab/code/packages/lab-sweep/src:/lab/code/packages/lab-heddle/src:/lab/code/packages/lab-observability/src:/lab/code/packages/lab-inspect/src:/lab/code/.venv/lib/python3.12/site-packages"
+  # PATH: container's python3.12 first (image-installed deps). The host
+  # venv at /lab/code/.venv would shadow the container's site-packages
+  # and bring host-compiled wheels that don't match the container libc.
+  PATH: "/usr/local/bin:/usr/bin:/bin"
+  # Redis on host's bridge.
+  # Redis on the lab bridge (lab-valkey container, but also fall-back
+  # to host bridge via host.containers.internal if the lab user runs
+  # redis outside a container).
+  LABJOBS_REDIS_URL: "redis://lab-valkey:6379/0"
+  # LiteLLM at its bridge IP.
+  LAB_LITELLM_URL: "http://lab-litellm:4000"
+  # Frontier-call audit (frontier_audit.py). Its default target /data/lab/logs is
+  # NOT mounted in this spec, so any containerized CLOUD/frontier model call would
+  # crash mkdir-ing it (surfaced 2026-07-21 by the R4 containerized coder serve on
+  # qwen3-coder-480b-cloud). Route the JSONL audit to the writable, host-persisted
+  # analysis mount so the security trail survives to the host.
+  LAB_FRONTIER_AUDIT_LOG: "/lab/code/analysis/frontier-audit.jsonl"
+  # Image-pinned home dir for any tools that probe $HOME.
+  # HOME must be /home/agent — lab-experiment image pip-installs to
+  # /home/agent/.local/lib/python3.12/site-packages/ (user-install
+  # default since image USER=agent). Setting HOME=/workspace would hide
+  # torch/numpy/lancedb from sys.path.
+  HOME: "/home/agent"
+
+resources:
+  memory_mb: 4096
+  cpu_shares: 1024
+  pids_max: 256
+  time_limit_sec: 43200  # 12h
+
+capabilities:
+  drop: [ALL]
+  add: []

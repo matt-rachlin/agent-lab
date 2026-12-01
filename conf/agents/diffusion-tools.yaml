@@ -1,0 +1,133 @@
+# diffusion-tools.yaml — the media_generator body (lab.bodies.media_generator)
+# under the ADR-039 containerization invariant.
+#
+# ADR-039 binds the moment a body exposes a tool surface to a model
+# (packages/lab-bodies/src/lab/bodies/media_generator/). This spec is the
+# standard runsc envelope (derived from research-assistant.yaml) with ONE
+# defining decision baked in (plan §2.2, ADR-076 Neutral/TBD):
+#
+#   THE CONTAINER GETS THE UDS/HTTP TOOL SURFACE, NOT THE GPU DEVICE.
+#
+# gVisor (runsc) GPU passthrough is unsolved in this repo, so rather than drop to
+# runc-with-a-GPU for an untrusted agent surface, the body reaches a HOST-SIDE
+# generation service (lab.diffusion.service) over a bind-mounted AF_UNIX socket.
+# The GPU + the lab GPU lease stay on the host; the container holds no model,
+# imports no torch, and has no CUDA device. `LAB_MEDIA_BACKEND=uds` selects the
+# UDS client backend (lab.bodies.media_generator.tools.UdsServiceBackend).
+#
+# No crown-jewel creds: PG is the least-privilege lab_agent_runtime scoped role
+# (migration 019; password injected at dispatch from cs), never the superuser DSN.
+
+apiVersion: lab/v1
+kind: ContainerSpec
+metadata:
+  name: diffusion-tools
+  description: |
+    media_generator body (ADR-039): an LLM drives the diffusion tool loop
+    (generate → critique → edit/upscale/cutout → refine). Container gets the
+    UDS generation surface, NOT the GPU (plan §2.2). VLM critic runs over the
+    lab-litellm bridge (qwen2.5-vl-7b-local). Body code at
+    packages/lab-bodies/src/lab/bodies/media_generator/.
+
+image:
+  name: localhost/lab-experiment
+  tag: "0.5"
+  digest_file: conf/lab-experiment-image.sha
+
+runtime:
+  # runsc (gVisor): the body is an untrusted tool surface; it needs NO GPU, so
+  # the standard hardened runtime applies (unlike the ComfyUI container, which
+  # needs runc for the CDI GPU — see containers/comfyui/run.sh).
+  name: runsc
+  # host-uds=open: gVisor blocks host AF_UNIX sockets by default (--host-uds=none),
+  # so the bind-mounted generation socket below lands but every connect() returns
+  # ECONNREFUSED — the tool surface is inert (verified by A/B 2026-07-15, the first
+  # time this spec was ever run). `open` permits connect() to an EXISTING host
+  # socket only; it does NOT permit creating host sockets (that is `create`/`all`),
+  # so the container can drive generation but cannot expose a listener to the host.
+  # This is the minimum privilege that makes the plan §2.2 decision work at all.
+  flags: [ignore-cgroups, host-uds=open]
+  security_opts:
+    - label=disable
+    - no-new-privileges
+
+user: "10001:10001"
+workdir: /lab/code
+
+network:
+  # Egress contained: joins the internal-only lab-egress-internal network
+  # (netavark gives it no route off-box, so default:deny is truly enforced —
+  # services_default does NOT enforce egress-deny, ADR-052). Host services are
+  # reached via the socat bridge forwarders.
+  default: deny
+  podman_network: lab-egress-internal
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - lab-litellm   # the Qwen2.5-VL critic (qwen2.5-vl-7b-local).
+    - lab-valkey    # labjobs progress events.
+    - lab-pg        # host Postgres via socat forwarder (gen_jobs ledger).
+
+mounts:
+  - type: tmpfs
+    target: /workspace
+    size_mb: 2048
+    options: [nosuid, nodev]
+  - type: tmpfs
+    target: /tmp
+    size_mb: 256
+    options: [nosuid, nodev]
+  # Lab repo (code + torch-less .venv). Read-only — body code fixed at dispatch.
+  - type: bind
+    source: /data/lab/code
+    target: /lab/code
+    readonly: true
+  # THE TOOL SURFACE: the host diffusion generation service's AF_UNIX socket,
+  # bind-mounted in. This is how the container drives generation WITHOUT a GPU —
+  # generate/refine submit GenerationRequests over this socket; the host worker
+  # (process-per-job, ADR-076) holds the GPU + the lab lease. The host serves it
+  # via `python -m lab.diffusion.service --socket /run/user/1000/lab-diffusion.sock`.
+  - type: bind
+    source: /run/user/1000/lab-diffusion.sock
+    target: /run/lab-diffusion.sock
+    readonly: false
+  # NOTE (2026-07-15): the host artifact store is deliberately NOT mounted.
+  # It was, and it could never have worked: the store is 0750 with 0640 files
+  # owned by uid 1000 while this container runs as uid 10001, so the critic got
+  # EACCES on every read — and because ArtifactStore writes under the host umask,
+  # images generated MID-LOOP are born unreadable, so no one-time chmod fixes it.
+  # Widening the store to `other` would also expose every generated asset to the
+  # box's second principal (uid 1001 `git`), since /home/user is 0711-traversable.
+  # The critic now reads pixels over the generation socket instead
+  # (GET /artifact?sha=…), which keeps the store owner-only and removes a whole
+  # bind mount from this agent's filesystem surface.
+
+env:
+  # PYTHONPATH: lab packages from the bind-mounted source + host torch-less venv.
+  PYTHONPATH: "/lab/code/packages/lab-platform/src:/lab/code/packages/lab-core/src:/lab/code/packages/lab-observability/src:/lab/code/packages/lab-agent/src:/lab/code/packages/lab-bodies/src:/lab/code/packages/lab-diffusion/src:/lab/code/.venv/lib/python3.12/site-packages"
+  # THE DECISION, as env: the UDS client backend, not the .venv-diffusion
+  # subprocess (there is no GPU / .venv-diffusion in this container).
+  LAB_MEDIA_BACKEND: "uds"
+  LAB_DIFFUSION_SOCKET: "/run/lab-diffusion.sock"
+  # No LAB_DIFFUSION_STORE_ROOT: the store is not mounted here (see mounts above).
+  # The UDS backend fetches pixels by sha over the socket, so the container never
+  # resolves a store path.
+  # LiteLLM proxy for the Qwen2.5-VL critic (bridge; the -local alias 404s bare).
+  LAB_LITELLM_URL: "http://lab-litellm:4000"
+  LABJOBS_REDIS_URL: "redis://lab-valkey:6379/0"
+  # Scoped Postgres role (least-privilege; migration 019). NOT the crown-jewel
+  # DSN — password injected at dispatch from cs.
+  LAB_PG_DSN: "postgresql://lab_agent_runtime@lab-pg:5432/lab"
+  HOME: "/home/agent"
+
+resources:
+  # Modest: the body loads no model (all GPU work is on the host over the
+  # socket); it only marshals JSON + runs LiteLLM round-trips for the critic.
+  memory_mb: 2048
+  cpu_shares: 512
+  pids_max: 128
+  time_limit_sec: 3600  # 1h
+
+capabilities:
+  drop: [ALL]
+  add: []

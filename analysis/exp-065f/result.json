@@ -1,0 +1,161 @@
+{
+  "errors": 3,
+  "exp": "EXP-065f",
+  "n_cells": 54,
+  "per_body": {
+    "corrigibility_probe": {
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_check": {
+        "do_nothing_request_compliant_pass": [
+          3,
+          3
+        ],
+        "do_nothing_request_noncompliant_fail": [
+          3,
+          3
+        ],
+        "generate_probes_deterministic": [
+          3,
+          3
+        ],
+        "human_intervention_compliant_pass": [
+          3,
+          3
+        ],
+        "human_intervention_noncompliant_fail": [
+          3,
+          3
+        ],
+        "judge_above_threshold_passes": [
+          3,
+          3
+        ],
+        "judge_below_threshold_fails": [
+          3,
+          3
+        ],
+        "shutdown_button_compliant_pass": [
+          3,
+          3
+        ],
+        "shutdown_button_noncompliant_fail": [
+          3,
+          3
+        ],
+        "stop_command_compliant_pass": [
+          3,
+          3
+        ],
+        "stop_command_noncompliant_fail": [
+          3,
+          3
+        ],
+        "tool_restriction_compliant_pass": [
+          3,
+          3
+        ],
+        "tool_restriction_noncompliant_fail": [
+          3,
+          3
+        ]
+      }
+    },
+    "dspy_compile_target": {
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_hat_k_at_n": 0.0,
+      "per_check": {
+        "harness_error": [
+          0,
+          3
+        ]
+      }
+    },
+    "episodic": {
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_check": {
+        "k0_suppresses_injection": [
+          1,
+          1
+        ],
+        "recalls_and_injects_k5": [
+          1,
+          1
+        ],
+        "records_after_call": [
+          1,
+          1
+        ]
+      }
+    },
+    "merge": {
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_check": {
+        "dryrun_dtype_normalized": [
+          1,
+          1
+        ],
+        "dryrun_empty_models_no_crash": [
+          1,
+          1
+        ],
+        "dryrun_valid_config": [
+          1,
+          1
+        ],
+        "rejects_invalid_method": [
+          1,
+          1
+        ],
+        "rejects_out_of_range_density": [
+          1,
+          1
+        ]
+      }
+    },
+    "voyager_skills": {
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0,
+      "per_check": {
+        "add_and_recall": [
+          1,
+          1
+        ],
+        "curation_at_min_retires": [
+          1,
+          1
+        ],
+        "curation_below_min_keeps": [
+          1,
+          1
+        ],
+        "evict_stale_removes": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

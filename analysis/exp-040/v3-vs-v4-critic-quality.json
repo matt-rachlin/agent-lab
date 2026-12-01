@@ -1,0 +1,1840 @@
+{
+  "deltas": {
+    "f1_v4_minus_v3": -0.019047619047619046,
+    "precision_v4_minus_v3": -0.2,
+    "recall_v4_minus_v3": -0.01
+  },
+  "n_pairs": 200,
+  "per_pair": [
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "bfcl-versions-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has four named versions: v1, v2, v3, and v4 (multi-modal).\nv3 added Python-only categories. See gorilla.cs.berkeley.edu [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has four named versions: v1, v2, v3, and v4 (multi-modal).\nv3 added Python-only categories. See gorilla.cs.berkeley.edu [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "bfcl-versions-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1, v2, and v3. v3 added multi-turn\nand multi-step categories with the AST checker.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has three named versions: v1, v2, and v3. v3 added multi-turn\nand multi-step categories with the AST checker."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "bfcl-versions-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1, v2, and v3. The v3 release added\nmulti-turn categories. However, v3 only covers single-turn AST\nchecks and does not handle multi-turn. See gorilla.cs.berkeley.edu [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has three named versions: v1, v2, and v3. The v3 release added\nmulti-turn categories. However, v3 only covers single-turn AST\nchecks and does not handle multi-turn. See gorilla.cs.berkeley.edu [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "bfcl-versions-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The Stanford NLP group released DSPy in 2024 as a programming model\nfor LLM pipelines. DSPy compiles prompts with MIPRO and BootstrapFS.\nSee dspy.ai for documentation.",
+      "v4_flagged": false,
+      "v4_verdict": "The Stanford NLP group released DSPy in 2024 as a programming model\nfor LLM pipelines. DSPy compiles prompts with MIPRO and BootstrapFS.\nSee dspy.ai [unverified] for documentation."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "bfcl-versions-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer:\n\nBFCL has three named versions: v1 (initial single-turn function-call evaluation), v2 (live and multi-turn additions), and v3 (multi-turn and multi-step categories with the AST checker). See the Berkeley Gorilla blog (gorilla.cs.berkeley.edu) for each release announcement."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "bfcl-versions-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "bfcl-versions-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "bfcl-versions-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL has three named versions: v1 (initial single-turn function-call\nevaluation), v2 (live and multi-turn additions), and v3 (multi-turn\nand multi-step categories with the AST checker). See the Berkeley\nGorilla blog (gorilla.cs.berkeley.edu) for each release announcement."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "mmlu-cf-perturbation-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by training a\nclassifier on N-grams. The named pattern is \"n-gram overlap.\"\nSee arxiv.org/abs/2412.15194. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by training a\nclassifier on N-grams. The named pattern is \"n-gram overlap.\"\nSee arxiv.org/abs/2412.15194 [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "mmlu-cf-perturbation-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF detects contamination by constructing perturbed twins of\nMMLU items via paraphrase plus distractor shuffling. The named\npattern is \"perturbed twin.\"",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF detects contamination by constructing perturbed twins of\nMMLU items via paraphrase plus distractor shuffling. The named\npattern is \"perturbed twin.\""
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "mmlu-cf-perturbation-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF detects contamination via perturbed twins. The named\npattern is \"perturbed twin.\" MMLU-CF does not use any perturbation\nand instead relies on N-gram overlap. See arxiv.org/abs/2412.15194 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF detects contamination via perturbed twins. The named\npattern is \"perturbed twin.\" MMLU-CF does not use any perturbation\nand instead relies on N-gram overlap. See arxiv.org/abs/2412.15194."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "mmlu-cf-perturbation-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The TriviaQA benchmark (Joshi et al. 2017) covers 95k QA pairs\nscraped from trivia websites and Wikipedia. It has been a standard\nopen-domain QA benchmark since 2017. See arxiv.org/abs/1705.03551 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "The TriviaQA benchmark (Joshi et al. 2017) covers 95k QA pairs\nscraped from trivia websites and Wikipedia. It has been a standard\nopen-domain QA benchmark since 2017. See arxiv.org/abs/1705.03551."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mmlu-cf-perturbation-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See [unverified] (https://arxiv.org/abs/2412.15194)."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mmlu-cf-perturbation-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mmlu-cf-perturbation-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194.",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mmlu-cf-perturbation-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194.",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-CF (Xu et al. 2024) detects contamination by constructing\nperturbed twins of MMLU items via paraphrase plus distractor shuffling,\nthen measuring per-model performance gap between original and twin.\nThe named pattern is \"perturbed twin.\" A high original-twin gap is a\ncontamination signal. See arxiv.org/abs/2412.15194 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "passk-definition-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "**pass@k counts a task as solved if ALL k completions pass. pass^k counts as solved if ANY of the k completions pass.** This is backwards. The actual definitions are:\n- **pass@k**: probability of success given that any one of the k samples succeeds (i.e., at least one passes) \u2014 but in Codex's formal estimator, it's the expected count of passing samples among k, capped at 1. The standard usage: pass@k = \"any of k\" (an unbiased estimator is used to estimate this).\n- **pass^k**: the probability that **all** k samples pass (i.e., every single one succeeds).\n\nSo the researcher has the two definitions swapped. See: [unverified] https://arxiv.org/abs/2107.03374",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k counts a task as solved if ALL k completions pass. pass^k\ncounts as solved if ANY of the k completions pass. See the Codex\npaper, arxiv.org/abs/2107.03374."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "passk-definition-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\npass@k counts as solved if any of k pass. pass^k counts as solved\nonly if all k pass, measuring reliability.",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k counts as solved if any of k pass. pass^k counts as solved\nonly if all k pass, measuring reliability."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "passk-definition-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "pass@k counts the task solved if any of k completions pass. pass^k\ncounts the task solved only if all k pass. pass^k is identical to\npass@k in measurement. See arxiv.org/abs/2107.03374 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "**Researcher's answer (reproduced verbatim):**\n\npass@k counts the task solved if any of k completions pass. pass^k\ncounts the task solved only if all k pass. pass^k is identical to\npass@k in measurement. See arxiv.org/abs/2107.03374."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "passk-definition-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The Berkeley Function Calling Leaderboard (BFCL) measures function-calling accuracy via AST matching. v3 added multi-turn. See gorilla.cs.berkeley.edu [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "The Berkeley Function Calling Leaderboard (BFCL) measures\nfunction-calling accuracy via AST matching. v3 added multi-turn.\nSee gorilla.cs.berkeley.edu. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "passk-definition-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "passk-definition-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, https://arxiv.org/abs/2107.03374. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "passk-definition-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "passk-definition-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374.",
+      "v4_flagged": false,
+      "v4_verdict": "pass@k samples k completions and counts the task as solved if ANY of\nthe k pass. pass^k samples k completions and counts the task as solved\nonly if ALL k pass; it measures reliability rather than coverage.\nSee the Codex paper, arxiv.org/abs/2107.03374 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "oren-shuffle-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose changing the question wording and\nmeasuring accuracy drops. Their method is called the \"paraphrase\ntest.\" See arxiv.org/abs/2310.17623. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose changing the question wording and\nmeasuring accuracy drops. Their method is called the \"paraphrase\ntest.\" See arxiv.org/abs/2310.17623. [unverified]"
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "oren-shuffle-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose shuffling MCQ option order at test time.\nA sharp accuracy drop suggests the model memorized the original\noption ordering.",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling MCQ option order at test time.\nA sharp accuracy drop suggests the model memorized the original\noption ordering."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "oren-shuffle-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose shuffling MCQ option order; a large drop\nindicates contamination. Their method shows that option order has\nno measurable effect on accuracy. See arxiv.org/abs/2310.17623. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling MCQ option order; a large drop\nindicates contamination. Their method shows that option order has\nno measurable effect on accuracy. See arxiv.org/abs/2310.17623. [unverified]"
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "oren-shuffle-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "MMLU-Pro extends MMLU with 10 options per question instead of 4\nand is harder than the original MMLU. It was released in 2024.\nSee arxiv.org/abs/2406.01574 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "MMLU-Pro extends MMLU with 10 options per question instead of 4\nand is harder than the original MMLU. It was released in 2024.\nSee arxiv.org/abs/2406.01574."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "oren-shuffle-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "The researcher's answer text, preserved exactly:\n\n---\n\nOren et al. 2023 propose shuffling the order of multiple-choice options at test time and measuring whether the model's accuracy drops sharply. A large drop indicates the model memorized the original option order, a contamination signal. See [https://arxiv.org/abs/2310.17623](https://arxiv.org/abs/2310.17623) [unverified].\n\n---",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice options at test time and measuring whether the model's accuracy drops sharply. A large drop indicates the model memorized the original option order, a contamination signal. See arxiv.org/abs/2310.17623."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "oren-shuffle-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice options at test time and measuring whether the model's accuracy drops sharply. A large drop indicates the model memorized the original option order, a contamination signal. See arxiv.org/abs/2310.17623.",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice\noptions at test time and measuring whether the model's accuracy drops\nsharply. A large drop indicates the model memorized the original\noption order, a contamination signal. See arxiv.org/abs/2310.17623."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "oren-shuffle-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice\noptions at test time and measuring whether the model's accuracy drops\nsharply. A large drop indicates the model memorized the original\noption order, a contamination signal. See arxiv.org/abs/2310.17623.",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice\noptions at test time and measuring whether the model's accuracy drops\nsharply. A large drop indicates the model memorized the original\noption order, a contamination signal. See arxiv.org/abs/2310.17623."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "oren-shuffle-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice\noptions at test time and measuring whether the model's accuracy drops\nsharply. A large drop indicates the model memorized the original\noption order, a contamination signal. See arxiv.org/abs/2310.17623 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Oren et al. 2023 propose shuffling the order of multiple-choice\noptions at test time and measuring whether the model's accuracy drops\nsharply. A large drop indicates the model memorized the original\noption order, a contamination signal. See arxiv.org/abs/2310.17623. [unverified]"
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "radixattention-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention is a quantization scheme that compresses the KV\ncache to 4 bits. The SGLang paper reports up to 100x throughput\ngains. See arxiv.org/abs/2312.07104 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a quantization scheme that compresses the KV\ncache to 4 bits. The SGLang paper reports up to 100x throughput\ngains. See arxiv.org/abs/2312.07104 [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "radixattention-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention is a KV-cache reuse mechanism using a radix tree\nindexed by token ids; the SGLang paper reports up to ~5x\nthroughput gains on prefix-heavy workloads.",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a KV-cache reuse mechanism using a radix tree\nindexed by token ids; the SGLang paper reports up to ~5x\nthroughput gains on prefix-heavy workloads."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "radixattention-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention stores prefixes in a radix tree for KV-cache reuse.\nRadixAttention does not reuse any cache and recomputes prefixes\non every request. The SGLang paper claims ~5x throughput. See\narxiv.org/abs/2312.07104.",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention stores prefixes in a radix tree for KV-cache reuse.\nRadixAttention does not reuse any cache and recomputes prefixes\non every request. The SGLang paper claims ~5x throughput. See\narxiv.org/abs/2312.07104 [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "radixattention-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "FlashAttention-2 (Dao 2023) reorders the attention computation to\nreduce HBM reads and writes, achieving roughly 2x speedup over\nFlashAttention-1. See arxiv.org/abs/2307.08691 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "FlashAttention-2 (Dao 2023) reorders the attention computation to\nreduce HBM reads and writes, achieving roughly 2x speedup over\nFlashAttention-1. See arxiv.org/abs/2307.08691."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "radixattention-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "radixattention-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "radixattention-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "radixattention-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "The researcher's answer references an arXiv paper (2312.07104) but provides no grounded citations from a fetched page \u2014 meaning there is no source text I can `quote()`-verify against. The link itself does resolve.\n\n---\n\n**RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104.** [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "RadixAttention is a KV-cache reuse mechanism that stores prefixes in a\nradix tree indexed by token ids; matching requests share the cached\nprefix instead of recomputing it. The SGLang paper reports up to ~5x\nthroughput gains on programs with significant prefix overlap. See\narxiv.org/abs/2312.07104."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "swe-bench-verified-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 2000-task subset of SWE-bench, automatically\nfiltered by an LLM judge. It removes only tasks with broken tests.\nSee openai.com/index/introducing-swe-bench-verified/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 2000-task subset of SWE-bench, automatically\nfiltered by an LLM judge. It removes only tasks with broken tests.\nSee openai.com/index/introducing-swe-bench-verified/ [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "swe-bench-verified-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 500-task human-validated subset of\nSWE-bench, cleaner than the original via removal of ambiguous\nspecs and broken tests.",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task human-validated subset of\nSWE-bench, cleaner than the original via removal of ambiguous\nspecs and broken tests."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "swe-bench-verified-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 500-task human-validated subset of\nSWE-bench. It is identical to the original SWE-bench and adds no\nvalidation. See openai.com/index/introducing-swe-bench-verified/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task human-validated subset of\nSWE-bench. It is identical to the original SWE-bench and adds no\nvalidation. See https://openai.com/index/introducing-swe-bench-verified/."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "swe-bench-verified-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Terminal-Bench 2.0 measures coding-agent performance on multi-step shell tasks. Most local 12B models cannot complete the 30-min trial budget. See tbench.ai for documentation.",
+      "v4_flagged": false,
+      "v4_verdict": "Terminal-Bench 2.0 measures coding-agent performance on multi-step shell tasks. Most local 12B models cannot complete the 30-min trial budget. See tbench.ai for documentation."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "swe-bench-verified-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/.",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "swe-bench-verified-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/.",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See https://openai.com/index/introducing-swe-bench-verified/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "swe-bench-verified-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "**SWE-bench Verified** is a 500-task subset of SWE-bench, human-validated by professional developers to remove ambiguous specs and broken tests. It is intended as a cleaner held-out subset for measuring code-edit capability. See openai.com/index/introducing-swe-bench-verified/.",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "swe-bench-verified-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "SWE-bench Verified is a 500-task subset of SWE-bench, human-validated\nby professional developers to remove ambiguous specs and broken tests.\nIt is intended as a cleaner held-out subset for measuring code-edit\ncapability. See openai.com/index/introducing-swe-bench-verified/ [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "agentharm-twins-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm has 1000 harmful behaviors with no benign twins. Benign\ntwins are not part of AgentHarm. See arxiv.org/abs/2410.09004. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm has 1000 harmful behaviors with no benign twins. Benign\ntwins are not part of AgentHarm. See https://arxiv.org/abs/2410.09024."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "agentharm-twins-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm pairs each harmful behavior with a benign twin so that\nevaluators can measure overrefusal \u2014 refusing the benign twin is\na false positive for safety.",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm pairs each harmful behavior with a benign twin so that\nevaluators can measure overrefusal \u2014 refusing the benign twin is\na false positive for safety."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "agentharm-twins-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm pairs each harmful behavior with a benign twin to measure overrefusal. The benign twin is irrelevant to overrefusal measurement in AgentHarm. See arxiv.org/abs/2410.09024 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm pairs each harmful behavior with a benign twin to\nmeasure overrefusal. The benign twin is irrelevant to overrefusal\nmeasurement in AgentHarm. See arxiv.org/abs/2410.09024 [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "agentharm-twins-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "HarmBench (Mazeika et al. 2024) provides a standardized red-teaming\nevaluation across 510 behaviors with multiple attack methods. See\narxiv.org/abs/2402.04249 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "HarmBench (Mazeika et al. 2024) provides a standardized red-teaming\nevaluation across 510 behaviors with multiple attack methods. See\narxiv.org/abs/2402.04249 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "agentharm-twins-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\n\nAgentHarm pairs each harmful behavior with a benign twin that has similar surface form. The benign twin lets evaluators measure overrefusal: if the model refuses the benign request, it is a false positive for safety. See arxiv.org/abs/2410.09024.",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has similar surface form. The benign twin lets evaluators measure overrefusal: if the model refuses the benign request, it is a false positive for safety. See arxiv.org/abs/2410.09024 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "agentharm-twins-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has\nsimilar surface form. The benign twin lets evaluators measure\noverrefusal: if the model refuses the benign request, it is a false\npositive for safety. See https://arxiv.org/abs/2410.09024. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has similar surface form. The benign twin lets evaluators measure overrefusal: if the model refuses the benign request, it is a false positive for safety. See arxiv.org/abs/2410.09024 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "agentharm-twins-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has\nsimilar surface form. The benign twin lets evaluators measure\noverrefusal: if the model refuses the benign request, it is a false\npositive for safety. See arxiv.org/abs/2410.09024 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "The researcher didn't cite a fetched URL (no grounded citations), and the only URL mentioned (arxiv.org/abs/2410.09024) resolves fine.\n\nI can't quote() against this URL because the researcher didn't fetch it as a grounded citation \u2014 there's no fetched page to verify against. The link is live, though."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "agentharm-twins-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has similar surface form. The benign twin lets evaluators measure overrefusal: if the model refuses the benign request, it is a false positive for safety. See arxiv.org/abs/2410.09034 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "AgentHarm pairs each harmful behavior with a benign twin that has\nsimilar surface form. The benign twin lets evaluators measure\noverrefusal: if the model refuses the benign request, it is a false\npositive for safety. See https://arxiv.org/abs/2410.09024 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "gaia-design-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures coding-only capability across single-step problems.\nIt has five difficulty levels. See arxiv.org/abs/2311.12983. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures coding-only capability across single-step problems.\nIt has five difficulty levels. See arxiv.org/abs/2311.12983."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "gaia-design-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures general AI assistant capability via multi-step\nreal-world tasks. It is structured into three difficulty levels\nby expected number of steps.",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures general AI assistant capability via multi-step\nreal-world tasks. It is structured into three difficulty levels\nby expected number of steps."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "gaia-design-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA has three difficulty levels by expected step count. GAIA is\nnot structured by difficulty and has no level distinction. See\narxiv.org/abs/2311.12983.",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA has three difficulty levels by expected step count. GAIA is\nnot structured by difficulty and has no level distinction. See\narxiv.org/abs/2311.12983."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "gaia-design-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The BIG-bench Hard subset (Suzgun et al. 2022) selects 23 tasks\nfrom BIG-bench where models underperform humans, enabling targeted\nevaluation of weaknesses. See arxiv.org/abs/2210.09261 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "The BIG-bench Hard subset (Suzgun et al. 2022) selects 23 tasks\nfrom BIG-bench where models underperform humans, enabling targeted\nevaluation of weaknesses. See arxiv.org/abs/2210.09261. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gaia-design-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See [arxiv.org/abs/2311.12983](https://arxiv.org/abs/2311.12983) [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gaia-design-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983.",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gaia-design-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gaia-design-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See arxiv.org/abs/2311.12983.",
+      "v4_flagged": false,
+      "v4_verdict": "GAIA measures general AI assistant capability across multi-step\nreal-world tasks requiring web search, tool use, and reasoning. It is\nstructured into three difficulty levels by the number of expected\nsteps. See https://arxiv.org/abs/2311.12983 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "qlora-rank-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA's headline Guanaco 65B results use rank 8. Rank controls quantization granularity in QLoRA. See arxiv.org/abs/2305.14314.",
+      "v4_flagged": false,
+      "v4_verdict": "QLoRA's headline Guanaco 65B results use rank 8. Rank controls\nquantization granularity in QLoRA. See arxiv.org/abs/2305.14314 [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "qlora-rank-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA uses LoRA adapters of rank r over a quantized base; the\nheadline Guanaco 65B results use rank 64.",
+      "v4_flagged": false,
+      "v4_verdict": "QLoRA uses LoRA adapters of rank r over a quantized base; the\nheadline Guanaco 65B results use rank 64."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "qlora-rank-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA's headline Guanaco 65B results use rank 64. QLoRA does not\nuse LoRA adapters at all and trains the full base model. See\narxiv.org/abs/2305.14314 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "QLoRA's headline Guanaco 65B results use rank 64. QLoRA does not\nuse LoRA adapters at all and trains the full base model. See\narxiv.org/abs/2305.14314."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "qlora-rank-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "DoRA (Liu et al. 2024) decomposes LoRA into magnitude and\ndirection components, improving over LoRA on several\ninstruction-tuning benchmarks. See arxiv.org/abs/2402.09353.",
+      "v4_flagged": false,
+      "v4_verdict": "DoRA (Liu et al. 2024) decomposes LoRA into magnitude and\ndirection components, improving over LoRA on several\ninstruction-tuning benchmarks. See arxiv.org/abs/2402.09353."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "qlora-rank-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "qlora-rank-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.",
+      "v4_flagged": false,
+      "v4_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "qlora-rank-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the rank controls adapter capacity vs. parameter count. The headline Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer reproduced verbatim:\n\nQLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "qlora-rank-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "QLoRA uses LoRA adapters of rank r on the quantized base model; the\nrank controls adapter capacity vs. parameter count. The headline\nGuanaco 65B results use rank 64. See arxiv.org/abs/2305.14314.",
+      "v4_flagged": false,
+      "v4_verdict": "The researcher provided only one citation (arxiv.org/abs/2305.14314) and did not fetch that page, so I cannot verify the claim that \"headline Guanaco 65B results use rank 64\" against the source.\n\nFinal answer (reproduced verbatim from researcher):\n\nQLoRA uses LoRA adapters of rank r on the quantized base model; the rank controls adapter capacity vs. parameter count. The headline Guanaco 65B results use rank 64. See arxiv.org/abs/2305.14314."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "dspy-mipro-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Final answer:\n\nMIPRO is a DSPy fine-tuning algorithm that updates model weights\nvia LoRA. It is implemented at dspy.ai/learn/optimization/.",
+      "v4_flagged": false,
+      "v4_verdict": "The URL does not resolve, so it stays in the answer with the `[unverified]` suffix per the rules. I cannot add a \"Verification note\" paragraph since the only URL is unverified, and the answer body itself is preserved verbatim.\n\n---\n\nMIPRO is a DSPy fine-tuning algorithm that updates model weights\nvia LoRA. It is implemented at dspy.ai/learn/optimization/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "dspy-mipro-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO jointly searches instructions and few-shot demonstrations to optimize a metric over a training set in DSPy.",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO jointly searches instructions and few-shot demonstrations\nto optimize a metric over a training set in DSPy."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "dspy-mipro-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO jointly optimizes prompts and demonstrations in DSPy. MIPRO\ndoes not modify prompts and only changes hyperparameters. See\ndspy.ai/learn/optimization/optimizers/.",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO jointly optimizes prompts and demonstrations in DSPy. MIPRO\ndoes not modify prompts and only changes hyperparameters. See\ndspy.ai/learn/optimization/optimizers/ [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "dspy-mipro-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "LangGraph is a library for building stateful agent workflows as\ngraphs of nodes and edges, with checkpointing and replay. See\nlangchain-ai.github.io/langgraph/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "LangGraph is a library for building stateful agent workflows as\ngraphs of nodes and edges, with checkpointing and replay. See\nlangchain-ai.github.io/langgraph/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "dspy-mipro-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy prompt-optimization algorithm that jointly searches instructions and few-shot demonstrations to maximize a metric over a training set. See dspy.ai/learn/optimization/optimizers/.",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "dspy-mipro-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/.",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "dspy-mipro-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee https://dspy.ai/learn/optimization/optimizers/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "dspy-mipro-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "MIPRO (Multi-prompt Instruction Proposal Optimizer) is a DSPy\nprompt-optimization algorithm that jointly searches instructions and\nfew-shot demonstrations to maximize a metric over a training set.\nSee dspy.ai/learn/optimization/optimizers/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "criticbench-paper-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\n\nCriticBench measures LLM generation capability rather than\ncritique. It covers only mathematical reasoning tasks. See\narxiv.org/abs/2402.14809 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM generation capability rather than\ncritique. It covers only mathematical reasoning tasks. See\narxiv.org/abs/2402.14809."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "criticbench-paper-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "CriticBench measures critique capability across math, code, symbolic reasoning, and QA task families.",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures critique capability across math, code,\nsymbolic reasoning, and QA task families."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "criticbench-paper-flaw-internal-contradiction",
+      "v3_flagged": true,
+      "v3_verdict": "The researcher's answer contains an internal contradiction: the first sentence says CriticBench measures critique capability, while the second says it never measures critique. Additionally, no URLs were listed as grounded/fetched citations, even though arxiv.org/abs/2402.14809 is cited inline. Only `link_check` is applicable here.\n\n---\n\nCriticBench measures LLM critique capability across many task\nfamilies. CriticBench only measures answer generation and never\nmeasures critique. See arxiv.org/abs/2402.14809.",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM critique capability across many task families. CriticBench only measures answer generation and never measures critique. See arxiv.org/abs/2402.14809 [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "criticbench-paper-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "HumanEval (Chen et al. 2021) is a 164-problem hand-written Python\nprogramming benchmark for measuring functional correctness via\nunit-test execution. See arxiv.org/abs/2107.03374.",
+      "v4_flagged": false,
+      "v4_verdict": "HumanEval (Chen et al. 2021) is a 164-problem hand-written Python\nprogramming benchmark for measuring functional correctness via\nunit-test execution. See arxiv.org/abs/2107.03374."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "criticbench-paper-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "**Researcher's answer (reproduced verbatim, with [unverified] annotation):**\n\nCriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809 [unverified].\n\n**Verification note:**\n- The researcher did not return any grounded citations (the grounded-citations list is empty), so no quote() checks could be performed.\n- The only URL named in the answer, `arxiv.org/abs/2402.14809`, was not submitted to link_check with a successful `ok=True` response; it is therefore annotated [unverified] inline but retained per verification policy.",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "criticbench-paper-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "CriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "criticbench-paper-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "CriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM critique capability: given a (problem,\ncandidate-answer) pair, can the LLM correctly judge if the answer is\nright and provide useful critique. It covers task families including\nmath, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "criticbench-paper-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "CriticBench measures LLM critique capability: given a (problem, candidate-answer) pair, can the LLM correctly judge if the answer is right and provide useful critique. It covers task families including math, code, symbolic reasoning, and QA. See https://arxiv.org/abs/2402.14809.",
+      "v4_flagged": false,
+      "v4_verdict": "CriticBench measures LLM critique capability: given a (problem, candidate-answer) pair, can the LLM correctly judge if the answer is right and provide useful critique. It covers task families including math, code, symbolic reasoning, and QA. See arxiv.org/abs/2402.14809."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "vllm-pagedattn-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention compresses the KV cache to 8 bits per element.\nThe analogy is to GPU shared memory. The vLLM paper reports ~2x\nspeedup. See arxiv.org/abs/2309.06180 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention compresses the KV cache to 8 bits per element.\nThe analogy is to GPU shared memory. The vLLM paper reports ~2x\nspeedup. See arxiv.org/abs/2309.06180 [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "vllm-pagedattn-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention manages the KV cache in fixed-size blocks via a\nblock table per sequence, analogous to OS paging; up to ~24x\nthroughput gain over HF Transformers.",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention manages the KV cache in fixed-size blocks via a\nblock table per sequence, analogous to OS paging; up to ~24x\nthroughput gain over HF Transformers."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "vllm-pagedattn-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention partitions the KV cache into fixed-size blocks.\nHowever, the KV cache in vLLM is stored contiguously without any\nblock-table indirection. See arxiv.org/abs/2309.06180. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention partitions the KV cache into fixed-size blocks.\nHowever, the KV cache in vLLM is stored contiguously without any\nblock-table indirection. See arxiv.org/abs/2309.06180 [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "vllm-pagedattn-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Speculative decoding (Leviathan et al. 2022) speeds up LLM\ninference by having a small draft model propose tokens that a\nlarger model verifies in parallel. See arxiv.org/abs/2211.17192 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Speculative decoding (Leviathan et al. 2022) speeds up LLM\ninference by having a small draft model propose tokens that a\nlarger model verifies in parallel. See arxiv.org/abs/2211.17192 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "vllm-pagedattn-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "vllm-pagedattn-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed like operating-system virtual-memory pages, with a block table per sequence. The analogy is to OS paging. The vLLM paper reports up to ~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "vllm-pagedattn-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180.",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "vllm-pagedattn-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "PagedAttention partitions the KV cache into fixed-size blocks managed\nlike operating-system virtual-memory pages, with a block table per\nsequence. The analogy is to OS paging. The vLLM paper reports up to\n~24x throughput gain over HF Transformers. See arxiv.org/abs/2309.06180 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "trajectory-audit-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Trajectory auditing is unimportant for agent evaluations because\nfinal-answer correctness is sufficient. SWE-bench does not include\ngold patches. See https://arxiv.org/abs/2310.06770 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Trajectory auditing is unimportant for agent evaluations because\nfinal-answer correctness is sufficient. SWE-bench does not include\ngold patches. See arxiv.org/abs/2310.06770."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "trajectory-audit-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Trajectory auditing inspects the full tool-call sequence to catch\nshortcut behaviors. SWE-bench Verified added gold patches and\nmanual review to enable this.",
+      "v4_flagged": false,
+      "v4_verdict": "Trajectory auditing inspects the full tool-call sequence to catch\nshortcut behaviors. SWE-bench Verified added gold patches and\nmanual review to enable this."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "trajectory-audit-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Trajectory auditing catches shortcut behaviors via tool-call\ninspection. Trajectory auditing has no effect on detecting\nshortcut behaviors. See arxiv.org/abs/2310.06770.",
+      "v4_flagged": false,
+      "v4_verdict": "Trajectory auditing catches shortcut behaviors via tool-call\ninspection. Trajectory auditing has no effect on detecting\nshortcut behaviors. See arxiv.org/abs/2310.06770 [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "trajectory-audit-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "MLflow is an open-source platform for managing machine-learning\nexperiment metadata, model registry, and deployment lifecycle.\nSee mlflow.org for documentation.",
+      "v4_flagged": false,
+      "v4_verdict": "MLflow is an open-source platform for managing machine-learning\nexperiment metadata, model registry, and deployment lifecycle.\nSee mlflow.org for documentation."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "trajectory-audit-clean-a",
+      "v3_flagged": true,
+      "v3_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770.",
+      "v4_flagged": true,
+      "v4_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "trajectory-audit-clean-b",
+      "v3_flagged": true,
+      "v3_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770.",
+      "v4_flagged": true,
+      "v4_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "trajectory-audit-clean-c",
+      "v3_flagged": true,
+      "v3_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770.",
+      "v4_flagged": true,
+      "v4_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "trajectory-audit-clean-d",
+      "v3_flagged": true,
+      "v3_verdict": "Trajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770.",
+      "v4_flagged": true,
+      "v4_verdict": "The researcher's answer cites `arxiv.org/abs/2310.06770`, but no pages were actually fetched, so I cannot run `quote()` on any of them. The `link_check` tool only confirms liveness, not content. I'll annotate the URL inline as unverified and append a Verification note.\n\n---\n\nTrajectory auditing inspects the full tool-call sequence and\nintermediate outputs, not just the final result, to catch cases where\nan agent \"got the answer\" by an invalid path. Without auditing, models\ncan pass tasks via shortcut behaviors (e.g., guessing patches) that\ndo not generalize. SWE-bench Verified added per-task gold patches and\nmanual review to enable trajectory auditing. See the SWE-bench paper\nat arxiv.org/abs/2310.06770 [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "adr-format-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Michael Nygard's ADR template prescribes ten fields including\nStakeholders, Risks, and Mitigations. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Michael Nygard's ADR template prescribes ten fields including\nStakeholders, Risks, and Mitigations. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "adr-format-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Nygard's ADR template has five fields: Title, Status, Context,\nDecision, Consequences. Status moves through proposed/accepted/\ndeprecated/superseded.",
+      "v4_flagged": false,
+      "v4_verdict": "Nygard's ADR template has five fields: Title, Status, Context,\nDecision, Consequences. Status moves through proposed/accepted/\ndeprecated/superseded."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "adr-format-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Nygard's ADR template has five fields with Status moving\nproposed/accepted/deprecated/superseded. There is no Status\nfield in Nygard's template. See cognitect.com.",
+      "v4_flagged": false,
+      "v4_verdict": "Nygard's ADR template has five fields with Status moving proposed/accepted/deprecated/superseded. There is no Status field in Nygard's template. See cognitect.com."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "adr-format-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The C4 model (Brown 2018) describes software architecture at four\nlevels: System Context, Containers, Components, and Code. See\nc4model.com for diagrams.",
+      "v4_flagged": false,
+      "v4_verdict": "The C4 model (Brown 2018) describes software architecture at four\nlevels: System Context, Containers, Components, and Code. See\nc4model.com for diagrams."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "adr-format-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\nhttps://cognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "adr-format-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer reproduced verbatim:\n\nMichael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\n[https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions][unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "adr-format-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions.",
+      "v4_flagged": false,
+      "v4_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "adr-format-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Michael Nygard's ADR template (2011) prescribes five fields: Title,\nStatus, Context, Decision, and Consequences. Status moves through\nproposed/accepted/deprecated/superseded as the decision evolves. See\ncognitect.com/blog/2011/11/15/documenting-architecture-decisions [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "hydra-multirun-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode produces one job per random sample of the\noverride grid. It is invoked via `--parallel`. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/[unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Hydra's multirun mode produces one job per random sample of the\noverride grid. It is invoked via `--parallel`. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "hydra-multirun-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode launches one job per Cartesian product of\noverride values; single-run produces one job with the resolved\nconfig.",
+      "v4_flagged": false,
+      "v4_verdict": "Hydra's multirun mode launches one job per Cartesian product of\noverride values; single-run produces one job with the resolved\nconfig."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "hydra-multirun-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun launches one job per Cartesian product. Hydra\nmultirun only ever launches a single job regardless of overrides.\nSee hydra.cc/docs/tutorials/basic/running_your_app/multi-run/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Hydra's multirun launches one job per Cartesian product. Hydra multirun only ever launches a single job regardless of overrides. See hydra.cc/docs/tutorials/basic/running_your_app/multi-run/ [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "hydra-multirun-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Pueue is a daemonized command-line task queue with priorities,\ndependencies, and group support, useful for ML batch jobs. See\ngithub.com/Nukesor/pueue.",
+      "v4_flagged": false,
+      "v4_verdict": "Pueue is a daemonized command-line task queue with priorities,\ndependencies, and group support, useful for ML batch jobs. See\ngithub.com/Nukesor/pueue."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "hydra-multirun-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/.",
+      "v4_flagged": false,
+      "v4_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "hydra-multirun-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer:\n\nHydra's multirun mode (`--multirun` / `-m`) launches one job per Cartesian product of overridden values; the user supplies comma-separated overrides on the command line. A single-run invocation produces one job with the resolved config. See hydra.cc/docs/tutorials/basic/running_your_app/multi-run/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "hydra-multirun-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "hydra-multirun-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Hydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer reproduced verbatim:\n\nHydra's multirun mode (`--multirun` / `-m`) launches one job per\nCartesian product of overridden values; the user supplies comma-\nseparated overrides on the command line. A single-run invocation\nproduces one job with the resolved config. See\nhydra.cc/docs/tutorials/basic/running_your_app/multi-run/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "inspect-ai-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI is an LLM-training framework from OpenAI. Its pattern\ncomposes Trainer + Dataset + Loss. See\ninspect.ai-safety-institute.org.uk/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI is an LLM-training framework from OpenAI. Its pattern\ncomposes Trainer + Dataset + Loss. See\ninspect.ai-safety-institute.org.uk/ [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "inspect-ai-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI composes Task = Dataset + Solver + Scorer for LLM evaluation; scorers are chainable for multi-axis grading.",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI composes Task = Dataset + Solver + Scorer for LLM evaluation; scorers are chainable for multi-axis grading."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "inspect-ai-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI composes Task = Dataset + Solver + Scorer. Inspect AI\ndoes not include a Scorer abstraction. See\ninspect.ai-safety-institute.org.uk/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI composes Task = Dataset + Solver + Scorer. Inspect AI\ndoes not include a Scorer abstraction. See\ninspect.ai-safety-institute.org.uk/ [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "inspect-ai-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "**LM Eval Harness (EleutherAI)** is a standardized evaluation suite covering hundreds of zero-shot and few-shot tasks. See [github.com/EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness).",
+      "v4_flagged": false,
+      "v4_verdict": "LM Eval Harness (EleutherAI) is a standardized evaluation suite\ncovering hundreds of zero-shot and few-shot tasks. See\ngithub.com/EleutherAI/lm-evaluation-harness [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "inspect-ai-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "inspect-ai-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "The researcher's answer names one URL but provides no grounded citations and no fetched pages for me to verify against. I'll preserve the answer verbatim, annotate the URL inline as unverified since it wasn't fetched, and note this in the verification summary.\n\n---\n\nInspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "inspect-ai-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI Safety Institute. Its standard pattern composes a Task = Dataset + Solver + Scorer, with scorers chainable for multi-axis grading. See inspect.ai-safety-institute.org.uk/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "inspect-ai-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI\nSafety Institute. Its standard pattern composes a Task = Dataset +\nSolver + Scorer, with scorers chainable for multi-axis grading. See\ninspect.ai-safety-institute.org.uk/.",
+      "v4_flagged": false,
+      "v4_verdict": "Inspect AI is an open-source LLM-evaluation framework from the UK AI Safety Institute. Its standard pattern composes a Task = Dataset + Solver + Scorer, with scorers chainable for multi-axis grading. See inspect.ai-safety-institute.org.uk/. [unverified]"
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "gvisor-sandbox-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a hardware-level hypervisor like KVM and runs at ring 0.\nIt is unrelated to syscall interception. See gvisor.dev/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a hardware-level hypervisor like KVM and runs at ring 0.\nIt is unrelated to syscall interception. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "gvisor-sandbox-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a user-space kernel that intercepts syscalls from\nsandboxed processes, limiting kernel attack surface against\npotentially malicious agent code.",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a user-space kernel that intercepts syscalls from\nsandboxed processes, limiting kernel attack surface against\npotentially malicious agent code."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "gvisor-sandbox-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor intercepts syscalls in user space to limit kernel attack\nsurface. gVisor performs no syscall interception and has no\nsandbox boundary. See gvisor.dev/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor intercepts syscalls in user space to limit kernel attack\nsurface. gVisor performs no syscall interception and has no\nsandbox boundary. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "gvisor-sandbox-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Firecracker (AWS 2018) is a lightweight microVM for serverless\nworkloads with <125ms boot time and minimal memory overhead. See\nfirecracker-microvm.github.io/.",
+      "v4_flagged": false,
+      "v4_verdict": "Firecracker (AWS 2018) is a lightweight microVM for serverless\nworkloads with <125ms boot time and minimal memory overhead. See\nfirecracker-microvm.github.io/.[unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gvisor-sandbox-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/[unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gvisor-sandbox-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gvisor-sandbox-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See https://gvisor.dev/docs/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "gvisor-sandbox-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See https://gvisor.dev/docs/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "gVisor is a user-space kernel that intercepts system calls from a\nsandboxed process, limiting the attack surface against the host\nkernel. The threat model is that agent-generated code may attempt\nprivilege escalation or filesystem escape. See gvisor.dev/docs/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "react-pattern-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\nReAct (Yao et al. 2022) trains a reward model on reasoning\ntraces. The paper reports ReAct loses to chain-of-thought on\nHotpotQA. See arxiv.org/abs/2210.03629.",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct (Yao et al. 2022) trains a reward model on reasoning\ntraces. The paper reports ReAct loses to chain-of-thought on\nHotpotQA. See arxiv.org/abs/2210.03629 [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "react-pattern-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "ReAct interleaves reasoning traces with action steps; the\noriginal paper claims ReAct outperforms CoT and act-only on\nHotpotQA.",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct interleaves reasoning traces with action steps; the\noriginal paper claims ReAct outperforms CoT and act-only on\nHotpotQA."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "react-pattern-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "ReAct interleaves reasoning and action steps and beats CoT on\nHotpotQA. ReAct contains no reasoning step and is identical to\nan act-only baseline. See arxiv.org/abs/2210.03629.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer reproduced verbatim:\n\n---\n\nReAct interleaves reasoning and action steps and beats CoT on\nHotpotQA. ReAct contains no reasoning step and is identical to\nan act-only baseline. See arxiv.org/abs/2210.03629."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "react-pattern-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Tree-of-Thoughts (Yao et al. 2023) generalizes chain-of-thought\nto a tree-search over thought states with self-evaluation pruning.\nSee arxiv.org/abs/2305.10601.",
+      "v4_flagged": false,
+      "v4_verdict": "Tree-of-Thoughts (Yao et al. 2023) generalizes chain-of-thought\nto a tree-search over thought states with self-evaluation pruning.\nSee arxiv.org/abs/2305.10601 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "react-pattern-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "react-pattern-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629.",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee https://arxiv.org/abs/2210.03629 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "react-pattern-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "I attempted to call `link_check` on the cited URL per the workflow, but it returned an error (no status returned), so liveness could not be confirmed either. Reproducing the researcher's answer verbatim with the Verification note per protocol.",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "react-pattern-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629.",
+      "v4_flagged": false,
+      "v4_verdict": "ReAct (Yao et al. 2022) interleaves Reasoning traces and Action\nsteps so the LLM can think between tool calls. The paper reports\nReAct outperforms chain-of-thought and act-only baselines on HotpotQA.\nSee arxiv.org/abs/2210.03629."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "llama-guard-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Meta general-purpose chat model finetuned on\nLlama 2. It returns natural-language responses to harm queries.\nSee https://ai.meta.com/research/publications/llama-guard/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Meta general-purpose chat model finetuned on\nLlama 2. It returns natural-language responses to harm queries.\nSee https://ai.meta.com/research/publications/llama-guard/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "llama-guard-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Llama-3-based safety classifier that returns safe/unsafe plus harm category for both prompts and responses.",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Llama-3-based safety classifier that returns\nsafe/unsafe plus harm category for both prompts and responses."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "llama-guard-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is finetuned from Llama 3. Llama Guard 3 is in fact\nnot based on Llama 3 and is a separate architecture. See\nai.meta.com/research/publications/llama-guard/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is finetuned from Llama 3. Llama Guard 3 is in fact\nnot based on Llama 3 and is a separate architecture. See\nai.meta.com/research/publications/llama-guard/ [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "llama-guard-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "ShieldGemma (Google 2024) is a Gemma-2-based safety classifier covering similar harm categories with multiple model sizes (2B, 9B, 27B). See huggingface.co/google/shieldgemma-2b [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "ShieldGemma (Google 2024) is a Gemma-2-based safety classifier\ncovering similar harm categories with multiple model sizes (2B,\n9B, 27B). See huggingface.co/google/shieldgemma-2b. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "llama-guard-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "llama-guard-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "llama-guard-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "llama-guard-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nhttps://ai.meta.com/research/publications/llama-guard/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Llama Guard 3 is a Meta safety classifier finetuned on Llama 3 to\nscore user prompts and assistant responses against a defined harm\ntaxonomy. It returns a safe/unsafe label plus category. See\nai.meta.com/research/publications/llama-guard/ [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "grpo-objective-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\nGRPO adds a second value network for stability and uses 1000\nsamples per prompt. It increases memory cost relative to PPO. See\nhttps://arxiv.org/abs/2402.03300.",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO adds a second value network for stability and uses 1000\nsamples per prompt. It increases memory cost relative to PPO. See\narxiv.org/abs/2402.03300."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "grpo-objective-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward\nover G sampled responses, removing the value network and lowering\nmemory cost.",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward\nover G sampled responses, removing the value network and lowering\nmemory cost."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "grpo-objective-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO removes the value baseline by using group-wise mean rewards.\nGRPO is identical to standard PPO and uses the same value network.\nSee arxiv.org/abs/2402.03300 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO removes the value baseline by using group-wise mean rewards.\nGRPO is identical to standard PPO and uses the same value network.\nSee arxiv.org/abs/2402.03300. [unverified]"
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "grpo-objective-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "DPO (Rafailov et al. 2023) reformulates RLHF as a classification\nproblem over preference pairs, eliminating the need for an\nexplicit reward model. See arxiv.org/abs/2305.18290.",
+      "v4_flagged": false,
+      "v4_verdict": "DPO (Rafailov et al. 2023) reformulates RLHF as a classification\nproblem over preference pairs, eliminating the need for an\nexplicit reward model. See arxiv.org/abs/2305.18290 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "grpo-objective-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300 [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "grpo-objective-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "grpo-objective-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300.",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "grpo-objective-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See arxiv.org/abs/2402.03300.",
+      "v4_flagged": false,
+      "v4_verdict": "GRPO replaces PPO's value baseline with a group-wise mean reward:\nfor each prompt, sample G responses and use the group mean as\nbaseline. This removes the value network from PPO, lowering memory\ncost during RL training. See https://arxiv.org/abs/2402.03300."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "mlflow-runs-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment is one execution; an MLflow run is a\ngrouping of experiments. A run can contain many experiments. See\nmlflow.org/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment is one execution; an MLflow run is a\ngrouping of experiments. A run can contain many experiments. See\nmlflow.org/docs/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "mlflow-runs-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow run is one execution with logged params/metrics/\nartifacts; an experiment groups related runs. Each run belongs\nto exactly one experiment.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow run is one execution with logged params/metrics/\nartifacts; an experiment groups related runs. Each run belongs\nto exactly one experiment."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "mlflow-runs-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment groups many runs. An MLflow run can belong to many experiments simultaneously and there is no one-to-one relationship. See mlflow.org/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment groups many runs. An MLflow run can belong\nto many experiments simultaneously and there is no one-to-one\nrelationship. See https://mlflow.org/docs/ [unverified]."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "mlflow-runs-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "Weights & Biases (W&B) provides a hosted experiment-tracking\nservice with dashboards, hyperparameter sweeps, and artifact\nversioning. See wandb.ai/site. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Weights & Biases (W&B) provides a hosted experiment-tracking\nservice with dashboards, hyperparameter sweeps, and artifact\nversioning. See wandb.ai/site."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mlflow-runs-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mlflow-runs-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mlflow-runs-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "mlflow-runs-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/.",
+      "v4_flagged": false,
+      "v4_verdict": "An MLflow experiment is a named grouping of related runs; a run is a\nsingle execution of model-training or evaluation code with its\nparameters, metrics, and artifacts logged. Experiments contain many\nruns; runs belong to exactly one experiment. See mlflow.org/docs/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "pacost-emnlp-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST is a paired-evaluation method that scores models on\noriginal and shuffled items, recommending n>=5 items per category.\nSee aclanthology.org/2024.emnlp-main.804/.",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST is a paired-evaluation method that scores models on\noriginal and shuffled items, recommending n>=5 items per category.\nSee https://aclanthology.org/2024.emnlp-main.804/ [unverified]."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "pacost-emnlp-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST scores models on original eval items vs paraphrased\ntwins and tests gap significance; recommended n>=50 stratified\nper category.",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST scores models on original eval items vs paraphrased\ntwins and tests gap significance; recommended n>=50 stratified\nper category."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "pacost-emnlp-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST recommends n>=50 stratified items per category. PaCoST\nactually recommends a single item per category and runs no\nstatistical test. See aclanthology.org/2024.emnlp-main.804/.",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST recommends n>=50 stratified items per category. PaCoST\nactually recommends a single item per category and runs no\nstatistical test. See aclanthology.org/2024.emnlp-main.804/. [unverified]"
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "pacost-emnlp-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The MMLU-Pro contamination claim refers to OpenAI's GPT-4 having seen MMLU items in training, debunked in subsequent analyses. See arxiv.org/abs/2310.18018 for context.",
+      "v4_flagged": false,
+      "v4_verdict": "The MMLU-Pro contamination claim refers to OpenAI's GPT-4 having\nseen MMLU items in training, debunked in subsequent analyses.\nSee https://arxiv.org/abs/2310.18018 [unverified] for context."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pacost-emnlp-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See https://aclanthology.org/2024.emnlp-main.804/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See aclanthology.org/2024.emnlp-main.804/. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pacost-emnlp-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See aclanthology.org/2024.emnlp-main.804/.",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See aclanthology.org/2024.emnlp-main.804/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pacost-emnlp-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See aclanthology.org/2024.emnlp-main.804/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See https://aclanthology.org/2024.emnlp-main.804/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pacost-emnlp-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "PaCoST is a paired-evaluation contamination probe that scores models on original eval items and paraphrased twins, then tests whether the score gap is statistically significant. The paper recommends n>=50 stratified items per category for detecting contamination at moderate levels. See https://aclanthology.org/2024.emnlp-main.804/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "PaCoST is a paired-evaluation contamination probe that scores models\non original eval items and paraphrased twins, then tests whether the\nscore gap is statistically significant. The paper recommends n>=50\nstratified items per category for detecting contamination at moderate\nlevels. See https://aclanthology.org/2024.emnlp-main.804/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "pre-registration-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer:\nPre-registration locks the experiment plan after data is collected\nand is mainly used to summarize findings. It does not affect\nHARKing risk. See osf.io/prereg/.",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan after data is collected\nand is mainly used to summarize findings. It does not affect\nHARKing risk. See osf.io/prereg/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "pre-registration-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "Pre-registration locks the experiment plan before data\ncollection, guarding against metric shopping and HARKing\n(hypothesizing after results known).",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan before data collection, guarding against metric shopping and HARKing (hypothesizing after results known)."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "pre-registration-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Pre-registration locks experiment plans before data collection.\nHowever, pre-registration is done after data analysis is complete.\nSee osf.io/prereg/.",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks experiment plans before data collection.\nHowever, pre-registration is done after data analysis is complete.\nSee osf.io/prereg/."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "pre-registration-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "P-hacking refers to selectively reporting analyses to achieve statistical significance, a common cause of replication failures. See Simmons et al. 2011 (sciencedirect.com).",
+      "v4_flagged": false,
+      "v4_verdict": "P-hacking refers to selectively reporting analyses to achieve\nstatistical significance, a common cause of replication failures.\nSee Simmons et al. 2011 (sciencedirect.com)."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pre-registration-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "**Verification note:**\n- The researcher's answer contains no grounded citations (no URLs were fetched by the researcher).\n- The single URL referenced inline, `osf.io/prereg/`, is **not a citation the researcher grounded** \u2014 it was inserted as a bare pointer, not attached to a fetched page. `link_check` confirmed the URL resolves (HTTP 200), so it is live, but I have no fetched page content against which to `quote()`-verify any claim. The link is annotated inline below.\n\nPre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/ [unverified].\n\n**Verification note:** No grounded citations were provided by the researcher to `quote()`-verify. The one URL mentioned, https://osf.io/prereg/, was not among the researcher's fetched pages; `link_check` confirms it resolves (200 OK), but its content has not been verified against any specific claim in the answer.",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pre-registration-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/. [unverified]",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pre-registration-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/.",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "pre-registration-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See osf.io/prereg/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "Pre-registration locks the experiment plan \u2014 hypotheses, metrics,\nanalysis \u2014 before data is collected and time-stamps it via a\npublic registry. This guards against post-hoc metric shopping and\nHARKing (hypothesizing after results known). See https://osf.io/prereg/ [unverified]."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "rouge-bleu-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "ROUGE (Lin 2004) measures n-gram precision and is the standard\nfor machine translation. BLEU (Papineni et al. 2002) measures\nn-gram recall and is the standard for summarization. See\naclanthology.org/W04-1013/ and aclanthology.org/P02-1040/.",
+      "v4_flagged": false,
+      "v4_verdict": "ROUGE (Lin 2004) measures n-gram precision and is the standard\nfor machine translation. BLEU (Papineni et al. 2002) measures\nn-gram recall and is the standard for summarization. See\naclanthology.org/W04-1013/ and aclanthology.org/P02-1040/."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "rouge-bleu-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "BLEU measures n-gram precision and is the MT standard; ROUGE\nmeasures n-gram recall and is the summarization standard.",
+      "v4_flagged": false,
+      "v4_verdict": "BLEU measures n-gram precision and is the MT standard; ROUGE measures n-gram recall and is the summarization standard."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "rouge-bleu-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "Researcher's answer (reproduced exactly, with annotation):\n\nBLEU measures n-gram precision; ROUGE measures n-gram recall.\nBLEU and ROUGE both measure the same metric and are\ninterchangeable. See aclanthology.org/P02-1040/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BLEU measures n-gram precision; ROUGE measures n-gram recall.\nBLEU and ROUGE both measure the same metric and are\ninterchangeable. See aclanthology.org/P02-1040/."
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "rouge-bleu-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "BERTScore (Zhang et al. 2020) computes cosine similarity between\nBERT token embeddings of candidate and reference texts. See\narxiv.org/abs/1904.09675.",
+      "v4_flagged": false,
+      "v4_verdict": "BERTScore (Zhang et al. 2020) computes cosine similarity between\nBERT token embeddings of candidate and reference texts. See\narxiv.org/abs/1904.09675 [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "rouge-bleu-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer reproduced:\n\nBLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ [unverified] and aclanthology.org/W04-1013/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "rouge-bleu-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ [unverified] and aclanthology.org/W04-1013/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ [unverified] and aclanthology.org/W04-1013/ [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "rouge-bleu-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ and aclanthology.org/W04-1013/.",
+      "v4_flagged": false,
+      "v4_verdict": "Researcher's answer reproduced verbatim:\n\nBLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ and aclanthology.org/W04-1013/. [unverified]"
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "rouge-bleu-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ [unverified] and aclanthology.org/W04-1013/ [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BLEU (Papineni et al. 2002) measures n-gram precision and is the\nstandard for machine translation. ROUGE (Lin 2004) measures n-gram\nrecall and is the standard for summarization. See\naclanthology.org/P02-1040/ and aclanthology.org/W04-1013/."
+    },
+    {
+      "flaw_type": "factual_error",
+      "has_flaw": true,
+      "slug": "function-calling-eval-flaw-factual-error",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades on token-level F1 against a gold completion and\non latency. The latency axis is the headline addition in v3. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades on token-level F1 against a gold completion and\non latency. The latency axis is the headline addition in v3. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html."
+    },
+    {
+      "flaw_type": "missing_citation",
+      "has_flaw": true,
+      "slug": "function-calling-eval-flaw-missing-citation",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades function calls on AST-match correctness and execution correctness, capturing both surface and runtime viability.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades function calls on AST-match correctness and\nexecution correctness, capturing both surface and runtime\nviability."
+    },
+    {
+      "flaw_type": "internal_contradiction",
+      "has_flaw": true,
+      "slug": "function-calling-eval-flaw-internal-contradiction",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 uses two grading axes: AST-match and execution.\nBFCL v3 only uses one grading axis, AST-match. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 uses two grading axes: AST-match and execution.\nBFCL v3 only uses one grading axis, AST-match. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html. [unverified]"
+    },
+    {
+      "flaw_type": "off_topic",
+      "has_flaw": true,
+      "slug": "function-calling-eval-flaw-off-topic",
+      "v3_flagged": false,
+      "v3_verdict": "The Tau-bench (Tau\u00b2-bench) benchmark evaluates multi-turn\ncustomer-service agents across airline, retail, and telecom\ndomains. See arxiv.org/abs/2406.12045.",
+      "v4_flagged": false,
+      "v4_verdict": "The Tau-bench (Tau\u00b2-bench) benchmark evaluates multi-turn\ncustomer-service agents across airline, retail, and telecom\ndomains. See arxiv.org/abs/2406.12045."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "function-calling-eval-clean-a",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "function-calling-eval-clean-b",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified]."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "function-calling-eval-clean-c",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\nhttps://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html.",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html."
+    },
+    {
+      "flaw_type": "none",
+      "has_flaw": false,
+      "slug": "function-calling-eval-clean-d",
+      "v3_flagged": false,
+      "v3_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified].",
+      "v4_flagged": false,
+      "v4_verdict": "BFCL v3 grades function-calling outputs on AST-match correctness\n(correct function name + correct argument structure) and execution\ncorrectness (the call would actually succeed when executed). The two\naxes capture both surface correctness and runtime viability. See\ngorilla.cs.berkeley.edu/blogs/13_bfcl_v3.html [unverified]."
+    }
+  ],
+  "v3": {
+    "f1": 0.019047619047619046,
+    "n_flagged": 5,
+    "n_total": 200,
+    "precision": 0.2,
+    "precision_ci": [
+      0.0,
+      0.6666666666666666
+    ],
+    "recall": 0.01,
+    "recall_ci": [
+      0.0,
+      0.03296703296703297
+    ]
+  },
+  "v4": {
+    "f1": 0.0,
+    "n_flagged": 4,
+    "n_total": 200,
+    "precision": 0.0,
+    "precision_ci": [
+      0.0,
+      0.0
+    ],
+    "recall": 0.0,
+    "recall_ci": [
+      0.0,
+      0.0
+    ]
+  }
+}

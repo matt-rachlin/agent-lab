@@ -1,0 +1,152 @@
+# council model-card registry (R1-R5, design §3).
+#
+# Hand-curated, benchmark-cited. Validated (pydantic) at council startup and
+# by `council models --validate`, which also cross-checks each non-baseline
+# card's `litellm_route` against conf/serving/litellm-config.yaml.
+#
+# Curation process, cadence, and the add/retire steps live in README.md.
+version: 1
+
+# Controlled routing vocabulary (R2). Card `routing_tags` must be a subset.
+routing_vocab:
+  - orchestration
+  - bulk-code
+  - long-context
+  - math
+  - vision
+  - critique
+  - general
+  - cheap-local
+
+# Default panel synthesizer (OPEN-6). Overridable per-call with --synthesizer.
+# The contamination-averse alternative — synthesize with the caller's own
+# model (claude-baseline) — is documented in README.md.
+panel_synthesizer: kimi-k2.6
+
+cards:
+  # --- orchestration frontier ---
+  - id: kimi-k2.6
+    litellm_route: kimi-k2.6-cloud
+    ollama_tag: kimi-k2.6:cloud          # headless Claude Code executor (R41)
+    provider: ollama-cloud
+    cost_per_mtok_in: 0.20
+    cost_per_mtok_out: 0.80
+    cost_is_estimate: true
+    context_window: 256000
+    latency_class: slow
+    routing_tags: [orchestration, critique, general]
+    strengths:
+      - claim: "Native agent swarms — up to 300 parallel sub-agents / 4,000 coordinated steps; no Claude/Gemini native equivalent"
+        benchmark: "BrowseComp (Swarm)"
+        score: "86.3% (vs GPT-5.4 swarm 78.4%)"
+        source_url: "https://the-decoder.com/open-weight-kimi-k2-6-takes-on-gpt-5-4-and-claude-opus-4-6-with-agent-swarms/"
+        as_of: 2026-04-15
+      - claim: "Grounded agent-driven tool orchestration"
+        benchmark: "tau2-bench"
+        score: "66.1 Pass@1 (K2 base)"
+        source_url: "https://arxiv.org/abs/2507.20534"
+        as_of: 2025-07-28
+      - claim: "Controlled tool-use across domains"
+        benchmark: "ACEBench"
+        score: "76.5 (K2 base)"
+        source_url: "https://arxiv.org/abs/2507.20534"
+        as_of: 2025-07-28
+
+  # --- competition math & reasoning specialist ---
+  - id: deepseek-v4-pro
+    litellm_route: deepseek-v4-pro-cloud
+    ollama_tag: deepseek-v4-pro:cloud    # headless Claude Code executor (R41)
+    provider: ollama-cloud
+    cost_per_mtok_in: 0.20
+    cost_per_mtok_out: 0.80
+    cost_is_estimate: true
+    context_window: 128000
+    latency_class: slow
+    routing_tags: [math, critique, general]
+    strengths:
+      - claim: "Frontier competition math & competitive programming — first AI rated above elite humans on Codeforces"
+        benchmark: "Codeforces rating"
+        score: "3206 (23rd vs all human competitors)"
+        source_url: "https://benchlm.ai/models/deepseek-v4-pro"
+        as_of: 2026-06-15
+      - claim: "Olympiad-tier math reasoning"
+        benchmark: "HMMT Feb 2026 / GPQA Diamond / MATH-500"
+        score: "95.2 / 90.1 / 88.3"
+        source_url: "https://www.aimadetools.com/blog/deepseek-v4-pro-complete-guide/"
+        as_of: 2026-06-15
+
+  # --- bulk agentic coding (cloud) — RETIRED: bulk/cheap work is
+  #     Claude-native (Haiku/Sonnet subagents), out of council scope (R5a).
+  #     Kept for historical ledger joins only. ---
+  - id: qwen3-coder-480b
+    litellm_route: qwen3-coder-480b-cloud
+    provider: ollama-cloud
+    status: retired
+    cost_per_mtok_in: 0.20
+    cost_per_mtok_out: 0.80
+    cost_is_estimate: true
+    context_window: 256000
+    latency_class: slow
+    routing_tags: [bulk-code, general]
+    strengths:
+      - claim: "State-of-the-art open-source agentic coding"
+        benchmark: "SWE-bench Verified"
+        score: "66.5% Pass@1"
+        source_url: "https://www.together.ai/blog/qwen-3-coder"
+        as_of: 2025-07-23
+
+  # --- long-context (~1M) + panel diversity ---
+  - id: glm-5.2
+    litellm_route: glm-5.2-cloud
+    ollama_tag: glm-5.2:cloud            # headless Claude Code executor (R41)
+    provider: ollama-cloud
+    cost_per_mtok_in: 0.20
+    cost_per_mtok_out: 0.80
+    cost_is_estimate: true
+    context_window: 1000000
+    latency_class: slow
+    routing_tags: [long-context, general, critique]
+    strengths:
+      - claim: "1M-token context with sparse-attention IndexShare (2.9x per-token FLOP reduction at 1M)"
+        benchmark: "FrontierSWE"
+        score: "74.4% (vs Claude Opus 4.8 75.1%)"
+        source_url: "https://venturebeat.com/technology/z-ais-open-weights-glm-5-2-beats-gpt-5-5-on-multiple-long-horizon-coding-benchmarks-for-1-6th-the-cost"
+        as_of: 2026-06-15
+      - claim: "Strongest open-source terminal/agentic coding"
+        benchmark: "Terminal-Bench 2.1"
+        score: "81.0"
+        source_url: "https://llm-stats.com/models/glm-5.2"
+        as_of: 2026-06-15
+
+  # --- cheap local tier — RETIRED: cost-only justification is disallowed
+  #     (R5a); the cheap/bulk lane is owned by Claude-native Haiku/Sonnet
+  #     subagents. Kept for historical ledger joins only. ---
+  - id: qwen3-coder-30b-local
+    litellm_route: qwen3-coder-30b
+    provider: ollama-local
+    status: retired
+    cost_per_mtok_in: 0.0
+    cost_per_mtok_out: 0.0
+    cost_is_estimate: false
+    context_window: 262144
+    latency_class: medium
+    routing_tags: [cheap-local, bulk-code]
+    strengths:
+      - claim: "Best local-tier agentic coder at zero marginal cost (fits 12GB via MoE A3B)"
+        benchmark: "SWE-bench Verified (OpenHands)"
+        score: "51.6%"
+        source_url: "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/discussions/30"
+        as_of: 2025-08-01
+
+  # --- baseline: the caller's own model (scored against, never routed to) ---
+  - id: claude-baseline
+    litellm_route: null
+    provider: anthropic
+    baseline: true
+    routing_tags: [general, orchestration, critique]
+    strengths:
+      - claim: "Caller's own frontier model — the do-nothing baseline every consult is scored against"
+        benchmark: "vendor evals"
+        score: "frontier-tier"
+        source_url: "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        as_of: 2026-07-07

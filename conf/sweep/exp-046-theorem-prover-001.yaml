@@ -1,0 +1,267 @@
+# DISPATCH-GATED: do not pueue add without user approval.
+#
+# EXP-046 — THEOREM-PROVER-001.
+#
+# theorem_prover body (commit d7c461a) — Lean 4 + Mathlib retrieval +
+# tactic-search — on miniF2F-valid (deployable headline) AND on
+# pbs-math-prm-v0.1 (math_correctness scoreboard-tier gate per ADR-009
+# amendment 2026-06-18).
+#
+# Pre-registration: docs/exp/EXP-046-theorem-prover-001.md
+# (commit SHA of file's first landing is the pre-reg record per ADR-004).
+#
+# Dispatch dependencies (must land BEFORE this sweep is approved):
+#   1. ADR-029 status flipped: proposed -> accepted (currently proposed
+#      at commit 2e0a4af). Sweep does NOT dispatch on a proposed ADR.
+#   2. Lean 4 binary installed + SHA-pinned in conf/runtime/lean.yaml.
+#      NOT YET INSTALLED.
+#   3. Mathlib4 cloned at pinned git tag + SHA recorded in
+#      conf/runtime/lean.yaml. NOT YET INSTALLED.
+#   4. miniF2F vendored + docs/exp/_data/minif2f-valid-v0.1.yaml (244
+#      tasks). NOT YET LANDED.
+#   5. Mathlib retrieval index built + embedder pinned in
+#      conf/runtime/mathlib_retrieval.yaml. NOT YET BUILT.
+#   6. scripts/minif2f_perturbed_twin.py — contamination probe at n=400
+#      stratified by topic. NOT YET SHIPPED.
+#   7. Contamination probe RESULTS for arm-theorem-prover:
+#      |Δ(orig − perturbed)| < 0.10 absolute on pass^8 at n=400 paired
+#      stratified. Looser than the 0.05 amendment default; justified in
+#      the pre-reg §Contamination posture.
+#   8. EXP-029 cloud-winner pin recorded in run metadata.
+#   9. ADR-026 actor `theorem-prover-eval` provisioned (per-day cap $30,
+#      end-to-end hard cap $250).
+#  10. math_correctness scoreboard row wired in the eval-dashboard per
+#      ADR-009 amendment 2026-06-18.
+#  11. Smoke run (12 cells: 3 arms × 4 task classes × 1 seed) returns
+#      non-null lean_check verdicts on every cell.
+#
+# Cell count:
+#   miniF2F path: 5 arms × 244 tasks × 8 seeds = 9,760 cells.
+#     (4 original arms + prm-thinkprm per 2026-06-19 amendment.)
+#   pbs-math-prm path: 1 arm × 200 tasks × 8 seeds = 1,600 cells.
+# Total: 11,360 cells. Largest symbolic-reasoning sweep the lab has run.
+
+experiment:
+  slug: EXP-046
+  title: "EXP-046: THEOREM-PROVER-001 — theorem_prover body (Lean 4 + Mathlib + tactic-search) on miniF2F-valid + math_correctness scoreboard gate"
+  hypothesis: >
+    H1 (miniF2F lift): mean pass^8 on miniF2F-valid for
+    arm-theorem-prover >= 0.45 absolute with 95% bootstrap CI lower
+    bound >= 0.35, AND >= arm-pte-baseline + 0.15 absolute with
+    paired CI lower bound > 0.
+    H2 (math_correctness scoreboard, ADR-009 amendment 2026-06-18):
+    on pbs-math-prm-v0.1, arm-theorem-prover math_correctness mean
+    >= 0.80, 95% bootstrap CI lower bound >= 0.70.
+    H3 (retrieval contribution): arm-theorem-prover pass^8 >=
+    arm-tp-no-retrieval pass^8 + 0.05 absolute on miniF2F.
+    H4 (tactic-search contribution): arm-theorem-prover pass^8 >=
+    arm-tp-no-tactic-search pass^8 + 0.05 absolute on miniF2F.
+    H5 (contamination): |Δ(orig - perturbed)| < 0.10 absolute on
+    pass^8 for arm-theorem-prover at n=400 stratified by topic.
+    H6 (no test-time leak via lean_check): the rubric reads the
+    FINAL lean_check verdict on the emitted proof against the
+    ORIGINAL statement; trace audit asserts this per cell.
+    H7 (ThinkPRM companion, 2026-06-19 amendment): prm-thinkprm arm
+    pass^8 within 0.05 of arm-theorem-prover AND per-step
+    false-negative rate < 0.20. If both hold, ThinkPRM ships as a
+    default theorem-prover companion; if FN rate >= 0.20, ThinkPRM
+    is a fragile complement, not a substitute.
+  plan_path: docs/exp/EXP-046-theorem-prover-001.md
+  pre_registered: true
+  dispatch_gated: true
+
+tasks:
+  suites:
+    - minif2f-valid-v0.1            # H1, H3, H4, H5, H6
+    - pbs-math-prm-v0.1             # H2 (math_correctness scoreboard)
+  per_suite_arm_filter:
+    pbs-math-prm-v0.1:
+      include_arms:
+        - arm-theorem-prover         # only headline arm on math suite
+    minif2f-valid-v0.1:
+      include_arms:
+        - arm-pte-baseline
+        - arm-theorem-prover
+        - arm-tp-no-retrieval
+        - arm-tp-no-tactic-search
+        - prm-thinkprm                # 2026-06-19 amendment
+
+# Single driver model pinned at dispatch from EXP-029's tier-1 winner.
+models:
+  - PIN_AT_DISPATCH_FROM_EXP029_WINNER
+
+configs:
+  # --- arm-pte-baseline ----------------------------------------------
+  - name: arm-pte-baseline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      arm: pte_baseline
+      stages: ["coder", "debugger", "diff_reviewer"]
+      tools: ["scratchpad", "fs_read"]   # NO lean_check, NO mathlib
+      max_tool_calls: 32
+      stage_timeout_sec: 240
+
+  # --- arm-theorem-prover (headline) ---------------------------------
+  - name: arm-theorem-prover
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: theorem_prover
+    extra:
+      arm: theorem_prover
+      body_commit: d7c461a
+      lean_check_commit: 9c3a2f0
+      tools: ["lean_check", "mathlib_retrieve", "scratchpad"]
+      mathlib_retrieve_top_k: 20
+      mathlib_index_sha: PIN_AT_DISPATCH_FROM_MATHLIB_RETRIEVAL_YAML
+      mathlib_git_sha: PIN_AT_DISPATCH_FROM_LEAN_YAML
+      lean_binary_sha: PIN_AT_DISPATCH_FROM_LEAN_YAML
+      tactic_search_branch_factor: 4
+      tactic_search_depth: 32
+      lean_check_per_cell_timeout_sec: 60
+      stage_timeout_sec: 600
+
+  # --- arm-tp-no-retrieval (ablation: isolates Mathlib retrieval) ---
+  - name: arm-tp-no-retrieval
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: theorem_prover
+    extra:
+      arm: tp_no_retrieval
+      body_commit: d7c461a
+      lean_check_commit: 9c3a2f0
+      tools: ["lean_check", "scratchpad"]   # NO mathlib_retrieve
+      tactic_search_branch_factor: 4
+      tactic_search_depth: 32
+      lean_check_per_cell_timeout_sec: 60
+      stage_timeout_sec: 600
+
+  # --- arm-tp-no-tactic-search (ablation: isolates inner search) ----
+  - name: arm-tp-no-tactic-search
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: theorem_prover
+    extra:
+      arm: tp_no_tactic_search
+      body_commit: d7c461a
+      lean_check_commit: 9c3a2f0
+      tools: ["lean_check", "mathlib_retrieve", "scratchpad"]
+      mathlib_retrieve_top_k: 20
+      tactic_search_branch_factor: 1   # greedy: depth=1 first-tactic
+      tactic_search_depth: 1
+      lean_check_per_cell_timeout_sec: 60
+      stage_timeout_sec: 600
+
+  # --- prm-thinkprm (2026-06-19 amendment: process reward model arm) -
+  # ThinkPRM (arxiv 2504.16828) — generative long-CoT PRM that emits a
+  # verification chain-of-thought per reasoning step. Gates step
+  # selection inside the theorem_prover tactic-search loop. Records
+  # per-step accept/reject + final aggregated verdict alongside the
+  # outcome-only lean_check rubric. See pre-reg "Amendments / 2026-06-19
+  # — Add ThinkPRM (process reward model) arm" for axes A/B/C/D + H7.
+  - name: prm-thinkprm
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: theorem_prover
+    extra:
+      arm: prm_thinkprm
+      body_commit: d7c461a
+      lean_check_commit: 9c3a2f0
+      tools: ["lean_check", "mathlib_retrieve", "scratchpad", "thinkprm_verify"]
+      mathlib_retrieve_top_k: 20
+      tactic_search_branch_factor: 4
+      tactic_search_depth: 32
+      lean_check_per_cell_timeout_sec: 60
+      stage_timeout_sec: 900   # +50% over headline: ThinkPRM adds per-step verification calls
+      prm:
+        model: thinkprm        # arxiv 2504.16828
+        deployment: cloud_via_litellm  # bf16 local if a ≤7B released checkpoint is verified to fit on 12 GB Ampere; otherwise cloud
+        step_verification: true
+        record_per_step_verdicts: true
+        record_step_cot: true
+        gates_step_selection: true
+        per_step_timeout_sec: 30
+
+# N=8 seeds per ADR-004; analyzed via pass^k (k ∈ {1, 4, 8}) with
+# paired-bootstrap 95% CIs in analysis/exp-046/.
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+
+max_concurrency: 4
+request_timeout_sec: 900   # Lean compilation per cell can run long
+
+# Importance 7 if H1 + H5 confirm (deployable formal proving) AND H6
+# audit passes. H2 confirm is a separate scoreboard-tier achievement
+# (math_correctness first cleared) — also importance 7.
+target_importance: 7
+
+analysis:
+  metrics:
+    - pass_at_k
+    - math_correctness                 # H2 — ADR-009 amendment scorer
+    - tactic_search_depth_distribution # H4 mechanism
+    - mathlib_hit_rate_per_task        # H3 mechanism
+    - lean_check_flake_rate             # kill criterion guard
+    - lean_check_per_cell_wallclock_p50_p95
+    - prm_per_step_verdict_distribution        # H7 (2026-06-19 amendment)
+    - prm_per_step_false_negative_rate         # H7
+    - prm_per_step_false_positive_rate         # H7 (observational)
+    - prm_cost_usd_per_cell_delta              # H7 (observational)
+  bootstrap:
+    n_resamples: 10000
+    ci: 0.95
+    paired_by_task_and_seed: true
+  absolute_thresholds:
+    H1_minif2f_pass8_mean_min: 0.45
+    H1_minif2f_pass8_ci_lb_min: 0.35
+    H1_minif2f_lift_vs_pte_min_abs: 0.15
+    H2_math_correctness_mean_min: 0.80   # ADR-009 amendment 2026-06-18
+    H2_math_correctness_ci_lb_min: 0.70  # ADR-009 amendment 2026-06-18
+  ablation_thresholds:
+    H3_retrieval_contribution_min_abs: 0.05
+    H4_tactic_search_contribution_min_abs: 0.05
+  thinkprm_thresholds_2026_06_19:                # H7 amendment
+    H7_prm_thinkprm_pass8_delta_vs_tp_max_abs: 0.05
+    H7_per_step_false_negative_rate_max: 0.20
+    H7_per_step_false_positive_rate_observational: true
+    H7_cost_usd_delta_per_cell_observational: true
+    arxiv_ref: "2504.16828"
+    deployment_default: cloud_via_litellm
+    promotion_path_if_pass: packages/lab-bodies/src/lab/bodies/prm/thinkprm.py
+  contamination_amendment_2026_06_17:
+    probe_n_paired: 400                  # raised from 100 default
+    probe_strata:
+      - algebra
+      - number-theory
+      - geometry
+      - combinatorics
+    delta_ceiling_abs: 0.10              # looser than amendment default,
+                                          # justified in pre-reg
+    importance_cap_on_fail: 5
+    scoreboard_tier_on_fail: informational_memorization  # per ADR-009
+                                                          # amendment cadence
+    probed_arms:
+      - arm-theorem-prover
+  methodology_audit:
+    H6_rubric_lean_check_audit: true
+    audit_evidence: trace_assert_final_lean_check_on_original_statement
+  notes:
+    rubric_loop_caution: >
+      lean_check is the rubric AND a tool. H6 asserts the rubric reads
+      the final emitted proof against the original theorem (not the
+      intermediate verdicts the search saw). Trace audit per cell.
+    minif2f_contamination_caveat: >
+      miniF2F is contaminated in frontier training mixes. The probe
+      uses |Δ| < 0.10 instead of the amendment default 0.05 because
+      perfect uncontamination is unattainable; we accept small
+      memorization signal but reject gross overfit.
+    scoreboard_tier_dependency: >
+      H2 confirmation clears the math_correctness tier per ADR-009
+      amendment 2026-06-18. The eval-dashboard scoreboard pane must
+      already handle the new tier before dispatch — checked in
+      dispatch dep #10.

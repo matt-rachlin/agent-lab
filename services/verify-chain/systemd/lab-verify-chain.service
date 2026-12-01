@@ -1,0 +1,11 @@
+[Unit]
+Description=Lab audit-chain integrity check (audit DATA-2) — verify_chain on trust_transitions + agent_action_log, ntfy on post-epoch break
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/data/lab/code/.env
+ExecStart=/data/lab/code/services/verify-chain/verify_chain_check.sh
+StandardOutput=journal
+StandardError=journal

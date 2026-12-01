@@ -1,0 +1,24 @@
+# EXP-013-R1 FT arm — single-model split of ft-eval-bfcl-n8.yaml.
+# Shares the same experiment.slug as -base.yaml. See companion file for the
+# rationale.
+experiment:
+  slug: FT-EVAL-BFCL-001-N8
+  title: "EXP-013 R1 BFCL N=8 confirmation: Qwen3-4B base vs ft-toolcall (FT arm)"
+  hypothesis: "H1 confirmation at N=8: ft >= base + 5pp on bfcl_ast_match overall with bootstrap CI not crossing zero."
+tasks:
+  suite: bfcl-v3-ast
+models:
+  - qwen3-4b-ft-toolcall-q4-latest
+configs:
+  - name: greedy-1024
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 1024
+    scaffold: single_turn
+model_defaults:
+  qwen3-4b-ft-toolcall-q4-latest:
+    extra:
+      think: false
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 4
+request_timeout_sec: 600

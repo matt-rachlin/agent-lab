@@ -1,0 +1,32 @@
+# F5-TTS — flow-matching TTS, the diffusion complement to the lab's XTTS-v2.
+# Grounding: audio-generation.md — "F5-TTS | Flow-matching DiT | ~500 M |
+# 2-3 GB (fp16) | 5-15 s clone ref | 24 kHz | code MIT / weights CC-BY-NC
+# (Emilia data) | Rivals ElevenLabs on clone fidelity ... Best drop-in
+# diffusion TTS for 12 GB." Plan §1.3 ADOPT-NOW (research/internal only per
+# plan §1.3 explicitly), §3 "Audio | ... F5-TTS + Chatterbox | fp16 | 12 GB |
+# 5". ADR-074 names F5-TTS directly as one of the internal_only=true models
+# (alongside Flux-dev, Sana) requiring intent=internal.
+#
+# License verification (2026-07-15, direct HF check): cardData license:
+# cc-by-nc-4.0 on SWivid/F5-TTS (the code is MIT, but the WEIGHTS — trained on
+# the Emilia dataset — are CC-BY-NC-4.0, matching the survey's "weights
+# CC-BY-NC" note precisely). commercial_ok: false, internal_only: true.
+id: f5-tts
+family: f5-tts
+modality: audio
+params: 500M
+quant: fp16
+path: SWivid/F5-TTS
+vram_class: fp16-3gb
+license_id: CC-BY-NC-4.0
+commercial_ok: false
+revenue_or_mau_gate: null
+output_rights: non-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: true

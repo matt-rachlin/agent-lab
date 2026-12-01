@@ -1,0 +1,103 @@
+# EXP-030 v3 — verifier prompt edit, "flag don't strip" (F-027).
+#
+# F-027 (raw): COMP-CLOUD-WINNERS-001 (v1) REFUTED H1 in the wrong
+# direction — pipeline 0.0% vs single-agent 5.5% on research_grounded.
+# Attribution rule `verifier_stripped_all_citations` fired on 118/128
+# (92%) of pipeline failures. The verifier was over-correcting: stripping
+# uncited claims + unquoteable URLs, leaving an answer the rubric judge
+# scored 0.
+#
+# COMP-CLOUD-WINNERS-002 (existing v2 sweep — already dispatched, done)
+# tested the orthogonal "researcher stage budget too low at
+# max_tool_calls=16" hypothesis (raised to 60, stage_timeout 240). It
+# did NOT alter the verifier prompt and therefore could not address the
+# F-027 finding. The v2 slug COMP-CLOUD-WINNERS-002 is taken; this v3
+# sweep dispatches under COMP-CLOUD-WINNERS-003.
+#
+# v3 changes (relative to v2):
+#   1. Verifier body's _SYSTEM prompt rewritten to "flag, don't strip":
+#      MUST preserve every researcher citation; MUST preserve the
+#      researcher's answer text; only allowed edits are appending a
+#      "Verification note:" paragraph and per-URL "[unverified]"
+#      annotations. Graded on deviation_signals quality, NOT on
+#      removals. See packages/lab-bodies/src/lab/bodies/verifier/verifier.py
+#      (2026-06-17 commit).
+#   2. Body-level enforcement: `_verified_citations` is now the UNION of
+#      researcher.citations and verifier-quote-ok URLs — preservation is
+#      a body invariant, not just a prompt-following bet. New unit test
+#      `test_verify_preserves_every_researcher_citation_under_v2_prompt`
+#      asserts the contract end-to-end.
+#
+# v2's matched-budget settings (max_tool_calls=60, stage_timeout=240,
+# single-agent max_turns=60) are retained — they remain a correct fix
+# and v3 isolates the prompt-edit effect from the budget effect by
+# holding budgets constant.
+#
+# Cells: 16 tasks × 8 seeds × 2 arms = 256, same as v1/v2 for direct
+# comparison. Single model `minimax-m3-cloud` per F-026 v3 cap-scan
+# winner. Tier-1 actor `bakeoff-tier1`.
+
+experiment:
+  slug: COMP-CLOUD-WINNERS-003
+  title: "EXP-030 v3 — researcher+verifier (flag-don't-strip prompt) vs single-agent"
+  hypothesis: >
+    H1: Arm A (pipeline, v3 verifier) mean_research > Arm B (single-agent)
+    mean_research, paired-bootstrap CI excludes 0. v1 REFUTED this (0.0
+    vs 0.063); v3 predicts the verifier-prompt edit flips the verdict.
+    H2: Arm A verified_citations is a SUPERSET of researcher.citations
+    on 100% of pipeline cells (now a body-level invariant per
+    `_verified_citations` post-hoc construction; passing this is a
+    correctness check on the harness, not a model behavior).
+    H3: per-cell cost <= $0.10 even with two LLM calls per cell.
+    H4: pipeline `llm_judge_quality` mean > single-agent v1's 0.281.
+    Predicted: with the verifier no longer scrubbing the answer, the
+    quality judge sees a grounded answer + flag annotations and scores
+    above 0.281.
+    H5: zero ADR-026 spend-cap violations.
+
+tasks:
+  suite: pbs-comp-research-v0.1
+  slugs:
+    - research-history-gpt2-staged-release
+    - research-history-imagenet-2012
+    - research-history-rlhf-papers
+    - research-history-transformer-paper
+    - research-mlevalh-bfcl-versions
+    - research-mlevalh-contamination-cf
+    - research-mlevalh-oren-shuffle
+    - research-mlevalh-passk-definition
+    - research-stat-bootstrap-resample
+    - research-stat-mann-whitney-u
+    - research-stat-mcnemar-test
+    - research-stat-wilson-interval
+    - research-systems-flashattn-versions
+    - research-systems-quantization-awq-gptq
+    - research-systems-radixattention
+    - research-systems-vllm-vs-tgi
+
+models:
+  - minimax-m3-cloud
+
+configs:
+  - name: arm-pipeline
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: composition_pipeline
+    extra:
+      stages: ["researcher", "verifier"]
+      max_tool_calls: 60       # match v2 / cap-scan winner
+      verifier_max_tool_calls: 8
+      stage_timeout_sec: 240   # match v2
+  - name: arm-single-agent
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+    extra:
+      max_turns: 60
+      tool_budget: 16
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 3
+request_timeout_sec: 300

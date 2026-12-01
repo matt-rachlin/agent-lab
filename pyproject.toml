@@ -1,0 +1,311 @@
+[project]
+name = "lab"
+version = "0.0.1"
+description = "Solo AI/ML research lab — agentic workflow comparison infrastructure."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Matt Rachlin", email = "226089523+matt-rachlin@users.noreply.github.com" }]
+
+dependencies = [
+    # Phase 15.1 + P3.A1: workspace members. Each lives under packages/lab-*/src/lab/<name>
+    # and contributes to the `lab.*` PEP 420 namespace package.
+    "lab-core",
+    "lab-platform",
+    "lab-bodies",
+    "lab-rag",
+    "lab-agent",
+    "lab-eval",
+    "lab-inspect",
+    "lab-sweep",
+    "lab-observability",
+    "lab-cli",
+    "lab-interp",
+    "lab-crew",
+    "lab-council",
+    "lab-heddle",
+    "lab-diffusion",
+    "lab-vision",
+    # Core
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    # Configuration
+    "hydra-core>=1.3.2",
+    "omegaconf>=2.3.0",
+    # Data stores
+    "psycopg[binary,pool]>=3.2.0",
+    "duckdb>=1.1.0",
+    "redis>=5.1.0",                   # valkey speaks redis protocol
+    "boto3>=1.35.0",                  # for MinIO via S3 API
+    "minio>=7.2.0",
+    # Inference + models.
+    # Upper bounds added by 2026-06-15 audit P3.4 to guard against
+    # silent semantic breaks on minor bumps (litellm/mlflow/inspect-ai have
+    # histories of this). uv.lock pins exact versions for day-to-day reruns;
+    # the upper bounds bite only on `uv lock --upgrade`.
+    "ollama>=0.4.0,<0.6",
+    "litellm>=1.50.0,<1.80",
+    "httpx>=0.27.0",
+    # Experiment tracking
+    "mlflow>=2.18.0,<3",
+    # Eval + science
+    "scipy>=1.14.0",
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    # Utilities
+    "anyio>=4.6.0",
+    "python-dotenv>=1.0.0",
+    "tenacity>=9.0.0",
+    "inspect-ai>=0.3.226,<0.4",
+    "mcp>=1.27.1",
+    # RAG (vendored from kb-builder; Phase 6h-a)
+    "lancedb>=0.18.0,<0.20",
+    "pyarrow>=18.1.0",
+    "trafilatura>=2.0.0",
+    "selectolax>=0.3.27",
+    "markdown-it-py>=3.0.0",
+    "mdit-py-plugins>=0.4.2",
+    "pymupdf>=1.25.1",
+    "rank-bm25>=0.2.2",
+    "tiktoken>=0.8.0",
+    "python-ulid>=3.0.0",
+    "platformdirs>=4.3.6",
+    "ruamel.yaml>=0.18.0",
+    # Phase 16 observability runtime: structured logging + OTel tracing.
+    # structlog gives us JSON-mode logs joinable with Prometheus / Tempo;
+    # the OTLP gRPC exporter ships spans to the Tempo service in
+    # /data/lab/services/compose.yml.
+    "structlog>=24.4.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "fakeredis>=2.23.0",
+    "types-jsonschema>=4.20.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "pytest-socket>=0.8.0",
+    "pytest-xdist>=3.8.0",
+    "hypothesis>=6.115.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+    "pyright>=1.1.400",
+    "import-linter>=2.1",
+    "types-redis",
+    "types-protobuf",
+    "types-PyYAML",
+]
+docs = [
+    "mkdocs-material>=9.5.0",
+    "mkdocs-mermaid2-plugin>=1.2.0",
+    "mkdocs-awesome-pages-plugin>=2.9",
+    "mkdocs-git-revision-date-localized-plugin>=1.2",
+]
+notebook = [
+    "marimo>=0.9.0",
+    "matplotlib>=3.9.0",
+    "altair>=5.4.0",
+]
+rag = [
+    # Phase 7 cross-encoder reranker (host-side: integration tests + ad-hoc
+    # `lab rag` invocations + the rerank_server systemd unit). Sandbox cells
+    # no longer carry sentence-transformers/torch — they call the host
+    # rerank server over HTTP (see lab.rag.rerank_client). This stays an
+    # opt-in extra to keep the base venv lean.
+    "sentence-transformers>=3.0,<4",
+    # Phase 7.1 host-side rerank HTTP service. FastAPI + uvicorn are
+    # transitively pulled in via mcp today, but we pin them explicitly
+    # here so `uv sync -E rag` is self-contained for the systemd unit.
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+dash = [
+    # Phase 15.3: streamlit eval dashboard (apps/eval-dashboard/).
+    # Opt-in so the base venv stays lean. Install with `uv sync -E dash`.
+    "streamlit>=1.40",
+    "streamlit-agraph>=0.0.45",
+    "plotly>=5.24",
+]
+prompt-opt = [
+    # Phase 3 EXP-043 (DSPy MIPRO compilation of verifier v4). Workspace-extra
+    # path (per 2026-06-18 plan Q&A answer Q4=a) so bodies can reach DSPy at
+    # runtime, not just per-EXP sidecar. Install with `uv sync -E prompt-opt`.
+    # EXP-065f/2026-07-05: dspy's default MIPROv2 optimizer imports optuna
+    # lazily and raises ImportError without it — dspy-ai's own `optuna`
+    # extra pin.
+    "dspy-ai[optuna]>=2.5",
+]
+guardrails = [
+    # ADR-027 (2026-07-08 amendment) policy layer. NeMo Guardrails (Apache-2.0)
+    # hosts the shipped Llama-Guard classifier as a rail backend and adds the
+    # declarative retrieval/execution rails a bare classifier cannot express —
+    # in particular the prompt-injection-via-tool-result execution rail. Kept an
+    # opt-in extra because it pulls onnxruntime + fastembed (~15 transitive pkgs)
+    # that would bloat every base install and container. The adapter
+    # (lab.platform.guardrails) is import-guarded and soft-degrades to a direct
+    # classifier+heuristic composition when this extra is absent — same fail-soft
+    # philosophy as lab.platform.guard's 404 path — so the base venv stays lean
+    # and callers are unaffected. Install with `uv sync -E guardrails` (or a
+    # dedicated sidecar venv for the live Colang rails).
+    "nemoguardrails>=0.23,<0.24",
+]
+merge = [
+    # Phase 3 EXP-039 (DARE-TIES merge of EXP-037 DoRA-SFT + EXP-049 GRPO
+    # checkpoints). mergekit pulls torch transitively AND pins
+    # `pydantic>=2.10.6,<2.11` (mergekit 0.1.4), which conflicts with
+    # the base venv's `inspect-ai>=0.3.226` (requires `pydantic>=2.13`).
+    # The extra therefore cannot be merged into the base lockfile.
+    # Install pattern: spin a dedicated sidecar venv on the gpuw worker
+    # that runs the merge:
+    #     uv venv .venv-merge --python 3.12
+    #     uv pip install --python .venv-merge mergekit
+    # The `lab.bodies.merge` body soft-degrades when mergekit isn't
+    # importable in the active venv, so the base venv keeps building.
+    # Listed here as documentation of the merge runtime requirement.
+    "mergekit>=0.1",
+]
+
+[project.scripts]
+lab = "lab.cli:app"
+
+# Phase 15.1: uv workspace declaration. Members live under packages/lab-*.
+[tool.uv.workspace]
+members = ["packages/lab-*"]
+
+# EXP-039 followup (2026-06-18): mergekit 0.1.4 pins
+# `pydantic>=2.10.6,<2.11` even though it runs cleanly under pydantic
+# 2.13 (verified on the gpuw worker). The base venv already requires
+# pydantic >=2.13 transitively via inspect-ai>=0.3.226. Override the
+# pydantic constraint to <3 so `uv lock` can resolve the workspace
+# with the `merge` extra registered. The override only ever loosens
+# the bound (>=2.13 vs >=2.10.6,<2.11), and runtime correctness is
+# covered by tests/unit/test_merge_body.py + EXP-039 dispatch logs.
+[tool.uv]
+override-dependencies = [
+    "pydantic>=2.13,<3",
+]
+
+
+[tool.uv.sources]
+lab-core = { workspace = true }
+lab-platform = { workspace = true }
+lab-bodies = { workspace = true }
+lab-rag = { workspace = true }
+lab-agent = { workspace = true }
+lab-eval = { workspace = true }
+lab-inspect = { workspace = true }
+lab-sweep = { workspace = true }
+lab-observability = { workspace = true }
+lab-cli = { workspace = true }
+lab-interp = { workspace = true }
+lab-crew = { workspace = true }
+lab-council = { workspace = true }
+lab-heddle = { workspace = true }
+lab-diffusion = { workspace = true }
+lab-vision = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Phase 15.1: root `lab` distribution is an umbrella that just pulls in the
+# workspace members; the source for the `lab.*` namespace lives in those.
+# Ship an empty top-level marker so hatchling has something to package; the
+# real lab.* modules come from the workspace packages.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+only-include = ["pyproject.toml"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+# P3.12 (2026-06-15 audit): default-exclude integration tests from
+# `uv run pytest` so unit runs stay portable (no /data/lab vendor data
+# or live services required). Opt in via `just test-integration`.
+addopts = ["-ra", "--strict-config", "--strict-markers", "-m", "not integration"]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+# Archived tests (retired bodies/scripts, kept for git history/reference) —
+# not maintained; several fail on stale monkeypatch string paths post-move.
+norecursedirs = ["_archive"]
+markers = [
+    "integration: requires live Postgres/Valkey/MinIO/Ollama",
+    "slow: tests that take >2s",
+    "requires_gpu_idle: needs the GPU lease free (skip when EXP-* sweep running)",
+]
+
+[tool.pyright]
+# Phase 13.8 + follow-up: 2nd-opinion type checker alongside mypy --strict.
+# "standard" mode produced 5 real errors at Phase 13.8 ship (mypy's
+# pydantic plugin / per-module ignore_missing_imports hid them); those
+# are now fixed and pyright is part of `just check`. "strict" balloons to
+# ~500 due to Unknown propagation through pydantic and untyped 3rd-party
+# packages — not worth it for a 2nd opinion.
+include = ["packages"]
+# _birefnet_arch.py is third-party modeling code vendored verbatim at a pinned
+# Hub revision (MIT); it carries its own file-level suppressions but is excluded
+# from the 2nd-opinion type checker like other non-first-party vendored code.
+exclude = ["**/__pycache__", "**/.venv", "**/_archive/**", "**/loaders/_birefnet_arch.py"]
+# Phase 15.1: lab is a PEP 420 namespace split across 8 workspace
+# packages. extraPaths lets pyright resolve `from lab.X` imports from
+# any of them.
+extraPaths = [
+    "packages/lab-core/src",
+    "packages/lab-platform/src",
+    "packages/lab-bodies/src",
+    "packages/lab-rag/src",
+    "packages/lab-agent/src",
+    "packages/lab-eval/src",
+    "packages/lab-inspect/src",
+    "packages/lab-sweep/src",
+    "packages/lab-observability/src",
+    "packages/lab-cli/src",
+    "packages/lab-interp/src",
+    # lab-council (PR #4) is a workspace member like the others but was
+    # omitted here on merge, so pyright couldn't resolve `lab.council.*`
+    # in its test files (36 reportMissingImports). It resolves cleanly.
+    "packages/lab-council/src",
+    "packages/lab-crew/src",
+    "packages/lab-heddle/src",
+    "packages/lab-diffusion/src",
+    "packages/lab-vision/src",
+]
+typeCheckingMode = "standard"
+reportMissingImports = "error"
+reportMissingTypeStubs = "none"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.coverage.run]
+# Phase 15.1 + P3.A1: lab is now split across packages/lab-*/src/lab.
+source = [
+    "packages/lab-core/src/lab",
+    "packages/lab-platform/src/lab",
+    "packages/lab-bodies/src/lab",
+    "packages/lab-rag/src/lab",
+    "packages/lab-agent/src/lab",
+    "packages/lab-eval/src/lab",
+    "packages/lab-inspect/src/lab",
+    "packages/lab-sweep/src/lab",
+    "packages/lab-observability/src/lab",
+    "packages/lab-cli/src/lab",
+    "packages/lab-interp/src/lab",
+    "packages/lab-diffusion/src/lab",
+    "packages/lab-vision/src/lab",
+]
+branch = true
+omit = ["*/tests/*", "*/loaders/_birefnet_arch.py"]  # vendored BiRefNet arch (2878 LoC, GPU-only; pyright-excluded too)
+
+[tool.coverage.report]
+precision = 1
+show_missing = true
+exclude_lines = ["pragma: no cover", "raise NotImplementedError", "if TYPE_CHECKING:"]
+
+[dependency-groups]
+dev = []

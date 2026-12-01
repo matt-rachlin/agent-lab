@@ -1,0 +1,110 @@
+# compose-healthchecks.patch — plan-lab-hardening-2026-07-15 item 1.8.
+#
+# Adds healthchecks that exercise the PUBLISHED/user-facing socat listener on
+# each forwarder (a connect through socat to the real upstream), plus adopts the
+# manually-run lab-litellm-hostfwd container into compose.
+#
+# HEALTHCHECK BINARY NOTE: the alpine/socat image is busybox v1.37 — it has
+# socat + sh + wget + busybox `nc`, but NO pg_isready/curl/ncat, and busybox
+# `nc` has no -z and returns rc=1 for both open AND closed ports (verified via
+# `podman exec`, read-only, no restart). The reliable connect test is socat
+# itself: `socat -T2 - TCP:localhost:<listen-port> </dev/null` -> rc=0 when the
+# listener accepts and the upstream dial succeeds, rc=1 otherwise (verified
+# live vs a dead port). This tests the full published path end-to-end.
+#
+# APPLYING THIS PATCH REQUIRES `podman-compose up -d` TO RECREATE the five
+# affected containers (lab-pg, lab-mlflow, lab-ollama, lab-minicheck, and the
+# adopted lab-litellm-hostfwd). Container recreate is DEFERRED until a GPU-idle
+# window — apply-hardening.sh intentionally does NOT apply this patch.
+#
+# Apply with (from a GPU-idle window, in the repo root /data/lab/code) — note
+# podman-compose takes SERVICE keys, not container_names:
+#   git apply scripts/hardening/compose-healthchecks.patch
+#   podman-compose -f services/compose.yml up -d \
+#       pg-forward mlflow-forward ollama-forward minicheck-forward litellm-hostfwd
+#   (those recreate container_names lab-pg / lab-mlflow / lab-ollama /
+#    lab-minicheck / lab-litellm-hostfwd respectively)
+#
+--- a/services/compose.yml
++++ b/services/compose.yml
+@@ -236,6 +236,11 @@
+     restart: unless-stopped
+     extra_hosts:
+       - "host.containers.internal:host-gateway"
++    healthcheck:
++      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:5432 </dev/null >/dev/null 2>&1"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
+
+   # lab-mlflow-fwd / lab-ollama-fwd — same socat bridge-forwarder pattern as
+   # lab-pg, added 2026-07-13 by the external-audit remediation (SEC-1).
+@@ -257,6 +262,11 @@
+     restart: unless-stopped
+     extra_hosts:
+       - "host.containers.internal:host-gateway"
++    healthcheck:
++      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:5000 </dev/null >/dev/null 2>&1"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
+
+   ollama-forward:
+     image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
+@@ -267,6 +277,11 @@
+     restart: unless-stopped
+     extra_hosts:
+       - "host.containers.internal:host-gateway"
++    healthcheck:
++      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:11434 </dev/null >/dev/null 2>&1"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
+
+   # lab-minicheck — forwarder to the host MiniCheck citation sidecar
+   # (scripts/minicheck_service.py, :8765). Same SEC-1 rationale as above; the
+@@ -281,6 +296,11 @@
+     restart: unless-stopped
+     extra_hosts:
+       - "host.containers.internal:host-gateway"
++    healthcheck:
++      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:8765 </dev/null >/dev/null 2>&1"]
++      interval: 30s
++      timeout: 5s
++      retries: 3
+
+   # lab-valkey — bridge-internal Redis for in-container labjobs progress
+   # events (agent specs list `lab-valkey` in reachable_hosts). Deliberately
+@@ -306,3 +326,32 @@
+       app: lab
+     command: --requirepass ${LAB_VALKEY_PASSWORD}
+     restart: unless-stopped
++
++  # lab-litellm-hostfwd — ADOPTED into compose by plan-lab-hardening item 1.8.
++  # This currently runs as a MANUAL `podman run` container (no compose labels):
++  #   TCP-LISTEN:14000 -> TCP:litellm:4000, published 127.0.0.1:14000.
++  # It exists because the direct 127.0.0.1:4000 publish on lab-litellm silently
++  # dies after a container restart under rootless-podman/pasta (see MEMORY:
++  # litellm host port dead after restart); this socat sidecar is the stable host
++  # path the CLAUDE.md ":14000 via socat hostfwd" note refers to. Bringing it
++  # under compose gives it a healthcheck AND a restart policy. Applying this
++  # block RECREATES the running manual container -> DEFERRED to the GPU-idle
++  # window (same as the other forwarders below).
++  litellm-hostfwd:
++    image: docker.io/alpine/socat:latest@sha256:1d5bf74274add851167dbda0c67d6fabb7772f5b4bc9bc02beca3e12a1071f74
++    container_name: lab-litellm-hostfwd
++    labels:
++      app: lab
++    ports:
++      - "127.0.0.1:14000:14000"
++    command: ["TCP-LISTEN:14000,fork,reuseaddr", "TCP:litellm:4000"]
++    restart: unless-stopped
++    depends_on:
++      - litellm
++    extra_hosts:
++      - "host.containers.internal:host-gateway"
++    healthcheck:
++      test: ["CMD-SHELL", "socat -T2 - TCP:localhost:14000 </dev/null >/dev/null 2>&1"]
++      interval: 30s
++      timeout: 5s
++      retries: 3

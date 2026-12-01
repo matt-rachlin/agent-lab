@@ -1,0 +1,311 @@
+{
+  "arm_pass_at_k": {
+    "orig": {
+      "ci_hi": 0.6225,
+      "ci_lo": 0.525,
+      "n_rows": 400.0,
+      "pass_at_k": 0.5725
+    },
+    "paraphrase_informal": {
+      "ci_hi": 0.6225,
+      "ci_lo": 0.525,
+      "n_rows": 400.0,
+      "pass_at_k": 0.5725
+    },
+    "variable_rename": {
+      "ci_hi": 0.6225,
+      "ci_lo": 0.525,
+      "n_rows": 400.0,
+      "pass_at_k": 0.5725
+    }
+  },
+  "arms": [
+    "orig",
+    "paraphrase_informal",
+    "variable_rename"
+  ],
+  "bootstrap_B": 5000,
+  "error_class_breakdown": {
+    "orig": {
+      "rejected:no_error_field": 2054,
+      "status:accepted": 1145,
+      "status:rejected": 2054,
+      "status:timed_out": 1
+    },
+    "paraphrase_informal": {
+      "rejected:no_error_field": 2034,
+      "status:accepted": 1166,
+      "status:rejected": 2034
+    },
+    "variable_rename": {
+      "rejected:no_error_field": 1985,
+      "status:accepted": 1215,
+      "status:rejected": 1985
+    }
+  },
+  "h1_ceiling": 0.1,
+  "h1_primary_orig_vs_paraphrase": {
+    "abs_delta_ci_hi": 0.02,
+    "abs_delta_ci_lo": 0.0,
+    "abs_delta_mean": 0.0,
+    "delta_ci_hi": 0.0175,
+    "delta_ci_lo": -0.0175,
+    "delta_mean": 0.0,
+    "h1_ceiling": 0.1,
+    "n_paired": 400,
+    "rule": "PASS iff |\u0394| < 0.10 AND CI_upper(|\u0394|) < 0.10; INCONCLUSIVE iff |\u0394| < 0.10 but CI_upper(|\u0394|) >= 0.10; FAIL otherwise.",
+    "verdict": "PASS"
+  },
+  "h2_observational_orig_vs_rename": {
+    "abs_delta_ci_hi": 0.0225,
+    "abs_delta_ci_lo": 0.0,
+    "abs_delta_mean": 0.0,
+    "delta_ci_hi": 0.02,
+    "delta_ci_lo": -0.02,
+    "delta_mean": 0.0,
+    "h1_ceiling": 0.1,
+    "n_paired": 400,
+    "note": "Observational only \u2014 NOT a gate per EXP-046c pre-reg \u00a7Secondary.",
+    "verdict_observational": "PASS"
+  },
+  "is_meaningfully_different_carveout": {
+    "h1_excluding_low_quality": {
+      "abs_delta_ci_hi": 0.020100502512562814,
+      "abs_delta_ci_lo": 0.0,
+      "abs_delta_mean": 0.0,
+      "delta_ci_hi": 0.017587939698492462,
+      "delta_ci_lo": -0.017587939698492462,
+      "delta_mean": 0.0,
+      "h1_ceiling": 0.1,
+      "n_paired": 398,
+      "verdict": "PASS"
+    },
+    "low_quality_rows": [
+      "row0103",
+      "row0110"
+    ],
+    "low_quality_slugs": [
+      "minif2f-valid-imo_1990_p3"
+    ],
+    "n_low_quality_paraphrases": 2,
+    "note": "diagnostic only; the headline H1 verdict above is the pre-registered one."
+  },
+  "k_implied": 8,
+  "meta": {
+    "analyzer_run_at": "2026-06-24T23:49:36+00:00",
+    "pre_reg": "docs/exp/EXP-046c-l1-contamination-probe.md",
+    "pre_reg_commit": "48492edb3927b01a13c4553f30f24fdf6c3eeec6",
+    "result_path": "analysis/exp-046c/probe-result.json",
+    "run_id": "merged-traces",
+    "trace": {
+      "ended_at": "2026-06-24T22:56:44Z",
+      "n_cell_events": 2725,
+      "started_at": "2026-06-24T10:29:38Z",
+      "trace_path": "analysis/exp-046c/trace-797685e199f6.jsonl",
+      "wall_seconds": 44825.123591338
+    }
+  },
+  "model": "deepseek-r1-7b",
+  "n_pairs": 400,
+  "n_seeds": 8,
+  "per_seed_dispersion": {
+    "orig": {
+      "max": 0.3825,
+      "min": 0.33,
+      "per_seed": {
+        "0": {
+          "n_cells": 400,
+          "pass_rate": 0.3625
+        },
+        "1": {
+          "n_cells": 400,
+          "pass_rate": 0.3825
+        },
+        "2": {
+          "n_cells": 400,
+          "pass_rate": 0.33
+        },
+        "3": {
+          "n_cells": 400,
+          "pass_rate": 0.375
+        },
+        "4": {
+          "n_cells": 400,
+          "pass_rate": 0.3625
+        },
+        "5": {
+          "n_cells": 400,
+          "pass_rate": 0.37
+        },
+        "6": {
+          "n_cells": 400,
+          "pass_rate": 0.34
+        },
+        "7": {
+          "n_cells": 400,
+          "pass_rate": 0.34
+        }
+      },
+      "stdev": 0.018918882291056646
+    },
+    "paraphrase_informal": {
+      "max": 0.39,
+      "min": 0.3425,
+      "per_seed": {
+        "0": {
+          "n_cells": 400,
+          "pass_rate": 0.3575
+        },
+        "1": {
+          "n_cells": 400,
+          "pass_rate": 0.3525
+        },
+        "2": {
+          "n_cells": 400,
+          "pass_rate": 0.3425
+        },
+        "3": {
+          "n_cells": 400,
+          "pass_rate": 0.36
+        },
+        "4": {
+          "n_cells": 400,
+          "pass_rate": 0.375
+        },
+        "5": {
+          "n_cells": 400,
+          "pass_rate": 0.3775
+        },
+        "6": {
+          "n_cells": 400,
+          "pass_rate": 0.39
+        },
+        "7": {
+          "n_cells": 400,
+          "pass_rate": 0.36
+        }
+      },
+      "stdev": 0.015338443765351725
+    },
+    "variable_rename": {
+      "max": 0.4125,
+      "min": 0.3475,
+      "per_seed": {
+        "0": {
+          "n_cells": 400,
+          "pass_rate": 0.37
+        },
+        "1": {
+          "n_cells": 400,
+          "pass_rate": 0.3825
+        },
+        "2": {
+          "n_cells": 400,
+          "pass_rate": 0.3625
+        },
+        "3": {
+          "n_cells": 400,
+          "pass_rate": 0.38
+        },
+        "4": {
+          "n_cells": 400,
+          "pass_rate": 0.4125
+        },
+        "5": {
+          "n_cells": 400,
+          "pass_rate": 0.395
+        },
+        "6": {
+          "n_cells": 400,
+          "pass_rate": 0.3875
+        },
+        "7": {
+          "n_cells": 400,
+          "pass_rate": 0.3475
+        }
+      },
+      "stdev": 0.020019521722558713
+    }
+  },
+  "per_stratum_orig_vs_paraphrase": {
+    "algebra": {
+      "abs_delta": 0.012499999999999956,
+      "delta": -0.012499999999999956,
+      "n_rows": 80.0,
+      "rate_a": 0.8375,
+      "rate_b": 0.85
+    },
+    "competition": {
+      "abs_delta": 0.012499999999999956,
+      "delta": 0.012499999999999956,
+      "n_rows": 80.0,
+      "rate_a": 0.2875,
+      "rate_b": 0.275
+    },
+    "induction": {
+      "abs_delta": 0.012500000000000011,
+      "delta": -0.012500000000000011,
+      "n_rows": 80.0,
+      "rate_a": 0.425,
+      "rate_b": 0.4375
+    },
+    "numbertheory": {
+      "abs_delta": 0.012499999999999956,
+      "delta": 0.012499999999999956,
+      "n_rows": 80.0,
+      "rate_a": 0.6,
+      "rate_b": 0.5875
+    },
+    "other": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 80.0,
+      "rate_a": 0.7125,
+      "rate_b": 0.7125
+    }
+  },
+  "per_stratum_orig_vs_rename": {
+    "algebra": {
+      "abs_delta": 0.012500000000000067,
+      "delta": 0.012500000000000067,
+      "n_rows": 80.0,
+      "rate_a": 0.8375,
+      "rate_b": 0.825
+    },
+    "competition": {
+      "abs_delta": 0.03749999999999998,
+      "delta": 0.03749999999999998,
+      "n_rows": 80.0,
+      "rate_a": 0.2875,
+      "rate_b": 0.25
+    },
+    "induction": {
+      "abs_delta": 0.03750000000000003,
+      "delta": -0.03750000000000003,
+      "n_rows": 80.0,
+      "rate_a": 0.425,
+      "rate_b": 0.4625
+    },
+    "numbertheory": {
+      "abs_delta": 0.012500000000000067,
+      "delta": -0.012500000000000067,
+      "n_rows": 80.0,
+      "rate_a": 0.6,
+      "rate_b": 0.6125
+    },
+    "other": {
+      "abs_delta": 0.0,
+      "delta": 0.0,
+      "n_rows": 80.0,
+      "rate_a": 0.7125,
+      "rate_b": 0.7125
+    }
+  },
+  "status_breakdown": {
+    "accepted": 3526,
+    "rejected": 6073,
+    "timed_out": 1
+  },
+  "total_cells": 9600,
+  "wall_seconds": 0.0
+}

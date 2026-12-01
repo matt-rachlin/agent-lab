@@ -1,0 +1,116 @@
+Here is the critique, ordered by kill-the-campaign severity.
+
+---
+
+### P0 — Campaign shape is reckless: 60 items in one orchestration window is guaranteed failure
+**Problem:** You are treating a foundation remediation, a red-to-gold certification sprint, and a multi-track greenfield build-out as a single atomic campaign. T0 alone (9 items + 5 user decisions + a split-brain crew registry) is a full sprint. Running T2–T10 concurrently with T0 means building on quicksand; every T0 doc fix or ADR retraction will invalidate in-flight implementation branches.
+
+**Specific risk:** When ADR-015 is retracted in t0.5 and simultaneously flipped by t4.1’s SGLang run, W2 code that assumed the old ADR-015 text will need mechanical rework. You will burn W2 merge slots on rebases, not progress.
+
+**Fix — Split into 3 hard-gated campaigns:**
+- **Sprint A (Foundation):** T0 entirely + user decisions (EXP-014 kill/go, T7 gate, ADR-052 land/downgrade). Nothing else starts until T0 merges and the decision memo is signed.
+- **Sprint B (Red-to-Gold):** T1–T6 + T10. This is the trust-recovery sprint. No greenfield features.
+- **Sprint C (Build-out):** T7 (if GO), T8, T9, T10 residue. Tau2 (t8.1) and episodic body (t8.2) are *not* allowed into Sprint B.
+
+---
+
+### P0 — W1 is structurally impossible: T0 blocks all merges, yet W1 claims 18 parallel lanes
+**Problem:** You state T0 “BLOCKS ALL MERGES,” then describe W1 as running “ALL of T0 + interface freezes + t1.5–t1.8 + t5.2 + … ~18 parallel lanes.” This is a contradiction. If T0 is a global merge blockade, the other 9 lanes cannot land; they will stack divergent worktrees for days and bitrot. If they *can* merge, T0 is not actually blocking.
+
+**Specific risk:** t1.5 (pre-reg gate strengthening) and t5.2 (RAG contract check) will be written against a repo state that excludes T0 fixes (e.g., t0.1 pyright/lance errors). When T0 finally merges, those lanes will need semantic rebases, not just git rebases.
+
+**Fix:** T0 must complete and merge as Sprint A *before* any non-T0 branch opens. If you insist on parallel prep, those lanes must be **spec-only** (design docs, pre-regs, configs) with zero code touching `lab-bodies/` or `lab-platform/` until T0 clears.
+
+---
+
+### P0 — Orchestrator durability protocol is fantasy
+**Problem:** “One main session that survives context compaction” and “plan doc on disk is the durable state” is not an architecture; it is hope. A 60-item, multi-day DAG with cross-track dependencies cannot be recovered from a prose markdown file after a session crash or compaction error.
+
+**Specific risk:** If the orchestrator session dies mid-W2, you lose:
+- Which of the ~20 codex lanes have returned, which are in-flight, which failed two-strikes.
+- The exact GPU queue order and which experiments have partial pueue state.
+- User decision status (e.g., did they say GO on T7?).
+
+**Fix:** Replace the prose plan with an **append-only `campaign.jsonl`** with schema:
+```jsonl
+{"ts":"2026-07-14T09:00:00Z","task":"t2.2","status":"claimed","agent":"codex-7","worktree":"wt-22","commit":null,"deps":["t2.1"]}
+{"ts":"2026-07-14T11:30:00Z","task":"t2.2","status":"verified","agent":"claude-3","commit":"abc123","deps":["t2.1"]}
+```
+Recovery is `tail -n 50 campaign.jsonl | python recover_state.py`. The orchestrator session must be stateless relative to this log.
+
+---
+
+### P0 — W3 GPU queue is a 45-hour serial suicide mission with no re-entry protocol
+**Problem:** 30–45 hours of serial GPU wall-clock on one 12GB GPU, with known historical failure modes (chmod drift, orphan containers, OOM). You have no re-entry protocol specified. Over a 45-hour window, P(failure) ≈ 1.
+
+**Specific risk:** If job 12 of 25 OOMs and leaves a zombie container, the remaining 13 jobs die. Because findings are authored “rolling, not barriered,” you will have already merged partial trust-state changes that now refer to experiments that never completed.
+
+**Fix — Chunk and armor:**
+1. **Max 4-hour GPU chunks.** Serialize the queue state to disk after every chunk. If the chunk fails, resume from the next job; do not replay the whole wave.
+2. **Automated pre-job hygiene script** (run before every GPU task): `podman-ps-after-kill`, `chmod` drift check, GPU memory wipe, pueue group reset.
+3. **Front-load time-critical and cheap items.** EXP-014 (expires tomorrow) cannot be job 8 in a 45-hour queue.
+
+---
+
+### P1 — EXP-014 is a time bomb placed in the wrong wave
+**Problem:** EXP-014 `parked_until` expires 2026-07-15. Your plan puts it in W3, which is days away. By the time W3 starts, the expiration will have already passed.
+
+**Fix:** Extract EXP-014 from the campaign entirely. User decision is required **today (W0)**. If GO, dispatch on an emergency lane (cloud or overnight GPU) immediately; if KILL, document and remove from scope before W1 begins. Do not let a calendar event invalidate a 60-item plan.
+
+---
+
+### P1 — t1.8 certify gate is architecturally incompatible with W3 rolling promotions
+**Problem:** T1 is explicitly the “certification/trust” track. t1.8 is a “certify checklist (analytical gate for every promotion).” Yet W3 says “Promotions + findings authored AS results land (rolling, not barriered).” This is a direct contradiction: rolling promotions bypass the certify gate, defeating the entire T1 purpose.
+
+**Specific risk:** You promote an EXP row based on a partial W3 result, then a later W3 job (e.g., a forgotten contamination check) invalidates it. The scoreboard flips from gold back to red, destroying trust.
+
+**Fix:** W3 collects results; **no trust-state changes merge during W3.** All promotions, findings, and ADR flips are batched behind the C3 checkpoint, where t1.8 is executed as a hard barrier. “Rolling” becomes “drafting in topic branches,” not merging to main.
+
+---
+
+### P1 — W2 merge train will derail under concurrent code pressure
+**Problem:** W2 has ~20 codex implementation lanes plus Claude verifiers, all targeting `lab-bodies/` and `lab-platform/`. Worktrees isolate writing, but merging back into one repo with one committer is serial and conflict-prone. W2 also places router interface freeze (t2.1), router impl (t2.2), telemetry (t2.4), and 22-body wiring (t2.7) in the *same wave*.
+
+**Specific risk:** Codex agents will write implementations against a router contract that is still being reviewed by Claude. When t2.1 merges with changes, t2.2 and t2.7 worktrees are instantly stale. You will spend W2 on rebases, not progress.
+
+**Fix — Strict two-phase W2:**
+- **W2a (Interface):** Only t2.1, t1.1 API surface, t2.4 telemetry schemas, and t3.1 file-type severity interface. Merge these and run CI. No implementation code.
+- **W2b (Implementation):** Codex lanes open only after W2a is green. t2.7 (22-body wiring) moves to *after* t2.3 router e2e (W3), because wiring against an unvalidated router is wasted work.
+
+---
+
+### P1 — T8.1 (tau2) is a greenfield megaproject starving the red-to-gold critical path
+**Problem:** Tau2 is described as the “BIGGEST new build.” It sits in W2 alongside the router, safety suites, and SWE unblock. It will consume Claude verification cycles and merge train slots that the certification critical path needs.
+
+**Fix:** Move t8.1, t8.2, and t8.3 to Sprint C (post red-to-gold). They are not lab-audit remediation; they are capability expansion. The orchestration architecture must protect Sprint B from scope creep.
+
+---
+
+### P2 — T7 code is being built before the user decision
+**Problem:** t7.1, t7.2, and t7.3 are scheduled in W2, but T7 is gated on an L-1 user decision. If the user says KILL, you have wasted codex lanes and merge train capacity on dead code.
+
+**Fix:** Build only t7.4 (retro forgetting check, explicitly ungated) in Sprint B. Defer all other T7 code to Sprint C, contingent on a GO decision recorded in `campaign.jsonl`.
+
+---
+
+### P2 — t0.7 crew registry split-brain is a circular dependency
+**Problem:** You are using a broken coordination tool to coordinate the fix of the coordination tool. If the registry is split-brain on day 0, multi-agent W1 parallel lanes are uncoordinated by definition.
+
+**Fix:** Hard-pause in W0. Fix the crew registry with a **single-agent emergency protocol** (one Claude session, no codex, no parallel claims) before any multi-agent W1 work opens. Do not diagnose split-brain while 18 lanes are racing.
+
+---
+
+## Summary of highest-impact fixes
+
+| Flaw | Fix |
+|------|-----|
+| 60-item monolith | 3 hard-gated sprints (Foundation / Red-to-Gold / Build-out) |
+| T0 merge blockade vs W1 parallel lanes | T0 = Sprint A; non-T0 lanes open only after T0 merges |
+| Orchestrator session death | Append-only `campaign.jsonl` + recovery script; stateless orchestrator |
+| 45h GPU serial queue | 4h chunks, automated hygiene, serialized queue state |
+| EXP-014 expires tomorrow | Emergency lane in W0, not W3 |
+| Rolling promotions kill certify gate | Batch all trust changes behind C3 barrier |
+| W2 interface/impl collision | Split W2 into Interface freeze → merge → Implementation |
+| Tau2 scope creep | Move to Sprint C |
+
+Adopt these, or the campaign will collapse under merge conflicts, stale ADRs, and a single GPU OOM 30 hours into W3.

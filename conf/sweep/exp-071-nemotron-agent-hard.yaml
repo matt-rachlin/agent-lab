@@ -1,0 +1,47 @@
+# DISPATCH-GATED: do not pueue add / lab sweep run until (1) EXP-071 Arm A has
+# read out (this arm is STAGED on it — if the Q4 Ollama 9B lane beat the Q6 lane
+# on Arm A, swap nemotron-nano-9b-v2-q6-ollama for nemotron-nano-9b-v2-ollama
+# below; the swap is pre-authorized in the plan), (2) the pre-reg is registered,
+# and (3) dispatch carries the ADR-039 container spec
+# (conf/agents/text-only-litellm-with-lab.yaml) — the react scaffold gives the
+# model tools. See docs/exp/EXP-071-nemotron-toolcall-battery.md.
+#
+# EXP-071 Arm B: tool-use-in-a-loop signal on the hard agentic suite
+# (pbs-agent-hard-v0.1, 32 tasks), react-4096 config per HARD-BENCH-003 /
+# EXP-009 / F-016 lineage. Anchors: gemma4-12b (F-016: pass@1 0.914
+# [0.820, 0.988], pass^8 0.875 — re-measured in-sweep; H4 gates on the
+# in-sweep number) and qwen3-14b-q4 (lab tool-use default, F-011).
+experiment:
+  slug: EXP-071-AGENT-HARD
+  title: "EXP-071 Arm B: best Nemotron vs gemma4-12b + qwen3-14b-q4 on pbs-agent-hard-v0.1 (react, N=8)"
+  hypothesis: >-
+    H4: best Nemotron pass@1 >= (in-sweep gemma4-12b pass@1 - 0.10) AND its
+    95% CI lower bound >= 0.60 on pbs-agent-hard-v0.1.
+  plan_path: docs/exp/EXP-071-nemotron-toolcall-battery.md
+
+tasks:
+  suite: pbs-agent-hard-v0.1
+
+# Outer-loop-by-model, smallest first.
+models:
+  - nemotron-3-nano-4b-official
+  - nemotron-nano-9b-v2-q6-ollama
+  - gemma4-12b
+  - qwen3-14b-q4
+
+configs:
+  - name: react-4096
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 4096
+    scaffold: react
+
+# Surfaces pinned per ADR-041 / F-037 (same as Arm A).
+model_defaults:
+  qwen3-14b-q4:
+    extra:
+      think: false
+
+seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+max_concurrency: 1
+request_timeout_sec: 1800

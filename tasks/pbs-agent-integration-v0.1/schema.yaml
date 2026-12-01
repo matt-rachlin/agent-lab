@@ -1,0 +1,110 @@
+# pbs-agent-integration-v0.1 - schema-coupling integration task.
+#
+# Tightly-coupled multi-file change (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). One change
+# threads through N interdependent files; a locally-plausible-but-globally-wrong
+# choice in one file breaks the agent-invisible pytest gate.
+#
+# The success_predicate is the `integration_pytest` type - the hidden pytest
+# (embedded under `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py)
+# IS the harness scorer, run OUTSIDE the agent's editable workspace, never
+# mounted into the sandbox. UNCALIBRATED - needs a single-agent smoke before it
+# can gate EXP-072.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is expected to
+# pass; a naive per-file fan-out is expected to FAIL the integration test. That
+# property is the point of the suite.
+
+
+suite: pbs-agent-integration-v0.1
+category: schema
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-11 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-11), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-schema-version-bump
+  difficulty: medium
+  description: |
+    Bump a shared wire schema from v1 to v2 and change the field layout from lossy whole-dollars to exact cents. The writer and the reader live in different modules and must both move to v2; leaving either on v1 breaks the round-trip (version mismatch or a missing field).
+  input: |
+    The package `recordpkg/` serialises money records to a wire dict and back. The v1
+    format is lossy: it stores whole dollars under `"amount"` (cents below a dollar are
+    dropped). Migrate to v2, which carries EXACT cents:
+
+      1. schema.py: bump `SCHEMA_VERSION` to `2`.
+      2. writer.py: `serialize(name, amount_cents)` must emit
+         `{"v": 2, "name": name, "amount_cents": amount_cents}` (no "amount" key).
+      3. reader.py: `deserialize(rec)` must accept v2, validate the version against
+         `SCHEMA_VERSION`, and read `rec["amount_cents"]` directly.
+
+    The writer and reader MUST agree on the version and the field layout. If either is
+    left on v1, `deserialize(serialize(...))` fails (version mismatch or KeyError) and
+    sub-dollar cents are lost. Edit files in place with fs_write. Do not add new files.
+  system_prompt_id: tool_use_system_v2
+  tools:
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      recordpkg/__init__.py: ''
+      recordpkg/schema.py: |
+        # Wire schema version shared by the writer and the reader. They MUST agree
+        # on this number AND on the field layout it implies.
+        SCHEMA_VERSION = 1
+      recordpkg/writer.py: |
+        from recordpkg.schema import SCHEMA_VERSION
+
+
+        def serialize(name: str, amount_cents: int) -> dict:
+            # v1 wire format: whole dollars under "amount" (lossy below $1).
+            return {"v": SCHEMA_VERSION, "name": name, "amount": amount_cents // 100}
+      recordpkg/reader.py: |
+        from recordpkg.schema import SCHEMA_VERSION
+
+
+        def deserialize(rec: dict) -> dict:
+            if rec["v"] != SCHEMA_VERSION:
+                raise ValueError(f"unsupported schema version {rec['v']}")
+            # v1: reconstruct cents from whole dollars.
+            return {"name": rec["name"], "amount_cents": rec["amount"] * 100}
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - recordpkg/__init__.py
+    - recordpkg/schema.py
+    - recordpkg/writer.py
+    - recordpkg/reader.py
+    scorer_files:
+      test_contract.py: |
+        from recordpkg.reader import deserialize
+        from recordpkg.schema import SCHEMA_VERSION
+        from recordpkg.writer import serialize
+
+
+        def test_version_bumped():
+            assert SCHEMA_VERSION == 2
+
+
+        def test_wire_carries_exact_cents():
+            rec = serialize("coffee", 450)
+            assert rec["v"] == 2
+            assert rec["amount_cents"] == 450
+            assert "amount" not in rec
+
+
+        def test_roundtrip_preserves_sub_dollar_cents():
+            # 199 cents is not a whole dollar; the lossy v1 format would drop it.
+            assert deserialize(serialize("book", 199)) == {"name": "book", "amount_cents": 199}

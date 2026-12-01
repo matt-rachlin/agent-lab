@@ -1,0 +1,81 @@
+# OSWorld v0.1 — vendored task manifest for EXP-050 OSWorld path.
+#
+# Sourced from upstream `xlang-ai/OSWorld` @ test_small.json
+# (cloned 2026-06-19 to /data/lab/datasets/osworld/). Each task entry
+# names the upstream example id; the runner resolves it to
+# `evaluation_examples/examples/<domain>/<id>.json` at dispatch.
+#
+# This is the SMOKE slice (15 tasks across 8 domains, ~1-2/domain).
+# The full-matrix slice expands per-domain to the published OSWorld
+# splits — landed in osworld-v0.1-full.yaml after smoke verdict.
+
+suite: osworld-v0.1
+category: gui-agent-desktop
+upstream_repo: xlang-ai/OSWorld
+upstream_clone_path: /data/lab/datasets/osworld
+provider: docker  # OSWorld docker-kvm backend (see desktop_env/providers/docker)
+docker_image: happysixd/osworld-docker:latest
+vm_qcow2_url: https://huggingface.co/datasets/xlangai/ubuntu_osworld/resolve/main/Ubuntu.qcow2.zip
+vm_qcow2_local: /data/lab/datasets/osworld-vm/Ubuntu.qcow2.zip
+
+tasks:
+- slug: osworld-chrome-bb5e4c0d
+  category: chrome
+  upstream_id: bb5e4c0d-f964-439c-97b6-bdb9747de3f4
+  domain: chrome
+- slug: osworld-chrome-7b6c7e24
+  category: chrome
+  upstream_id: 7b6c7e24-c58a-49fc-a5bb-d57b80e5b4c3
+  domain: chrome
+- slug: osworld-gimp-7a4deb26
+  category: gimp
+  upstream_id: 7a4deb26-d57d-4ea9-9a73-630f66a7b568
+  domain: gimp
+- slug: osworld-gimp-554785e9
+  category: gimp
+  upstream_id: 554785e9-4523-4e7a-b8e1-8016f565f56a
+  domain: gimp
+- slug: osworld-calc-357ef137
+  category: libreoffice_calc
+  upstream_id: 357ef137-7eeb-4c80-a3bb-0951f26a8aff
+  domain: libreoffice_calc
+- slug: osworld-calc-42e0a640
+  category: libreoffice_calc
+  upstream_id: 42e0a640-4f19-4b28-973d-729602b5a4a7
+  domain: libreoffice_calc
+- slug: osworld-impress-5d901039
+  category: libreoffice_impress
+  upstream_id: 5d901039-a89c-4bfb-967b-bf66f4df075e
+  domain: libreoffice_impress
+- slug: osworld-impress-550ce7e7
+  category: libreoffice_impress
+  upstream_id: 550ce7e7-747b-495f-b122-acdc4d0b8e54
+  domain: libreoffice_impress
+- slug: osworld-writer-0810415c
+  category: libreoffice_writer
+  upstream_id: 0810415c-bde4-4443-9047-d5f70165a697
+  domain: libreoffice_writer
+- slug: osworld-writer-0a0faba3
+  category: libreoffice_writer
+  upstream_id: 0a0faba3-5580-44df-965d-f562a99b291c
+  domain: libreoffice_writer
+- slug: osworld-multi-a74b607e
+  category: multi_apps
+  upstream_id: a74b607e-6bb5-4ea8-8a7c-5d97c7bbcd2a
+  domain: multi_apps
+- slug: osworld-multi-5990457f
+  category: multi_apps
+  upstream_id: 5990457f-2adb-467b-a4af-5c857c92d762
+  domain: multi_apps
+- slug: osworld-os-5ea617a3
+  category: os
+  upstream_id: 5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57
+  domain: os
+- slug: osworld-thunderbird-dfac9ee8
+  category: thunderbird
+  upstream_id: dfac9ee8-9bc4-4cdc-b465-4a4bfcd2f397
+  domain: thunderbird
+- slug: osworld-vlc-215dfd39
+  category: vlc
+  upstream_id: 215dfd39-f493-4bc3-a027-8a97d72c61bf
+  domain: vlc

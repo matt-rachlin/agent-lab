@@ -1,0 +1,20 @@
+# Targets are supplied by Prometheus through the `target` query parameter; see
+# prometheus-scrape.yml. Both lab endpoints are expected to return HTTP 200.
+modules:
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      valid_status_codes: [200]
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+  # tcp_connect (2026-07-13, external audit REL-8): a plain TCP-connect prober so
+  # the core services that have no HTTP health endpoint (Postgres, Valkey) can be
+  # monitored. Previously nothing probed PG/Valkey/LiteLLM/MLflow — the Ollama
+  # outage that broke litellm routing went unnoticed for exactly this reason.
+  tcp_connect:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      preferred_ip_protocol: ip4

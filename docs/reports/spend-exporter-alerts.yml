@@ -1,0 +1,20 @@
+groups:
+  - name: lab-spend-ledger
+    rules:
+      - alert: LabSpendCapNearlyExhausted
+        expr: lab_spend_cap_usd > 0 and (lab_spend_usd / lab_spend_cap_usd) >= 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spend cap is at least 80% consumed for {{ $labels.actor }} tier {{ $labels.tier }}"
+          description: "Daily spend is nearing its effective per-actor, per-tier cap."
+
+      - alert: LabSpendCapExhausted
+        expr: lab_spend_headroom_usd <= 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spend cap exhausted for {{ $labels.actor }} tier {{ $labels.tier }}"
+          description: "Daily spend has reached or exceeded its effective cap."

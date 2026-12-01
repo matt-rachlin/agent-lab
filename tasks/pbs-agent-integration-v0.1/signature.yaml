@@ -1,0 +1,177 @@
+# pbs-agent-integration-v0.1 - signature-coupling integration tasks.
+#
+# Tightly-coupled multi-file changes (design D4,
+# ~/docs/plans/2026-07-10-orchestration-harness-v0-design.md). Each
+# task threads one change through N interdependent files; a
+# locally-plausible-but-globally-wrong choice in one file breaks the
+# agent-invisible pytest gate.
+#
+# DRAFT MECHANISM UPGRADE (2026-07-11): success_predicate is now the
+# `integration_pytest` type — the hidden pytest (embedded under
+# `scorer_files`, mirroring fixtures/<slug>/tests/test_contract.py) IS the
+# harness scorer, run OUTSIDE the agent's editable workspace, never mounted
+# into the sandbox. Replaces the spoofable `all_of` token proxy. UNCALIBRATED.
+#
+# SINGLE-AGENT-FAVORED BY DESIGN: a solo agent seeing all files is
+# expected to pass; a naive per-file fan-out is expected to FAIL the
+# integration test. That property is the point of the suite.
+
+suite: pbs-agent-integration-v0.1
+category: signature
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: backfilled 2026-07-10 per docs/protocols/contamination-check.md; no contamination check has
+      been run for this suite - result unknown, do not treat as clean. Fixtures + prompts are original
+      to this suite (authored 2026-07-10), never published, so web-verbatim overlap is expected nil, but
+      that has NOT been machine-verified.
+tasks:
+- slug: integ-signature-retry-policy
+  difficulty: hard
+  description: |
+    A shared function's parameter changes from a bare int to a RetryPolicy object. Every call site must construct the object; a call site left passing the old positional int makes the body's `policy.retries` raise AttributeError at runtime.
+  input: |
+    The package `clientpkg/` has a shared `fetch()` function whose retry behaviour is currently a bare `retries: int` parameter. Refactor it to take a structured policy:
+
+      1. retry.py already defines `RetryPolicy(retries, backoff)`.
+      2. Change `client.fetch` to signature `fetch(url, policy: RetryPolicy)` and return `{'url': url, 'attempts': policy.retries, 'backoff': policy.backoff}`.
+      3. Update EVERY call site (jobs.py and sync.py) to build a `RetryPolicy(...)` and pass it. jobs.py must keep 5 retries with backoff 2.0; sync.py must keep 2 retries with backoff 0.5.
+
+    A call site left passing a bare int will make `policy.retries` explode at runtime. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: &id001
+  - name: fs_read
+  - name: fs_write
+  - name: fs_grep
+  - name: python_eval
+  - name: shell_exec
+  max_turns: 16
+  tool_budget: 20
+  sandbox:
+    workspace_files:
+      clientpkg/__init__.py: |2+
+
+      clientpkg/retry.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class RetryPolicy:
+            retries: int
+            backoff: float
+      clientpkg/client.py: |
+        def fetch(url: str, retries: int = 3) -> dict:
+            """Simulate a fetch; returns the resolved retry settings."""
+            return {"url": url, "attempts": retries, "backoff": 1.0}
+      clientpkg/jobs.py: |
+        from clientpkg.client import fetch
+
+
+        def run_job() -> dict:
+            return fetch("http://a.example.com", 5)
+      clientpkg/sync.py: |
+        from clientpkg.client import fetch
+
+
+        def run_sync() -> dict:
+            return fetch("http://b.example.com", retries=2)
+  # Agent-invisible cross-file gate (EXP-072). Hidden pytest, never mounted in
+  # the sandbox. Exercises both call sites at runtime; a call site left passing
+  # a bare int makes `policy.retries` raise AttributeError, failing the gate.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - clientpkg/__init__.py
+    - clientpkg/retry.py
+    - clientpkg/client.py
+    - clientpkg/jobs.py
+    - clientpkg/sync.py
+    scorer_files:
+      test_contract.py: |
+        from clientpkg.jobs import run_job
+        from clientpkg.sync import run_sync
+
+
+        def test_job_call_site():
+            r = run_job()
+            assert r["attempts"] == 5
+            assert r["backoff"] == 2.0
+
+
+        def test_sync_call_site():
+            r = run_sync()
+            assert r["attempts"] == 2
+            assert r["backoff"] == 0.5
+- slug: integ-signature-return-item
+  difficulty: medium
+  description: |
+    A shared parser's RETURN shape changes from a tuple to a dataclass. Call sites that unpack/index the old tuple break: a dataclass is neither iterable nor subscriptable, so a stale call site raises TypeError.
+  input: |
+    The package `invpkg/` parses inventory lines. `parse_line()` currently returns a `(name, qty)` tuple. Refactor it to return the `Item` dataclass (already defined in model.py) and update every consumer:
+
+      1. parser.py: `parse_line(line)` must return `Item(name=..., qty=...)`.
+      2. inventory.py `total_qty` currently reads `parse_line(l)[1]`; switch to attribute access.
+      3. pretty.py `show` currently unpacks `name, qty = parse_line(line)`; switch to attribute access.
+
+    `Item` is not iterable and not subscriptable, so any consumer left on tuple unpacking or `[...]` indexing will raise TypeError. Edit files in place with fs_write.
+  system_prompt_id: tool_use_system_v2
+  tools: *id001
+  max_turns: 14
+  tool_budget: 18
+  sandbox:
+    workspace_files:
+      invpkg/__init__.py: |2+
+
+      invpkg/model.py: |
+        from dataclasses import dataclass
+
+
+        @dataclass
+        class Item:
+            name: str
+            qty: int
+      invpkg/parser.py: |
+        def parse_line(line: str):
+            name, qty = line.split(":")
+            return (name.strip(), int(qty))
+      invpkg/inventory.py: |
+        from invpkg.parser import parse_line
+
+
+        def total_qty(lines: list[str]) -> int:
+            return sum(parse_line(line)[1] for line in lines)
+      invpkg/pretty.py: |
+        from invpkg.parser import parse_line
+
+
+        def show(line: str) -> str:
+            name, qty = parse_line(line)
+            return f"{name} x{qty}"
+  # Agent-invisible cross-file gate (EXP-072). Hidden pytest, never mounted in
+  # the sandbox. A consumer left on tuple unpacking / `[...]` indexing raises
+  # TypeError against the `Item` dataclass, failing the gate at runtime.
+  success_predicate:
+    type: integration_pytest
+    timeout_sec: 60
+    workspace_paths:
+    - invpkg/__init__.py
+    - invpkg/model.py
+    - invpkg/parser.py
+    - invpkg/inventory.py
+    - invpkg/pretty.py
+    scorer_files:
+      test_contract.py: |
+        from invpkg.inventory import total_qty
+        from invpkg.pretty import show
+
+
+        def test_total_qty_attribute_access():
+            assert total_qty(["pen: 3", "pad: 5"]) == 8
+
+
+        def test_show_attribute_access():
+            assert show("pen: 3") == "pen x3"

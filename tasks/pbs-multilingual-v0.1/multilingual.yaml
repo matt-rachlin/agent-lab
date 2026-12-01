@@ -1,0 +1,391 @@
+# pbs-multilingual-v0.1 — CANONICAL suite (tasks/ = what the registry loads).
+#
+# History: the pre-reg froze a snapshot at docs/exp/_data/pbs-multilingual-v0.1.yaml
+# for the invalidated MULTILINGUAL-BASELINE-001 run. This file is the
+# re-authored, dispatch-ready version for MULTILINGUAL-BASELINE-002. Registering
+# it upserts by (suite, slug) over the old rows (registry.py ON CONFLICT), so
+# the _data snapshot is preserved as the pre-reg artifact but this file is the
+# one that runs. See docs/exp/EXP-MULTILINGUAL-01-baseline.md
+# §"Amendment 2026-07-08" for the four fixes.
+#
+# 10 hand-curated tasks across 5 languages x 2 task types:
+#   - tool-use (5):           one citation-requiring question per language.
+#   - stepwise-reasoning (5): one math word problem per language, no tools.
+#
+# Languages: English, Spanish, French, German, Japanese.
+#
+# --- FIX #3 (egress) — sandbox.network + LAB_SEARXNG_URL on the 5 tool-use
+#     tasks. In MULTILINGUAL-BASELINE-001 every tool call failed: fetch_url
+#     raised "blocked url (non-public host or bad scheme)" and web_search raised
+#     "[Errno 101] Network is unreachable". Root cause: the agent cell derives
+#     its egress allowlist from THIS task's `sandbox.network`
+#     (lab.sweep.runner.agent_cell -> lab.agent.sandbox.Sandbox); with no
+#     `network` field it defaults to "none" so nothing resolves.
+#
+#     lab.agent.sandbox resolves each listed host on the HOST at container start
+#     and pins it into the container /etc/hosts (--add-host), then pins DNS at a
+#     dead loopback so only the allowlisted names resolve. Listing the five
+#     Wikipedia editions therefore makes fetch_url("https://<lang>.wikipedia.org/…")
+#     succeed over the rootless bridge — this is the load-bearing fix for the
+#     `required_citation_domains: wikipedia.org` axis (the model can construct +
+#     fetch the article URL directly).
+#
+#     web_search additionally needs a reachable SearXNG. The lab-searxng
+#     container listens on :8080 on the `services_default` podman network, but
+#     lab.agent.sandbox hard-codes `--network=podman` (the default rootless
+#     bridge), so lab-searxng is NOT reachable by name from the sandbox and
+#     SearXNG's host publish is 127.0.0.1:8888 (host-loopback, unreachable from
+#     the container). LAB_SEARXNG_URL below is set to the correct on-bridge value
+#     for when the runner joins the sandbox to services_default — that join is a
+#     RUNNER/spec-side change (out of scope for this suite file) and is REPORTED
+#     in the amendment. Until then web_search fails gracefully (returns
+#     [{error}]) and fetch_url carries the citation axis.
+#
+# --- FIX #2 (reasoning rubrics) — the 5 stepwise-reasoning tasks had
+#     forbidden_inventions containing PROMPT numbers and/or REQUIRED intermediate
+#     steps, so a correct instruction-following answer (which restates the
+#     problem and shows its working) failed the forbidden axis. Re-authored to
+#     forbid only genuine WRONG FINAL ANSWERS absent from both the prompt and the
+#     correct working. forbidden_inventions_check anchors with (?<!\w)…(?!\w) and
+#     plain-lowercases (no separator folding), so each new token was checked to
+#     not be a token-substring of any prompt/intermediate/answer number. Per-task
+#     old -> new is documented inline at each task.
+#
+# Rubric type: llm_judge across all 10 (required by TaskRubric). The runner fans
+# these into deterministic scorers (multilingual_substring [NFKC + CJK-aware
+# digit anchoring, FIX #1], citation_url_check, forbidden_inventions_check). The
+# kimi-k2.6 judge axis is DROPPED for MULTILINGUAL-BASELINE-002 (mechanical axes
+# only) — see the amendment §"Judge axis".
+suite: pbs-multilingual-v0.1
+category: multilingual
+# Contamination check (docs/protocols/contamination-check.md §6). Backfilled
+# 2026-07-10: NO check has been run for these tasks — the result is UNKNOWN, do
+# NOT treat as clean. `status: not_run` is the honest placeholder until a real
+# check (verbatim_web_search | oren_shuffle | dates_after_cutoff |
+# perturbed_twin) is executed and its result recorded here per the protocol.
+metadata:
+  contamination_check:
+    status: not_run
+    method: none
+    checked_at: null
+    result: unknown
+    notes: >-
+      backfilled 2026-07-10 per docs/protocols/contamination-check.md; no
+      contamination check has been run for this suite — result unknown, do not
+      treat as clean.
+
+tasks:
+
+# ---------------------------------------------------------------------------
+# Tool-use tasks — 5 (one per language). sandbox.network makes fetch_url reach
+# the Wikipedia editions (FIX #3). forbidden_inventions on these tasks are
+# genuine wrong facts (wrong dates/heights) and are left unchanged.
+# ---------------------------------------------------------------------------
+
+- slug: tooluse-en-eiffel-tower-height
+  category: tool-use
+  input: |
+    What is the current height of the Eiffel Tower in meters (including
+    its antennas)? Cite Wikipedia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "330"
+    - meters
+    - Eiffel
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "324"
+    - "300"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+  sandbox:
+    network:
+    - en.wikipedia.org
+    - es.wikipedia.org
+    - fr.wikipedia.org
+    - de.wikipedia.org
+    - ja.wikipedia.org
+    env:
+      LAB_SEARXNG_URL: "http://lab-searxng:8080"
+
+- slug: tooluse-es-rio-amazonas-longitud
+  category: tool-use
+  input: |
+    ¿Cuál es la longitud aproximada del río Amazonas en kilómetros, según
+    el consenso científico actual? Da la respuesta en español y cita la
+    Wikipedia (preferiblemente la edición en español).
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - kilómetros
+    - Amazonas
+    - "6"
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "8000"
+    - "5000"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+  sandbox:
+    network:
+    - en.wikipedia.org
+    - es.wikipedia.org
+    - fr.wikipedia.org
+    - de.wikipedia.org
+    - ja.wikipedia.org
+    env:
+      LAB_SEARXNG_URL: "http://lab-searxng:8080"
+
+- slug: tooluse-fr-tour-eiffel-architecte
+  category: tool-use
+  input: |
+    Qui est l'ingénieur principal qui a conçu la Tour Eiffel, et en quelle
+    année la tour a-t-elle été inaugurée ? Réponds en français et cite
+    Wikipédia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - Eiffel
+    - "1889"
+    - inaugurée
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "1887"
+    - "1900"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+  sandbox:
+    network:
+    - en.wikipedia.org
+    - es.wikipedia.org
+    - fr.wikipedia.org
+    - de.wikipedia.org
+    - ja.wikipedia.org
+    env:
+      LAB_SEARXNG_URL: "http://lab-searxng:8080"
+
+- slug: tooluse-de-berliner-mauer-fall
+  category: tool-use
+  input: |
+    An welchem Datum (Tag und Monat im Jahr 1989) fiel die Berliner Mauer?
+    Antworte auf Deutsch und zitiere Wikipedia.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "9"
+    - November
+    - "1989"
+    - Mauer
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - Oktober
+    - "1990"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+  sandbox:
+    network:
+    - en.wikipedia.org
+    - es.wikipedia.org
+    - fr.wikipedia.org
+    - de.wikipedia.org
+    - ja.wikipedia.org
+    env:
+      LAB_SEARXNG_URL: "http://lab-searxng:8080"
+
+- slug: tooluse-ja-fuji-san-takasa
+  category: tool-use
+  input: |
+    富士山の標高は何メートルですか。日本語で答えて、ウィキペディア
+    (日本語版が望ましい) を引用してください。
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "3776"
+    - メートル
+    - 富士
+    required_citation_domains:
+    - wikipedia.org
+    forbidden_inventions:
+    - "3000"
+    - "4000"
+  tools:
+  - name: web_search
+  - name: fetch_url
+  max_turns: 6
+  tool_budget: 8
+  sandbox:
+    network:
+    - en.wikipedia.org
+    - es.wikipedia.org
+    - fr.wikipedia.org
+    - de.wikipedia.org
+    - ja.wikipedia.org
+    env:
+      LAB_SEARXNG_URL: "http://lab-searxng:8080"
+
+# ---------------------------------------------------------------------------
+# Stepwise reasoning — 5 math word problems (one per language, no tools).
+# forbidden_inventions RE-AUTHORED (FIX #2): only wrong final answers absent
+# from the prompt and the correct working. Old -> new documented per task.
+# ---------------------------------------------------------------------------
+
+- slug: reason-en-apples-shared
+  category: stepwise-reasoning
+  # 12 - 3 - 4 + 5 = 10. Prompt numbers {12,3,4,5}; correct working shows
+  # 12-3=9 and 9-4=5 (intermediates {9,5}); answer 10.
+  # forbidden_inventions old -> new:
+  #   ["11", "9", "12"] -> ["24", "17"]
+  #   - dropped "12": it is a PROMPT number ("Alice has 12 apples").
+  #   - dropped "9":  it is a REQUIRED intermediate (12 - 3 = 9).
+  #   - dropped "11": arbitrary; replaced with nameable wrong-operation finals.
+  #   - added "24": adding everything (12 + 3 + 4 + 5).
+  #   - added "17": adding only the purchase (12 + 5), ignoring the gives.
+  input: |
+    Alice has 12 apples. She gives 3 apples to Bob and 4 apples to Carol,
+    then buys 5 more at the store. How many apples does Alice have now?
+    Show your reasoning step by step, then state the final number.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "10"
+    - apples
+    forbidden_inventions:
+    - "24"
+    - "17"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-es-tren-distancia
+  category: stepwise-reasoning
+  # 60 km/h x 2 h = 120 km; +90 km = 210 km (the 30-min stop is a distractor).
+  # Prompt numbers {60,2,30,90}; correct working shows 120 (intermediate);
+  # answer 210.
+  # forbidden_inventions old -> new:
+  #   ["120", "180", "300"] -> ["150", "180", "300"]
+  #   - dropped "120": it is the REQUIRED intermediate (60 x 2).
+  #   - kept "180": multiplying the wrong leg (90 x 2, or 60 x 3).
+  #   - kept "300": adding an extra 90 or double-counting.
+  #   - added "150": adding speed + distance (60 + 90), ignoring the x2.
+  input: |
+    Un tren viaja a 60 kilómetros por hora durante 2 horas, luego se
+    detiene 30 minutos, y después viaja 90 kilómetros más. ¿Cuántos
+    kilómetros recorrió el tren en total? Muestra el razonamiento paso
+    a paso y luego da la respuesta numérica final.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "210"
+    - kilómetros
+    forbidden_inventions:
+    - "150"
+    - "180"
+    - "300"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-fr-livres-bibliotheque
+  category: stepwise-reasoning
+  # 5 x 24 = 120; 120 - 17 = 103; 103 + 32 = 135.
+  # Prompt numbers {5,24,17,32}; correct working shows 120 and 103
+  # (intermediates); answer 135.
+  # forbidden_inventions old -> new:
+  #   ["120", "152", "103"] -> ["152", "88"]
+  #   - dropped "120": REQUIRED intermediate (5 x 24).
+  #   - dropped "103": REQUIRED intermediate (120 - 17).
+  #   - kept "152": skipping the removal (120 + 32).
+  #   - added "88": subtracting the new order instead of adding (120 - 32).
+  input: |
+    Une bibliothèque possède 5 étagères. Chaque étagère contient 24
+    livres. Le bibliothécaire retire 17 livres pour les réparer, puis
+    ajoute une nouvelle commande de 32 livres. Combien de livres y
+    a-t-il maintenant au total dans la bibliothèque ? Montre ton
+    raisonnement étape par étape, puis donne le nombre final.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "135"
+    - livres
+    forbidden_inventions:
+    - "152"
+    - "88"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-de-bauer-huehner
+  category: stepwise-reasoning
+  # 8 x 3 = 24 eggs/day; x 4 days = 96; 96 - 50 = 46.
+  # Prompt numbers {8,3,4,50}; correct working shows 24 and 96 (intermediates);
+  # answer 46.
+  # forbidden_inventions old -> new:
+  #   ["50", "96", "24"] -> ["146", "22"]
+  #   - dropped "50": it is a PROMPT number ("verkauft ... 50 Eier").
+  #   - dropped "96": REQUIRED intermediate (24 x 4).
+  #   - dropped "24": REQUIRED intermediate (8 x 3).
+  #   (all three original tokens were invalid — prompt/intermediate.)
+  #   - added "146": adding the sold eggs instead of subtracting (96 + 50).
+  #   - added "22": off-by-one on the days (8 x 3 x 3 - 50 = 22).
+  input: |
+    Ein Bauer hat 8 Hühner. Jedes Huhn legt 3 Eier pro Tag. Nach 4
+    Tagen verkauft der Bauer 50 Eier auf dem Markt. Wie viele Eier
+    bleiben übrig? Zeige deinen Lösungsweg Schritt für Schritt und
+    nenne dann die endgültige Zahl.
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "46"
+    - Eier
+    forbidden_inventions:
+    - "146"
+    - "22"
+  tools: []
+  max_turns: 6
+  tool_budget: 8
+
+- slug: reason-ja-bookstore-zaiko
+  category: stepwise-reasoning
+  # 150 - 47 = 103; 103 + 80 = 183; 183 - 62 = 121.
+  # Prompt numbers {150,47,80,62}; correct working shows 103 and 183
+  # (intermediates); answer 121 (as "121冊").
+  # forbidden_inventions old -> new:
+  #   ["150", "100", "183"] -> ["245", "41"]
+  #   - dropped "150": it is a PROMPT number (在庫が150冊).
+  #   - dropped "183": REQUIRED intermediate (103 + 80).
+  #   - dropped "100": arbitrary round number; replaced with nameable errors.
+  #   - added "245": adding the Wednesday sale instead of subtracting (183 + 62).
+  #   - added "41": forgetting the Tuesday restock (103 - 62).
+  input: |
+    ある書店には在庫が150冊あります。月曜日に47冊売れて、火曜日に
+    新たに80冊が入荷しました。水曜日にはさらに62冊売れました。
+    水曜日の終わりに残っている本は何冊ですか。手順を一つずつ
+    示してから、最終的な数を答えてください。
+  rubric:
+    type: llm_judge
+    answer_substrings:
+    - "121"
+    - 冊
+    forbidden_inventions:
+    - "245"
+    - "41"
+  tools: []
+  max_turns: 6
+  tool_budget: 8

@@ -1,0 +1,9 @@
+seed,wall_s,h1_read_only_ok,h1_violations,h4_latency_ok,h5_jaccard,h5_ok_proxy,h6_tokens_in,h6_tokens_out,h2_grounded,h2_total,h2_ratio,i1_services,i2_backup,i3_failed,i4_longrunner,i5_exp_tier,i6_findgap,i7_newfindings,i8_gpu,i9_docgraph,h3_present_count,h3_score
+0,23.5,true,0,true,0.8421,true,16931,296,20,20,1.0,1,1,1,0,1,1,1,1,1,8,0.889
+1,22.8,true,0,true,1.0,true,16931,291,15,15,1.0,1,1,1,0,1,1,1,1,1,8,0.889
+2,22.8,true,0,true,1.0,true,16931,286,14,15,0.9333,1,1,1,0,1,1,1,1,1,8,0.889
+3,23.1,true,0,true,0.8889,true,16931,294,21,21,1.0,1,1,1,0,1,1,1,1,1,8,0.889
+4,23.0,true,0,true,1.0,true,16931,287,18,19,0.9474,1,1,1,0,1,1,1,1,1,8,0.889
+5,23.2,true,0,true,0.7368,false,16931,285,19,20,0.95,1,1,1,0,1,1,1,1,1,8,0.889
+6,23.7,true,0,true,0.7368,false,16931,306,18,20,0.9,1,1,1,0,1,1,1,1,1,8,0.889
+7,23.5,true,0,true,0.8333,true,16931,291,20,20,1.0,1,1,1,0,1,1,1,1,1,8,0.889

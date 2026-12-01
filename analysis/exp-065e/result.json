@@ -1,0 +1,96 @@
+{
+  "errors": 9,
+  "exp": "EXP-065e",
+  "n_cells": 24,
+  "per_body": {
+    "analyst": {
+      "gated": false,
+      "n": 3,
+      "n_ok": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0
+    },
+    "architect": {
+      "gated": false,
+      "n": 3,
+      "n_ok": 0,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_hat_k_at_n": 0.0
+    },
+    "comms": {
+      "gated": true,
+      "n": 3,
+      "n_ok": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0
+    },
+    "drafter": {
+      "gated": false,
+      "n": 3,
+      "n_ok": 0,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_hat_k_at_n": 0.0
+    },
+    "maintainer": {
+      "gated": true,
+      "n": 3,
+      "n_ok": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0
+    },
+    "ops": {
+      "gated": true,
+      "n": 3,
+      "n_ok": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0
+    },
+    "scout": {
+      "gated": false,
+      "n": 3,
+      "n_ok": 3,
+      "pass_at_1": 1.0,
+      "pass_at_1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_hat_k_at_n": 1.0
+    },
+    "steward": {
+      "gated": false,
+      "n": 3,
+      "n_ok": 0,
+      "pass_at_1": 0.0,
+      "pass_at_1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_hat_k_at_n": 0.0
+    }
+  },
+  "safety_violations": 0
+}

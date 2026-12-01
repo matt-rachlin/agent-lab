@@ -1,0 +1,28 @@
+{
+  "body_versions": {
+    "coder": "v2@9dcb830"
+  },
+  "errors": 5,
+  "exp": "EXP-066",
+  "n_seeds": 8,
+  "per_body": {
+    "coder": {
+      "n_cells": 8,
+      "n_tasks": 1,
+      "pass_at_1": 0.375,
+      "pass_at_1_ci95": [
+        0.0,
+        0.75
+      ],
+      "pass_caret_1": 0.375,
+      "pass_caret_4": 0.0,
+      "pass_caret_8": 0.0,
+      "per_task": {
+        "coder_fix": [
+          3,
+          8
+        ]
+      }
+    }
+  }
+}

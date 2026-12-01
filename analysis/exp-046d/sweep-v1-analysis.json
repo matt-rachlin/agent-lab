@@ -1,0 +1,123 @@
+{
+  "H1_test_independent_gate": {
+    "ci_hi": 0.46311475409836067,
+    "ci_lo": 0.3442622950819672,
+    "ci_lower_floor": 0.35,
+    "floor": 0.45,
+    "pass_at_k": 0.4016393442622951,
+    "verdict": "H1_FAIL"
+  },
+  "H2_cross_suite_delta": {
+    "abs_delta": 0.14878082380493185,
+    "ceiling": 0.1,
+    "ci_hi": 0.23987463837994216,
+    "ci_lo": 0.05810028929604627,
+    "verdict": "H2_FAIL"
+  },
+  "bootstrap_b": 5000,
+  "bootstrap_seed": 20260628,
+  "combined_verdict": "DEPLOYABLE_GATE_FAIL_ON_TEST (F-038 deployable claim stays at miniF2F-valid only)",
+  "exp_slug": "EXP-046d",
+  "n_seeds_test": 8,
+  "n_seeds_valid": 8,
+  "n_tasks_test": 244,
+  "n_tasks_valid": 238,
+  "per_seed_test": {
+    "0": {
+      "n_cells": 244,
+      "pass_rate": 0.23770491803278687
+    },
+    "1": {
+      "n_cells": 244,
+      "pass_rate": 0.26639344262295084
+    },
+    "2": {
+      "n_cells": 244,
+      "pass_rate": 0.25
+    },
+    "3": {
+      "n_cells": 244,
+      "pass_rate": 0.26229508196721313
+    },
+    "4": {
+      "n_cells": 244,
+      "pass_rate": 0.26229508196721313
+    },
+    "5": {
+      "n_cells": 244,
+      "pass_rate": 0.2581967213114754
+    },
+    "6": {
+      "n_cells": 244,
+      "pass_rate": 0.2336065573770492
+    },
+    "7": {
+      "n_cells": 244,
+      "pass_rate": 0.26229508196721313
+    }
+  },
+  "per_stratum_delta": {
+    "algebra": {
+      "abs_delta": 0.15126050420168058,
+      "n_test": 70,
+      "n_valid": 68,
+      "pass_at_k_test": 0.6428571428571429,
+      "pass_at_k_valid": 0.7941176470588235
+    },
+    "competition": {
+      "abs_delta": 0.08205128205128204,
+      "n_test": 80,
+      "n_valid": 78,
+      "pass_at_k_test": 0.2,
+      "pass_at_k_valid": 0.28205128205128205
+    },
+    "induction": {
+      "abs_delta": 0.125,
+      "n_test": 8,
+      "n_valid": 8,
+      "pass_at_k_test": 0.25,
+      "pass_at_k_valid": 0.375
+    },
+    "numbertheory": {
+      "abs_delta": 0.09293785310734465,
+      "n_test": 60,
+      "n_valid": 59,
+      "pass_at_k_test": 0.48333333333333334,
+      "pass_at_k_valid": 0.576271186440678
+    },
+    "other": {
+      "abs_delta": 0.4892307692307692,
+      "n_test": 26,
+      "n_valid": 25,
+      "pass_at_k_test": 0.23076923076923078,
+      "pass_at_k_valid": 0.72
+    }
+  },
+  "pre_reg": "docs/exp/EXP-046d-l1-cross-eval-minif2f-test.md",
+  "status_breakdown_test": {
+    "accepted": {
+      "count": 496,
+      "share": 0.2540983606557377
+    },
+    "model_error": {
+      "count": 1,
+      "share": 0.0005122950819672131
+    },
+    "rejected": {
+      "count": 1452,
+      "share": 0.7438524590163934
+    },
+    "timed_out": {
+      "count": 3,
+      "share": 0.0015368852459016393
+    }
+  },
+  "test_sweep_run_id": "8ed13595f9bb",
+  "valid_reference_recomputed": {
+    "ci_hi": 0.6134453781512605,
+    "ci_lo": 0.48739495798319327,
+    "note": "Recomputed from F-038 cell-level JSON for parity; differs from F-038 published mean by bootstrap RNG only.",
+    "pass_at_k": 0.5504201680672269
+  },
+  "valid_sweep_run_id": null
+}

@@ -1,0 +1,25 @@
+# FLUX.1 [schnell] via nunchaku SVDQuant INT4 — the Apache-2.0 fast FLUX path.
+# Grounding: diffusion-domain-survey-2026-07-15/t2i-models.md — "FLUX.1 [schnell]
+# — 12B, Apache 2.0, 1-4 step distilled. The permissive FLUX; nunchaku INT4
+# exists. ... license is clean for commercial use." SVDQuant INT4 (svdq-int4-*)
+# is the sm_86 Ampere kernel path (never svdq-fp4-* — Blackwell-only). Plan §1.1
+# ADOPT-NOW "Apache fast path", §3 image core.
+id: flux1-schnell-int4
+family: flux
+modality: image
+params: 12B
+quant: svdq-int4
+path: mit-han-lab/svdq-int4-flux.1-schnell
+vram_class: int4-9gb
+license_id: Apache-2.0
+commercial_ok: true
+revenue_or_mau_gate: null
+output_rights: full-commercial
+derivative_inherits: true
+base_model: null
+jurisdiction_exclusions: []
+provenance_source: hf-canonical
+format: safetensors
+scanned: true
+provenance_reviewed: true
+internal_only: false
